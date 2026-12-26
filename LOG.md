@@ -2,6 +2,16 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-26 · Wilds ground and scenery (D4) in the hidden Wilds
+- **By:** Claude Code; pictures by ChatGPT (art branch, 3bed205)
+- The four Wilds regions now use their own ground, scatter and scenery instead of borrowed ones. Still hidden behind `/play/?wilds`.
+- **Changed for the game** (originals untouched on the art branch): the 16 cells of each ground had darker or lighter edges that drew a
+  grid, so the game's copies are evened out. The huts in the scenery strips are not scattered, and trees come up more often.
+- **Map fixes, Wilds only:** soft borders between grounds instead of square steps, and painted ground right up to Elderlodge.
+- Other kingdoms load none of this art. `town-icon-elderlodge` is in the game files but nothing shows it yet.
+- **Checked:** full tests; all four regions on desktop, Whitepine and Heartwood on phone sizes, a Cindergard map; no page errors. Not on
+  a real phone.
+
 ## 2026-12-26 · Friendly duels, your own keys, clearer signs (not deployed yet)
 - **By:** Claude Code
 - **Friendly duels** (task 60): on the map, "Meet" another player, then Friendly duel. You fight a copy of their hero, played by the

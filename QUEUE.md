@@ -15,7 +15,8 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
   - **Works:** kingdoms mostly as data; the bigger continent (1292 x 399); the Wilds hidden behind `/play/?wilds`: four
     regions, twelve roads, four great beasts, companion, Great Hunt, Elderlodge. `WildsTest` covers all four classes.
   - **The Wilds is built, waiting on art** (`docs/art-packs/PART-12.md` section D; point the stand-ins in `art.js`,
-    `route.js`, `terrain.js` `PG.WILD`, `world-art.js` `SCENERY`, `wilds.js` at it). Unhide only when it looks right.
+    `route.js`, `wilds.js` at it). D4 is in and passed its map check on 2026-12-26, so D3 (five backdrops) is next, then D5, D1, D2,
+    D7, D8, D6, D9, D10. ChatGPT stopped on 2026-12-26, nearly out of usage. For new ground sheets: no shading at cell edges. Unhide only when it looks right.
     Not seen on screen: a Great Hunt win.
   - (3) townsfolk, life and crafts, (4) combat, classes and balance, (5) map, Academy and small items: built.
   - Town paving and outskirts (`world-art.js` `paveTown`, `OUTSKIRT_*`) only know two kingdom styles; add the Wilds with its art.

@@ -169,12 +169,18 @@ function paintKingdomGround(ctx,x,y,roll,biome){
 
 // Small original silhouettes share a cached pixel texture per region and variation.
 // Painted scenery strips (Part 10 H): 6 cells of 64x72 per region. A prop picks one cell by its position; until a strip is loaded the code silhouette below is used.
-const SCENERY={'Mossfall Wood':'scenery-kings-forest','Windsea Plains':'scenery-march','Whitepine Taiga':'scenery-heavens-ridge','The Heartwood':'scenery-lanternfall','The King’s Forest':'scenery-kings-forest','Stonefang Highlands':'scenery-stonefang','The Crown Estates':'scenery-crown-estates','Lanternfall Heath':'scenery-lanternfall','Ashwatch Barrens':'scenery-ashwatch','Saltreach Coast':'scenery-saltreach','The Reedwater Fens':'scenery-reedwater','Wayfarers’ March':'scenery-march','Cloudfoot Valley':'scenery-cloudfoot','Jade River Gorges':'scenery-jade-gorge','The Sect Peaks':'scenery-sect-peaks','Heaven’s Ridge':'scenery-heavens-ridge'};
+const SCENERY={'Mossfall Wood':'scenery-mossfall','Windsea Plains':'scenery-windsea','Whitepine Taiga':'scenery-whitepine','The Heartwood':'scenery-heartwood','The King’s Forest':'scenery-kings-forest','Stonefang Highlands':'scenery-stonefang','The Crown Estates':'scenery-crown-estates','Lanternfall Heath':'scenery-lanternfall','Ashwatch Barrens':'scenery-ashwatch','Saltreach Coast':'scenery-saltreach','The Reedwater Fens':'scenery-reedwater','Wayfarers’ March':'scenery-march','Cloudfoot Valley':'scenery-cloudfoot','Jade River Gorges':'scenery-jade-gorge','The Sect Peaks':'scenery-sect-peaks','Heaven’s Ridge':'scenery-heavens-ridge'};
+/** Strips a map needs: the Wilds' own only once that land is open. */
+const sceneryArt=()=>Object.entries(SCENERY).filter(([b])=>SPREAD.north||!WILD_BIOMES.some(w=>w.name===b)).map(([,n])=>n);
+// A Wilds strip is big tree, small tree, rock, bush, stump, hut. Mostly trees, and never the hut: homes stand in camps, not every few steps.
+const WILD_MIX=[0,1,0,1,3,0,2,1,0,4,1,0,3];
 /** [textureKey, frame] for a painted prop, or null while its strip is not loaded. */
 function sceneryProp(scene,biome,col,row){
   const n=SCENERY[biome.name];if(!n||!artReady(scene,n))return null;
   const t=scene.textures.get(artKey(n));if(!t.has('p5'))for(let i=0;i<6;i++)t.add('p'+i,0,i*64,0,64,72);
-  return [artKey(n),'p'+(((col*7+row*13)>>1)%6+6)%6];
+  const i=(col*7+row*13)>>1;
+  if(WILD_BIOMES.includes(biome))return [artKey(n),'p'+WILD_MIX[((i%13)+13)%13]];
+  return [artKey(n),'p'+(i%6+6)%6];
 }
 function kingdomProp(scene,biome,variant){
   const key='kingdom-prop-'+biome.name+'-'+variant;
