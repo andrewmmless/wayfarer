@@ -3,7 +3,7 @@
 Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 
 ## In progress
-- **can you finish the rest of p12** (Codex, art/outlined-pixel-hero-test). Paused after terrain exports. Map integration and full map check open. F4 green Whispering Woods awaits Andrew review. One scene at a time. Cloud Gate next after approval. Integration and browser check pending. Finish F4 and remaining sections. Keep scenes calm and readable, light martial arts influence, fewer pagodas, lanterns, red and gold accents or ornaments.
+- **can you finish the rest of p12** (Codex, art/outlined-pixel-hero-test). Paused after terrain exports. Map integration and full map check open. F4 Cloud Gate awaits review. Misty Stair next after approval, one scene at a time. Integration and browser check pending. Finish F4 and remaining sections. Keep scenes calm and readable, light martial arts influence, fewer pagodas, lanterns, red and gold accents or ornaments.
 Nothing right now.
 
 **Art:** hero walk/attack test made and checked in an emulated phone. Terrain sources ready for integration

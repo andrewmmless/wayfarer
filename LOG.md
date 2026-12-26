@@ -2,6 +2,9 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## F4 Cloud Gate · Codex
+- Andrew approved green Whispering Woods. Saved the simple timber gateway above the clouds in docs/art-packs/F4/ninepeaks. Checked both opaque 1920x640 exports.
+
 ## F4 Whispering Woods · Codex
 - Saved the greener oak and fern revision at 1920x640 under docs/art-packs/F4/cindergard. Verified opaque PNG and lossless WebP dimensions.
 
