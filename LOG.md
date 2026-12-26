@@ -2,6 +2,9 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## Part 12 F4 · Codex
+- Saved Misty Stair, Stonefang Caves, Reedwater and Forgotten Ruins in docs/art-packs/F4. Checked all six PNG/WebP pairs at 1920x640 for pixel equality and horizontal edge continuity.
+
 ## F4 Cloud Gate · Codex
 - Andrew approved green Whispering Woods. Saved the simple timber gateway above the clouds in docs/art-packs/F4/ninepeaks. Checked both opaque 1920x640 exports.
 
