@@ -14,8 +14,8 @@ What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md
 - **Fixed on the way:** other players stayed as the old blocky figure when their picture loaded late; the "adventurers online" line
   sat behind the health bar; the area tip covered a boss's health bar.
 - **Checked:** full tests; duels on screen on desktop with a hero from each kingdom and on an upright phone size, no page errors; key
-  changes on desktop. Settings, What's new, Ten Bells and larger text also looked right on the upright phone. Not seen: a duel won on
-  screen, the "CLEAR" sign, the gear dots, sideways phone, a real phone.
+  changes, gear dots and the CLEAR sign on desktop. Settings, What's new, Ten Bells and larger text also looked right on the upright phone; Ten Bells and the pack
+  sideways too. Not seen: a duel won on screen, a real phone.
 
 ## 2026-12-26 · Ten Bells, seasons, comfort settings, tests on every push (not deployed yet)
 - **By:** Claude Code

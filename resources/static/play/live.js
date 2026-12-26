@@ -63,7 +63,7 @@ class LiveFight{
     this.feed=s.add.text(14,H-110,'',{fontFamily:UFONT,fontSize:'14px',color:'#f3e6d3',stroke:'#000',strokeThickness:4,lineSpacing:2}).setScrollFactor(0).setDepth(60);
     this.lines=[];
     this.foeKey=LiveFight.key();this.isRanged=this.ranged();
-    this.hz=s.add.text(s.cameras.main.width-14,game.enemy.boss?136:64,'',{align:'right',fontFamily:UFONT,fontSize:'14px',color:'#f3e6d3',backgroundColor:'#1a120cdd',padding:{x:10,y:6},stroke:'#000',strokeThickness:2,lineSpacing:3}).setOrigin(1,0).setScrollFactor(0).setDepth(60);
+    this.hz=s.add.text(s.cameras.main.width-14,136,'',{align:'right',fontFamily:UFONT,fontSize:'14px',color:'#f3e6d3',backgroundColor:'#1a120cdd',padding:{x:10,y:6},stroke:'#000',strokeThickness:2,lineSpacing:3}).setOrigin(1,0).setScrollFactor(0).setDepth(60);
     const kb=s.input.keyboard;
     kb.on('keydown-SPACE',()=>this.strike());kb.on('keydown-C',()=>this.charge());kb.on('keydown-SHIFT',()=>this.dodge());kb.on('keydown-K',()=>this.dodge());kb.on('keydown-E',()=>this.work());
     const ts=()=>this.strike(),td=()=>this.dodge(),tc=()=>this.charge();s.game.events.on('touchStrike',ts);s.game.events.on('touchDodge',td);s.game.events.on('touchCharge',tc);s.events.once('shutdown',()=>{s.game.events.off('touchCharge',tc);s.game.events.off('touchStrike',ts);s.game.events.off('touchDodge',td);});
@@ -333,7 +333,7 @@ class LiveFight{
     if(tellOn){const f=until/tellTime;this.ring.setPosition(this.hero.x,this.hero.y).setRadius(34+70*f).setStrokeStyle(heavyHit?7:4,until<RT_GRACE+200?0xffe08a:heavyHit?0xff3a2a:0xffa040,.5+.5*(1-f)); // quick jabs orange, heavy blows red
       if(!this.foe.animated||heavyHit)this.foe.setTint(heavyHit?0xff8080:0xffc090);}
     else if(!game.action?.down&&(!this.foe.isTinted||this.foe.tintTopLeft!==0xffffff))this.foe.clearTint();
-    this.heavy.setText(tellOn?(marked?(this.outOfMark()?'✓ CLEAR':'▼ MOVE ▼'):heavyHit?'! HEAVY !':game.action?.twoHit?'!! TWO HITS':'!'):'').setColor(heavyHit?'#ff5a3a':'#ffb04a').setPosition(this.foe.x,this.foe.y-(game.enemy.boss?120:80));
+    this.heavy.setText(tellOn?(marked?(this.outOfMark()?'✓ CLEAR':'▼ MOVE ▼'):heavyHit?'! HEAVY !':game.action?.twoHit?'!! TWO HITS':'!'):'').setColor(marked&&this.outOfMark()?'#9fd8ff':heavyHit?'#ff5a3a':'#ffb04a').setPosition(this.foe.x,this.foe.y-(game.enemy.boss?120:80));
     this.tell.setText(!this.danger&&until>0&&until<1400?(MOVE_TELL[this.next]||'')+(this.next==='CHARGE'&&game.action?.brkMax?' Interrupt it!':''):'').setPosition(this.foe.x,this.foe.y+56);
     this.ready.setText(this.counter?'COUNTER READY':'').setPosition(this.hero.x,this.hero.y-56);
     {const sh=game.action?.shield||0,sm=game.action?.shieldMax||0,t=sm&&sh>0?'◈ SPIRIT SHIELD '+Math.ceil(100*sh/sm)+'%':'';if(this.shTxt.text!==t)this.shTxt.setText(t);this.shTxt.setPosition(this.foe.x,this.foe.y-this.foe.displayHeight-20);}

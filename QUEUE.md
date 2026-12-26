@@ -6,8 +6,7 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 - **"start continuous building while chatgpt does art"** (Andrew, 2026-12-26; Claude, `claude/continuous-build-1226`). Work that
   needs no art or decision. Done, on `main`, waiting for the next push to `rework`: Ten Bells, seasons, comfort settings, tests on every push, friendly duels,
   own keys, colour-blind cues. Three pushes to `rework` were already used on 2026-12-26, so deploy on 2026-12-27 or later. Next: bug
-  checks of every screen (not yet seen: gear dots, the CLEAR sign, sideways phone, Great Hunt win, Lantern Crypt win), then the
-  leftover "is this the Nine Peaks" checks.
+  checks of every screen (not yet seen: Great Hunt win, Lantern Crypt win).
 - **"Build and plan for game development"** (Andrew, 2026-12-26; Claude, `claude/tender-dirac-ym8amr`). Everything that needs no
   art, real phone or decision is built and live since 2026-12-26 15:19 UTC (bc18d24). The chat is closed. Next: Andrew's answers
   ("Waiting on Andrew"), then art in the order of `docs/art-packs/ORDER.md` (its first prompt is there). Andrew: "when you get there you can build the wilds".
@@ -19,7 +18,7 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
     `route.js`, `terrain.js` `PG.WILD`, `world-art.js` `SCENERY`, `wilds.js` at it). Unhide only when it looks right.
     Not seen on screen: a Great Hunt win.
   - (3) townsfolk, life and crafts, (4) combat, classes and balance, (5) map, Academy and small items: built.
-  - Town plans, world art and sect screens partly still ask "is this the Nine Peaks".
+  - Town paving and outskirts (`world-art.js` `paveTown`, `OUTSKIRT_*`) only know two kingdom styles; add the Wilds with its art.
 - **A bigger continent** (Andrew, 2026-12-26). Ground, wayside spots and quick travel (map and waystones) are in. Left: a few
   more small sights in the emptiest stretches, best done with the new art.
 - **Part 12 art, the rest** (started by Codex): terrain is live, not seen on a real phone. F4
