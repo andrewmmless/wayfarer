@@ -1,22 +1,28 @@
 // Wayfarer 2D client: sound, music, particles and polish. No external assets: sound is synthesised, particles use generated textures.
 (function(){
 const W=900,H=680;
+// Comfort settings, kept in this browser: how loud the music and the effects are, and whether the picture may shake.
+const pref=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}},keep=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+const LEVELS=[0,.35,1],vol={music:LEVELS.includes(+pref('wf-vol-music',1))?+pref('wf-vol-music',1):1,sfx:LEVELS.includes(+pref('wf-vol-sfx',1))?+pref('wf-vol-sfx',1):1};
+let still=pref('wf-still',window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?'1':'0')==='1';
+const bus={music:null,sfx:null};
 let ctx=null,master=null,muted=localStorage.getItem('wf-muted')==='1',musicTimer=null,mood=null;
 function audio(){
-  if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC();master=ctx.createGain();master.gain.value=muted?0:1;master.connect(ctx.destination);}
+  if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC();master=ctx.createGain();master.gain.value=muted?0:1;master.connect(ctx.destination);
+    for(const k of ['music','sfx']){bus[k]=ctx.createGain();bus[k].gain.value=vol[k];bus[k].connect(master);}}
   if(ctx.state==='suspended')ctx.resume();return ctx;
 }
 function tone(freq,dur=.15,type='sine',vol=.12,{slide=0,delay=0,attack=.005,dest}={}){
   const c=audio();if(!c)return;const t=c.currentTime+delay,o=c.createOscillator(),g=c.createGain();
   o.type=type;o.frequency.setValueAtTime(freq,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(20,freq+slide),t+dur);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+attack);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  o.connect(g).connect(dest||master);o.start(t);o.stop(t+dur+.05);
+  o.connect(g).connect(dest||bus.sfx);o.start(t);o.stop(t+dur+.05);
 }
 function noise(dur=.12,vol=.15,{lp=2000,delay=0}={}){
   const c=audio();if(!c)return;const n=Math.floor(c.sampleRate*dur),buf=c.createBuffer(1,n,c.sampleRate),d=buf.getChannelData(0);
   for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
   const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=buf;f.type='lowpass';f.frequency.value=lp;g.gain.value=vol;
-  s.connect(f).connect(g).connect(master);s.start(c.currentTime+delay);
+  s.connect(f).connect(g).connect(bus.sfx);s.start(c.currentTime+delay);
 }
 const N=(semi,base=220)=>base*Math.pow(2,semi/12);
 const sfxs={
@@ -49,11 +55,11 @@ function music(name){
   if(mood===name)return;mood=name;clearInterval(musicTimer);const m=moods[name];if(!m)return;
   let beat=0;const step=60000/m.bpm/2;
   const play=()=>{
-    if(muted||!ctx||ctx.state!=='running')return;
+    if(muted||!vol.music||!ctx||ctx.state!=='running')return;
     const deg=m.scale[Math.floor(Math.random()*m.scale.length)],oct=Math.random()<.3?2:1;
-    tone(m.root*oct*Math.pow(2,deg/12),step/1000*3.2,'sine',m.vol,{attack:.15});
-    if(beat%8===0)tone(m.root/2,step/1000*7,'triangle',m.vol*.9,{attack:.3});
-    if(m.pulse&&beat%2===0)tone(m.root/2,.12,'square',m.vol*.5);
+    tone(m.root*oct*Math.pow(2,deg/12),step/1000*3.2,'sine',m.vol,{attack:.15,dest:bus.music});
+    if(beat%8===0)tone(m.root/2,step/1000*7,'triangle',m.vol*.9,{attack:.3,dest:bus.music});
+    if(m.pulse&&beat%2===0)tone(m.root/2,.12,'square',m.vol*.5,{dest:bus.music});
     beat++;
   };
   musicTimer=setInterval(play,step);
@@ -71,6 +77,11 @@ const FX={
   get muted(){return muted;},
   toggleMute(){muted=!muted;localStorage.setItem('wf-muted',muted?'1':'0');audio();if(master)master.gain.value=muted?0:1;return muted;},
   unlock(){audio();},
+  /** Loudness of 'music' or 'sfx': off, low or full. */
+  level(k){return LEVELS.indexOf(vol[k]);},
+  nextLevel(k){vol[k]=LEVELS[(LEVELS.indexOf(vol[k])+1)%LEVELS.length];keep('wf-vol-'+k,vol[k]);if(bus[k])bus[k].gain.value=vol[k];return this.level(k);},
+  get still(){return still;},
+  toggleStill(){still=!still;keep('wf-still',still?'1':'0');return still;},
   // Standard scene setup: fade in, vignette, music, optional ambient particles.
   enter(scene,key,ambient){
     sparkTex(scene);const same=scene.registry.get('lastKey')===key;scene.registry.set('lastKey',key);
@@ -109,6 +120,8 @@ const FX={
   }
 };
 window.FX=FX;
+// With "Screen shake" off, the camera neither shakes nor flashes, wherever in the game it is asked to.
+if(window.Phaser)for(const k of ['shake','flash']){const cam=Phaser.Cameras.Scene2D.Camera.prototype,real=cam[k];cam[k]=function(...a){return still?this:real.apply(this,a);};}
 // First user gesture unlocks audio; every panel button gets a click sound.
 addEventListener('pointerdown',()=>FX.unlock(),{once:true});
 addEventListener('keydown',()=>FX.unlock(),{once:true});

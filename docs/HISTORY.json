@@ -10,12 +10,12 @@
   ],
   "generated": "2026-12-26",
   "stats": {
-    "commits": 602,
+    "commits": 606,
     "activeDays": 14,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-26",
-    "linesOfCode": 15742,
-    "testLines": 4362,
+    "linesOfCode": 15888,
+    "testLines": 4413,
     "regions": 4,
     "routes": 12,
     "classes": 4
@@ -4527,6 +4527,26 @@
       "hash": "49cb3b4",
       "date": "2026-12-26",
       "subject": "Show the choices at road stops on a sideways phone"
+    },
+    {
+      "hash": "bc18d24",
+      "date": "2026-12-26",
+      "subject": "History: hash"
+    },
+    {
+      "hash": "66d6a26",
+      "date": "2026-12-26",
+      "subject": "Queue: the build is live; what is left waits for Andrew or art [skip render]"
+    },
+    {
+      "hash": "92b3c19",
+      "date": "2026-12-26",
+      "subject": "Update the art order and close the build chat [skip render]"
+    },
+    {
+      "hash": "2005caf",
+      "date": "2026-12-26",
+      "subject": "Ten Bells: a weekly climb of ten foes"
     }
   ]
 }

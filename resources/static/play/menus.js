@@ -426,11 +426,11 @@ const SCREENS={
   /** Ten Bells: the week's climb, its order of foes and the best run so far. */
   bells(scene){
     const b=game.bells||{},town=game.mode==='TOWN',binds=[];
-    let h='<h2>Ten Bells</h2><p>Ten foes, one after another, with a breath between. The same ten for everyone this week. Two draughts, and nothing is lost if you fall.\n'+
-      (b.best?'Best this week: '+b.best+' of '+b.rounds+' in '+b.time+'.':'No bell rung yet this week.')+(b.ever>b.best?' Best ever: '+b.ever+'.':'')+' New order in '+b.days+(b.days===1?' day.':' days.')+'</p>';
-    h+=BTN('tb-go',b.open?'Ring the first bell':'Opens at level '+b.level,{dis:!town||!b.open,desc:(b.marks||[]).map(m=>m.at+' bells: '+(m.paid?'✓':m.coins+' coins')).join(' · ')});
+    let h='<h2>Ten Bells</h2><p>Ten foes in a row. How far can you get?\n'+
+      (b.best?'This week: '+b.best+' of '+b.rounds+' in '+b.time+'.':'No bell rung yet this week.')+(b.ever>b.best?' Best ever: '+b.ever+'.':'')+' New order in '+b.days+(b.days===1?' day.':' days.')+'</p>';
+    h+=BTN('tb-go',b.open?'Ring the first bell':'Opens at level '+b.level,{dis:!town||!b.open,desc:'Two draughts, a breath between foes, and nothing lost if you fall. '+(b.marks||[]).map(m=>m.at+' bells: '+(m.paid?'✓':m.coins+' coins')).join(' · ')});
     binds.push(['tb-go',()=>{scene.registry.set('resume',scene.d?.from||{k:'map',x:scene.hero.x,y:scene.hero.y});sact(scene,'bells','');}]);
-    h+='<p>'+(b.foes||[]).map((n,i)=>(i+1)+'. '+esc(n)+(i===4||i===9?' (great foe)':'')).join('\n')+'</p>';
+    h+=BTN('tb-who','This week’s ten',{desc:'The same for everyone. '+(b.foes||[]).map((n,i)=>(i+1)+' '+n).join(', ')+'. The fifth and tenth are great foes.'});
     return {html:h+BTN('s-back','‹ Back'),binds};
   },
   help(){

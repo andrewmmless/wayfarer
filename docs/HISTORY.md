@@ -6,12 +6,12 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 602
+- commits: 606
 - activeDays: 14
 - firstCommit: 2026-08-24
 - lastCommit: 2026-12-26
-- linesOfCode: 15742
-- testLines: 4362
+- linesOfCode: 15888
+- testLines: 4413
 - regions: 4
 - routes: 12
 - classes: 4
@@ -190,6 +190,10 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `2005caf` 2026-12-26 Ten Bells: a weekly climb of ten foes
+- `92b3c19` 2026-12-26 Update the art order and close the build chat [skip render]
+- `66d6a26` 2026-12-26 Queue: the build is live; what is left waits for Andrew or art [skip render]
+- `bc18d24` 2026-12-26 History: hash
 - `49cb3b4` 2026-12-26 Show the choices at road stops on a sideways phone
 - `0eff75c` 2026-12-26 Make every co-op dungeon room readable on a phone; painted stand-ins for the Warden and Mistbinder
 - `20556b2` 2026-12-26 Point the resize test at the function's new home

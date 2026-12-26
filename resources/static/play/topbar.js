@@ -23,4 +23,25 @@ document.getElementById('s-heroes').onclick=async()=>{setMenu(false);
   }catch(err){alert('Could not load your heroes.');}
 };
 document.getElementById('s-out').onclick=async()=>{try{const c=await (await fetch('/api/csrf')).json();await fetch('/api/logout',{method:'POST',headers:{[c.headerName]:c.token}});}catch(err){}location.href='/play/index.html';};
-syncSound();syncAura();
+// Comfort: loudness, a still camera and larger panel text on phones. All kept in this browser.
+const WORDS=['off','low','full'],byId=id=>document.getElementById(id);
+const syncComfort=()=>{
+  for(const k of ['music','sfx'])byId('s-'+k).querySelector('kbd').textContent=WORDS[FX.level(k)];
+  for(const [id,on] of [['s-shake',!FX.still],['s-big',document.documentElement.classList.contains('big-text')]]){byId(id).setAttribute('aria-checked',String(on));byId(id).querySelector('.sw').classList.toggle('on',on);}
+};
+for(const k of ['music','sfx'])byId('s-'+k).onclick=e=>{e.stopPropagation();FX.nextLevel(k);if(k==='sfx')FX.sfx('coin');syncComfort();};
+byId('s-shake').onclick=e=>{e.stopPropagation();FX.toggleStill();syncComfort();};
+byId('s-big').onclick=e=>{e.stopPropagation();const on=document.documentElement.classList.toggle('big-text');try{localStorage.setItem('wf-big',on?'1':'0');}catch(err){}syncComfort();};
+try{document.documentElement.classList.toggle('big-text',localStorage.getItem('wf-big')==='1');}catch(err){}
+// What's new: play/news.json is written by scripts/update_history.py. A dot marks news this browser has not opened yet.
+const readNews=()=>fetch('/play/news.json').then(r=>r.ok?r.json():[]),newsDots=on=>{for(const d of [cog,byId('s-news')])d.querySelector('.dot').hidden=!on;};
+setTimeout(()=>readNews().then(n=>{let seen='';try{seen=localStorage.getItem('wf-news')||'';}catch(err){}newsDots(!!n.length&&n[0].title!==seen);}).catch(()=>{}),6000);
+byId('s-news').onclick=async()=>{setMenu(false);let n=[];try{n=await readNews();}catch(err){}
+  byId('news')?.remove();const o=document.createElement('div'),card=document.createElement('div'),put=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;card.appendChild(el);return el;};
+  o.id='news';card.className='card';card.setAttribute('role','dialog');card.setAttribute('aria-label','What’s new');o.appendChild(card);put('h2','What’s new');
+  if(!n.length)put('p','The news could not be loaded.');
+  for(const x of n){put('h3',x.title);put('p',x.text);if(x.date)put('time',new Date(x.date+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'}));}
+  const key=e=>{if(e.key==='Escape'||e.key==='Enter'){e.stopPropagation();e.preventDefault();close();}},close=()=>{o.remove();document.removeEventListener('keydown',key,true);};
+  document.addEventListener('keydown',key,true);put('button','Close').onclick=close;o.onclick=e=>{if(e.target===o)close();};document.body.appendChild(o);
+  if(n.length){try{localStorage.setItem('wf-news',n[0].title);}catch(err){}newsDots(false);}};
+syncComfort();syncSound();syncAura();

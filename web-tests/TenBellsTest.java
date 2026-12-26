@@ -39,12 +39,12 @@ class TenBellsTest {
         List<String> hall=new ArrayList<>();for(String home:List.of("cind","peaks"))for(PlayerClass type:PlayerClass.values())for(int level:new int[]{12,35,70})hall.add(home+":"+type+":"+level);
         hall.parallelStream().forEach(entry->{
             String[] who=entry.split(":");boolean peaks=who[0].equals("peaks");PlayerClass type=PlayerClass.valueOf(who[1]);int level=Integer.parseInt(who[2]);
-            double[] sum=new double[3];double[] skill={0,.8,.97};
+            double[] sum=new double[3];long[] took=new long[3];double[] skill={0,.8,.97};
             for(int s=0;s<3;s++)for(int week=0;week<4;week++){
                 RealTimeFightTest bot=new RealTimeFightTest();bot.now=(20000L+week*7)*DAY;GameSession g=hero(type,peaks,level,bot);
-                g.command("bells","");bot.fight(g,skill[s],new Random(week+s*31));assertEquals("TOWN",g.snapshot().mode());sum[s]+=best(g)/4.0;
+                g.command("bells","");long from=bot.now;bot.fight(g,skill[s],new Random(week+s*31));took[s]+=(bot.now-from)/4000;assertEquals("TOWN",g.snapshot().mode());sum[s]+=best(g)/4.0;
             }
-            System.out.printf("bells %s %s lv%d: mash %.1f, steady %.1f, sharp %.1f%n",peaks?"peaks":"cind",type,level,sum[0],sum[1],sum[2]);
+            System.out.printf("bells %s %s lv%d: mash %.1f, steady %.1f, sharp %.1f, seconds %d %d %d%n",peaks?"peaks":"cind",type,level,sum[0],sum[1],sum[2],took[0],took[1],took[2]);
             assertTrue(sum[0]<=6.5&&sum[0]+1<=sum[1]&&sum[1]>=4.5&&sum[2]>=7&&sum[2]>=sum[1],entry+" "+Arrays.toString(sum));
         });
     }
