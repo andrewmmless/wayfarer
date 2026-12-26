@@ -290,7 +290,7 @@ function hub(scene,section='main'){
       BTN('h-adventure','Adventure tools')+BTN('h-settings','Hero & settings'),
     adventure:()=> (scene.openWorldMap?BTN('h-map','Area map'):'')+BTN('h-wmap','World map')+
       (scene.city?BTN('h-directions','Town directions'):'')+
-      (game.tracking?BTN('h-track','Tracking',{dis:!town}):'')+BTN('h-beast','Creature journal')+BTN('h-deeds','Deeds book')+BTN('h-works','Village works')+BTN('h-circuit','Second Circuit')+((game.tower||{}).open?BTN('h-tower','Endless Tower'):'')+BTN('h-relics','Named treasures')+BTN('h-forge','Crafting',{dis:!town})+
+      (game.tracking?BTN('h-track','Tracking',{dis:!town}):'')+BTN('h-beast','Creature journal')+BTN('h-deeds','Deeds book')+BTN('h-works','Village works')+BTN('h-circuit','Second Circuit')+((game.tower||{}).open?BTN('h-tower','Endless Tower'):'')+BTN('h-bells','Ten Bells',{desc:'This week’s climb: ten foes, one after another.'})+BTN('h-relics','Named treasures')+BTN('h-forge','Crafting',{dis:!town})+
       BTN('h-rival','Training yard',{dis:!town})+
       BTN('h-pastimes','Pastimes')+BTN('h-board','Adventurers')+BTN('h-back','‹ Main menu'),
     pastimes:()=> BTN('h-fest',(game.festival?.on?'':'Next: ')+(game.festival?.name||'Festivals'),{desc:festivalLine()})+BTN('h-home',homeOwned()?'Go home · '+game.home.town:'A home of your own',{dis:!town,desc:homeOwned()?'':'Any empty house in a town is for sale. Walk in and have a look.'})+BTN('h-wf','Watchfires (board game)',{dis:!town})+(game.companion?BTN('h-companion','Companion · '+game.companion.beast,{dis:!town}):BTN('h-pet','Dog or cat',{dis:!town}))+BTN('h-places','Hidden places')+BTN('h-academy','The Academy')+BTN('h-crew','Your '+((game.crew||{}).word||'squire')+'s',{dis:!town})+BTN('h-adventure','‹ Back'),
@@ -314,6 +314,7 @@ function hub(scene,section='main'){
   on('h-places',()=>showScreen(scene,'places'));
   on('h-crew',()=>showScreen(scene,'crew'));on('h-home',()=>goHome(scene));on('h-fest',()=>showScreen(scene,'festival'));
   on('h-tower',()=>showScreen(scene,'tower'));
+  on('h-bells',()=>showScreen(scene,'bells'));
   on('h-relics',()=>showScreen(scene,'relics'));
   on('h-deeds',()=>showScreen(scene,'deeds'));
   on('h-stats',async()=>{await beat();showScreen(scene,'stats');});
@@ -422,6 +423,16 @@ const SCREENS={
       h+=BTN('tw-'+id,'Climb · '+label,{dis:!town,desc});binds.push(['tw-'+id,()=>sact(scene,'tower',id,'You climb the tower.')]);}
     return {html:h+BTN('s-back','‹ Back'),binds};
   },
+  /** Ten Bells: the week's climb, its order of foes and the best run so far. */
+  bells(scene){
+    const b=game.bells||{},town=game.mode==='TOWN',binds=[];
+    let h='<h2>Ten Bells</h2><p>Ten foes, one after another, with a breath between. The same ten for everyone this week. Two draughts, and nothing is lost if you fall.\n'+
+      (b.best?'Best this week: '+b.best+' of '+b.rounds+' in '+b.time+'.':'No bell rung yet this week.')+(b.ever>b.best?' Best ever: '+b.ever+'.':'')+' New order in '+b.days+(b.days===1?' day.':' days.')+'</p>';
+    h+=BTN('tb-go',b.open?'Ring the first bell':'Opens at level '+b.level,{dis:!town||!b.open,desc:(b.marks||[]).map(m=>m.at+' bells: '+(m.paid?'✓':m.coins+' coins')).join(' · ')});
+    binds.push(['tb-go',()=>{scene.registry.set('resume',scene.d?.from||{k:'map',x:scene.hero.x,y:scene.hero.y});sact(scene,'bells','');}]);
+    h+='<p>'+(b.foes||[]).map((n,i)=>(i+1)+'. '+esc(n)+(i===4||i===9?' (great foe)':'')).join('\n')+'</p>';
+    return {html:h+BTN('s-back','‹ Back'),binds};
+  },
   help(){
     const rows=[['Move','Hold the arrows. Walk on and you break into a jog.'],['A','Talk, enter, dig or look closer when a name shows.'],
       ['Fights','⚔ strikes. Dodge as the ring closes. Hold back for the big red blow. Strike just before a quick one to parry.'],
@@ -472,6 +483,7 @@ const SCREENS={
       ['Coins earned',n(s.earned),'Spent: '+n(s.spent)+'.'],['Loot found',n(s.loot),'Legendary: '+n(s.legendary)+'.'],
       ['Expeditions',n(s.expeditions),'Times you set out.'],['Co-op clears',n(s.coop),'Dungeons finished together.'],
       ...(s.heaven?[['Heaven\'s Ladder','rank '+n(s.heaven),'Your best climb.']]:[]),
+      ...(s.bells?[['Ten Bells',n(s.bells)+' of 10','Most bells rung in one climb.']]:[]),
       ['Gathering trips',n(s.gathered),'Meals cooked: '+n(s.cooked)+'. Items crafted: '+n(s.crafted)+'.']];
     let h='<h2>Stats</h2><p>Everything but foes and falls is counted from '+since+'.</p>';
     rows.forEach((r,i)=>{h+=BTN('sr'+i,r[0]+': '+r[1],{desc:r[2]});});

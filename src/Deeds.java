@@ -12,6 +12,7 @@ final class Deeds {
         new Deed("bosses","Battle","Giant's bane","bosses","bosses beaten",new int[]{1,10,40}),
         new Deed("elites","Battle","Captain-breaker","elites","elites beaten",new int[]{5,30,100}),
         new Deed("streak","Battle","Unbowed","beststreak","wins in a row",new int[]{5,20,50}),
+        new Deed("bells","Battle","Bell-ringer","bells","bells rung in one climb",new int[]{3,6,10}),
         new Deed("perfect","Skill","Water-step","perfect","perfect dodges",new int[]{5,50,250}),
         new Deed("counters","Skill","Answering blade","counters","counters",new int[]{5,50,250}),
         new Deed("staggers","Skill","Off their feet","staggers","foes staggered",new int[]{10,75,300}),

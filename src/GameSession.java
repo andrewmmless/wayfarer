@@ -173,6 +173,12 @@ public final class GameSession {
                 enemy=new Enemy(spar?"Sparring Partner":"Wooden Post",player.getLevel(),like.getMaxHealth()*(spar?2:60),spar?like.getAttackPower():0,like.getDefence(),0,0,0,0);towerFloor=0;room=0;area=homeArea();combat=newFight();mode=Mode.COMBAT;
                 say(spar?"The partner bows. Real blows, but nothing you lose here stays lost.":"The post creaks round on its pivot. Its arms swing back when you hit it, and do no harm.");
             }
+            case "bells" -> {
+                inTown();require(!player.isDead(),"Rest first.");require(player.getLevel()>=TenBells.LEVEL,"The bell-keeper takes fighters from level "+TenBells.LEVEL+".");
+                practiceFight(TenBells.ID);claimed.add("rival:began:"+clock.getAsLong()/1000);
+                enemy=TenBells.start(player,claimed,clock.getAsLong());towerFloor=0;room=0;area=homeArea();combat=newFight();mode=Mode.COMBAT;
+                say("The first bell rings. "+enemy.getName()+" walks out. Two draughts, and only a breath between foes. What you brought is given back afterward.");
+            }
             case "vigil" -> {
                 inTown();require(Ranks.active(claimed),"Your homeland keeps no vigil.");require(player.getLevel()>=Ranks.AT[3],"The Vigil is held for Champions (level "+Ranks.AT[3]+").");require(!claimed.contains("vigil:done"),"You have kept your Vigil.");
                 practiceFight(200);
@@ -463,9 +469,16 @@ public final class GameSession {
             return;
         }
         if(rivalActive()){
-            if(result.outcome()!=CombatResult.Outcome.ACTIVE){int index=rivalValue("active");String tally=index>=YARD?yardTally():"";int hp=rivalValue("hp"),resource=rivalValue("resource"),potions=rivalValue("potions");boolean won=result.outcome()==CombatResult.Outcome.VICTORY;
+            if(result.outcome()!=CombatResult.Outcome.ACTIVE){int index=rivalValue("active");
+                if(TenBells.is(index)&&result.outcome()==CombatResult.Outcome.VICTORY){
+                    Enemy next=TenBells.next(player,claimed);
+                    if(next!=null){claimed.remove("rival:active:"+index);claimed.add("rival:active:"+(index+1));enemy=next;combat=newFight();say("Bell "+(index+2-TenBells.ID)+" of "+TenBells.ROUNDS+": "+enemy.getName()+".");return;}
+                }
+                String bells=TenBells.is(index)?TenBells.finish(player,claimed,Math.max(1,clock.getAsLong()/1000-rivalValue("began"))).get(0):null;
+                String tally=index>=YARD?yardTally():"";int hp=rivalValue("hp"),resource=rivalValue("resource"),potions=rivalValue("potions");boolean won=result.outcome()==CombatResult.Outcome.VICTORY;
                 claimed.removeIf(f->f.startsWith("rival:active:")||f.startsWith("rival:hp:")||f.startsWith("rival:resource:")||f.startsWith("rival:potions:")||f.startsWith("rival:began:"));player.setHealth(hp);player.setResource(resource);player.setPotions(potions);mode=Mode.TOWN;enemy=null;combat=null;
-                if(index>=YARD)say(tally);
+                if(bells!=null){player.clearStatuses();say(bells);}
+                else if(index>=YARD)say(tally);
                 else if(index==200){if(won){claimed.add("vigil:done");Ranks.addFaith(claimed,10);player.addCoins(300);say("The doubt kneels and fades. Faith +10, 300 coins. Your Rite of Mending now also clears every ailment.");}else say("The candles relight. Rest, and kneel again when you are ready. Nothing was lost.");}
                 else if(index>=100){Caves.Cave cv=Caves.get(index-100);
                     if(won){claimed.add(Caves.key(cv.id()));claimed.add("np:manual:"+cv.manual());int coins=120+cv.id()*160;player.addCoins(coins);say(cv.victory());say("Manual found: "+Cultivation.manual(cv.manual()).name()+". "+Cultivation.manual(cv.manual()).text()+" (+"+coins+" coins)");}
@@ -608,7 +621,7 @@ public final class GameSession {
             if(StoryConsequences.objective(route().index(),claimed)==MissionObjective.SEAL)player.applyStatus(new StatusEffect("ward_cover",StatusEffect.Kind.GUARD,0,2));
             return;
         }else if(value.equals("calm")){WildHunt.begin(claimed,enemy);say("You lower your weapon and hold out a hand. Let its blows miss.");return;
-        }else if(value.equals("flee"))r=yard()?combat.leave():combat.playerMove(CombatAction.FLEE,null,1);
+        }else if(value.equals("flee"))r=yard()||TenBells.running(claimed)?combat.leave():combat.playerMove(CombatAction.FLEE,null,1);
         else require(value.equals("tick")||value.equals("dodge")||value.equals("out"),"Unknown action.");
         if(r==null)return;
         if(enemy.getHealth()<before&&!enemy.isDead()&&WildHunt.stop(claimed))say("It flinches from the blow. The calm is broken.");
@@ -910,7 +923,7 @@ public final class GameSession {
         view.put("recipes",Crafting.view(player,claimed,cleared));view.put("maker",Crafting.makerView(claimed));
         view.put("cooking",Cooking.view(player,claimed));
         claimed.stream().filter(f->f.startsWith("gx:")||f.startsWith("wk:")).findFirst().ifPresent(f->view.put("castBite",Math.max(0,Long.parseLong(f.substring(f.lastIndexOf(':')+1))-clock.getAsLong()))); // a cast in progress: ms until the bite
-        view.put("festival",Festivals.view(claimed,clock.getAsLong()));
+        view.put("festival",Festivals.view(claimed,clock.getAsLong()));view.put("bells",TenBells.view(player,claimed,clock.getAsLong()));
         view.put("races",Races.view(claimed));
         view.put("gathering",Arrays.stream(Gathering.values()).map(g->g.view(claimed,cleared)).toList());
         if(missionActive()){RouteHazard hz=hazard();view.put("routeHazard",Map.of("title",hzText("title",hz.title),"rule",hzText("rule",hz.rule),"action",hzText("action",hz.action)));
