@@ -2,6 +2,9 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## Wilds D4 sources · Codex
+- Saved four ground sheets, four decal sheets, four scenery strips and the 143x127 Elderlodge marker in docs/art-packs/D4. Checked 13 PNG/WebP pairs, previewed in isolated phone layouts and rechecked aligned edges after adjusting the 16 ground variants.
+
 ## Part 12 source exports · Codex
 - Verified 69 PNG and lossless WebP pairs for A3, B icons, F5–6, G3–4, H UI and I5–6 under docs/art-packs. Compared alpha and every visible pixel. In-game check pending.
 
