@@ -2,6 +2,9 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## F4 Whispering Woods · Codex
+- Saved the greener oak and fern revision at 1920x640 under docs/art-packs/F4/cindergard. Verified opaque PNG and lossless WebP dimensions.
+
 ## Part 12 terrain art · Codex
 - Exported 3 roads, 17 biome borders, 2 town surfaces and 12 scatter strips as PNG and lossless WebP. Checked border bands against source pixels and previewed terrain in isolated Phaser with emulated phone layouts.
 
