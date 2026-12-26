@@ -190,8 +190,8 @@ public final class GameSession {
             case "cast" -> {inTown();String[] parts=value.split(":");require(parts.length==2,"Choose a gathering site.");Gathering g=Gathering.valueOf(parts[0]);
                 g.cast(Integer.parseInt(parts[1]),player,claimed,cleared,random,clock.getAsLong());}
             case "reel" -> {inTown();String[] parts=value.split(":");require(parts.length==2,"Choose a gathering site.");Gathering g=Gathering.valueOf(parts[0]);int tier=Integer.parseInt(parts[1]);
-                boolean clean=g.reel(tier,claimed,clock.getAsLong());say(g.gather(tier,player,claimed,cleared,random)+(clean?g.bonus(tier,claimed):" Your timing was off, but you still bring something home."));tradeXp(4+tier*6);{String d=Cooking.discover(claimed);if(d!=null)say(d);}}
-            case "gather","sell_material" -> {inTown();String[] parts=value.split(":");require(parts.length==2,"Choose a gathering site.");Gathering profession=Gathering.valueOf(parts[0]);int tier=Integer.parseInt(parts[1]);say(action.equals("gather")?profession.gather(tier,player,claimed,cleared,random):profession.sell(tier,player,claimed));if(action.equals("gather"))tradeXp(4+tier*6);{String d=Cooking.discover(claimed);if(d!=null)say(d);}}
+                boolean clean=g.reel(tier,claimed,clock.getAsLong());say(g.gather(tier,player,claimed,cleared,random)+inSeason(g,tier)+(clean?g.bonus(tier,claimed):" Your timing was off, but you still bring something home."));tradeXp(4+tier*6);{String d=Cooking.discover(claimed);if(d!=null)say(d);}}
+            case "gather","sell_material" -> {inTown();String[] parts=value.split(":");require(parts.length==2,"Choose a gathering site.");Gathering profession=Gathering.valueOf(parts[0]);int tier=Integer.parseInt(parts[1]);say(action.equals("gather")?profession.gather(tier,player,claimed,cleared,random)+inSeason(profession,tier):profession.sell(tier,player,claimed,season()));if(action.equals("gather"))tradeXp(4+tier*6);{String d=Cooking.discover(claimed);if(d!=null)say(d);}}
             case "attribute","specialise","upgrade_ability","loadout","manual_art","default_loadout","reset_build" -> {inTown();CharacterBuild.command(action,value,player,claimed,cleared);say("Character build updated. Rest to fill any increased health or resource capacity.");}
             case "home_buy" -> {inTown();say(Homes.buy(value,player,claimed));Homes.remember(claimed,cleared);}
             case "home_grow" -> {inTown();say(Homes.grow(player,claimed));}
@@ -259,7 +259,7 @@ public final class GameSession {
                 require(mode==Mode.TRAIL,"You cannot advance right now.");
                 if(room==2) { mode=Mode.SHRINE; Chapters.Beat beat=route()==null?null:Chapters.beat(route().index()); if(beat!=null)say(beat.waystation()); say("A spring bubbles beside an abandoned supply cache. Choose one before moving on."); }
                 else {
-                    enemy=route()==null?Campaign.encounter(area,player.getLevel(),room==4,random,towerFloor):route().encounter(room,player.getLevel(),foeRandom());
+                    enemy=route()==null?Campaign.encounter(area,player.getLevel(),room==4,random,towerFloor):roadFoe();
                     if(room==4&&towerFloor==0&&route()!=null&&Chapters.beat(route().index())!=null)say(Chapters.beat(route().index()).guardian());if(room==4&&!BossPattern.lesson(enemy.getName()).isEmpty())say(BossPattern.lesson(enemy.getName()));
                     applyDifficulty(enemy);claimed.remove("elite:active");claimed.remove(Circuit.FOE);
                     if(route()!=null&&room!=4&&towerFloor==0&&!enemy.isBoss()&&random.nextInt(100)<14){enemy.elite(true);claimed.add("elite:active");}
@@ -524,7 +524,10 @@ public final class GameSession {
     /** Real-time fights everywhere: road fights, guardians, rivals, the tower, bounties and trials. The classic "combat" command still works for tests and old clients. */
     /** The road's next foe is fixed before you reach it, so the creature standing on the road is the one you fight. */
     private Random foeRandom(){String p="foe:seed:";int seed=claimed.stream().filter(f->f.startsWith(p)).mapToInt(f->Integer.parseInt(f.substring(p.length()))).findFirst().orElse(0);return new Random(Objects.hash(seed,route().index(),room,kills,deaths));}
-    private String nextFoe(){if(mode!=Mode.TRAIL||route()==null||towerFloor!=0||room==2||room>4)return null;try{return route().encounter(room,player.getLevel(),foeRandom()).getName();}catch(RuntimeException e){return null;}}
+    private Enemy roadFoe(){Random r=foeRandom();Enemy foe=route().encounter(room,player.getLevel(),r);return route().complete(claimed,cleared)?season().visit(foe,route(),r):foe;}
+    private Seasons season(){return Seasons.at(clock.getAsLong());}
+    private String inSeason(Gathering g,int tier){return season().trade==g?g.extra(tier,claimed):"";}
+    private String nextFoe(){if(mode!=Mode.TRAIL||route()==null||towerFloor!=0||room==2||room>4)return null;try{return roadFoe().getName();}catch(RuntimeException e){return null;}}
     /** A practice fight (cave, rival duel, Vigil) remembers health, resource and potions so they are restored afterward, win or lose. */
     /** What a turn in the yard came to. Read before the fight is cleared away. */
     private String yardTally(){long s=Math.max(1,clock.getAsLong()/1000-rivalValue("began"));int d=enemy.getMaxHealth()-enemy.getHealth();return "You did "+d+" damage in "+s+" seconds, "+d/s+" a second. You leave the yard as fresh as you came.";}
@@ -923,7 +926,7 @@ public final class GameSession {
         view.put("recipes",Crafting.view(player,claimed,cleared));view.put("maker",Crafting.makerView(claimed));
         view.put("cooking",Cooking.view(player,claimed));
         claimed.stream().filter(f->f.startsWith("gx:")||f.startsWith("wk:")).findFirst().ifPresent(f->view.put("castBite",Math.max(0,Long.parseLong(f.substring(f.lastIndexOf(':')+1))-clock.getAsLong()))); // a cast in progress: ms until the bite
-        view.put("festival",Festivals.view(claimed,clock.getAsLong()));view.put("bells",TenBells.view(player,claimed,clock.getAsLong()));
+        view.put("season",Seasons.view(clock.getAsLong(),Kingdoms.current(claimed).id()));view.put("festival",Festivals.view(claimed,clock.getAsLong()));view.put("bells",TenBells.view(player,claimed,clock.getAsLong()));
         view.put("races",Races.view(claimed));
         view.put("gathering",Arrays.stream(Gathering.values()).map(g->g.view(claimed,cleared)).toList());
         if(missionActive()){RouteHazard hz=hazard();view.put("routeHazard",Map.of("title",hzText("title",hz.title),"rule",hzText("rule",hz.rule),"action",hzText("action",hz.action)));

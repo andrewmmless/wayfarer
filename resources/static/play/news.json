@@ -1,5 +1,17 @@
 [
  {
+  "title": "Ten Bells",
+  "text": "A new climb every week: ten foes in a row, the same for everyone. See how many bells you can ring. Nothing is lost if you fall."
+ },
+ {
+  "title": "Seasons",
+  "text": "The world turns through four seasons, four weeks each. Each one helps a different trade, changes the land, and sends a wanderer down roads you have already cleared."
+ },
+ {
+  "title": "Comfort settings",
+  "text": "Set music and effects separately, turn off screen shake, and make panel text larger on a phone. This list of news is new too."
+ },
+ {
   "title": "Road stops on a sideways phone",
   "text": "The waystation, task, victory and defeat screens on the roads show their choices again when you hold your phone sideways.",
   "date": "2026-12-26"
@@ -42,21 +54,6 @@
  {
   "title": "Letters",
   "text": "People who know you write to your home about what you have done, and some enclose a little something.",
-  "date": "2026-12-26"
- },
- {
-  "title": "Fish, forage and mine by the road",
-  "text": "Ninety fishing banks, herb patches and ore outcrops lie along the roads. Walk up and work one.",
-  "date": "2026-12-26"
- },
- {
-  "title": "A home of your own",
-  "text": "Any empty house in a town is for sale. Furnish it, store spare gear in the chest and grow a small garden.",
-  "date": "2026-12-26"
- },
- {
-  "title": "Foes fight like their kind",
-  "text": "Beasts, undead, bandits and the rest each fight their own way, so every region asks for different answers.",
   "date": "2026-12-26"
  }
 ]

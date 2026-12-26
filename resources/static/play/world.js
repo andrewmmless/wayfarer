@@ -19,12 +19,15 @@ class MapScene extends Phaser.Scene{
   constructor(){super('map');}
   preload(){kload(this);artNeed(this,mapArt());this.load.svg('cloud','/play/art/cloud.svg',{width:320,height:120});}
   create(){
-    FX.enter(this,'map','fireflies');
+    const season=game.season?.id;
+    FX.enter(this,'map',{winter:'snow',spring:'petals',autumn:'leaves'}[season]||'fireflies');
     const S=48,COLS=WORLD_COLS,ROWS=WORLD_ROWS,WW=COLS*S,WH=ROWS*S,wn=this.wn=nodes.map(n=>({...n,x:nodeX(n),y:nodeY(n)}));
     this.walk = new WalkSpace(20, 40, WW-20, WH-20);
     this.nearGhost = null;
     const rnd=new Phaser.Math.RandomDataGenerator(['kingdom']);
     this.add.rectangle(WW/2,WH/2,WW,WH,0x6aa05a).setDepth(-.3);
+    // the season lies on the ground alone, under every road mark, building and person
+    {const wash={winter:[0xe8f0fa,.3],autumn:[0xc9772a,.12],spring:[0x8fd06a,.07]}[season];if(wash)this.add.rectangle(CW/2,H/2,CW*2,H*2,wash[0],wash[1]).setScrollFactor(0).setDepth(.06);}
     const cap=wn[0],cx=Math.round(cap.x/S),cy=Math.round(cap.y/S);
     // Keep a clear royal avenue, with branches that turn toward their destinations.
     const road=new Set();

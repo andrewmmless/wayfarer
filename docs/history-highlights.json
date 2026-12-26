@@ -9,6 +9,9 @@
     "Render"
   ],
   "highlights": [
+  {"title": "Ten Bells", "commit": "HEAD", "tags": ["combat"], "text": "A new climb every week: ten foes in a row, the same for everyone. See how many bells you can ring. Nothing is lost if you fall."},
+  {"title": "Seasons", "commit": "HEAD", "tags": ["world"], "text": "The world turns through four seasons, four weeks each. Each one helps a different trade, changes the land, and sends a wanderer down roads you have already cleared."},
+  {"title": "Comfort settings", "commit": "HEAD", "tags": ["comfort"], "text": "Set music and effects separately, turn off screen shake, and make panel text larger on a phone. This list of news is new too."},
   {"title": "Road stops on a sideways phone", "commit": "49cb3b4", "tags": ["mobile"], "text": "The waystation, task, victory and defeat screens on the roads show their choices again when you hold your phone sideways."},
   {"title": "Dungeons you can read on a phone", "commit": "0eff75c", "tags": ["mobile", "co-op"], "text": "Two-player dungeons tell you what to do in readable words, put the room's own button first and list the rewards at the end."},
   {"title": "A stall of your own", "commit": "3e415bc", "tags": ["world"], "text": "Leave spare gear on the stall at home and it sells for half as much again while you are out winning fights."},

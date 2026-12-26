@@ -293,7 +293,7 @@ function hub(scene,section='main'){
       (game.tracking?BTN('h-track','Tracking',{dis:!town}):'')+BTN('h-beast','Creature journal')+BTN('h-deeds','Deeds book')+BTN('h-works','Village works')+BTN('h-circuit','Second Circuit')+((game.tower||{}).open?BTN('h-tower','Endless Tower'):'')+BTN('h-bells','Ten Bells',{desc:'This week’s climb: ten foes, one after another.'})+BTN('h-relics','Named treasures')+BTN('h-forge','Crafting',{dis:!town})+
       BTN('h-rival','Training yard',{dis:!town})+
       BTN('h-pastimes','Pastimes')+BTN('h-board','Adventurers')+BTN('h-back','‹ Main menu'),
-    pastimes:()=> BTN('h-fest',(game.festival?.on?'':'Next: ')+(game.festival?.name||'Festivals'),{desc:festivalLine()})+BTN('h-home',homeOwned()?'Go home · '+game.home.town:'A home of your own',{dis:!town,desc:homeOwned()?'':'Any empty house in a town is for sale. Walk in and have a look.'})+BTN('h-wf','Watchfires (board game)',{dis:!town})+(game.companion?BTN('h-companion','Companion · '+game.companion.beast,{dis:!town}):BTN('h-pet','Dog or cat',{dis:!town}))+BTN('h-places','Hidden places')+BTN('h-academy','The Academy')+BTN('h-crew','Your '+((game.crew||{}).word||'squire')+'s',{dis:!town})+BTN('h-adventure','‹ Back'),
+    pastimes:()=> BTN('h-season',seasonName(),{desc:seasonLine()})+BTN('h-fest',(game.festival?.on?'':'Next: ')+(game.festival?.name||'Festivals'),{desc:festivalLine()})+BTN('h-home',homeOwned()?'Go home · '+game.home.town:'A home of your own',{dis:!town,desc:homeOwned()?'':'Any empty house in a town is for sale. Walk in and have a look.'})+BTN('h-wf','Watchfires (board game)',{dis:!town})+(game.companion?BTN('h-companion','Companion · '+game.companion.beast,{dis:!town}):BTN('h-pet','Dog or cat',{dis:!town}))+BTN('h-places','Hidden places')+BTN('h-academy','The Academy')+BTN('h-crew','Your '+((game.crew||{}).word||'squire')+'s',{dis:!town})+BTN('h-adventure','‹ Back'),
     settings:()=> BTN('h-chars','Switch hero',{dis:!town})+
       BTN('h-build','Build & skills')+
       BTN('h-diff','Difficulty · '+({story:'Story',standard:'Standard',heroic:'Heroic'}[game.difficulty||'standard']),{dis:!town})+
@@ -314,7 +314,7 @@ function hub(scene,section='main'){
   on('h-places',()=>showScreen(scene,'places'));
   on('h-crew',()=>showScreen(scene,'crew'));on('h-home',()=>goHome(scene));on('h-fest',()=>showScreen(scene,'festival'));
   on('h-tower',()=>showScreen(scene,'tower'));
-  on('h-bells',()=>showScreen(scene,'bells'));
+  on('h-season',()=>flash(seasonLine()));on('h-bells',()=>showScreen(scene,'bells'));
   on('h-relics',()=>showScreen(scene,'relics'));
   on('h-deeds',()=>showScreen(scene,'deeds'));
   on('h-stats',async()=>{await beat();showScreen(scene,'stats');});
@@ -374,6 +374,8 @@ function guideTo(scene,quest){
 /** On a phone the drawn path and help screens shrink to a few pixels, so these plain versions are shown instead. */
 function onPhone(){return typeof Handheld!=='undefined'&&(Handheld.portrait()||Handheld.sideways());}
 /** "ends in 2 days" and the like, for the festival button. */
+function seasonName(){const s=game.season;return s?s.name+' · '+s.days+(s.days===1?' day':' days')+' left':'The season';}
+function seasonLine(){const s=game.season;return s?s.text+(s.wanderer?' On roads you have cleared, look out for the '+s.wanderer+'.':''):'';}
 function festivalLine(){
   const f=game.festival;if(!f)return '';const n=f.hours>36?Math.round(f.hours/24)+' days':f.hours>1?f.hours+' hours':'an hour';
   return f.on?f.done?'You have done your part. Ends in '+n+'.':'On now, for '+n+' more.':'Begins in '+n+'.';
@@ -665,7 +667,7 @@ const SCREENS={
       binds.push(['g'+i,()=>gatherPlay(scene,g.id,s.tier)]);
       h+=BTN('x'+i,'Explore: '+s.name,{dis:!s.unlocked||!g.open||game.mode!=='TOWN',desc:'Look for discoveries. Costs 12 resource, earns 35 profession XP, fewer materials. Three trips guarantee a find.'});
       binds.push(['x'+i,()=>sact(scene,'survey',g.id+':'+s.tier,()=>(game.log||[]).slice(-1)[0]||'You explore.')]);
-      if(s.owned>=5){h+=BTN('v'+i,'Sell 5 '+s.material+' · '+(10+10*s.tier)+' coins',{dis:game.mode!=='TOWN'});binds.push(['v'+i,()=>sact(scene,'sell_material',g.id+':'+s.tier,'Sold five.')]);}});
+      if(s.owned>=5){h+=BTN('v'+i,'Sell 5 '+s.material+' · '+(game.season?.prices||[10,20,30])[s.tier]+' coins',{dis:game.mode!=='TOWN'});binds.push(['v'+i,()=>sact(scene,'sell_material',g.id+':'+s.tier,'Sold five.')]);}});
     if(pr&&pr.toolRank<3){h+=BTN('s-tool','Improve '+pr.toolName,{dis:!g.open||g.level<pr.toolLevel||game.player.coins<pr.toolCoins||pr.basicOwned<pr.toolMaterials,desc:'Rank '+pr.toolRank+'/3. Next: level '+pr.toolLevel+', '+pr.toolCoins+' coins, '+pr.toolMaterials+' materials ('+pr.basicOwned+' owned). Each rank adds one material per trip.'});binds.push(['s-tool',()=>sact(scene,'upgrade_tool',g.id,'Tool improved.')]);}
     h+=BTN('s-back','‹ Back');return {html:h,binds:[...binds,['s-back',()=>{scene.screenRefresh=null;scene.open=false;$('panel').innerHTML='';scene.registry.set('closable',false);scene.refreshHint&&scene.refreshHint();}]]};
   },

@@ -2,6 +2,20 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-26 · Ten Bells, seasons, comfort settings, tests on every push (not deployed yet)
+- **By:** Claude Code
+- **Ten Bells** (task 58; Menu, Adventure tools): ten foes in a row, the same for everyone that week, from level 10. Best score and
+  time are kept for the week, coins once a week at 3, 6 and 10 bells, nothing lost by falling. No board of other players' scores:
+  that needs a database change. Bots, all classes in both kingdoms at levels 12, 35 and 70: attack-only stops at bell 4 to 5, 8 dodges in 10
+  reaches 7 to 10, near-perfect reaches 10. Two to seven minutes.
+- **Seasons** (task 61): spring, summer, autumn, winter, four weeks each (winter now). One trade gathers one more, autumn pays more
+  for materials, a seasonal wanderer appears on roads already cleared, and the map's ground and air change. First walks never change.
+- **Settings:** music and effects loudness, screen shake off, larger panel text on phones, and What's new (`play/news.json`, written by
+  `scripts/update_history.py`).
+- **Tests on every push:** `.github/workflows/tests.yml` runs on GitHub, not Render.
+- **Checked:** full tests, also run as if in each other season (two tests would have failed next autumn; fixed). Played in the desktop
+  browser: Ten Bells start, change of bell and finish, settings, news, winter and autumn. Not checked: a phone, sound by ear.
+
 ## 2026-12-26 · Art order updated, build chat closed
 - **By:** Claude Code
 - `docs/art-packs/ORDER.md` now has the order given to Andrew, with the Wilds moved up and the first ChatGPT prompt. Notes only;

@@ -47,6 +47,8 @@ public enum Gathering {
         flags.removeIf(x->x.startsWith("gx:"));if(f.isEmpty())return false;
         long at=Long.parseLong(f.get().substring(pre.length()));return now>=at-SLACK&&now<=at+WINDOW+SLACK;
     }
+    /** One more in this trade's own season. */
+    String extra(int tier,Set<String> flags){if(number(flags,"item"+tier)>=999)return "";put(flags,"item"+tier,number(flags,"item"+tier)+1);return " In season: +1 more.";}
     public String bonus(int tier,Set<String> flags){if(number(flags,"item"+tier)>=999)return "";put(flags,"item"+tier,number(flags,"item"+tier)+1);
         return switch(this){case FISHING->" A clean catch! +1 "+materials[tier]+".";case MINING->" A clean strike! +1 "+materials[tier]+".";case FORAGING->" A clean cut! +1 "+materials[tier]+".";};}
     public String gather(int tier,Player p,Set<String> flags,Set<String> cleared,Random random){
@@ -62,5 +64,5 @@ public enum Gathering {
 
         return "Gathered "+amount+" "+materials[tier]+". "+(before<10?"+"+(survey?35:25)+" profession XP.":"Profession mastered.")+(level(flags)>before?" Profession level "+level(flags)+"!":"")+discovery;
     }
-    public String sell(int tier,Player p,Set<String> flags){CoopDungeon.require(tier>=0&&tier<3,"Choose a material.");int owned=number(flags,"item"+tier);CoopDungeon.require(owned>=5,"You need five materials to sell a bundle.");int value=10+10*tier;p.addCoins(value);put(flags,"item"+tier,owned-5);return "Sold five "+materials[tier]+" for "+value+" coins.";}
+    public String sell(int tier,Player p,Set<String> flags,Seasons season){CoopDungeon.require(tier>=0&&tier<3,"Choose a material.");int owned=number(flags,"item"+tier);CoopDungeon.require(owned>=5,"You need five materials to sell a bundle.");int value=season.price(tier);p.addCoins(value);put(flags,"item"+tier,owned-5);return "Sold five "+materials[tier]+" for "+value+" coins.";}
 }

@@ -3,11 +3,11 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.*;
 class GatheringTest {
     @Test void skillsMaterialsAndCostsPersistWithoutOpeningStoryRoutes(){
-        GameSession game=new GameSession(new Mage("Gatherer"),new Random(1));
+        GameSession game=new GameSession(new Mage("Gatherer"),new Random(1));game.useClock(()->0); // a fixed season
         assertThrows(IllegalArgumentException.class,()->game.command("gather","MINING:0"));
         assertThrows(IllegalArgumentException.class,()->game.command("gather","FORAGING:1"));
         game.command("gather","FORAGING:0");assertEquals(32,game.snapshot().player().resource());
-        GameSession restored=GameSession.restore(game.snapshot(),new Random(1));assertEquals(game.snapshot(),restored.snapshot());
+        GameSession restored=GameSession.restore(game.snapshot(),new Random(1));restored.useClock(()->0);assertEquals(game.snapshot(),restored.snapshot());
         assertTrue(restored.snapshot().claimed().contains("gather:FORAGING:xp:25"));assertTrue(restored.snapshot().cleared().isEmpty());
         for(int i=0;i<4;i++)restored.command("gather","FORAGING:0");
         GameSave before=restored.snapshot();assertThrows(IllegalArgumentException.class,()->restored.command("gather","FORAGING:0"));assertEquals(before,restored.snapshot());
