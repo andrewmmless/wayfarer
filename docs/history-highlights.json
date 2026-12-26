@@ -9,8 +9,8 @@
     "Render"
   ],
   "highlights": [
-  {"title": "Friendly duels", "commit": "HEAD", "tags": ["social", "combat"], "text": "Meet another player on the map and fight their hero, played by the game. Levels are evened out and nothing is lost."},
-  {"title": "Your own keys", "commit": "HEAD", "tags": ["interface"], "text": "Choose your own keyboard keys under Settings. Rare gear and safe ground are now marked by shape as well as colour."},
+  {"title": "Friendly duels", "commit": "2f9cf8b", "tags": ["social", "combat"], "text": "Meet another player on the map and fight their hero, played by the game. Levels are evened out and nothing is lost."},
+  {"title": "Your own keys", "commit": "2f9cf8b", "tags": ["interface"], "text": "Choose your own keyboard keys under Settings. Rare gear and safe ground are now marked by shape as well as colour."},
   {"title": "Ten Bells", "commit": "053273d", "tags": ["combat"], "text": "A new climb every week: ten foes in a row, the same for everyone. See how many bells you can ring. Nothing is lost if you fall."},
   {"title": "Seasons", "commit": "053273d", "tags": ["world"], "text": "The world turns through four seasons, four weeks each. Each one helps a different trade, changes the land, and sends a wanderer down roads you have already cleared."},
   {"title": "Comfort settings", "commit": "053273d", "tags": ["comfort"], "text": "Set music and effects separately, turn off screen shake, and make panel text larger on a phone. This list of news is new too."},

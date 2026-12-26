@@ -10,7 +10,7 @@
   ],
   "generated": "2026-12-26",
   "stats": {
-    "commits": 609,
+    "commits": 610,
     "activeDays": 14,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-26",
@@ -21,23 +21,6 @@
     "classes": 4
   },
   "highlights": [
-    {
-      "title": "Friendly duels",
-      "commit": "HEAD",
-      "tags": [
-        "social",
-        "combat"
-      ],
-      "text": "Meet another player on the map and fight their hero, played by the game. Levels are evened out and nothing is lost."
-    },
-    {
-      "title": "Your own keys",
-      "commit": "HEAD",
-      "tags": [
-        "interface"
-      ],
-      "text": "Choose your own keyboard keys under Settings. Rare gear and safe ground are now marked by shape as well as colour."
-    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -1193,6 +1176,25 @@
       ],
       "text": "Nine Peaks arts keep their names and follow-up hits in two-player dungeons.",
       "date": "2026-12-25"
+    },
+    {
+      "title": "Friendly duels",
+      "commit": "2f9cf8b",
+      "tags": [
+        "social",
+        "combat"
+      ],
+      "text": "Meet another player on the map and fight their hero, played by the game. Levels are evened out and nothing is lost.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Your own keys",
+      "commit": "2f9cf8b",
+      "tags": [
+        "interface"
+      ],
+      "text": "Choose your own keyboard keys under Settings. Rare gear and safe ground are now marked by shape as well as colour.",
+      "date": "2026-12-26"
     },
     {
       "title": "Ten Bells",
@@ -4606,6 +4608,11 @@
       "hash": "60a6eaa",
       "date": "2026-12-26",
       "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "2f9cf8b",
+      "date": "2026-12-26",
+      "subject": "Friendly duels, your own keys and clearer signs"
     }
   ]
 }

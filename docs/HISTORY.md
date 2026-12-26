@@ -6,7 +6,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 609
+- commits: 610
 - activeDays: 14
 - firstCommit: 2026-08-24
 - lastCommit: 2026-12-26
@@ -18,8 +18,6 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Highlights
 
-- ****: Friendly duels. Meet another player on the map and fight their hero, played by the game. Levels are evened out and nothing is lost.
-- ****: Your own keys. Choose your own keyboard keys under Settings. Rare gear and safe ground are now marked by shape as well as colour.
 - ****: Chapter I: The Eastern Road is complete. The Whispering Woods is now a finished chapter: three Hearthglen side stories (the lost patrol, wolves at the fold, the glowing feather) with markers on the villagers, companion scenes at each waystation and guardian, a chapter checklist in the journal, and a chapter reward and epilogue that remembers who you helped when you report to Captain Elin.
 - **2026-09-14**: Console game becomes a web RPG. Started as a Java console warrior game with shop and combat; became a Spring Boot service with accounts, saves and a combat engine.
 - **2026-09-15**: Classes, story, crafting, gathering, guilds. Four classes with abilities and builds, a 12-route campaign across four regions with bosses, crafting, gathering, rivals, NPC quests and private guild halls.
@@ -144,6 +142,8 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 - **2026-12-25**: Quicker first load. Animals and passers-by now load just after you arrive, so the world appears sooner.
 - **2026-12-25**: Class abilities in co-op. Cindergard's oath, embers, sanctity and marks now work in two-player dungeons, each player keeping their own, with a counter by your name.
 - **2026-12-25**: Class arts in co-op. Nine Peaks arts keep their names and follow-up hits in two-player dungeons.
+- **2026-12-26**: Friendly duels. Meet another player on the map and fight their hero, played by the game. Levels are evened out and nothing is lost.
+- **2026-12-26**: Your own keys. Choose your own keyboard keys under Settings. Rare gear and safe ground are now marked by shape as well as colour.
 - **2026-12-26**: Ten Bells. A new climb every week: ten foes in a row, the same for everyone. See how many bells you can ring. Nothing is lost if you fall.
 - **2026-12-26**: Seasons. The world turns through four seasons, four weeks each. Each one helps a different trade, changes the land, and sends a wanderer down roads you have already cleared.
 - **2026-12-26**: Comfort settings. Set music and effects separately, turn off screen shake, and make panel text larger on a phone. This list of news is new too.
@@ -195,6 +195,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `2f9cf8b` 2026-12-26 Friendly duels, your own keys and clearer signs
 - `60a6eaa` 2026-12-26 History: hash [skip render]
 - `053273d` 2026-12-26 Seasons: a turning year with favoured trades and wanderers on cleared roads
 - `3a118c1` 2026-12-26 Comfort settings, what's new, and tests on every push
