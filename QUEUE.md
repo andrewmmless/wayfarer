@@ -4,8 +4,10 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 
 ## In progress
 - **"start continuous building while chatgpt does art"** (Andrew, 2026-12-26; Claude, `claude/continuous-build-1226`). Work that
-  needs no art or decision. Done, on `main`, waiting for the next push to `rework`: Ten Bells, seasons, comfort settings, tests on every push. Next:
-  friendly duels (60), colour-blind cues (37), keys (35), then bug checks of every screen.
+  needs no art or decision. Done, on `main`, waiting for the next push to `rework`: Ten Bells, seasons, comfort settings, tests on every push, friendly duels,
+  own keys, colour-blind cues. Three pushes to `rework` were already used on 2026-12-26, so deploy on 2026-12-27 or later. Next: bug
+  checks of every screen (not yet seen: gear dots, the CLEAR sign, sideways phone, Great Hunt win, Lantern Crypt win), then the
+  leftover "is this the Nine Peaks" checks.
 - **"Build and plan for game development"** (Andrew, 2026-12-26; Claude, `claude/tender-dirac-ym8amr`). Everything that needs no
   art, real phone or decision is built and live since 2026-12-26 15:19 UTC (bc18d24). The chat is closed. Next: Andrew's answers
   ("Waiting on Andrew"), then art in the order of `docs/art-packs/ORDER.md` (its first prompt is there). Andrew: "when you get there you can build the wilds".

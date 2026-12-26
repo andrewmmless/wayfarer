@@ -10,17 +10,34 @@
   ],
   "generated": "2026-12-26",
   "stats": {
-    "commits": 608,
+    "commits": 609,
     "activeDays": 14,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-26",
-    "linesOfCode": 15933,
-    "testLines": 4455,
+    "linesOfCode": 16065,
+    "testLines": 4499,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
+    {
+      "title": "Friendly duels",
+      "commit": "HEAD",
+      "tags": [
+        "social",
+        "combat"
+      ],
+      "text": "Meet another player on the map and fight their hero, played by the game. Levels are evened out and nothing is lost."
+    },
+    {
+      "title": "Your own keys",
+      "commit": "HEAD",
+      "tags": [
+        "interface"
+      ],
+      "text": "Choose your own keyboard keys under Settings. Rare gear and safe ground are now marked by shape as well as colour."
+    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -4584,6 +4601,11 @@
       "hash": "053273d",
       "date": "2026-12-26",
       "subject": "Seasons: a turning year with favoured trades and wanderers on cleared roads"
+    },
+    {
+      "hash": "60a6eaa",
+      "date": "2026-12-26",
+      "subject": "History: hash [skip render]"
     }
   ]
 }

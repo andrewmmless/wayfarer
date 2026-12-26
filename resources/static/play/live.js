@@ -63,7 +63,7 @@ class LiveFight{
     this.feed=s.add.text(14,H-110,'',{fontFamily:UFONT,fontSize:'14px',color:'#f3e6d3',stroke:'#000',strokeThickness:4,lineSpacing:2}).setScrollFactor(0).setDepth(60);
     this.lines=[];
     this.foeKey=LiveFight.key();this.isRanged=this.ranged();
-    this.hz=s.add.text(s.cameras.main.width-14,64,'',{align:'right',fontFamily:UFONT,fontSize:'14px',color:'#f3e6d3',backgroundColor:'#1a120cdd',padding:{x:10,y:6},stroke:'#000',strokeThickness:2,lineSpacing:3}).setOrigin(1,0).setScrollFactor(0).setDepth(60);
+    this.hz=s.add.text(s.cameras.main.width-14,game.enemy.boss?136:64,'',{align:'right',fontFamily:UFONT,fontSize:'14px',color:'#f3e6d3',backgroundColor:'#1a120cdd',padding:{x:10,y:6},stroke:'#000',strokeThickness:2,lineSpacing:3}).setOrigin(1,0).setScrollFactor(0).setDepth(60);
     const kb=s.input.keyboard;
     kb.on('keydown-SPACE',()=>this.strike());kb.on('keydown-C',()=>this.charge());kb.on('keydown-SHIFT',()=>this.dodge());kb.on('keydown-K',()=>this.dodge());kb.on('keydown-E',()=>this.work());
     const ts=()=>this.strike(),td=()=>this.dodge(),tc=()=>this.charge();s.game.events.on('touchStrike',ts);s.game.events.on('touchDodge',td);s.game.events.on('touchCharge',tc);s.events.once('shutdown',()=>{s.game.events.off('touchCharge',tc);s.game.events.off('touchStrike',ts);s.game.events.off('touchDodge',td);});
@@ -93,7 +93,7 @@ class LiveFight{
     if(this.over||previous!==game)return;
     game=result;
     if(game.kills>previous.kills)beastNote(previous.enemy,true);
-    if((previous.yard||previous.bells?.on)&&game.mode==='TOWN'){this.over=true;const tally=(game.log||[]).slice(-1)[0];setTimeout(()=>flash(tally),1600);FX.sfx('step');go(this.s);return;} // the yard and Ten Bells: no win, no loss, only the tally
+    if((previous.yard||previous.bells?.on||previous.duel?.on)&&game.mode==='TOWN'){this.over=true;const tally=(game.log||[]).slice(-1)[0];setTimeout(()=>flash(tally),1600);FX.sfx('step');go(this.s);return;} // the yard and Ten Bells: no win, no loss, only the tally
     if(v==='flee'&&game.mode==='TOWN'&&game.kills===previous.kills){this.over=true;go(this.s);return;}
     this.sync((t0+performance.now())/2);
     this.react(before);
@@ -262,8 +262,8 @@ class LiveFight{
   panel(){
     this.abil=fightTechniques();
     const p=$('panel');
-    p.innerHTML='<h2>'+esc(game.enemy.name)+'</h2><p>'+(TouchPad.supported()?'⚔ strike · CHARGE charged strike · DODGE as the ring closes · tap a technique below':'Space strike · C charged strike · Shift dodge as the ring closes (red diamond: heavy, dodge it; strike just before a quick blow to parry)'+(this.abil.length?' · '+(this.abil.length>1?'1–'+this.abil.length:'1')+' technique'+(this.abil.length>1?'s':''):''))+'</p>'+
-      (game.missionObjective?`<button id="lf-o" title="${esc(game.missionObjective.help||'')}">${esc(game.missionObjective.action)} (E)</button>`:'')+
+    p.innerHTML='<h2>'+esc(game.enemy.name)+'</h2><p>'+(TouchPad.supported()?'⚔ strike · CHARGE charged strike · DODGE as the ring closes · tap a technique below':KEYS.name('strike')+' strike · '+KEYS.name('charge')+' charged strike · '+KEYS.name('dodge')+' dodge as the ring closes (red diamond: heavy, dodge it; strike just before a quick blow to parry)'+(this.abil.length?' · '+(this.abil.length>1?'1–'+this.abil.length:'1')+' technique'+(this.abil.length>1?'s':''):''))+'</p>'+
+      (game.missionObjective?`<button id="lf-o" title="${esc(game.missionObjective.help||'')}">${esc(game.missionObjective.action)} (${esc(KEYS.name('use'))})</button>`:'')+
       this.abil.map((a,i)=>`<button data-co-key="${i+1}" id="lf-${i}">${esc(a.name)}</button>`).join('')+
       (this.trial?'':`<button data-co-key="${this.abil.length+1}" id="lf-p">Potion</button>`)+'<button id="lf-f">Flee</button>'+(game.action?.beast?'<button id="lf-k" title="A worn-down beast can be calmed: stop striking and let two blows miss." disabled>Calm</button>':'');
     this.abil.forEach((a,i)=>{$('lf-'+i).onclick=()=>this.tech(i);});
@@ -333,7 +333,7 @@ class LiveFight{
     if(tellOn){const f=until/tellTime;this.ring.setPosition(this.hero.x,this.hero.y).setRadius(34+70*f).setStrokeStyle(heavyHit?7:4,until<RT_GRACE+200?0xffe08a:heavyHit?0xff3a2a:0xffa040,.5+.5*(1-f)); // quick jabs orange, heavy blows red
       if(!this.foe.animated||heavyHit)this.foe.setTint(heavyHit?0xff8080:0xffc090);}
     else if(!game.action?.down&&(!this.foe.isTinted||this.foe.tintTopLeft!==0xffffff))this.foe.clearTint();
-    this.heavy.setText(tellOn?(marked?'▼ MOVE ▼':heavyHit?'! HEAVY !':game.action?.twoHit?'!! TWO HITS':'!'):'').setColor(heavyHit?'#ff5a3a':'#ffb04a').setPosition(this.foe.x,this.foe.y-(game.enemy.boss?120:80));
+    this.heavy.setText(tellOn?(marked?(this.outOfMark()?'✓ CLEAR':'▼ MOVE ▼'):heavyHit?'! HEAVY !':game.action?.twoHit?'!! TWO HITS':'!'):'').setColor(heavyHit?'#ff5a3a':'#ffb04a').setPosition(this.foe.x,this.foe.y-(game.enemy.boss?120:80));
     this.tell.setText(!this.danger&&until>0&&until<1400?(MOVE_TELL[this.next]||'')+(this.next==='CHARGE'&&game.action?.brkMax?' Interrupt it!':''):'').setPosition(this.foe.x,this.foe.y+56);
     this.ready.setText(this.counter?'COUNTER READY':'').setPosition(this.hero.x,this.hero.y-56);
     {const sh=game.action?.shield||0,sm=game.action?.shieldMax||0,t=sm&&sh>0?'◈ SPIRIT SHIELD '+Math.ceil(100*sh/sm)+'%':'';if(this.shTxt.text!==t)this.shTxt.setText(t);this.shTxt.setPosition(this.foe.x,this.foe.y-this.foe.displayHeight-20);}
@@ -357,13 +357,13 @@ class LiveFight{
       if(a.down)t=learn.knows('finish')?'':'It is broken. Strike it!';
       else if(this.danger&&until>0&&until<(a.tell||650)){
         if(marked)t=learn.knows('mark')?'':'Get out of the marked ground!';
-        else if(a.heavy||!full)t=learn.knows('dodge')?'':(touch?'Tap DODGE!':'Dodge: press Shift!');
-        else if(until<550&&!learn.knows('parry'))t=touch?'Tap ⚔ now to parry!':'Press Space now to parry!';
-      }else if(full&&this.next==='CHARGE'&&until>0&&until<1400&&!learn.knows('interrupt'))t=a.flow>0?(touch?'Hit it with CHARGE or a technique!':'Press C or a technique to stop it!'):'';
+        else if(a.heavy||!full)t=learn.knows('dodge')?'':(touch?'Tap DODGE!':'Dodge: press '+KEYS.name('dodge')+'!');
+        else if(until<550&&!learn.knows('parry'))t=touch?'Tap ⚔ now to parry!':'Press '+KEYS.name('strike')+' now to parry!';
+      }else if(full&&this.next==='CHARGE'&&until>0&&until<1400&&!learn.knows('interrupt'))t=a.flow>0?(touch?'Hit it with CHARGE or a technique!':'Press '+KEYS.name('charge')+' or a technique to stop it!'):'';
       if(this.teach.text!==t)this.teach.setText(t);this.teach.setPosition(this.hero.x,this.hero.y-86);}
     // shapes: a quick blow is the closing circle alone (strike or dodge), a heavy one adds a diamond (dodge), gathering power a blue hexagon (interrupt)
     {const mg=this.markG.clear(),g=this.tellG.clear(),reading=!!game.action?.brkMax&&!game.action?.down&&until>0;
-      if(marked&&this.mark){const m=this.mark,f=1-until/tellTime,safe=this.outOfMark(),col=safe?0x8fe0a0:0xff4a2a; // fills from the middle; lands when full
+      if(marked&&this.mark){const m=this.mark,f=1-until/tellTime,safe=this.outOfMark(),col=safe?0x9fd8ff:0xff4a2a; // fills from the middle; lands when full
         mg.fillStyle(col,.16).fillEllipse(m.x,m.y,MARK_R*2,MARK_R).fillStyle(col,.34).fillEllipse(m.x,m.y,MARK_R*2*f,MARK_R*f).lineStyle(5,col,.95).strokeEllipse(m.x,m.y,MARK_R*2,MARK_R);
         for(let i=0;i<8;i++){const t=i*Math.PI/4,c=Math.cos(t),q=Math.sin(t)*.5;mg.lineStyle(4,col,.95).lineBetween(m.x+c*MARK_R*.86,m.y+q*MARK_R*.86,m.x+c*MARK_R*1.12,m.y+q*MARK_R*1.12);}}
       else if(reading&&tellOn&&heavyHit){const r=38+70*until/tellTime;g.lineStyle(4,0xff3a2a,.9).strokePoints([{x:this.hero.x,y:this.hero.y-r},{x:this.hero.x+r,y:this.hero.y},{x:this.hero.x,y:this.hero.y+r},{x:this.hero.x-r,y:this.hero.y}],true,true);}

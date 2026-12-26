@@ -1,5 +1,13 @@
 [
  {
+  "title": "Friendly duels",
+  "text": "Meet another player on the map and fight their hero, played by the game. Levels are evened out and nothing is lost."
+ },
+ {
+  "title": "Your own keys",
+  "text": "Choose your own keyboard keys under Settings. Rare gear and safe ground are now marked by shape as well as colour."
+ },
+ {
   "title": "Ten Bells",
   "text": "A new climb every week: ten foes in a row, the same for everyone. See how many bells you can ring. Nothing is lost if you fall.",
   "date": "2026-12-26"
@@ -47,16 +55,6 @@
  {
   "title": "Visiting",
   "text": "Open your door to visitors, and look in on players you meet on the map.",
-  "date": "2026-12-26"
- },
- {
-  "title": "Road races",
-  "text": "Six timed races between towns, from the noticeboard outside each start. Three medals each; gold wants a horse.",
-  "date": "2026-12-26"
- },
- {
-  "title": "Letters",
-  "text": "People who know you write to your home about what you have done, and some enclose a little something.",
   "date": "2026-12-26"
  }
 ]

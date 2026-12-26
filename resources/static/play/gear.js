@@ -225,6 +225,7 @@ class PackScene extends Phaser.Scene{
       const box=this.add.rectangle(x,y,84,84,isSel?0x2c3d31:0x2a211c).setOrigin(0).setStrokeStyle(isSel?4:3,isSel?0xffffff:rarityNum(r.item.rarity)).setInteractive({useHandCursor:true});
       gearImg(this,x+42,y+40,60,r.item);
       this.add.text(x+4,y+68,'+'+r.item.power,{fontFamily:'Georgia',fontSize:'12px',color:'#fff',stroke:'#000',strokeThickness:3});
+      for(let p=0,n=['COMMON','RARE','EPIC','LEGENDARY'].indexOf(r.item.rarity);p<n;p++)this.add.circle(x+9+p*10,y+10,3.5,rarityNum(r.item.rarity)).setStrokeStyle(1,0x000000); // one dot rare, two epic, three legendary: not by colour alone
       if(r.equipped)this.add.text(x+80,y+4,'E',{fontFamily:'Georgia',fontSize:'13px',color:'#7bff9a',stroke:'#000',strokeThickness:3}).setOrigin(1,0);
       if(r.protected)this.add.text(x+80,y+68,'★',{fontSize:'13px',color:'#ffd24a'}).setOrigin(1,0);
       box.on('pointerdown',()=>{this.registry.set('packSel',r.item.id);this.sellConfirm=null;this.scene.restart();});

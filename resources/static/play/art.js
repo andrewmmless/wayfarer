@@ -56,7 +56,7 @@ function artFit(img,n,h,maxW){const f=ART_FILES[n];let w=h*f.w/f.h;if(maxW&&w>ma
 const ROUTE_BG={'The Rope Bridges':'bg-rope-bridges','Venom Marsh':'bg-venom-marsh','Dragon Gate Falls':'bg-dragon-gate-falls','Thousand Sword Forest':'bg-thousand-sword-forest','The Bell Tower Stair':'bg-bell-tower-stair','Crimson Lotus Temple':'bg-crimson-lotus-temple','Cloudsea Ridge':'bg-cloudsea-ridge','The Ruined Immortal Palace':'bg-immortal-palace','Heaven\u2019s Pillar':'bg-heavens-pillar','The Misty Stair':'bg-misty-stair','The Bamboo Sea':'bg-bamboo-sea','Black Wind Pass':'bg-black-wind-pass','Blighted Grove':'bg-blighted-grove','The Drowned Archive':'bg-drowned-archive',"The Wyrm's Hollow":'bg-wyrms-hollow'};
 const AREA_BG={WHISPERING_WOODS:'bg-whispering-woods',STONEFANG_CAVES:'bg-stonefang-caves',FORGOTTEN_RUINS:'bg-forgotten-ruins',DRAGONS_SPIRE:'bg-dragons-spire',CLOUDFOOT_VALLEY:'bg-cloud-gate',JADE_RIVER_GORGES:'bg-reedwater',SECT_PEAKS:'bg-bellrest',HEAVENS_RIDGE:'bg-skyrest',MOSSFALL_WOOD:'bg-bamboo-sea',WINDSEA_PLAINS:'bg-black-wind-pass',WHITEPINE_TAIGA:'bg-thousand-sword-forest',HEARTWOOD:'bg-blighted-grove'};
 function backdropName(){
-  if(game.yard||game.bells?.on)return 'bg-training-yard';
+  if(game.yard||game.bells?.on||game.duel?.on)return 'bg-training-yard';
   const e=game.enemy||{},r=game.route||{};
   if(/Heart Demon/i.test(e.name||''))return 'bg-heart-demon';
   if(ROUTE_BG[r.name])return ROUTE_BG[r.name];
@@ -170,7 +170,15 @@ function enemyArtName(name,kind){
   for(const [re,n] of ENEMY_ART)if(name&&re.test(name))return n;
   return (inPeaks()&&PEAKS_KIND_ART[kind])||KIND_ART[kind]||null;
 }
-const enemyArtAll=(name,kind)=>{const n=enemyArtName(name,kind);return n?[n,n+'-anim4']:[];};
+/** A friendly duel: the other player's own hero, standing in for a painted enemy. */
+function echoArt(scene,x,y,size){
+  const d=game.duel,s=Math.min(size,64),img=heroArt(scene,x,y,s,d.type,undefined,d.home);if(!img)return null;
+  const A=heroAnim(d.type,d.home),frames=[null,['attack',0],['attack',2],['hurt',0]];let shown=0;
+  img.noWalk=true;img.stance='side';img.rest();img.animated=true;img.artName='hero';
+  img.pose=i=>{if(i===shown||!img.active)return;shown=i;const f=frames[i];if(f&&artReady(scene,A[f[0]]))artPose(img,A[f[0]],f[1],img.artH,s/2);else img.rest();};
+  return img;
+}
+const enemyArtAll=(name,kind)=>{if(game.duel?.on)return heroArtAll(game.duel.type,game.duel.home);const n=enemyArtName(name,kind);return n?[n,n+'-anim4']:[];};
 // Painted enemies. With a 4-frame strip (idle, wind-up, strike, hurt) img.pose(0..3) shows a frame; strips face right.
 // Single pictures face left. Either way setFlipX(true) means "face left", as with the old tiles.
 function enemyArt(scene,x,y,n,size){

@@ -22,7 +22,7 @@ public final class GameSession {
         this.player=Objects.requireNonNull(player); this.random=Objects.requireNonNull(random);
         say("Welcome to Cindergard, "+player.getName()+". Choose the King’s Forest to begin your first expedition.");
     }
-    private void say(String text) { log.add(text); while(log.size()>40)log.remove(0); }
+    private void say(String text) { log.add(FriendlyDuel.shown(claimed,text)); while(log.size()>40)log.remove(0); }
     private void require(boolean condition,String message) { if(!condition)throw new IllegalArgumentException(message); }
     private void inTown() { require(mode==Mode.TOWN,"Return to town first."); }
     /** Story takes less damage for slower play; Heroic hits harder but pays more XP and coins. */
@@ -88,6 +88,14 @@ public final class GameSession {
             return;
         }
         record(action,value==null?"":value,before,fight,foe,coins,deaths>fallen);
+    }
+    /** Starts a friendly duel with a copy of another player's hero. The other session is only read. */
+    void duel(GameSession other){
+        inTown();require(!player.isDead(),"Rest first.");practiceFight(FriendlyDuel.ID);
+        enemy=FriendlyDuel.start(player,other.player,Kingdoms.origin(other.claimed).id(),claimed);
+        player.clearStatuses();player.setHealth(player.getMaxHealth());player.setResource(player.getMaxResource());player.setPotions(Math.min(2,player.getPotions()));
+        towerFloor=0;room=0;area=homeArea();combat=newFight();mode=Mode.COMBAT;
+        say(FriendlyDuel.FOE+" bows and draws. A friendly duel: nothing is lost, and you leave as you came.");
     }
     /** Counts a command that was accepted, for the hero's stats. */
     private void record(String action,String value,Mode before,CombatEngine fight,Enemy foe,int coins,boolean died){
@@ -477,7 +485,8 @@ public final class GameSession {
                 String bells=TenBells.is(index)?TenBells.finish(player,claimed,Math.max(1,clock.getAsLong()/1000-rivalValue("began"))).get(0):null;
                 String tally=index>=YARD?yardTally():"";int hp=rivalValue("hp"),resource=rivalValue("resource"),potions=rivalValue("potions");boolean won=result.outcome()==CombatResult.Outcome.VICTORY;
                 claimed.removeIf(f->f.startsWith("rival:active:")||f.startsWith("rival:hp:")||f.startsWith("rival:resource:")||f.startsWith("rival:potions:")||f.startsWith("rival:began:"));player.setHealth(hp);player.setResource(resource);player.setPotions(potions);mode=Mode.TOWN;enemy=null;combat=null;
-                if(bells!=null){player.clearStatuses();say(bells);}
+                if(index==FriendlyDuel.ID){player.clearStatuses();say(FriendlyDuel.finish(claimed,won));}
+                else if(bells!=null){player.clearStatuses();say(bells);}
                 else if(index>=YARD)say(tally);
                 else if(index==200){if(won){claimed.add("vigil:done");Ranks.addFaith(claimed,10);player.addCoins(300);say("The doubt kneels and fades. Faith +10, 300 coins. Your Rite of Mending now also clears every ailment.");}else say("The candles relight. Rest, and kneel again when you are ready. Nothing was lost.");}
                 else if(index>=100){Caves.Cave cv=Caves.get(index-100);
@@ -624,7 +633,7 @@ public final class GameSession {
             if(StoryConsequences.objective(route().index(),claimed)==MissionObjective.SEAL)player.applyStatus(new StatusEffect("ward_cover",StatusEffect.Kind.GUARD,0,2));
             return;
         }else if(value.equals("calm")){WildHunt.begin(claimed,enemy);say("You lower your weapon and hold out a hand. Let its blows miss.");return;
-        }else if(value.equals("flee"))r=yard()||TenBells.running(claimed)?combat.leave():combat.playerMove(CombatAction.FLEE,null,1);
+        }else if(value.equals("flee"))r=yard()||TenBells.running(claimed)||FriendlyDuel.on(claimed)?combat.leave():combat.playerMove(CombatAction.FLEE,null,1);
         else require(value.equals("tick")||value.equals("dodge")||value.equals("out"),"Unknown action.");
         if(r==null)return;
         if(enemy.getHealth()<before&&!enemy.isDead()&&WildHunt.stop(claimed))say("It flinches from the blow. The calm is broken.");
@@ -926,7 +935,7 @@ public final class GameSession {
         view.put("recipes",Crafting.view(player,claimed,cleared));view.put("maker",Crafting.makerView(claimed));
         view.put("cooking",Cooking.view(player,claimed));
         claimed.stream().filter(f->f.startsWith("gx:")||f.startsWith("wk:")).findFirst().ifPresent(f->view.put("castBite",Math.max(0,Long.parseLong(f.substring(f.lastIndexOf(':')+1))-clock.getAsLong()))); // a cast in progress: ms until the bite
-        view.put("season",Seasons.view(clock.getAsLong(),Kingdoms.current(claimed).id()));view.put("festival",Festivals.view(claimed,clock.getAsLong()));view.put("bells",TenBells.view(player,claimed,clock.getAsLong()));
+        view.put("duel",FriendlyDuel.view(claimed));view.put("season",Seasons.view(clock.getAsLong(),Kingdoms.current(claimed).id()));view.put("festival",Festivals.view(claimed,clock.getAsLong()));view.put("bells",TenBells.view(player,claimed,clock.getAsLong()));
         view.put("races",Races.view(claimed));
         view.put("gathering",Arrays.stream(Gathering.values()).map(g->g.view(claimed,cleared)).toList());
         if(missionActive()){RouteHazard hz=hazard();view.put("routeHazard",Map.of("title",hzText("title",hz.title),"rule",hzText("rule",hz.rule),"action",hzText("action",hz.action)));
@@ -950,7 +959,7 @@ public final class GameSession {
         view.put("artTier",Kingdoms.from(claimed,"ninepeaks")?ArtTiers.tier(claimed,player.getPlayerClass()):0);
         if(actionFight())view.put("action",fightView());
         view.put("nextEnemy",nextFoe());
-        if(mode==Mode.COMBAT)view.put("enemy",Map.ofEntries(Map.entry("family",Families.of(enemy.getName())),Map.entry("name",enemy.getName()),Map.entry("elite",enemy.isElite()),Map.entry("level",enemy.getLevel()),Map.entry("health",enemy.getHealth()),Map.entry("maxHealth",enemy.getMaxHealth()),Map.entry("boss",enemy.isBoss()),Map.entry("intent",enemy.intent(combat.getRound())),Map.entry("advice",enemy.advice(combat.getRound())),Map.entry("statuses",enemy.getStatuses()),Map.entry("phase",enemy.phase()),Map.entry("lesson",BossPattern.lesson(enemy.getName())),Map.entry("airborne",enemy.airborne()),Map.entry("pack",enemy.statusPotency("pack")),Map.entry("boneShield",enemy.statusPotency("bone_shield")),Map.entry("weak",Weakness.weakTo(enemy)),Map.entry("resists",Weakness.resists(enemy))));
+        if(mode==Mode.COMBAT)view.put("enemy",Map.ofEntries(Map.entry("family",Families.of(enemy.getName())),Map.entry("name",FriendlyDuel.shown(claimed,enemy.getName())),Map.entry("elite",enemy.isElite()),Map.entry("level",enemy.getLevel()),Map.entry("health",enemy.getHealth()),Map.entry("maxHealth",enemy.getMaxHealth()),Map.entry("boss",enemy.isBoss()),Map.entry("intent",enemy.intent(combat.getRound())),Map.entry("advice",enemy.advice(combat.getRound())),Map.entry("statuses",enemy.getStatuses()),Map.entry("phase",enemy.phase()),Map.entry("lesson",BossPattern.lesson(enemy.getName())),Map.entry("airborne",enemy.airborne()),Map.entry("pack",enemy.statusPotency("pack")),Map.entry("boneShield",enemy.statusPotency("bone_shield")),Map.entry("weak",Weakness.weakTo(enemy)),Map.entry("resists",Weakness.resists(enemy))));
         return view;
     }
 }

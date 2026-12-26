@@ -2,6 +2,21 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-26 · Friendly duels, your own keys, clearer signs (not deployed yet)
+- **By:** Claude Code
+- **Friendly duels** (task 60): on the map, "Meet" another player, then Friendly duel. You fight a copy of their hero, played by the
+  game, so lag can't spoil it. They must be online to be challenged, and they are not told. Levels are evened out; part of what
+  their gear and training add is kept. Nothing is won or lost except a count of wins. Their save is only read. Bots, all classes in
+  both kingdoms at levels 5, 35 and 70: attack-only wins 0 to 4 of 12, 8 dodges in 10 wins 7 to 12, near-perfect wins all.
+- **Keys** (task 35; Settings, Keys; hidden on phones): `keys.js` turns a chosen key into the usual one, so scenes need no changes.
+- **Colour-blind cues** (task 37): fight tells already had shapes. Added: "CLEAR" and blue when you are off marked ground, and dots on
+  rare, epic and legendary gear in the pack.
+- **Fixed on the way:** other players stayed as the old blocky figure when their picture loaded late; the "adventurers online" line
+  sat behind the health bar; the area tip covered a boss's health bar.
+- **Checked:** full tests; duels on screen on desktop with a hero from each kingdom and on an upright phone size, no page errors; key
+  changes on desktop. Settings, What's new, Ten Bells and larger text also looked right on the upright phone. Not seen: a duel won on
+  screen, the "CLEAR" sign, the gear dots, sideways phone, a real phone.
+
 ## 2026-12-26 · Ten Bells, seasons, comfort settings, tests on every push (not deployed yet)
 - **By:** Claude Code
 - **Ten Bells** (task 58; Menu, Adventure tools): ten foes in a row, the same for everyone that week, from level 10. Best score and

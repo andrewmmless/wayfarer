@@ -80,6 +80,14 @@ public class GameRepository {
         });
     }
     public Map<String,Object> command(String user,long expectedVersion,String action,String value,long generation) {
+        return change(user,expectedVersion,generation,game->game.command(action,value));
+    }
+    /** A duel with a copy of another player's hero. */
+    public Map<String,Object> duel(String user,String other,long expectedVersion,long generation) {
+        if(user.equals(other))throw new IllegalArgumentException("You cannot duel yourself.");
+        return change(user,expectedVersion,generation,game->{Row r=row(other);if(r==null)throw new IllegalArgumentException("That adventurer is no longer nearby.");game.duel(decode(r.payload()));});
+    }
+    private Map<String,Object> change(String user,long expectedVersion,long generation,java.util.function.Consumer<GameSession> step) {
         return transactions.execute(status -> {
             SocialStore.lock(jdbc);Account account=account(user);
             if(account.generation()!=generation)throw new StaleGameException();
@@ -87,7 +95,7 @@ public class GameRepository {
             Row row=account.row();
             if(row==null)throw new IllegalArgumentException("Create a character first.");
             if(row.version()!=expectedVersion)throw new StaleGameException();
-            GameSession game=decode(row.payload());List<Object> ranking=ranking(game);game.command(action,value);
+            GameSession game=decode(row.payload());List<Object> ranking=ranking(game);step.accept(game);
             int updated=jdbc.update("UPDATE hearthglen.rpg_saves SET payload=?,version=version+1 WHERE username=? AND version=?",encode(game),user,expectedVersion);
             if(updated!=1)throw new StaleGameException();
             if(!ranking.equals(ranking(game)))scores(user,game,null); // most strikes change nothing on the leaderboard

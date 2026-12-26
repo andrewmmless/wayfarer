@@ -439,7 +439,7 @@ class MapScene extends Phaser.Scene{
     };
   }
   queueTips(){
-    this.time.delayedCall(1800,()=>tipOnce(this,'move',TouchPad.supported()?'Walk with the arrows. A talks to people and opens places.':'Walk with WASD or click the ground. Enter talks to people and opens places.',{x:CW/2,y:120,fixed:true}));
+    this.time.delayedCall(1800,()=>tipOnce(this,'move',TouchPad.supported()?'Walk with the arrows. A talks to people and opens places.':'Walk with '+['up','left','down','right'].map(KEYS.name).join('')+' or click the ground. Enter talks to people and opens places.',{x:CW/2,y:120,fixed:true}));
     this.time.delayedCall(50000,()=>tipOnce(this,'map','Press M for your world map, or Esc for the menu.',{x:CW/2,y:120,fixed:true}));
   }
   spawnEvent(time){
@@ -776,7 +776,9 @@ class MapScene extends Phaser.Scene{
     if(n.place){if(!this.found.has(n.id)){this.found.add(n.id);this.markFound(n);n.label=n.title;FX.burst(this,n.x,n.y+30,0x9fd8ff,26,240);this.reveal(true);this.saveExplore();}this.open=false;openPlace(n.place);return;}
     if(n.kind==='poi'){const first=!this.found.has(n.id);if(first){this.found.add(n.id);this.markFound(n);n.label='Re-read: '+n.title;FX.sfx('level');FX.burst(this,n.x,n.y+30,0xffe08a,26,240);this.reveal(true);this.saveExplore();}p.innerHTML=`<h2>${esc(n.title)}</h2><p>${esc(n.text)}${first?'\n\n✦ New discovery ('+this.found.size+'/'+this.pois.length+')':''}</p>`;this.registry.set('closable',true);return;}    if(n.kind==='player'){
       this.registry.set('closable',true);const cs=(game.dungeonContracts||[]);
-      p.innerHTML=`<h2>${esc(n.gname)}</h2><p>Choose a two-player dungeon. They will get an invitation and join your party when they accept.</p>`+cs.map((c,i)=>`<button id="iv${i}" ${c.unlocked?'':'disabled'}>${esc(c.name)} (Lv ${c.minLevel}–${c.maxLevel})${c.unlocked?'':' · locked'}</button>`).join('')+'<button id="iv-home">Look in at their home</button>';
+      p.innerHTML=`<h2>${esc(n.gname)}</h2><p>Choose a two-player dungeon. They will get an invitation and join your party when they accept.</p>`+cs.map((c,i)=>`<button id="iv${i}" ${c.unlocked?'':'disabled'}>${esc(c.name)} (Lv ${c.minLevel}–${c.maxLevel})${c.unlocked?'':' · locked'}</button>`).join('')+'<button id="iv-duel">Friendly duel</button><button id="iv-home">Look in at their home</button>';
+      $('iv-duel').dataset.desc='Fight their hero, played by the game. Levels are evened out and nothing is lost.';
+      $('iv-duel').onclick=async()=>{try{game=await api('/api/duel',{to:n.gid,version:game.version,generation:game.generation});scene.registry.set('resume',{k:'map',x:scene.hero.x,y:scene.hero.y});go(scene);}catch(e){flash(e.message);}};
       $('iv-home').onclick=()=>visitHome(scene,n.gid,n.gname);
       cs.forEach((c,i)=>{const el=$('iv'+i);if(el&&c.unlocked)el.onclick=async()=>{
         p.querySelectorAll('button').forEach(x=>x.disabled=true);

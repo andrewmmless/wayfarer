@@ -486,6 +486,7 @@ const SCREENS={
       ['Expeditions',n(s.expeditions),'Times you set out.'],['Co-op clears',n(s.coop),'Dungeons finished together.'],
       ...(s.heaven?[['Heaven\'s Ladder','rank '+n(s.heaven),'Your best climb.']]:[]),
       ...(s.bells?[['Ten Bells',n(s.bells)+' of 10','Most bells rung in one climb.']]:[]),
+      ...(s.duels?[['Friendly duels won',n(s.duels),'Against the heroes of players you met.']]:[]),
       ['Gathering trips',n(s.gathered),'Meals cooked: '+n(s.cooked)+'. Items crafted: '+n(s.crafted)+'.']];
     let h='<h2>Stats</h2><p>Everything but foes and falls is counted from '+since+'.</p>';
     rows.forEach((r,i)=>{h+=BTN('sr'+i,r[0]+': '+r[1],{desc:r[2]});});
@@ -818,7 +819,7 @@ const SCREENS={
 function installPresence(scene,key){
   // heights are shared from the old northern edge: a Wilds hero's map has an extra band above it
   const ghosts=new Map(),world=key==='map',north=world?SPREAD.north*48:0,
-    note=scene.add.text(12,world?32:12,'',{fontFamily:'Georgia',fontSize:'15px',color:'#bfe9ff',stroke:'#000',strokeThickness:4}).setDepth(60);
+    note=scene.add.text(12,world?166:12,'',{fontFamily:'Georgia',fontSize:'15px',color:'#bfe9ff',stroke:'#000',strokeThickness:4}).setDepth(60);
   note.setScrollFactor(0).setDepth(960);
   scene.ghosts=ghosts;
   let busy=false,stopped=false;
@@ -835,6 +836,7 @@ function installPresence(scene,key){
             lb=scene.add.text(o.x,o.y-42,o.name,{fontFamily:'Georgia',fontSize:'14px',color:o.friend?'#ffe08a':'#bfe9ff',stroke:'#000',strokeThickness:4}).setOrigin(.5).setDepth(world?33:12);
           g={sp,lb,tx:o.x,ty:o.y,name:o.name,friend:o.friend};ghosts.set(o.id,g);if(o.friend){flash(o.name+' joined you on the road.');FX.sfx('coin');}
         }
+        if(!g.sp.artIdle&&artReady(scene,heroArtName(o.cls,false,o.home))){const old=g.sp;g.sp=heroImg(scene,old.x,old.y,world?52:54,o.cls,o.home).setDepth(old.depth);old.destroy();} // their picture has arrived
         g.tx=o.x;g.ty=o.y;g.sp.setFlipX(!!o.flip);
       });
       for(const [n,g] of ghosts)if(!now.has(n)){g.sp.destroy();g.lb.destroy();ghosts.delete(n);}
