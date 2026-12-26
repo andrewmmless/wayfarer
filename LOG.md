@@ -2,6 +2,9 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## Part 12 source exports · Codex
+- Verified 69 PNG and lossless WebP pairs for A3, B icons, F5–6, G3–4, H UI and I5–6 under docs/art-packs. Compared alpha and every visible pixel. In-game check pending.
+
 ## Part 12 F4 · Codex
 - Saved Misty Stair, Stonefang Caves, Reedwater and Forgotten Ruins in docs/art-packs/F4. Checked all six PNG/WebP pairs at 1920x640 for pixel equality and horizontal edge continuity.
 

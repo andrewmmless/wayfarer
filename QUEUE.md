@@ -3,7 +3,8 @@
 Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 
 ## In progress
-- **can you finish the rest of p12** (Codex, art/outlined-pixel-hero-test). Paused after terrain exports. Map integration and full map check open. Andrew: finish it in full and write me all the parts we need to finish (Codex, art/outlined-pixel-hero-test). F5 and F6 in progress. Integration and browser check pending. Finish F4 and remaining sections. Keep scenes calm and readable, light martial arts influence, fewer pagodas, lanterns, red and gold accents or ornaments.
+- **give summary of what you did so far and then start that** (Codex, art/outlined-pixel-hero-test). D4 ground, scenery and Elderlodge marker first. Then D3 D5 D1 D2 D7 D8 D6 D9 D10. Keep Wilds hidden pending art and play checks.
+- **can you finish the rest of p12** (Codex, art/outlined-pixel-hero-test). Paused after terrain exports. Map integration and full map check open. Andrew: finish it in full and write me all the parts we need to finish (Codex, art/outlined-pixel-hero-test). F and A3, B icons, G3-4, I5-6 and H UI exported. Open A1-2, B effects, C, D, E, G1-2, H effects, I1-4. Integration and browser check pending. Finish F4 and remaining sections. Keep scenes calm and readable, light martial arts influence, fewer pagodas, lanterns, red and gold accents or ornaments.
 Nothing right now.
 
 **Art:** hero walk/attack test made and checked in an emulated phone. Terrain sources ready for integration
