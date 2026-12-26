@@ -10,7 +10,7 @@
   ],
   "generated": "2026-12-26",
   "stats": {
-    "commits": 607,
+    "commits": 608,
     "activeDays": 14,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-26",
@@ -21,30 +21,6 @@
     "classes": 4
   },
   "highlights": [
-    {
-      "title": "Ten Bells",
-      "commit": "HEAD",
-      "tags": [
-        "combat"
-      ],
-      "text": "A new climb every week: ten foes in a row, the same for everyone. See how many bells you can ring. Nothing is lost if you fall."
-    },
-    {
-      "title": "Seasons",
-      "commit": "HEAD",
-      "tags": [
-        "world"
-      ],
-      "text": "The world turns through four seasons, four weeks each. Each one helps a different trade, changes the land, and sends a wanderer down roads you have already cleared."
-    },
-    {
-      "title": "Comfort settings",
-      "commit": "HEAD",
-      "tags": [
-        "comfort"
-      ],
-      "text": "Set music and effects separately, turn off screen shake, and make panel text larger on a phone. This list of news is new too."
-    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -1200,6 +1176,33 @@
       ],
       "text": "Nine Peaks arts keep their names and follow-up hits in two-player dungeons.",
       "date": "2026-12-25"
+    },
+    {
+      "title": "Ten Bells",
+      "commit": "053273d",
+      "tags": [
+        "combat"
+      ],
+      "text": "A new climb every week: ten foes in a row, the same for everyone. See how many bells you can ring. Nothing is lost if you fall.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Seasons",
+      "commit": "053273d",
+      "tags": [
+        "world"
+      ],
+      "text": "The world turns through four seasons, four weeks each. Each one helps a different trade, changes the land, and sends a wanderer down roads you have already cleared.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Comfort settings",
+      "commit": "053273d",
+      "tags": [
+        "comfort"
+      ],
+      "text": "Set music and effects separately, turn off screen shake, and make panel text larger on a phone. This list of news is new too.",
+      "date": "2026-12-26"
     },
     {
       "title": "Road stops on a sideways phone",
@@ -4576,6 +4579,11 @@
       "hash": "3a118c1",
       "date": "2026-12-26",
       "subject": "Comfort settings, what's new, and tests on every push"
+    },
+    {
+      "hash": "053273d",
+      "date": "2026-12-26",
+      "subject": "Seasons: a turning year with favoured trades and wanderers on cleared roads"
     }
   ]
 }
