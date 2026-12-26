@@ -2,6 +2,11 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-26 · Art order updated, build chat closed
+- **By:** Claude Code
+- `docs/art-packs/ORDER.md` now has the order given to Andrew, with the Wilds moved up and the first ChatGPT prompt. Notes only;
+  nothing new to deploy.
+
 ## 2026-12-26 · Broken on sideways phones: road stops had no buttons (deployed)
 - **By:** Claude Code
 - **Was live since the sideways-phone menus (59f5f18):** on a phone held sideways the waystation, task, route-complete and

@@ -4,7 +4,8 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 
 ## In progress
 - **"Build and plan for game development"** (Andrew, 2026-12-26; Claude, `claude/tender-dirac-ym8amr`). Everything that needs no
-  art, real phone or decision is built and live since 2026-12-26 15:19 UTC (bc18d24). Next: Andrew's answers, then art. Andrew: "when you get there you can build the wilds".
+  art, real phone or decision is built and live since 2026-12-26 15:19 UTC (bc18d24). The chat is closed. Next: Andrew's answers
+  ("Waiting on Andrew"), then art in the order of `docs/art-packs/ORDER.md` (its first prompt is there). Andrew: "when you get there you can build the wilds".
   Andrew, same chat: "Continuously build and be optimal and get everything done and run bug checks in code"; separate
   Sonnet agents do the test runs and bug checks while the main chat builds.
   - **Works:** kingdoms mostly as data; the bigger continent (1292 x 399); the Wilds hidden behind `/play/?wilds`: four
@@ -130,9 +131,9 @@ with the Taoist's Seals). The live site was not checked after the last pushes.
 - **Two bridge pictures have nowhere to go** (`bridge-wood-plank-v2`, `bridge-stone-long-v2`): no walk-in town or road has a
   river yet. They go in with the rivers in `docs/KINGDOM_MAP.md`.
 
-## Waiting on art (`docs/art-packs/PART-12.md`, then `PART-13.md`)
+## Waiting on art (order: `docs/art-packs/ORDER.md`)
 - Part 13 (in parts 13A to 13F): weapons, crafts, fishing and gathering, foe badges, running, guide icons. Nothing waits on it.
-- Section F redesigns first: roads, borders, town ground, wide backdrops, lighter HUD, map markers, quieter scatter.
+- Section F: wide backdrops, lighter HUD and map markers are left; roads, borders, town ground and scatter are done.
 - Wide fight backdrops; today they repeat as mirrored copies.
 - A home to furnish (section G).
 

@@ -92,3 +92,6 @@ exports.town = async (p, id = 'capital', zoom = 0) => {
 
 ## What to cover
 Both homelands, all four classes, desktop and phone. Look for console errors, missing art, clipped text and overlapping panels.
+
+If every run suddenly lands on the title screen, it is the game's own limit of 30 sign-ins per 10 minutes: restart the local
+server to clear it.
