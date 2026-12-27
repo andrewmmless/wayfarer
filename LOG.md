@@ -2,6 +2,15 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-26 · First visit opens about 1.5 seconds sooner (not deployed yet)
+- **By:** Claude Code
+- The map no longer waits for pictures the player can't see at the start (the other homeland's towns, landmarks, outer streets, riding
+  strips). See-through stand-ins hold their place and the pictures fade in (`artSoon` in `art.js`, list `mapArtFar` in `world.js`).
+- **Measured** on a slowed connection (about 10 Mbps, 60 ms), nothing cached: Cindergard on a desktop 5.6 s to 4.0 s, two runs each; Nine
+  Peaks at phone size 6.5 s to 5.0 s, one run. Return visits are cached and should not change much. The server's wake-up is separate.
+- **Checked:** every deferred picture ends up in place at its right size; leaving the map mid-download and coming back works (a bug there
+  was found and fixed); no page errors; full tests. Not on a real phone.
+
 ## 2026-12-26 · Three co-op dungeons for the Nine Peaks (not deployed yet)
 - **By:** Claude Code
 - **New** (tasks 27 and 59): the Fox Shrine (levels 1-6, open from the start), the Boiling Grotto (16-25, after route 14) and the Buried

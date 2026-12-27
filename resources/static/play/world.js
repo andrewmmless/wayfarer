@@ -12,13 +12,22 @@ const AURA_COLOURS=[0xffffff,0x9ad7ff,0xbfa0ff,0xffd98a,0xff9a6a,0xff6aa0],NO_FA
 const PROP_CELL=640; // backdrop props are culled in cells this many world pixels wide
 /** Buildings only Cindergard's capital uses. A Nine Peaks hero starts far away, so these can arrive after the world does. */
 const CIND_CAPITAL_ONLY=['bldg-cind-royal-stable','bldg-cind-lodge','bldg-cind-guild-estate','prop-cind-waystone','prop-cind-coach','prop-cind-noticeboard','bldg-keep','bldg-cathedral'];
+const NATAL_ART={WARRIOR:'natal-blade',MAGE:'natal-staff',CLERIC:'natal-mace',ROGUE:'natal-daggers'};
 const MINIMAP_SPAN=1600; // how much of the world, in pixels, the minimap's width covers
 /** What the map must have before it can be drawn. The opening scene fetches it too, so a new player does not wait twice. */
-const mapArt=()=>[...sceneryArt(),'natal-blade','natal-staff','natal-mace','natal-daggers','ui-mount-badge','prop-horse-trough','bldg-gate','scenery-crown-estates',...(inPeaks()?[]:CIND_CAPITAL_ONLY),...Object.values(SITE_ART),...(game.player?['gallop4','idle4'].map(s=>'hero-'+heroArtName(null,false).slice(5)+'-ride-'+s):[]),...(inPeaks()?['bldg-peaks-noodle-shop','bldg-peaks-cottage-a','bldg-peaks-terrace-a','bldg-peaks-bathhouse','bldg-peaks-cottage-b','bldg-peaks-warehouse']:['bldg-cind-cottage-a','bldg-cind-bakery','bldg-cind-terrace-a','bldg-cind-apothecary','bldg-cind-cottage-b','bldg-cind-library']),'bldg-cind-market-hall','bldg-cind-forge','bldg-house','bldg-house-2','bldg-house-3','bldg-teahouse','bldg-herb-shop','bldg-sect-hall','bldg-pilgrim-inn','prop-peaks-statue','prop-peaks-lantern','prop-peaks-bench','prop-peaks-noticeboard','prop-peaks-cart','villager-farmer','villager-merchant','villager-old-woman','villager-guard','villager-baker','villager-child','villager-blacksmith','villager-priestess','town-icon-village','town-icon-harbour','bldg-house-a','bldg-house-b','bldg-house-c','bldg-inn','bldg-shop','bldg-smithy','bldg-chapel','prop-cind-fountain','prop-cind-lamppost','prop-cind-bench','prop-barrels','prop-crates','prop-flowerpots','prop-cind-signpost','prop-cind-cart'];
+const mapArt=()=>[...sceneryArt(),NATAL_ART[game.player?.type],'ui-mount-badge','prop-horse-trough','bldg-gate','scenery-crown-estates',...(inPeaks()?[]:CIND_CAPITAL_ONLY),...Object.values(SITE_ART),...(inPeaks()?['bldg-peaks-noodle-shop','bldg-peaks-cottage-a','bldg-peaks-terrace-a','bldg-peaks-bathhouse','bldg-peaks-cottage-b','bldg-peaks-warehouse']:['bldg-cind-cottage-a','bldg-cind-bakery','bldg-cind-terrace-a','bldg-cind-apothecary','bldg-cind-cottage-b','bldg-cind-library']),'bldg-cind-market-hall','bldg-cind-forge','bldg-house','bldg-house-2','bldg-house-3','bldg-teahouse','bldg-herb-shop','bldg-sect-hall','bldg-pilgrim-inn','prop-peaks-statue','prop-peaks-lantern','prop-peaks-bench','prop-peaks-noticeboard','prop-peaks-cart','villager-farmer','villager-merchant','villager-old-woman','villager-guard','villager-baker','villager-child','villager-blacksmith','villager-priestess','town-icon-village','town-icon-harbour','bldg-house-a','bldg-house-b','bldg-house-c','bldg-inn','bldg-shop','bldg-smithy','bldg-chapel','prop-cind-fountain','prop-cind-lamppost','prop-cind-bench','prop-barrels','prop-crates','prop-flowerpots','prop-cind-signpost','prop-cind-cart'];
+/** Of those, what stands far from where you start: the other homeland's towns, the wayside landmarks and your own outer streets. The map opens
+ *  without waiting for these (artSoon). If you do start beside one, it fades in a moment later. */
+const mapArtFar=()=>[...Object.values(SITE_ART),'prop-horse-trough','bldg-house-2','bldg-house-3','bldg-sect-hall','bldg-house-a','bldg-house-b','bldg-house-c','bldg-inn','bldg-shop','bldg-smithy','bldg-chapel',
+  ...(inPeaks()?['bldg-peaks-cottage-a','bldg-peaks-cottage-b','bldg-peaks-bathhouse','bldg-cind-market-hall','prop-cind-fountain','prop-cind-lamppost','prop-cind-bench','prop-cind-signpost','prop-cind-cart','prop-flowerpots','prop-barrels']
+    :['bldg-gate','bldg-house','bldg-teahouse','bldg-herb-shop','bldg-pilgrim-inn','prop-peaks-statue','prop-peaks-lantern','prop-peaks-bench','prop-peaks-noticeboard','prop-peaks-cart',
+      'bldg-cind-guild-estate','bldg-cind-lodge','bldg-keep','bldg-cathedral','bldg-cind-cottage-a','bldg-cind-terrace-a','bldg-cind-library'])];
+const rideArt=()=>game.player?['gallop4','idle4'].map(s=>'hero-'+heroArtName(null,false).slice(5)+'-ride-'+s):[];
 class MapScene extends Phaser.Scene{
   constructor(){super('map');}
-  preload(){kload(this);artNeed(this,mapArt());this.load.svg('cloud','/play/art/cloud.svg',{width:320,height:120});}
+  preload(){const far=mapArtFar();kload(this);artNeed(this,mapArt().filter(n=>!far.includes(n)));artLater(this,rideArt());this.load.svg('cloud','/play/art/cloud.svg',{width:320,height:120});}
   create(){
+    artSoon(this,mapArtFar());
     const season=game.season?.id;
     FX.enter(this,'map',{winter:'snow',spring:'petals',autumn:'leaves'}[season]||'fireflies');
     const S=48,COLS=WORLD_COLS,ROWS=WORLD_ROWS,WW=COLS*S,WH=ROWS*S,wn=this.wn=nodes.map(n=>({...n,x:nodeX(n),y:nodeY(n)}));
@@ -625,7 +634,7 @@ class MapScene extends Phaser.Scene{
     this.hshadow.setPosition(this.hero.x,this.hero.y+24);
     {// natal weapon: bonded blades float beside the hero while it is equipped; one more at each second realm or rank
       const nat=(game.inventory||[]).some(r=>r.equipped&&r.item.id==='natal'),A0=game.ascension,R0=game.ranks,tier=A0&&A0.tierIndex!=null?A0.tierIndex:R0&&R0.index!=null?R0.index:0,n=nat?Math.min(4,1+Math.floor(tier/2)):0;
-      const nn={WARRIOR:'natal-blade',MAGE:'natal-staff',CLERIC:'natal-mace',ROGUE:'natal-daggers'}[game.player.type],painted=nn&&artReady(this,nn);
+      const nn=NATAL_ART[game.player.type],painted=nn&&artReady(this,nn);
       if(painted){ // Part 10: one companion weapon that grows more elaborate with each second realm or rank (4 stages)
         if(!this.natalArt)this.natalArt=this.add.image(0,0,artKey(nn),0).setDepth(10.3).setOrigin(.5);
         const f=ART_FILES[nn],stage=Math.min(3,Math.floor(tier/2)),a=time/600;

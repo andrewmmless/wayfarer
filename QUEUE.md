@@ -5,7 +5,7 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 ## In progress
 - **"start continuous building while chatgpt does art"** (Andrew, 2026-12-26; Claude, `claude/continuous-build-1226`). Work that
   needs no art or decision. Done, on `main`, waiting for the next push to `rework`: Ten Bells, seasons, comfort settings, tests on every push, friendly duels,
-  own keys, colour-blind cues, music and place sounds, six more hidden places, road summary, three Nine Peaks co-op dungeons. Three pushes to `rework` were already used on 2026-12-26, so deploy on 2026-12-27 or later. Every
+  own keys, colour-blind cues, music and place sounds, six more hidden places, road summary, three Nine Peaks co-op dungeons, a faster first visit. Three pushes to `rework` were already used on 2026-12-26, so deploy on 2026-12-27 or later. Every
   win screen has now been seen. Next: more numbered tasks in `docs/NEW_AREAS.md` that need no art.
 - **"Build and plan for game development"** (Andrew, 2026-12-26; Claude, `claude/tender-dirac-ym8amr`). Everything that needs no
   art, real phone or decision is built and live since 2026-12-26 15:19 UTC (bc18d24). The chat is closed. Next: Andrew's answers
@@ -116,7 +116,7 @@ with the Taoist's Seals). The live site was not checked after the last pushes.
   landmarks load after the world appears (throttled test: first visit 9.7 s to 8.7 s; return visit about 4 s, unchanged).
   Left: a first visit is still mostly pictures loaded before the world (animal strips, village buildings; old-style villages in
   `world-art.js` need their life art at create). Animal strips moved after the world on 2026-12-25 (about 0.6 s faster in a throttled test). Measured 2026-12-26: a first visit is about 3.6 MB; village buildings draw at once, so deferring far villages means
-  reordering world building (not done). The bigger wait was the server waking: about 60 s on Render, cut to roughly a third on 2026-12-26 (check the live logs). A return visit is mostly painting the ground canvas in `world.js` and
+  reordering world building (not done). Done later that day: far towns and landmarks no longer hold up the first view (5.6 s to 4.0 s on a slowed connection). The bigger wait was the server waking: about 60 s on Render, cut to roughly a third on 2026-12-26 (check the live logs). A return visit is mostly painting the ground canvas in `world.js` and
   uploading pictures, not downloading. Also check the live server's wake-up time. Failed: running the boot API calls in
   parallel caused 401 errors on the signed-out title screen (reverted).
 - **A map that makes sense** (Andrew, 2026-12-25): a real continent, big mountains on the edges, water and so on, like a real

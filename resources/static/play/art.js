@@ -15,13 +15,35 @@ function artQueue(scene,n){const f=ART_FILES[n];if(f.frames)scene.load.spriteshe
 // a looping 4-frame life strip (animals, townsfolk at work). h: height on screen, feet on y.
 function lifeStrip(scene,x,y,n,h,ms=240,flip=false){if(!artReady(scene,n))return null;const f=ART_FILES[n],fw=Math.floor(f.w/4),s=h/f.h;const sp=scene.add.sprite(x,y,artKey(n),0).setOrigin(.5,1).setScale(s).setFlipX(flip);let i=0;const t=scene.time.addEvent({delay:ms,loop:true,callback:()=>{if(!sp.active){t.remove();return;}i=(i+1)%4;sp.setFrame(i);}});return sp;}
 function artNeed(scene,names){for(const n of [].concat(names))if(n&&artOk(n)&&!scene.textures.exists(artKey(n)))artQueue(scene,n);}
+// Pictures the player can't see yet. Call at the start of create(): each gets a see-through stand-in of its real size, so the scene can
+// place it at once; the picture takes over its stand-in as soon as it arrives. Never for strips or sheets cut from the picture itself.
+const ART_SOON=new Set();let artSoonRun=0;
+function artSoon(scene,names){
+  const want=[...new Set(names)].filter(n=>n&&artOk(n)&&!ART_FILES[n].frames&&!scene.textures.exists(artKey(n)));if(!want.length)return;
+  for(const n of want){const f=ART_FILES[n];ART_SOON.add(n);scene.textures.createCanvas(artKey(n),1,1).get().setTrim(f.w,f.h,0,0,1,1);}
+  const tag='soon'+(++artSoonRun)+':'; // its own name each time: a picture still on its way when you left would otherwise block the next request
+  const arrive=key=>{
+    const n=String(key).startsWith(tag)?key.slice(tag.length):'';if(!ART_SOON.has(n)||!want.includes(n))return;
+    const t=scene.textures.get(artKey(n)),src=scene.textures.get(key).source[0],old=t.source[0];ART_SOON.delete(n);
+    t.source[0]=src;
+    for(const f of Object.values(t.frames)){f.source=src;if(f.name==='__BASE'){f.data.trim=false;f.setSize(src.width,src.height,0,0);}else f.setSize(f.cutWidth,f.cutHeight,f.cutX,f.cutY);}
+    old.destroy();
+    const v=scene.cameras.main.worldView,seen=scene.children.list.filter(o=>o.texture===t&&o.visible&&o.alpha===1&&Phaser.Geom.Intersects.RectangleToRectangle(v,o.getBounds()));
+    if(seen.length){seen.forEach(o=>o.setAlpha(0));scene.tweens.add({targets:seen,alpha:1,duration:220});}
+    scene.load.emit('filecomplete',artKey(n)); // anyone waiting for this picture by name
+  };
+  scene.load.on('filecomplete',arrive);
+  scene.events.once('preupdate',()=>{for(const n of want)scene.load.image(tag+n,ART_FILES[n].src);scene.load.start();});
+  // left before they all came: drop the stand-ins, so the next scene fetches the real pictures
+  scene.events.once('shutdown',()=>{scene.load.off('filecomplete',arrive);for(const n of want)if(ART_SOON.delete(n))scene.textures.remove(artKey(n));});
+}
 // load images after create(); calls done() once they are all there
 function artLoad(scene,names,done){
   const want=[...new Set([].concat(names))].filter(n=>n&&artOk(n));
-  const left=()=>want.filter(n=>!scene.textures.exists(artKey(n)));
+  const left=()=>want.filter(n=>ART_SOON.has(n)||!scene.textures.exists(artKey(n)));
   if(!left().length){done&&done();return;}
   const check=()=>{if(!left().length){scene.load.off('filecomplete',check);done&&scene.sys&&scene.sys.isActive()&&done();}};
-  const go=()=>{scene.load.on('filecomplete',check);for(const n of left())artQueue(scene,n);scene.load.start();check();};
+  const go=()=>{scene.load.on('filecomplete',check);for(const n of left())if(!ART_SOON.has(n))artQueue(scene,n);scene.load.start();check();};
   // called while the scene is still being built, its loader is closing its first round and would fetch some of these twice
   if(scene.sys.settings.status<Phaser.Scenes.RUNNING)scene.events.once('preupdate',go);else go();
 }

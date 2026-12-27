@@ -1,5 +1,9 @@
 [
  {
+  "title": "Into the world sooner",
+  "text": "A first visit opens about a second and a half sooner on a slower connection. Far-off towns and landmarks now arrive after you are already walking."
+ },
+ {
   "title": "Three dungeons for the Nine Peaks",
   "text": "The Nine Peaks now has its own two-player dungeons: the Fox Shrine for new heroes, the Boiling Grotto under the falls, and the Buried Bell Court, where a stone monk strikes like a falling bell.",
   "date": "2026-12-26"
@@ -52,11 +56,6 @@
  {
   "title": "Dungeons you can read on a phone",
   "text": "Two-player dungeons tell you what to do in readable words, put the room's own button first and list the rewards at the end.",
-  "date": "2026-12-26"
- },
- {
-  "title": "A stall of your own",
-  "text": "Leave spare gear on the stall at home and it sells for half as much again while you are out winning fights.",
   "date": "2026-12-26"
  }
 ]
