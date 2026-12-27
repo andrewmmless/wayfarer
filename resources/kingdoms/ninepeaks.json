@@ -22,6 +22,147 @@
     "resource": "Insight",
     "gather": "Win fights (+1), beat bosses (+3), meditate at the teahouse (+3 once per trip)."
   },
+  "practice": {
+    "kind": "qi",
+    "verb": "Cultivate",
+    "place": "spirit vein",
+    "anywhere": true,
+    "begin": "You sit, close your eyes and find the first thread of qi.",
+    "clear": "The qi runs clear.",
+    "steady": "The qi runs steady.",
+    "poor": "The qi scatters, and you gather what you can.",
+    "unsettled": "Your qi has not settled.",
+    "spent": "This vein is thin from last time. Sit somewhere else first.",
+    "ready": "Your qi has settled. You can cultivate again.",
+    "places": [
+      {
+        "id": "old-pine",
+        "name": "Old Pine Ledge",
+        "area": "CLOUDFOOT_VALLEY",
+        "at": [
+          472,
+          176
+        ],
+        "text": "The pine leans over nothing. Nine generations of disciples have worn a seat into its root."
+      },
+      {
+        "id": "mist-pool",
+        "name": "Mist Pool",
+        "area": "CLOUDFOOT_VALLEY",
+        "at": [
+          520,
+          140
+        ],
+        "text": "The mist here moves in when you breathe in, and out when you breathe out."
+      },
+      {
+        "id": "quiet-bamboo",
+        "name": "The Quiet Bamboo",
+        "area": "CLOUDFOOT_VALLEY",
+        "at": [
+          515,
+          85
+        ],
+        "text": "The whole grove sways. Not one leaf makes a sound."
+      },
+      {
+        "id": "green-stone",
+        "name": "Green Water Stone",
+        "area": "JADE_RIVER_GORGES",
+        "at": [
+          560,
+          185
+        ],
+        "text": "A flat stone, warm in winter. The river bends round it as if it were asked to."
+      },
+      {
+        "id": "echo-gorge",
+        "name": "Echo Gorge",
+        "area": "JADE_RIVER_GORGES",
+        "at": [
+          600,
+          85
+        ],
+        "text": "Your heartbeat comes back from the far wall, half a beat slower. It is right. You are not."
+      },
+      {
+        "id": "eel-rest",
+        "name": "Heron Shallows",
+        "area": "JADE_RIVER_GORGES",
+        "at": [
+          575,
+          235
+        ],
+        "text": "A heron has stood here since morning. It is better at this than you are."
+      },
+      {
+        "id": "sword-cliff",
+        "name": "The Cut Cliff",
+        "area": "SECT_PEAKS",
+        "at": [
+          640,
+          200
+        ],
+        "text": "One stroke, forty feet long, made by someone who was thinking of something else."
+      },
+      {
+        "id": "plum-terrace",
+        "name": "Snow Plum Terrace",
+        "area": "SECT_PEAKS",
+        "at": [
+          680,
+          90
+        ],
+        "text": "The plum flowers in snow. Nobody planted it."
+      },
+      {
+        "id": "under-bell",
+        "name": "Under the Bell Rock",
+        "area": "SECT_PEAKS",
+        "at": [
+          690,
+          215
+        ],
+        "text": "The great bell cannot be heard here, only felt, low in the ribs."
+      },
+      {
+        "id": "cloudbreak",
+        "name": "Cloudbreak Shelf",
+        "area": "HEAVENS_RIDGE",
+        "at": [
+          725,
+          165
+        ],
+        "text": "Above the last cloud. It is very hard to be angry up here."
+      },
+      {
+        "id": "lightning-tree",
+        "name": "The Lightning Tree",
+        "area": "HEAVENS_RIDGE",
+        "at": [
+          748,
+          75
+        ],
+        "text": "Struck a hundred times and still in leaf. The air tastes of iron."
+      },
+      {
+        "id": "first-seat",
+        "name": "The First Seat",
+        "area": "HEAVENS_RIDGE",
+        "at": [
+          742,
+          220
+        ],
+        "text": "Two hollows in the rock, knee and knee. The first cultivator sat here, before there was a word for it."
+      }
+    ]
+  },
+  "wild": [
+    {"id": "cloudfoot", "biome": "Cloudfoot Valley", "area": "CLOUDFOOT_VALLEY", "min": 1, "max": 15, "foes": ["Mountain Wolf", "Black Wind Bandit", "Bamboo Boar", "Fox Spirit", "Black Wind Archer"]},
+    {"id": "gorges", "biome": "Jade River Gorges", "area": "JADE_RIVER_GORGES", "min": 16, "max": 30, "foes": ["River Pirate", "Cliff Ape", "Marsh Toad", "Pirate Harpooner", "Jade Water Serpent"]},
+    {"id": "peaks", "biome": "The Sect Peaks", "area": "SECT_PEAKS", "min": 31, "max": 45, "foes": ["Ashen Moon Cultist", "Hungry Ghost", "Corrupted Monk", "Sword Puppet", "Moon Assassin"]},
+    {"id": "ridge", "biome": "Heaven’s Ridge", "area": "HEAVENS_RIDGE", "min": 46, "max": 60, "foes": ["Thunder Hawk", "Demon Tiger", "Ashen Moon Elite", "Cloud Spirit", "Elder Fox Spirit"]}
+  ],
   "regions": [
     {
       "area": "CLOUDFOOT_VALLEY",

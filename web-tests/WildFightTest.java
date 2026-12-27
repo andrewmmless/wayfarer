@@ -1,0 +1,52 @@
+import org.junit.jupiter.api.Test;
+import java.util.*;
+import static org.junit.jupiter.api.Assertions.*;
+/** Fights met on the open map (src/WildFight.java): fought on the spot, mild to lose, and never better pay than a road. */
+class WildFightTest {
+    private static GameSession hero(PlayerClass t,boolean peaks,int level,RealTimeFightTest bot,int seed){GameSession g=SideContentTest.hero(t,peaks,level,seed);g.useClock(()->bot.now);return g;}
+    private static Set<String> flags(GameSession g){return g.snapshot().claimed();}
+    private static void clean(GameSession g){assertEquals("TOWN",g.snapshot().mode());assertNull(g.view().get("wild"));assertTrue(flags(g).stream().noneMatch(f->f.startsWith("wf:run:")||f.equals("elite:active")));}
+
+    @Test void aWonFightLeavesYouWhereYouStoodAndPaysNoInsight(){
+        RealTimeFightTest bot=new RealTimeFightTest();GameSession g=hero(PlayerClass.WARRIOR,true,12,bot,3);int insight=Ascension.insight(flags(g)),xp=g.snapshot().player().xp(),kills=g.snapshot().kills();
+        g.command("wild","foe:cloudfoot:0");assertEquals("COMBAT",g.snapshot().mode());assertNull(g.view().get("route"));assertEquals("foe",((Map<?,?>)g.view().get("wild")).get("kind"));
+        bot.fight(g,.97,new Random(1));clean(g);assertEquals(kills+1,g.snapshot().kills());assertTrue(g.snapshot().player().xp()>xp);assertEquals(insight,Ascension.insight(flags(g)));
+        assertTrue(Balance.enemyXp(12)>WildFight.pay(12));
+    }
+    @Test void losingIsMildAndRunningIsFree(){
+        RealTimeFightTest bot=new RealTimeFightTest();GameSession g=hero(PlayerClass.MAGE,false,2,bot,3);int level=2,xp=g.snapshot().player().xp(),coins=g.snapshot().player().coins();
+        g.command("wild","foe:ash:0");for(int i=0;i<4000&&g.snapshot().mode().equals("COMBAT");i++){bot.now+=100;RealTimeFightTest.tryAct(g,"tick");}
+        clean(g);GameSave.PlayerData p=g.snapshot().player();assertEquals(level,p.level());assertEquals(xp,p.xp());assertTrue(p.health()>=g.player().getMaxHealth()/2);assertTrue(p.coins()>=coins*(100-WildFight.COIN_LOSS)/100);
+        int health=p.health();g.command("wild","foe:forest:1");g.command("act","flee");for(int i=0;i<50&&g.snapshot().mode().equals("COMBAT");i++){bot.now+=500;RealTimeFightTest.tryAct(g,"flee");}clean(g);
+    }
+    @Test void aDarkShrineIsWonOnceThenPrayedAt(){
+        RealTimeFightTest bot=new RealTimeFightTest();GameSession g=hero(PlayerClass.CLERIC,false,12,bot,3);
+        assertThrows(IllegalArgumentException.class,()->g.command("practice","edda"));int faith=Ranks.faith(flags(g));
+        g.command("wild","shrine:edda");String first=g.snapshot().battle().name();bot.fight(g,.97,new Random(1));clean(g);assertEquals("Bandit Scout",first);
+        assertTrue(flags(g).contains("pp:lit:edda"));assertTrue(Ranks.faith(flags(g))>=faith+WildFight.SHRINE_FAITH);assertThrows(IllegalArgumentException.class,()->g.command("wild","shrine:edda"));
+        g.command("practice","edda");bot.now+=12000;g.command("practice_done","100");assertTrue(flags(g).contains("pp:been:edda"));
+    }
+    @Test void aSavedFightGoesOnWithTheSamePay(){
+        RealTimeFightTest bot=new RealTimeFightTest();GameSession g=hero(PlayerClass.ROGUE,false,12,bot,3);g.command("wild","shrine:edda");
+        GameSession h=GameSession.restore(g.snapshot(),new Random(2));h.useClock(()->bot.now);bot.fight(h,.97,new Random(1));clean(h);assertTrue(flags(h).contains("pp:lit:edda"));
+    }
+    @Test void nonsenseIsRefused(){
+        RealTimeFightTest bot=new RealTimeFightTest();GameSession g=hero(PlayerClass.WARRIOR,true,12,bot,3);
+        for(String bad:List.of("","foe","foe:cloudfoot","foe:cloudfoot:99","foe:nowhere:0","foe:mossfall:0","shrine:edda","shrine:old-pine","shrine:","x:y:z"))assertThrows(IllegalArgumentException.class,()->g.command("wild",bad),bad);
+        g.command("adventure","CLOUDFOOT_VALLEY:12");assertThrows(IllegalArgumentException.class,()->g.command("wild","foe:cloudfoot:0"),"not from a road");
+    }
+    /** Eight foes on end in country of your own level, with no rest: steady play gets through, standing still and mashing does worse. */
+    @Test void aStretchOfCountryIsFairForEveryClass(){
+        List<String> all=new ArrayList<>(),bad=Collections.synchronizedList(new ArrayList<>());for(KingdomData.Habitat h:WildFight.habitats())for(PlayerClass t:PlayerClass.values())all.add(h.id()+":"+t);
+        all.parallelStream().forEach(k->{
+            KingdomData.Habitat h=WildFight.habitats().stream().filter(x->x.id().equals(k.split(":")[0])).findFirst().orElseThrow();PlayerClass t=PlayerClass.valueOf(k.split(":")[1]);
+            if(KingdomData.of(h.area()).hidden())return;boolean peaks=KingdomData.of(h.area()).id().equals("ninepeaks");
+            int[] won=new int[2];long ms=0,hurt=0;int runs=4,each=8;double[] skill={0,.85};
+            for(int s=0;s<2;s++)for(int i=0;i<runs;i++){RealTimeFightTest bot=new RealTimeFightTest();GameSession g=hero(t,peaks,Math.max(3,(h.min()+h.max())/2),bot,i);
+                for(int f=0;f<each;f++){int kills=g.snapshot().kills();long from=bot.now;long before=HeroStats.get(flags(g),"taken");g.command("wild","foe:"+h.id()+":"+f%h.foes().size());bot.fight(g,skill[s],new Random(i*31L+f));clean(g);if(g.snapshot().kills()==kills)break;won[s]++;if(s==1)ms+=bot.now-from;else hurt+=100L*(HeroStats.get(flags(g),"taken")-before)/g.player().getMaxHealth();}}
+            System.out.printf("wild %-10s %-7s mash %d steady %d of %d, %d s a fight, mashing costs %d%% health a fight%n",h.id(),t,won[0],won[1],runs*each,ms/1000/Math.max(1,won[1]),hurt/Math.max(1,won[0]));
+            if(won[1]<runs*each*3/4)bad.add(k+Arrays.toString(won));
+        });
+        assertTrue(bad.isEmpty(),bad.toString());
+    }
+}

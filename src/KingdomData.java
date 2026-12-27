@@ -30,13 +30,19 @@ public final class KingdomData {
     public record Village(String id,String name,List<String> works){}
     public record Words(String follower,List<String> followers,String natal,List<String> charms,String pageText,String boardTag,List<String> boardOpponents,
                         String master,Map<String,String> dishes,Map<String,Person> townsfolk,List<Village> villages,Map<String,String> moveNames){}
-    public record Kingdom(String id,String kingdom,String about,boolean hidden,String hub,String unlockedBy,String harbour,Integer joinsRoute,Words words,Ascension ascension,List<Campaign.Region> regions,
+    public record Kingdom(String id,String kingdom,String about,boolean hidden,String hub,String unlockedBy,String harbour,Integer joinsRoute,Words words,Ascension ascension,Practice practice,List<Habitat> wild,List<Campaign.Region> regions,
                           List<Route> routes,List<Chapters.Chapter> chapters,List<Chapters.SideStory> sideStories,
                           List<BeatEntry> beats,List<PostGame.Bounty> bounties,List<String> bosses){
         public String name(){return kingdom;}
         /** The kingdom's home region: its first region. */
         public Area home(){return regions.get(0).area();}
     }
+    /** A homeland's way to grow besides fighting (PathPractice): what it is called, its lines, and the marked places on the map. */
+    public record Practice(String kind,String verb,String place,boolean anywhere,String begin,String clear,String steady,String poor,String unsettled,String spent,String ready,List<Place> places){}
+    /** at: column and row on the map sketch. foes: what must be driven out before the place can be used, if anything. */
+    public record Place(String id,String name,Area area,List<Integer> at,String text,List<String> foes){}
+    /** What roams one kind of country on the open map (WildFight). biome is the client's name for that ground. */
+    public record Habitat(String id,String biome,Area area,int min,int max,List<String> foes){}
     private record Index(String about,List<String> kingdoms){}
 
     private static final JsonMapper JSON=JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES).disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES).build();
@@ -90,6 +96,8 @@ public final class KingdomData {
         }
         checkWords(path,k.words());
         if(k.ascension()!=null)check(k.ascension().tiers()!=null&&k.ascension().tiers().size()>=6&&k.ascension().trial()!=null,path+": ascension needs six tier names and a trial");
+        if(k.practice()!=null){Set<String> places=new HashSet<>();for(Place p:k.practice().places()){check(p.area()!=null&&p.name()!=null&&p.text()!=null&&p.at()!=null&&p.at().size()==2,path+": practice place "+p.id()+" needs a name, area, text and position");check(places.add(p.id()),path+": two practice places are called "+p.id());}}
+        if(k.wild()!=null)for(Habitat h:k.wild())check(h.id()!=null&&h.biome()!=null&&h.area()!=null&&h.min()>=1&&h.min()<=h.max()&&h.max()<=Balance.MAX_LEVEL&&h.foes()!=null&&!h.foes().isEmpty(),path+": habitat "+h.id()+" needs a biome, an area, levels and foes");
         if(k.joinsRoute()!=null)check(k.joinsRoute()>=0,path+": joinsRoute must be a route index");
         return k;
     }

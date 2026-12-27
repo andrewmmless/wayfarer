@@ -149,6 +149,13 @@ public final class GameSession {
             case "learn" -> {inTown();say(MasteryArts.learn(player,claimed,value,Kingdoms.origin(claimed).id()));applyEquipment();}
             case "rite" -> {inTown();say(value.equals("blessing")?Ranks.bless(player,claimed,false):value.equals("valour")?Ranks.bless(player,claimed,true):Ranks.rite(player,claimed));applyEquipment();}
             case "meditate" -> {inTown();say(Ascension.meditate(player,claimed));}
+            case "practice" -> {inTown();say(PathPractice.start(value,player,claimed,clock.getAsLong()));}
+            case "practice_done" -> {inTown();PathPractice.finish(value,player,claimed,clock.getAsLong()).forEach(this::say);String rank=Ranks.onLevel(player,claimed);if(rank!=null)say(rank);}
+            case "wild" -> {
+                inTown();WildFight.Start w=WildFight.start(value,player,claimed);
+                claimed.removeIf(f->f.startsWith("route:active:")||f.startsWith("mission:"));claimed.remove("elite:active");claimed.remove(Circuit.FOE);
+                enemy=w.foe();applyDifficulty(enemy);towerFloor=0;room=0;area=w.area();combat=newFight();mode=Mode.COMBAT;say(w.line());
+            }
             case "sect" -> {inTown();say(Cultivation.joinSect(value,player,claimed));}
             case "sect_task" -> {inTown();say(SectLife.accept(value,claimed,cleared));}
             case "sect_turnin" -> {inTown();say(SectLife.turnIn(player,claimed));}
@@ -448,7 +455,7 @@ public final class GameSession {
         return path.index()==11?" Your campaign is complete.":"";
     }
     /** Victory over anything but a trial, tutorial or rival counts toward Insight. */
-    private void afterVictory(boolean boss){Ascension.onVictory(claimed,boss);boolean hadBless=Ranks.blessWins(claimed)==1;Ranks.onVictory(claimed,boss);if(hadBless)applyEquipment();{String rk=Ranks.onLevel(player,claimed);if(rk!=null)say(rk);}bondNatal();itemEffects(boss);if(boss){String pg=MasteryArts.findPage(player,claimed,Kingdoms.origin(claimed).id(),enemy==null?null:enemy.getName(),random);if(pg!=null)say(pg);}if(enemy!=null&&player.getLevel()>=enemy.getLevel()+12&&random.nextInt(100)<25)say("It broke before your strength. Your presence alone had it shaking.");if(route()!=null&&towerFloor==0){String m=SectLife.onVictory(route().index(),claimed);if(m!=null)say(m);}}
+    private void afterVictory(boolean boss){PathPractice.afterVictory(claimed).ifPresent(this::say);if(!WildFight.plain(claimed))Ascension.onVictory(claimed,boss);boolean hadBless=Ranks.blessWins(claimed)==1;if(!WildFight.plain(claimed))Ranks.onVictory(claimed,boss);if(hadBless)applyEquipment();{String rk=Ranks.onLevel(player,claimed);if(rk!=null)say(rk);}bondNatal();itemEffects(boss);if(boss){String pg=MasteryArts.findPage(player,claimed,Kingdoms.origin(claimed).id(),enemy==null?null:enemy.getName(),random);if(pg!=null)say(pg);}if(enemy!=null&&player.getLevel()>=enemy.getLevel()+12&&random.nextInt(100)<25)say("It broke before your strength. Your presence alone had it shaking.");if(route()!=null&&towerFloor==0){String m=SectLife.onVictory(route().index(),claimed);if(m!=null)say(m);}}
     private void fight(String value) {
         require(mode==Mode.COMBAT,"There is no active battle.");
         CombatAction action;
@@ -533,6 +540,13 @@ public final class GameSession {
                 Relics.victory(claimed,player,enemy).forEach(this::say);
                 boolean calmed=calmedNow;calmedNow=false;
                 {int found=WildArts.fetched(claimed,player);if(found>0){player.addCoins(found);say("Your "+WildArts.beast(claimed)+" drops "+found+" coins at your feet.");}}
+                if(WildFight.on(claimed)){
+                    kills++;{String map=Treasure.find(claimed,kills);if(map!=null)say(map);}Cooking.afterVictory(player,claimed).ifPresent(this::say);Crew.afterVictory(claimed).ifPresent(this::say);Errands.afterVictory(claimed).ifPresent(this::say);
+                    if(!calmed&&(enemy.isElite()||random.nextInt(100)<WildFight.DROP))drop(false);
+                    List<String> lines=new ArrayList<>();Enemy next=WildFight.next(player,claimed,lines);claimed.remove("elite:active");lines.forEach(this::say);
+                    if(next!=null){enemy=next;applyDifficulty(enemy);if(next.isElite())claimed.add("elite:active");combat=newFight();return;}
+                    mode=Mode.TOWN;enemy=null;combat=null;return;
+                }
                 if(WildHunt.fighting(claimed)){kills++;WildHunt.win(claimed).forEach(this::say);if(!calmed)drop(false);mode=Mode.TOWN;enemy=null;combat=null;return;}
                 if(PostGame.active(claimed)!=null){kills++;PostGame.win(player,inventory,claimed,random).forEach(this::say);mode=Mode.TOWN;enemy=null;combat=null;return;}
                 if(hz!=null&&hz==RouteHazard.SIEGE&&!enemy.isBoss()&&RouteHazard.value(claimed,"wave",1)<3){
@@ -547,9 +561,10 @@ public final class GameSession {
                 combat=null;
             }
             case DEFEAT -> {
+                if(WildFight.on(claimed)){deaths++;say(WildFight.lose(player,claimed));claimed.remove("elite:active");mode=Mode.TOWN;enemy=null;combat=null;return;}
                 PostGame.abandon(claimed);WildHunt.abandon(claimed);applyDeathPenalty();mode=Mode.DEFEAT;combat=null;
             }
-            case FLED -> { PostGame.abandon(claimed);WildHunt.abandon(claimed);mode=Mode.TOWN;combat=null;towerFloor=0;say("The expedition ends. Rest at the inn before trying again."); }
+            case FLED -> { if(WildFight.on(claimed)){WildFight.clear(claimed);claimed.remove("elite:active");mode=Mode.TOWN;enemy=null;combat=null;say("You get clear of it.");return;}PostGame.abandon(claimed);WildHunt.abandon(claimed);mode=Mode.TOWN;combat=null;towerFloor=0;say("The expedition ends. Rest at the inn before trying again."); }
             default -> { }
         }
     }
@@ -870,7 +885,7 @@ public final class GameSession {
         if(!boss && random.nextInt(100)>=55)return;
         Equipment item=boss&&random.nextInt(100)<15?Equipment.charm(random,Math.min(player.getLevel(),enemy.getLevel()),Kingdoms.origin(claimed).id()):towerFloor>0
             ? Equipment.drop(random,Math.min(player.getLevel(),enemy.getLevel()),boss,player.getPlayerClass())
-            : route()!=null?routeDrop(boss,route()):Equipment.regionalDrop(random,player.getLevel(),boss,player.getPlayerClass(),area);
+            : route()!=null?routeDrop(boss,route()):Equipment.regionalDrop(random,WildFight.on(claimed)?Math.min(player.getLevel(),enemy.getLevel()):player.getLevel(),boss,player.getPlayerClass(),area);
         HeroStats.add(claimed,"loot",1);if(item.rarity()==Equipment.Rarity.LEGENDARY)HeroStats.add(claimed,"legendary",1);
         if(inventory.size()>=Bags.limit(claimed)) {rewardAdd("sold",1);player.addCoins(item.value());say("Pack full: sold "+item.name()+" for "+item.value()+" coins.");}
         else {inventory.add(item);if(claimed.contains("mission:ledger"))claimed.add("mission:loot:"+item.id());say("Found "+item.rarity().name().toLowerCase(Locale.ROOT)+" "+item.name()+". Equip it when you return to town.");}
@@ -945,7 +960,7 @@ public final class GameSession {
         game.towerBest=save.towerBest();game.towerFloor=save.towerFloor();game.cleared.addAll(save.cleared());game.claimed.addAll(save.claimed());if(Homes.size(game.claimed)>0)Homes.remember(game.claimed,game.cleared);
         game.inventory.addAll(save.inventory());game.equipped.putAll(save.equipped());game.applyEquipment();game.log.clear();game.log.addAll(save.log());
         if(game.mode==Mode.COMBAT) {
-            GameSave.BattleData b=Objects.requireNonNull(save.battle());int xp=Balance.enemyXp(b.level())*(b.boss()?2:1);
+            GameSave.BattleData b=Objects.requireNonNull(save.battle());int xp=WildFight.on(save.claimed())?WildFight.pay(b.level()):Balance.enemyXp(b.level())*(b.boss()?2:1);
             game.enemy=new Enemy(b.name(),b.level(),b.maxHealth(),b.attack(),b.defence(),game.rivalActive()?0:4+b.level(),game.rivalActive()?0:8+b.level()*2,game.rivalActive()?0:xp,game.rivalActive()?0:xp);
             if(b.boss())game.enemy.asBoss();if(b.boss()&&(game.room==4&&game.route()!=null&&game.towerFloor==0||String.valueOf(PostGame.active(game.claimed)).startsWith("rematch")))game.enemy.signatureFight();game.enemy.restoreHealth(b.health());Weakness.apply(game.enemy);if(!game.rivalActive())game.applyDifficulty(game.enemy);if(game.claimed.contains("elite:active"))game.enemy.elite(false);if(game.claimed.contains(Circuit.FOE))game.enemy.circuitPay(Circuit.PAY);game.combat=new CombatEngine(p,game.enemy,random);
             game.combat.restoreProgress(b.round(),b.cooldowns());p.restoreStatuses(b.playerStatuses());game.enemy.restoreStatuses(b.enemyStatuses());
@@ -973,7 +988,7 @@ public final class GameSession {
         view.put("cooking",Cooking.view(player,claimed));
         claimed.stream().filter(f->f.startsWith("gx:")||f.startsWith("wk:")).findFirst().ifPresent(f->view.put("castBite",Math.max(0,Long.parseLong(f.substring(f.lastIndexOf(':')+1))-clock.getAsLong()))); // a cast in progress: ms until the bite
         view.put("duel",FriendlyDuel.view(claimed));view.put("season",Seasons.view(clock.getAsLong(),Kingdoms.current(claimed).id()));view.put("festival",Festivals.view(claimed,clock.getAsLong()));view.put("bells",TenBells.view(player,claimed,clock.getAsLong()));view.put("realms",SecretRealms.view(claimed,cleared));view.put("realm",SecretRealms.now(claimed,clock.getAsLong()));
-        view.put("races",Races.view(claimed));
+        view.put("races",Races.view(claimed));if(mode==Mode.TOWN){view.put("practice",PathPractice.view(claimed));view.put("roaming",WildFight.view(claimed));}view.put("wild",WildFight.now(claimed));
         view.put("gathering",Arrays.stream(Gathering.values()).map(g->g.view(claimed,cleared)).toList());
         if(missionActive()){RouteHazard hz=hazard();view.put("routeHazard",Map.of("title",hzText("title",hz.title),"rule",hzText("rule",hz.rule),"action",hzText("action",hz.action)));
             if(mode==Mode.COMBAT&&combat!=null&&!rivalActive()){view.put("hazard",hazardView(hz));

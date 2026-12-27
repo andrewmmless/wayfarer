@@ -4,6 +4,199 @@
   "about": "Story data for the first kingdom: its twelve routes, four chapters, side stories, waystation and guardian scenes, and post-game bounties. Game rules stay in Java; a new kingdom adds a file like this one.",
   "unlockedBy": null,
   "harbour": "Ships for Cindergard leave from Saltreach harbour.",
+  "practice": {
+    "kind": "bells",
+    "verb": "Pray",
+    "place": "lit shrine",
+    "anywhere": false,
+    "begin": "You kneel. Somewhere above you, small bells begin.",
+    "clear": "Every bell answers you.",
+    "steady": "The bells answer, most of them.",
+    "poor": "You lose the tune, but you were heard.",
+    "unsettled": "You have said your prayer. Now go and mean it.",
+    "spent": "You prayed here last time. Carry the light to another shrine.",
+    "ready": "Your heart is ready for another prayer.",
+    "places": [
+      {
+        "id": "woodcutters",
+        "name": "Woodcutters' Shrine",
+        "area": "WHISPERING_WOODS",
+        "at": [
+          62,
+          95
+        ],
+        "text": "Every axe in the forest was blessed here once. The candle takes at the first try.",
+        "foes": [
+          "Rat",
+          "Goblin"
+        ]
+      },
+      {
+        "id": "edda",
+        "name": "Saint Edda's Candle",
+        "area": "WHISPERING_WOODS",
+        "at": [
+          118,
+          112
+        ],
+        "text": "Edda Vane walked ahead of the Watch with this lamp. Now it is lit again.",
+        "foes": [
+          "Bandit Scout",
+          "Forest Wolf"
+        ]
+      },
+      {
+        "id": "ploughman",
+        "name": "The Ploughman's Light",
+        "area": "WHISPERING_WOODS",
+        "at": [
+          165,
+          185
+        ],
+        "text": "Farmers three fields away stop and take off their hats.",
+        "foes": [
+          "Goblin",
+          "Wild Boar"
+        ]
+      },
+      {
+        "id": "miners-lamp",
+        "name": "The Miners' Lamp",
+        "area": "STONEFANG_CAVES",
+        "at": [
+          185,
+          42
+        ],
+        "text": "So the night shift can find the way home. Tonight they will.",
+        "foes": [
+          "Cave Spider",
+          "Skeleton"
+        ]
+      },
+      {
+        "id": "pass-shrine",
+        "name": "The Pass Shrine",
+        "area": "STONEFANG_CAVES",
+        "at": [
+          250,
+          58
+        ],
+        "text": "A carter sees the light from the far side of the pass and sings the whole way over.",
+        "foes": [
+          "Orc Grunt",
+          "Bandit"
+        ]
+      },
+      {
+        "id": "sailors",
+        "name": "The Sailors' Light",
+        "area": "STONEFANG_CAVES",
+        "at": [
+          92,
+          238
+        ],
+        "text": "Out past the bar, a boat turns for home.",
+        "foes": [
+          "Bandit",
+          "Skeleton"
+        ]
+      },
+      {
+        "id": "roofless",
+        "name": "The Roofless Chapel",
+        "area": "FORGOTTEN_RUINS",
+        "at": [
+          275,
+          92
+        ],
+        "text": "Rain falls on the altar, and the flame does not mind.",
+        "foes": [
+          "Wraith",
+          "Skeleton Knight"
+        ]
+      },
+      {
+        "id": "ropeless",
+        "name": "The Bell with No Rope",
+        "area": "FORGOTTEN_RUINS",
+        "at": [
+          232,
+          150
+        ],
+        "text": "It rings once, by itself, very softly.",
+        "foes": [
+          "Gargoyle",
+          "Dark Cultist"
+        ]
+      },
+      {
+        "id": "fen-light",
+        "name": "The Fen Light",
+        "area": "FORGOTTEN_RUINS",
+        "at": [
+          262,
+          240
+        ],
+        "text": "For years a false light led travellers into the reeds. This is the true one.",
+        "foes": [
+          "Wraith",
+          "Dark Cultist"
+        ]
+      },
+      {
+        "id": "ash-shrine",
+        "name": "The Ash Shrine",
+        "area": "DRAGONS_SPIRE",
+        "at": [
+          322,
+          130
+        ],
+        "text": "You brush the ash away and find the stone still warm beneath.",
+        "foes": [
+          "Shadow Knight",
+          "Frost Elemental"
+        ]
+      },
+      {
+        "id": "last-watch",
+        "name": "The Last Watch",
+        "area": "DRAGONS_SPIRE",
+        "at": [
+          338,
+          190
+        ],
+        "text": "Eleven names are cut here. You say each one aloud.",
+        "foes": [
+          "Shadow Knight",
+          "Ancient Guardian"
+        ]
+      },
+      {
+        "id": "burned-altar",
+        "name": "The Burned Altar",
+        "area": "DRAGONS_SPIRE",
+        "at": [
+          300,
+          240
+        ],
+        "text": "Ashwing burned it on the first day of the war. It took you to light it on this one.",
+        "foes": [
+          "Wyvern",
+          "Storm Harpy"
+        ]
+      }
+    ]
+  },
+  "wild": [
+    {"id": "forest", "biome": "The King’s Forest", "area": "WHISPERING_WOODS", "min": 1, "max": 15, "foes": ["Forest Wolf", "Goblin", "Wild Boar", "Bandit Scout"]},
+    {"id": "estates", "biome": "The Crown Estates", "area": "WHISPERING_WOODS", "min": 1, "max": 12, "foes": ["Rat", "Wild Boar", "Goblin", "Bandit Scout"]},
+    {"id": "coast", "biome": "Saltreach Coast", "area": "STONEFANG_CAVES", "min": 10, "max": 24, "foes": ["Bandit", "Orc Grunt", "Skeleton"]},
+    {"id": "highlands", "biome": "Stonefang Highlands", "area": "STONEFANG_CAVES", "min": 16, "max": 30, "foes": ["Orc Grunt", "Cave Spider", "Cave Troll", "Bandit"]},
+    {"id": "fens", "biome": "The Reedwater Fens", "area": "FORGOTTEN_RUINS", "min": 24, "max": 38, "foes": ["Wraith", "Skeleton Knight", "Dark Cultist"]},
+    {"id": "heath", "biome": "Lanternfall Heath", "area": "FORGOTTEN_RUINS", "min": 31, "max": 45, "foes": ["Skeleton Knight", "Wraith", "Dark Cultist", "Gargoyle"]},
+    {"id": "ash", "biome": "Ashwatch Barrens", "area": "DRAGONS_SPIRE", "min": 46, "max": 60, "foes": ["Shadow Knight", "Storm Harpy", "Wyvern", "Frost Elemental"]},
+    {"id": "march", "biome": "Wayfarers’ March", "area": "WHISPERING_WOODS", "min": 6, "max": 20, "foes": ["Bandit", "Forest Wolf", "Bandit Scout", "Wild Boar"]}
+  ],
   "regions": [
     {
       "area": "WHISPERING_WOODS",

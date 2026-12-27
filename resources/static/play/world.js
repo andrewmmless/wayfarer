@@ -8,7 +8,7 @@ function respectLines(){
   const cind=['','Knights of the Order are always welcome here.','A Knight! Take the good bench.','Paladin, the whole street is safer with you in it.','A Champion walks our road. Tell the baker, quick.','A Saint of Cindergard. Please, bless this house.'];
   return [(A?peaks:cind)[Math.min(5,t)]];
 }
-const AURA_COLOURS=[0xffffff,0x9ad7ff,0xbfa0ff,0xffd98a,0xff9a6a,0xff6aa0],NO_FAST_TRAVEL=new Set(['door','folk','stone','road','vfolk','cave','ferry']);
+const AURA_COLOURS=[0xffffff,0x9ad7ff,0xbfa0ff,0xffd98a,0xff9a6a,0xff6aa0],NO_FAST_TRAVEL=new Set(['practice','door','folk','stone','road','vfolk','cave','ferry']);
 const PROP_CELL=640; // backdrop props are culled in cells this many world pixels wide
 /** Buildings only Cindergard's capital uses. A Nine Peaks hero starts far away, so these can arrive after the world does. */
 const CIND_CAPITAL_ONLY=['bldg-cind-royal-stable','bldg-cind-lodge','bldg-cind-guild-estate','prop-cind-waystone','prop-cind-coach','prop-cind-noticeboard','bldg-keep','bldg-cathedral'];
@@ -229,7 +229,7 @@ class MapScene extends Phaser.Scene{
     this.cameras.main.setBackgroundColor('#14100e');this.cameras.main.setSize(CW,H);this.cameras.main.setBounds(0,0,WW,WH);this.cameras.main.startFollow(this.hero,true,.1,.1);this.cameras.main.setRoundPixels(true);
     this.explore(WW,WH,S,mainRoad,sites,inSite,inEstate);
     this.near=cap.id;
-    setupInteract(this,()=>{if(!this.nearNode)return;if(this.nearNode.kind==='door'){this.enterDoor(this.nearNode);return;}if(this.nearNode.kind==='racepost'){this.openNow();racePanel(this,this.nearNode.race);return;}if(this.nearNode.kind==='wayside'){workWayside(this,this.nearNode);return;}this.openNow();if(this.nearNode.kind==='folk'){TownScene.prototype.talk.call(this,this.nearNode);return;}if(this.nearNode.kind==='stone'){this.mapStone(this.nearNode);return;}if(this.nearNode.kind==='road'){this.peaksRoads(this.nearNode);return;}if(this.nearNode.kind==='vfolk'){this.vfolkTalk(this.nearNode);return;}if(this.nearNode.kind==='cave'){this.caveMenu(this.nearNode.cave);return;}if(this.nearNode.kind==='ferry'){this.ferryMenu(this.nearNode);return;}this.showPanel(this.nearNode);},()=>hub(this));
+    setupInteract(this,()=>{if(!this.nearNode){if(game.practice?.anywhere&&!this.inTownAt(this.hero.x,this.hero.y))doPractice(this,null);return;}if(this.nearNode.kind==='practice'){usePractice(this,this.nearNode);return;}if(this.nearNode.kind==='door'){this.enterDoor(this.nearNode);return;}if(this.nearNode.kind==='racepost'){this.openNow();racePanel(this,this.nearNode.race);return;}if(this.nearNode.kind==='wayside'){workWayside(this,this.nearNode);return;}this.openNow();if(this.nearNode.kind==='folk'){TownScene.prototype.talk.call(this,this.nearNode);return;}if(this.nearNode.kind==='stone'){this.mapStone(this.nearNode);return;}if(this.nearNode.kind==='road'){this.peaksRoads(this.nearNode);return;}if(this.nearNode.kind==='vfolk'){this.vfolkTalk(this.nearNode);return;}if(this.nearNode.kind==='cave'){this.caveMenu(this.nearNode.cave);return;}if(this.nearNode.kind==='ferry'){this.ferryMenu(this.nearNode);return;}this.showPanel(this.nearNode);},()=>hub(this));
     this.nearNode=cap;this.refreshHint=()=>this.registry.set('hint',this.nearNode?this.nearNode.kind==='door'?homeDoorLabel(this.nearNode):this.nearNode.label:'');this.refreshHint();installPresence(this,'map');this.firstRun();
   }
   explore(WW,WH,S,road,sites,inSite,inEstate){
@@ -373,6 +373,8 @@ class MapScene extends Phaser.Scene{
       this.pois.push(o);}
     placeRacePosts(this,roads,S,(x,y)=>inEstate(x,y));
     placeWayside(this,roads,S,(x,y)=>inEstate(x,y)||inSite(x,y));
+    this.inTownAt=(x,y)=>inEstate(Math.floor(x/S),Math.floor(y/S));
+    placePractice(this,S,(c,r)=>inEstate(c,r)||inSite(c,r));
     // hidden caves: they only show once the route above them is cleared
     const CAVE_SPOTS=[[470,128],[600,138],[660,158],[722,92]];
     (game.caves||[]).forEach(cv=>{
@@ -663,10 +665,11 @@ class MapScene extends Phaser.Scene{
     if(this.race){if(best&&/^(capital|village)$/.test(best.kind)&&!this.visited.has(best.id)){this.visited.add(best.id);this.saveExplore();}best=null;raceTick(this);}
     for(const o of (this.race?[]:this.wayside||[])){const dist=Math.hypot(this.hero.x-o.x,this.hero.y-o.y-30);if(dist<62&&dist<bd){bd=dist;best=o;}}
     for(const o of (this.race?[]:this.doors||[])){const dist=Math.hypot(this.hero.x-o.x,this.hero.y-(o.y+30));if(dist<58&&dist<bd){bd=dist;best=o;}}
+    for(const o of (this.race?[]:this.practice||[])){const dist=Math.hypot(this.hero.x-o.x,this.hero.y-o.y-30);if(dist<78&&dist<bd){bd=dist;best=o;}}
     if(this.evt){const d=Math.hypot(this.hero.x-this.evt.x,this.hero.y-this.evt.y-30);if(d<85&&d<bd){bd=d;best=this.evt;}}
     if(this.nearGhost&&game.mode==='TOWN'&&this.nearGhost.d<bd){const g=this.nearGhost;bd=g.d;best={id:'pl'+g.id,kind:'player',x:g.x,y:g.y,gid:g.id,gname:g.name,label:'Meet '+g.name};}
     if(!this.race&&!this.evt&&!this.open&&time>this.nextEvt)this.spawnEvent(time);
-    if(best&&best.kind!=='poi'&&best.kind!=='event'&&best.kind!=='wayside'&&best.kind!=='racepost'&&best.kind!=='player'&&!NO_FAST_TRAVEL.has(best.kind)&&!this.visited.has(best.id)){this.visited.add(best.id);this.saveExplore();flash('Fast travel unlocked: '+best.label);FX.sfx('level');}
+    if(best&&best.kind!=='poi'&&best.kind!=='event'&&best.kind!=='wayside'&&best.kind!=='practice'&&best.kind!=='racepost'&&best.kind!=='player'&&!NO_FAST_TRAVEL.has(best.kind)&&!this.visited.has(best.id)){this.visited.add(best.id);this.saveExplore();flash('Fast travel unlocked: '+best.label);FX.sfx('level');}
     for(const c of this.camps)if(!this.visited.has(c.id)&&Math.hypot(this.hero.x-c.x,this.hero.y-c.y)<220){this.visited.add(c.id);this.saveExplore();flash('Fast travel unlocked: '+c.label);FX.sfx('level');}
     this.drawWaypoint(time);
     // Sticky target: keep what the player is already looking at while it is still near (wider leave distance), so prompts never flicker or swap just before Enter.
@@ -677,6 +680,10 @@ class MapScene extends Phaser.Scene{
       else if(this.wn.includes(cur)){d=Math.hypot(this.hero.x-cur.x,this.hero.y-(cur.y+30));lim=112;}
       if(d<lim&&(cur.kind!=='player'||this.ghosts.get(cur.gid)))best=cur.kind==='player'?{...cur,x:this.ghosts.get(cur.gid).sp.x,y:this.ghosts.get(cur.gid).sp.y}:cur;}}
     const id=best?best.id:null;if(id!==this.near){this.near=id;this.nearNode=best;this.refreshHint();}
+    {// standing still in the open with settled qi: offer to sit
+      const still=!dx&&!dy&&!this.target;if(!still)this.stillAt=time;
+      const offer=!best&&still&&time-(this.stillAt||0)>1100&&!!game.practice?.anywhere&&!game.practice.wins&&!this.race&&!this.inTownAt(this.hero.x,this.hero.y);
+      if(offer!==!!this.offer){this.offer=offer;if(!best)this.registry.set('hint',offer?game.practice.verb+' here':'');}}
     for(const m of this.mobs){
       const dh=Math.hypot(this.hero.x-m.sp.x,this.hero.y-m.sp.y);
       if(dh<210&&!this.race&&time>this.lastEnc+9000){const scale=Math.min(1,70*dt/1000/Math.max(1,dh));this.walk.move(m.sp,(this.hero.x-m.sp.x)*scale,(this.hero.y-m.sp.y)*scale);m.sp.setFlipX(this.hero.x<m.sp.x);m.sp.setTint(0xffb0b0);}

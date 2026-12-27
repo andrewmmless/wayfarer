@@ -27,10 +27,11 @@ document.getElementById('s-out').onclick=async()=>{try{const c=await (await fetc
 const WORDS=['off','low','full'],byId=id=>document.getElementById(id);
 const syncComfort=()=>{
   for(const k of ['music','sfx'])byId('s-'+k).querySelector('kbd').textContent=WORDS[FX.level(k)];
-  for(const [id,on] of [['s-shake',!FX.still],['s-big',document.documentElement.classList.contains('big-text')]]){byId(id).setAttribute('aria-checked',String(on));byId(id).querySelector('.sw').classList.toggle('on',on);}
+  for(const [id,on] of [['s-shake',!FX.still],['s-big',document.documentElement.classList.contains('big-text')],['s-calm',calmPractice()]]){byId(id).setAttribute('aria-checked',String(on));byId(id).querySelector('.sw').classList.toggle('on',on);}
 };
 for(const k of ['music','sfx'])byId('s-'+k).onclick=e=>{e.stopPropagation();FX.nextLevel(k);if(k==='sfx')FX.sfx('coin');syncComfort();};
 byId('s-shake').onclick=e=>{e.stopPropagation();FX.toggleStill();syncComfort();};
+byId('s-calm').onclick=e=>{e.stopPropagation();try{localStorage.setItem('wf-calm',calmPractice()?'0':'1');}catch(err){}syncComfort();};
 byId('s-big').onclick=e=>{e.stopPropagation();const on=document.documentElement.classList.toggle('big-text');try{localStorage.setItem('wf-big',on?'1':'0');}catch(err){}syncComfort();};
 try{document.documentElement.classList.toggle('big-text',localStorage.getItem('wf-big')==='1');}catch(err){}
 // What's new: play/news.json is written by scripts/update_history.py. A dot marks news this browser has not opened yet.
