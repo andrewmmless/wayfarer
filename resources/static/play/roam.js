@@ -29,7 +29,15 @@ function roamSpawn(scene){
     scene.foes.push(f);roamDraw(scene,f);
   }
 }
+/** The pictures a fight here opens with, fetched as soon as a foe is in sight, so stepping into the fight does not wait for them. */
+function roamStage(scene,h){
+  const seen=scene.staged||(scene.staged=new Set());if(!h.area||seen.has(h.area))return;seen.add(h.area);
+  const was=[game.area,game.wild];game.area=h.area;game.wild=game.wild||{on:true};let all=[]; // the names depend on where the fight is
+  try{all=[...stageArt(h.area),backdropName(),...routeTileNames()];}finally{[game.area,game.wild]=was;}
+  artLoad(scene,[...all,'ui-telegraph-ring','ui-damage-digits','ui-flow-pips']);
+}
 function roamDraw(scene,f){
+  roamStage(scene,f.h);
   if(f.scene?.ways){roamDuellists(scene,f);return;}
   const kind=enemyKind(f.name),an=enemyArtName(f.name,kind),make=()=>{
     if(!scene.foes.includes(f))return;

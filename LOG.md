@@ -2,6 +2,11 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-27 · The first fight in a country opens sooner
+- **By:** Claude Code (non-stop building).
+- The map fetches a fight's backdrop, ground and markers as soon as a foe of that country is in sight. On a slowed phone-like connection the first fight opened in about 1.4 s instead of 4 s.
+- **Checked:** measured before and after in a browser. Not checked: a real phone.
+
 ## 2026-12-27 · Flow can be seen in co-op
 - **By:** Claude Code, follow-up to Andrew's "make flow system feel nice".
 - The battle log lay on top of the Flow rings in co-op fights; it now keeps two lines and sits below them. On phones the co-op deck shows the Flow row, and its gem lights up when it is full.

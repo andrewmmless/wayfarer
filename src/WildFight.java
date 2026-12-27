@@ -121,7 +121,7 @@ final class WildFight {
         return "You come round by the wayside, sore but whole."+(coins>0?" "+coins+" coins are gone.":"");
     }
     static List<Map<String,Object>> view(Set<String> flags,int level){
-        return habitats().stream().filter(h->!Kingdoms.hiddenFrom(h.area().getKingdom(),flags)).map(h->Map.<String,Object>of("id",h.id(),"biome",h.biome(),"min",h.min(),"max",h.max(),"foes",h.foes(),"packs",h.foes().stream().map(n->Pack.most(h.together(n),level)).toList())).toList();
+        return habitats().stream().filter(h->!Kingdoms.hiddenFrom(h.area().getKingdom(),flags)).map(h->Map.<String,Object>of("id",h.id(),"area",h.area().name(),"biome",h.biome(),"min",h.min(),"max",h.max(),"foes",h.foes(),"packs",h.foes().stream().map(n->Pack.most(h.together(n),level)).toList())).toList();
     }
     /** The scenes of every open land, or none while the road is quiet. */
     static List<Map<String,Object>> scenes(Set<String> flags){
