@@ -24,7 +24,7 @@ function roamSpawn(scene){
     const h=roamHabitat(x,y);if(!h)continue;
     const own=scene.foes.some(f=>f.scene)?[]:(game.scenes||[]).filter(s=>s.where.includes(h.id));
     if(own.length&&roll(4)<ROAM.SCENES){
-      const def=own[Math.floor(roll(5)*own.length)],f={key,id:'wf-'+key,kind:'foe',h,scene:def,name:def.foe,x,y,sp:{x,y},label:''};scene.foes.push(f);roamDraw(scene,f);continue;}
+      const def=own[Math.floor(roll(5)*own.length)],f={key,id:'wf-'+key,kind:'foe',h,scene:def,size:def.ways?1:def.foes,name:def.foe,x,y,sp:{x,y},label:''};scene.foes.push(f);roamDraw(scene,f);continue;}
     const n=Math.floor(roll(3)*h.foes.length),name=h.foes[n],f={size:(h.packs||[])[n]||1,key,id:'wf-'+key,kind:'foe',h,n,name,x,y,hx:x,hy:y,tx:x,ty:y,next:0,sp:{x,y},label:''};
     scene.foes.push(f);roamDraw(scene,f);
   }
@@ -35,21 +35,20 @@ function roamDraw(scene,f){
     if(!scene.foes.includes(f))return;
     const sp=enemyImg(scene,f.sp.x,f.sp.y,kind,56,f.name).setDepth(8).setAlpha(0);scene.walk.place(sp);f.sp=sp;f.hx=sp.x;f.hy=sp.y;scene.tweens.add({targets:sp,alpha:1,duration:400});
     f.shadow=scene.add.ellipse(sp.x,sp.y+27,40,11,0x000000,.32).setDepth(7);
-    f.mates=[];for(let i=1;i<(f.size||1);i++){const m=enemyImg(scene,sp.x-(i%2?46:34),sp.y+(i%2?-34:36),kind,50,f.name).setDepth(7.9).setAlpha(0);scene.tweens.add({targets:m,alpha:1,duration:400});f.mates.push({m,i,sh:scene.add.ellipse(m.x,m.y+24,34,9,0x000000,.28).setDepth(7)});}
+    f.mates=[];for(let i=1;i<(f.size||1);i++){const who=f.scene?.names?.[i-1]||f.name,m=enemyImg(scene,sp.x-(i%2?46:34)*(f.scene?-1:1),sp.y+(i%2?-34:36),enemyKind(who),50,who).setFlipX(!!f.scene).setDepth(7.9).setAlpha(0);scene.tweens.add({targets:m,alpha:1,duration:400});f.mates.push({m,i,sh:scene.add.ellipse(m.x,m.y+24,34,9,0x000000,.28).setDepth(7)});}
     if(f.scene){sp.setFlipX(true);f.said=scene.add.text(sp.x,sp.y-54,'…',{fontFamily:UFONT,fontSize:'24px',fontStyle:'bold',color:'#ffe0a0',stroke:'#1a1410',strokeThickness:5}).setOrigin(.5).setDepth(12);
       if(f.scene.art)artLoad(scene,[f.scene.art],()=>{if(scene.foes.includes(f))f.prop=artStand(scene,sp.x-74,sp.y+22,f.scene.art,/^landmark/.test(f.scene.art)?120:74)?.setDepth(7.5);});}};
-  if(an)artLoad(scene,[an,an+'-anim4'],make);else make();
+  if(an)artLoad(scene,[an,...(f.scene?.names||[]).map(n=>enemyArtName(n,enemyKind(n))).filter(Boolean)].flatMap(n=>[n,n+'-anim4']),make);else make();
 }
 /** Martial artists on the road wear a hero's looks: one waiting for you, or two already at it, trading blows until you step in. */
 function roamDuellists(scene,f){
   const s=f.scene,two=s.ways.length>1,all=s.ways.map(type=>({type,home:s.home}));
-  const few=d=>{const A=heroAnim(d.type,d.home);return [heroArtName(d.type,false,d.home),A.attack,A.hurt,heroReferenceName(d.type,d.home)];}; // the rest waits for the fight
-  artLoad(scene,all.flatMap(few),()=>{
+  artLoad(scene,all.flatMap(duellistArt),()=>{
     if(!scene.foes.includes(f))return;
     const made=all.map((d,i)=>{const sp=echoArt(scene,f.x+(two?(i?36:-36):0),f.y,64,d)||heroImg(scene,f.x,f.y,64,d.type,d.home);return sp.setDepth(8).setAlpha(0);});
     const sp=made[0];scene.walk.place(sp);f.sp=sp;f.hx=sp.x;f.hy=sp.y;scene.tweens.add({targets:made,alpha:1,duration:400});sp.setFlipX(!two);
     f.shadow=scene.add.ellipse(sp.x,sp.y+30,40,11,0x000000,.32).setDepth(7);
-    f.said=scene.add.text(sp.x+(two?36:0),sp.y-54,two?'!':'…',{fontFamily:UFONT,fontSize:'24px',fontStyle:'bold',color:'#ffe0a0',stroke:'#1a1410',strokeThickness:5}).setOrigin(.5).setDepth(12);
+    f.said=scene.add.text(sp.x+(two?36:0),sp.y-(two?54:66),two?'!':'…',{fontFamily:UFONT,fontSize:'24px',fontStyle:'bold',color:'#ffe0a0',stroke:'#1a1410',strokeThickness:5}).setOrigin(.5).setDepth(12);
     if(!two)return;
     const b=made[1].setPosition(sp.x+72,sp.y).setFlipX(true);f.mates=[];f.rival={b,sh:scene.add.ellipse(b.x,b.y+30,40,11,0x000000,.32).setDepth(7),x:sp.x,at:0,turn:0};
   });

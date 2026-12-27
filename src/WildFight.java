@@ -128,7 +128,7 @@ final class WildFight {
         List<Map<String,Object>> out=new ArrayList<>();if(calm(flags)>0)return out;
         for(KingdomData.Kingdom k:KingdomData.ALL)if(k.scenes()!=null&&!Kingdoms.hiddenFrom(k.id(),flags))for(KingdomData.Scene s:k.scenes())
             {Map<String,Object> m=new LinkedHashMap<>(Map.of("id",s.id(),"title",s.title(),"where",s.where(),"art",s.art(),"foe",s.foes().get(s.foes().size()-1),"foes",s.pick()?1:s.foes().size(),"text",s.text(),"go",s.go()));
-                if(s.ways()!=null){m.put("ways",s.ways());m.put("names",s.foes());m.put("home",k.id());}if(s.pick())m.put("sides",s.sides());out.add(m);}
+                if(s.ways()!=null){m.put("ways",s.ways());m.put("home",k.id());}m.put("names",s.foes());if(s.pick())m.put("sides",s.sides());out.add(m);}
         return out;
     }
     /** The fight under way, for the screen. */

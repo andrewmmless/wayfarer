@@ -2,6 +2,16 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-27 · Ten more things happening on the road
+- **By:** Claude Code, asked by Andrew (more monsters, and more fighters against each other).
+- **Cindergard:** the goblin toll, wolves round a lambing field, diggers who dig from below, an old champion to duel, a sister and a mage arguing over a miracle.
+- **Nine Peaks:** pirates on a ferry, three bandits telling tales, three empty bowls, a swordsman asleep under a tea stall, a runaway disciple and the senior sent after them.
+- The map shows everyone in a scene, not only its leader.
+- **Ground:** a map square still waiting for its picture no longer holds back squares that are ready.
+- **Duels open sooner:** only the opponent's four pictures that are shown get loaded, for friendly duels too.
+- **Checked:** a minute of random play in each land with reloads and screen turns mid-fight, no errors;
+  every scene won by all four classes in every country it can appear in; six of them seen on the map in a browser. Not checked: a real phone.
+
 ## 2026-12-27 · Packs on the named roads
 - **By:** Claude Code, asked by Andrew ("I feel like not every fight should be 1:1").
 - The second fight of a road and the last one before its guardian are now against two or three, where the foes are the kind that keep company (`Pack.company`). Not on roads that race a

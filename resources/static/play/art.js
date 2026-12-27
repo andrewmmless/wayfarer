@@ -195,6 +195,8 @@ function enemyArtName(name,kind){
 }
 /** A friendly duel: the other player's own hero, standing in for a painted enemy. */
 /** Whoever is fought like a hero: a friend's echo, or a duellist met on the road. */
+/** All a hero needs as an opponent: standing, striking, hurt. The other animations are never shown. */
+const duellistArt=d=>{const A=heroAnim(d.type,d.home);return [heroArtName(d.type,false,d.home),A.attack,A.hurt,heroReferenceName(d.type,d.home)].filter(Boolean);};
 const heroFoe=()=>game.duel?.on?game.duel:game.wild?.duellist||null;
 function echoArt(scene,x,y,size,d=heroFoe()){
   const s=Math.min(size,64),img=heroArt(scene,x,y,s,d.type,undefined,d.home);if(!img)return null;
@@ -203,7 +205,7 @@ function echoArt(scene,x,y,size,d=heroFoe()){
   img.pose=i=>{if(i===shown||!img.active)return;shown=i;const f=frames[i];if(f&&artReady(scene,A[f[0]]))artPose(img,A[f[0]],f[1],img.artH,s/2);else img.rest();};
   return img;
 }
-const enemyArtAll=(name,kind)=>{const d=heroFoe();if(d)return heroArtAll(d.type,d.home);const n=enemyArtName(name,kind);return n?[n,n+'-anim4']:[];};
+const enemyArtAll=(name,kind)=>{const d=heroFoe();if(d)return duellistArt(d);const n=enemyArtName(name,kind);return n?[n,n+'-anim4']:[];};
 // Painted enemies. With a 4-frame strip (idle, wind-up, strike, hurt) img.pose(0..3) shows a frame; strips face right.
 // Single pictures face left. Either way setFlipX(true) means "face left", as with the old tiles.
 function enemyArt(scene,x,y,n,size){
