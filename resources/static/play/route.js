@@ -128,6 +128,8 @@ class RouteScene extends Phaser.Scene{
     this.foe = null;
     this.live = null; // a restarted scene keeps its fields: drop the finished fight, or update() keeps feeding it and the hero cannot move
     this.open = false;
+    // the screen was turned just as a fight ended, and this scene was rebuilt with no road left to walk
+    if(game.mode==='TOWN'){this.trig=true;homeScene(this);return;}
     FX.enter(this,'route',null);
     const rnd=new Phaser.Math.RandomDataGenerator(['road'+(route.name||area)]);
     const BIOME={WHISPERING_WOODS:{tint:0xffffff,ov:0x0c1a0c,oa:.08,spark:0xcfe88a,kind:'wolf'},STONEFANG_CAVES:{tint:0x9a98b4,ov:0x120c1c,oa:.3,spark:0xffb870,kind:'spider'},FORGOTTEN_RUINS:{tint:0xb4b8a4,ov:0x0c1620,oa:.28,spark:0x9ad8ff,kind:'skeleton'},DRAGONS_SPIRE:{tint:0xc29a9a,ov:0x240c10,oa:.34,spark:0xff9a4a,kind:'winged'},CLOUDFOOT_VALLEY:{tint:0xc8dcd0,ov:0x1c2a3a,oa:.12,spark:0xffffff,kind:'wolf'}}[area]||{tint:0xffffff,ov:0,oa:0,spark:0xffffff,kind:'wolf'};

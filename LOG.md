@@ -2,6 +2,12 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-27 · Stuck on an empty road after a fight, fixed
+- **By:** Claude Code, found by random play in a browser. On `main` after the next full suite, **not live yet**.
+- Turning the phone or resizing within a second of a fight's end left the hero on an empty road for good. The road scene now goes home when the hero is already home.
+- Leaving a fight is timed by the real clock: on a slow screen it once took 5.7 s, now 1 to 2.2 s.
+- **Checked:** stuck on the first try before the fix; 13 of 13 exits fine after it, computer and phone emulation. No automatic test covers this.
+
 ## 2026-12-27 · Meridians, scenes on the map, and both homelands balanced
 - **By:** Claude Code. The rest of step 3, and steps 5 and 6, of the plan in `docs/POWER_SYSTEM.md`. On `main`, **not live yet**.
 - **Open your meridians** (Path page, when ready to break through): six quick circuits that make the Heart Demon up to 20% weaker, once. Optional; a bad round never harms.
