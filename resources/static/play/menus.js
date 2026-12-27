@@ -253,6 +253,7 @@ async function sact(scene,action,value,msg){
 function showScreen(scene,name,arg){
   scene.screenRefresh=()=>showScreen(scene,name,arg);
   if(!$('panel').innerHTML)scene.hubSection='main'; // opened from the world, not from a menu list
+  if(['journal','path','stats','guild','gear'].includes(name))MenuWindow.enter(name==='gear'?'h-pack':'h-'+name);
   const R=SCREENS[name](scene,arg);$('panel').innerHTML=R.html;
   (R.binds||[]).forEach(([id,fn])=>{const el=$(id);if(el)el.onclick=fn;});
   const back=$('s-back');if(back&&!back.onclick)back.onclick=()=>{scene.screenRefresh=null;hub(scene,scene.hubSection||'main');};
@@ -313,7 +314,7 @@ function companionMenu(scene){
 }
 
 function hub(scene,section='main'){
-  scene.openNow&&scene.openNow();scene.screenRefresh=null;scene.hubSection=section;
+  scene.openNow&&scene.openNow();scene.screenRefresh=null;scene.hubSection=section;MenuWindow.enter(section==='main'?null:'h-'+section);
   const pl=game.player,town=game.mode==='TOWN';
   const heading={main:'Menu',adventure:'Adventure tools',pastimes:'Pastimes'}[section]||'Hero & settings';
   const options={
@@ -352,7 +353,7 @@ function hub(scene,section='main'){
   on('h-relics',()=>showScreen(scene,'relics'));
   on('h-deeds',()=>showScreen(scene,'deeds'));
   on('h-stats',async()=>{await beat();showScreen(scene,'stats');});
-  on('h-path',()=>{if(onPhone()){showScreen(scene,'path');return;}const ui=scene.scene.get('ui');scene.game.events.emit('uiClose');ui&&openPath(ui);});
+  on('h-path',()=>showScreen(scene,'path'));
   on('h-wmap',()=>{const ui=scene.scene.get('ui');scene.game.events.emit('uiClose');ui&&openAtlas(ui);});
   on('h-adventure',()=>hub(scene,'adventure'));
   on('h-pastimes',()=>hub(scene,'pastimes'));
@@ -367,7 +368,7 @@ function hub(scene,section='main'){
       $('ch-x').onclick=()=>hub(scene,'settings');
     }catch(e){flash(e.message);}
   });
-  on('h-diff',async()=>{const o=['story','standard','heroic'],cur=game.difficulty||'standard',n=o[(o.indexOf(cur)+1)%3];try{game=await api('/api/command',{version:game.version,action:'difficulty',value:n});flash('Difficulty: '+n);}catch(e){flash(e.message);}hub(scene,'settings');});on('h-beast',()=>showScreen(scene,'bestiary'));on('h-town',()=>{scene.open=false;run(scene,'town');});on('h-map',()=>{$('panel').innerHTML='';scene.openWorldMap();});on('h-pack',()=>{scene.open=false;if(scene.city)scene.openPack();else{scene.registry.set('packFrom',scene.sys.settings.key);scene.scene.start('pack');}});on('h-journal',()=>showScreen(scene,'journal'));on('h-build',()=>showScreen(scene,'build'));
+  on('h-diff',async()=>{const o=['story','standard','heroic'],cur=game.difficulty||'standard',n=o[(o.indexOf(cur)+1)%3];try{game=await api('/api/command',{version:game.version,action:'difficulty',value:n});flash('Difficulty: '+n);}catch(e){flash(e.message);}hub(scene,'settings');});on('h-beast',()=>showScreen(scene,'bestiary'));on('h-town',()=>{scene.open=false;run(scene,'town');});on('h-map',()=>{$('panel').innerHTML='';scene.openWorldMap();});on('h-pack',()=>{if(MenuWindow.able()){showScreen(scene,'gear');return;}scene.open=false;if(scene.city)scene.openPack();else{scene.registry.set('packFrom',scene.sys.settings.key);scene.scene.start('pack');}});on('h-journal',()=>showScreen(scene,'journal'));on('h-build',()=>showScreen(scene,'build'));
   on('h-forge',()=>showScreen(scene,'forge'));on('h-rival',()=>showScreen(scene,'rival'));on('h-board',()=>showScreen(scene,'board'));
   on('h-oath',async()=>{const k=Object.keys(OATHS),n=k[(k.indexOf(oathNow())+1)%k.length];try{game=await api('/api/command',{version:game.version,action:'oath',value:n});flash(OATHS[n][1]);}catch(e){flash(e.message);}hub(scene,'settings');});
   on('h-fit',async()=>{const k=Object.keys(FITS),n=k[(k.indexOf(game.fit)+1)%k.length];try{game=await api('/api/command',{version:game.version,action:'fit',value:n});flash(FITS[n][1]);}catch(e){flash(e.message);}hub(scene,'settings');});
@@ -522,7 +523,32 @@ const SCREENS={
     const names=originNames(),gift={hardy:'+defence',keen:'+attack',swift:'wider dodge'};
     if(names[game.heroOrigin])lines.push('Origin: '+names[game.heroOrigin]+' ('+gift[game.heroOrigin]+')');
     else for(const o of Object.keys(names))h+=add('org-'+o,'Origin (once): '+names[o],gift[o],town,'origin',o,'Origin set: '+names[o]+'.');
+    ((C&&C.manuals)||[]).forEach((m,i)=>{h+=BTN('mn'+i,m.name+' · '+Cultivation_RANK(m.stars),{plain:true,desc:m.stars>=10?'Perfected.':m.stars+' of 10 stars. Next star in '+(Cultivation_USES-m.uses%Cultivation_USES)+' uses.'});});
     return {html:'<h2>'+(A?ladderWords().title:'Your path')+'</h2><p>'+esc(lines.filter(Boolean).join('\n'))+'</p>'+h+BTN('s-back','‹ Back'),binds};
+  },
+  /** Your gear in the menu window: every piece as a tile, the chosen one spelled out beside them (menu-window.js draws both).
+   *  Phones use PackScene, which lists the pieces as buttons. */
+  gear(scene){
+    const p=game.player,town=game.mode==='TOWN',binds=[],RANK=['LEGENDARY','EPIC','RARE','COMMON'],SLOT=['WEAPON','ARMOUR','CHARM'];
+    const inv=[...game.inventory].sort((a,b)=>b.equipped-a.equipped||(a.equipped?SLOT.indexOf(a.item.slot)-SLOT.indexOf(b.item.slot):0)||RANK.indexOf(a.item.rarity)-RANK.indexOf(b.item.rarity)||b.item.power-a.item.power);
+    const kind=scene._gf||'ALL',shown=inv.filter(r=>r.equipped||kind==='ALL'||r.item.slot===kind);
+    const sel=shown.find(r=>r.item.id===scene.registry.get('packSel'))||shown[0],again=()=>showScreen(scene,'gear'),bag=game.bag||{};
+    if(scene._sell&&(!sel||scene._sell!==sel.item.id&&scene._sell!=='plain'))scene._sell=null;
+    MenuWindow.gear=sel;let h='<h2>Equipment</h2><p>'+(inv.length?p.coins+' coins · '+inv.length+' of '+bagRoom()+' places used'+(town?'':'. Gear can be changed in town.'):'Your pack is empty. Find gear on expeditions, buy at the forge, or open a milestone chest.')+'</p>';
+    const add=(id,label,on,fn,desc)=>{h+=BTN(id,label,{dis:!on,plain:true,desc});binds.push([id,fn]);};
+    const act=(action,value,msg)=>()=>{scene._sell=null;sact(scene,action,value,msg);};
+    if(inv.length)for(const [k,t] of [['ALL','All'],['WEAPON','Weapons'],['ARMOUR','Armour'],['CHARM','Charms']]){h+='<button id="gf-'+k+'" data-plain'+(k===kind?' data-on':'')+'>'+t+'</button>';binds.push(['gf-'+k,()=>{scene._gf=k;scene._sell=null;again();}]);}
+    shown.forEach((r,i)=>{h+='<button id="g-'+i+'" data-gear="'+esc(r.item.id)+'"'+(r.equipped?' data-worn="'+r.item.slot+'"':'')+' data-plain>'+esc(r.item.name)+' +'+r.item.power+'</button>';binds.push(['g-'+i,()=>{scene.registry.set('packSel',r.item.id);scene._sell=null;again();}]);});
+    if(sel){const i=sel.item,stat={WEAPON:'attack',CHARM:'power'}[i.slot]||'armour',sure=scene._sell===i.id;
+      add('ga-eq',sel.equipped?'Equipped':'Equip',town&&!sel.equipped,act('equip',i.id,'Equipped '+i.name+'.'));
+      add('ga-up',i.upgrades>=5?'Fully upgraded':'Improve +2 '+stat+' · '+sel.upgradeCost+' coins',town&&i.upgrades<5&&p.coins>=sel.upgradeCost,act('upgrade',i.id,'Improved '+i.name+'.'));
+      add('ga-pr',sel.protected?'★ Protected':'☆ Protect',town,act('protect_item',i.id,sel.protected?'No longer protected.':'Protected from selling.'));
+      add('ga-sell',(sure?'Press again to sell':'Sell')+' · '+sel.value+' coins',town&&!sel.equipped&&!sel.protected,()=>{if(sure)act('sell',i.id,'Sold '+i.name+'.')();else{scene._sell=i.id;again();}});}
+    if(game.chests)add('ga-chest','Open chest ('+game.chests+')',town&&inv.length<bagRoom(),act('open_chest','','Chest opened.'));
+    const plain=inv.filter(r=>r.item.rarity==='COMMON'&&!r.equipped&&!r.protected).slice(0,50),coins=plain.reduce((n,r)=>n+r.value,0),all=scene._sell==='plain';
+    if(plain.length>1)add('ga-plain',(all?'Press again: sell ':'Sell plain gear: ')+plain.length+' pieces · '+coins+' coins',town,()=>{if(all)act('sell_many',plain.map(r=>r.item.id).join(','),'Plain gear sold.')();else{scene._sell='plain';again();}});
+    if(bag.next)add('ga-bag','Bigger bag ('+bag.next+') · '+bag.price+' coins',town&&p.coins>=bag.price,act('bag_upgrade','','Your bag holds more now.'));
+    return {html:h+BTN('s-back','‹ Back'),binds};
   },
   stats(scene){
     const s=game.stats||{},n=v=>Number(v||0).toLocaleString('en-GB'),mins=Math.floor((s.millis||0)/60000);
@@ -628,7 +654,7 @@ const SCREENS={
     h+=BTN('s-back','‹ Back');return {html:h,binds};
   },
   story(scene){
-    const arch=game.storyArchive||[];let h='<h2>Your story so far</h2><p>'+(onPhone()?'Tap Details to read each chapter.':'Highlight a chapter to read it.')+'</p>';
+    const arch=game.storyArchive||[];let h='<h2>Your story so far</h2><p>'+(onPhone()?'Tap Details to read each chapter.':(arch.length?'Every chapter you have finished.':'Finish a chapter and it is written here.'))+'</p>';
     arch.forEach((s,i)=>{h+=BTN('st'+i,s.name,{desc:s.text});});
     h+=BTN('s-back','‹ Back');return {html:h,binds:[['s-back',()=>showScreen(scene,'journal')]]};
   },

@@ -2,6 +2,22 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-27 · Every menu on a computer in one proper window
+- **By:** Claude Code
+- **Menus** (Andrew: "every menu in this game ... more like a polished game"): one window for all of them (`menu-window.js`), drawn sharp in HTML.
+  Quests, Path, Equipment, Stats, Guild, Adventure, Pastimes and Hero are tabs, one press apart. Every choice says what it is for,
+  prices and counts line up on the right, and long lists scroll instead of paging.
+- **Format borrowed from good RPGs** (Andrew: "go steal menus and gui from a better game ... just how they format it"): the main menu shows
+  your hero standing beside one plain list. Equipment has the hero with worn gear and stats on the left, the bag with filters in the middle, and
+  details on the right: better or worse than what you wear, and wear, improve, protect or sell. All art is our own.
+  Opening it no longer leaves the place you are in. **Path** shows the whole ladder of ranks or realms.
+- **Also in the window:** signing in, making a hero, shops and inns, talk (along the bottom, with a portrait), maps, co-op menu and lobby.
+- **Keys:** arrows go to the nearest choice, Tab and Shift+Tab change page, Backspace goes back, Escape closes. The mouse works everywhere.
+- **Paper Pavilion:** foes hit a little less hard. A Rogue playing steadily won only about half its runs, right at the limit of the test.
+- **Checked:** full suite (one failure, the Pavilion, fixed and run again); all 41 screens in both homelands, ten shops and counters, buying to selling,
+  sign-up, small window and landscape tablet, no page errors. Phones, upright and sideways, never build the window and keep their own sheet.
+  The road's menu and guild pages open too. Not checked: the guild room itself, stops along a road, a real computer or tablet, a person playing.
+
 ## 2026-12-27 · Duels you have to think about, no black boxes, M on the World map
 - **By:** Claude Code
 - **Duels** (Andrew: "just spam attacks no difficulty at all"): the other hero now fights by class with its own six moves, and raises a guard.

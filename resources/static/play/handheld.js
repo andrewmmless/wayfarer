@@ -100,7 +100,7 @@ const Handheld={
     if(!this.hooked&&window.__wf)this.hook(window.__wf);
     const on=this.on(),d=this.deck,root=document.documentElement,was=root.classList.contains('handheld');
     // any full-screen overlay drawn by the game (help) needs the whole canvas
-    const u=this.ui(),covered=!!(u&&(u.help||u.pathLayer||u.atlas));
+    const u=this.ui(),covered=!!(u&&(u.help||u.atlas));
     // the co-op lobby and its end screens have buttons of their own, which the floating walk controls cannot show
     const party=!!u&&!u.hud.techOn&&u.entries.length>0&&['dungeon','pack','guild-room'].includes(this.world()?.sys.settings.key);
     const sheet=!covered&&this.sideways()&&!!u&&(party||!!this.story()||!this.world()?._gp&&!u.hud.techOn&&u.entries.length>0&&(this.signup()||!!this.world()?.open||!!this.world()?.shrine)); // a road stop (waystation, task, end of the road) waits for a choice without a menu being open

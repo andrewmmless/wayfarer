@@ -30,7 +30,9 @@ class UIScene extends Phaser.Scene{
     const p=$('panel'),clone=p.cloneNode(true),entries=[];
     p.querySelectorAll('button,input').forEach(el=>{
       if(el.tagName==='BUTTON')entries.push({type:'btn',el,label:el.textContent.replace(/\s+/g,' ').trim(),disabled:el.disabled,desc:el.getAttribute('data-desc')||'',plain:el.hasAttribute('data-plain')});
-      else entries.push({type:'field',el,label:el.getAttribute('data-label')||'Code'});});
+      else entries.push({type:'field',el,label:el.getAttribute('data-label')||'Code'});
+      const over=el.previousElementSibling; // a line between two groups of choices belongs to the group under it
+      if(entries.length>1&&over&&over.tagName==='P')entries[entries.length-1].group=over.textContent.replace(/\s+/g,' ').trim();});
     clone.querySelectorAll('button,input').forEach(e=>e.remove());
     const h=clone.querySelector('h2,h3');let title='';if(h){title=h.textContent.replace(/\s+/g,' ').trim();h.remove();}
     clone.querySelectorAll('br,p,div,li').forEach(e=>e.insertAdjacentText('beforebegin','\n'));
@@ -59,6 +61,9 @@ class UIScene extends Phaser.Scene{
   draw(){
     this.layer.removeAll(true);
     if(Handheld.on()||Handheld.covering()){(this.corner||[]).forEach(c=>c.setVisible(false));this.wasDeck=true;return;} // the deck under the canvas shows menus and hints
+    if(MenuWindow.on(this)){(this.corner||[]).forEach(c=>c.setVisible(false));this.wasDeck=true;MenuWindow.draw(this);
+      this.layer.add(this.add.graphics().fillGradientStyle(0x090d0b,0x090d0b,0x121a15,0x121a15,1).fillRect(-OFFX,H,CW,DOCK));return;} // the window (menu-window.js) shows it
+    MenuWindow.hide();if(!this.entries.length&&!this.registry.get('closable'))MenuWindow.leave();
     if(this.wasDeck){this.wasDeck=false;this.corner.forEach((c,i)=>c.setVisible(i?true:!!this.registry.get('menuOK')));}
     const y0=H+6,h=DOCK-12,L=this.layer,add=o=>{L.add(o);return o;};
     // keep the corner buttons above an open menu instead of on top of its buttons
@@ -187,6 +192,7 @@ class UIScene extends Phaser.Scene{
     this.draw();
   }
   layout(){
+    if(MenuWindow.on(this)){const cols=MenuWindow.cols(this);return {cols,x0:312,paged:false,rows:Math.ceil(this.entries.length/cols),pageSize:Math.max(1,this.entries.length)};}
     if(this.entries.length&&this.entries.length<=3&&(this.body||'').length>120&&this.entries.every(e=>e.type!=='field'))return {cols:1,x0:560,paged:false,rows:4,pageSize:4}; // mostly text: give it the room
     const short=this.entries.every(entry=>entry.type!=='field'&&entry.label.length<=24);
     const cols=short&&this.entries.length>8?3:2;
@@ -198,7 +204,7 @@ class UIScene extends Phaser.Scene{
     if(e.disabled){FX.sfx('deny');return;}
     if(e.type==='close'){FX.sfx('click');this.game.events.emit('uiClose');return;}
     if(e.type==='field'){this.cursor=i;this.draw();return;}
-    FX.sfx('click');e.el.click();
+    FX.sfx('click');MenuWindow.pick(e.el.id);e.el.click();
   }
   toggleFull(){try{const d=document,el=d.documentElement,on=d.fullscreenElement||d.webkitFullscreenElement;
     // whole page goes fullscreen (works in Safari too); the header hides and the game refits to the real area
@@ -252,12 +258,16 @@ class UIScene extends Phaser.Scene{
     const noNav=this.registry.get('noNav'),has=this.entries.length>0;
     if(has){
       const cols=this.layout().cols,n=this.entries.length;
+      const way={ArrowDown:[0,1],s:[0,1],S:[0,1],ArrowUp:[0,-1],w:[0,-1],W:[0,-1],ArrowRight:[1,0],d:[1,0],D:[1,0],ArrowLeft:[-1,0],a:[-1,0],A:[-1,0]}[k];
+      if(way&&!noNav&&MenuWindow.on(this)){this.cursor=MenuWindow.near(this,way[0],way[1]);this.draw();return;}
       if(!noNav){
         if(k==='ArrowDown'||k==='s'||k==='S'){this.cursor=Math.min(n-1,this.cursor+cols);this.draw();return;}
         if(k==='ArrowUp'||k==='w'||k==='W'){this.cursor=Math.max(0,this.cursor-cols);this.draw();return;}
         if(k==='ArrowRight'||k==='d'||k==='D'){this.cursor=Math.min(n-1,this.cursor+1);this.draw();return;}
         if(k==='ArrowLeft'||k==='a'||k==='A'){this.cursor=Math.max(0,this.cursor-1);this.draw();return;}
       }
+      if(k==='Tab'&&MenuWindow.on(this)&&MenuWindow.step(ev.shiftKey?-1:1)){ev.preventDefault();return;}
+      if(k==='Backspace'&&!noNav){const bi=this.entries.findIndex(e=>e.type==='btn'&&/^(‹|←|Back\b)/.test(e.label));if(bi>=0)this.choose(bi);return;}
       if(k==='Enter'||(k===' '&&!noNav)||k==='z'||k==='Z'){this.choose(this.cursor);return;}
       if(/^[1-9]$/.test(k)){
         const size=this.layout().pageSize,offset=+k-1;

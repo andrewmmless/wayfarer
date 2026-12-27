@@ -200,6 +200,9 @@ class PackScene extends Phaser.Scene{
     kload(this);artNeed(this,[...new Set(Object.values(CHARM_ICON))]);
   }
   create(){
+    if(MenuWindow.able()){ // a computer shows gear in the menu window, over the place you were
+      const f=this.registry.get('packFrom'),to=['map','town','route','village'].includes(f)?f:'map',g=this.game;this.registry.remove('packFrom');this.scene.start(to);
+      let n=0;const t=setInterval(()=>{const s=g.scene.getScene(to);if(++n>200||s&&s.sys.isActive()&&s.hero&&s.openNow){clearInterval(t);if(n<=200&&!s.open){s.openNow();showScreen(s,'gear');}}},100);return;}
     FX.enter(this,'pack');
     this.add.rectangle(W/2,H/2,CW,H,0x1d1714);
     this.add.text(24,16,'Equipment',{fontFamily:'Georgia',fontSize:'30px',color:'#eef2ea'});

@@ -145,6 +145,7 @@ class TownScene extends Phaser.Scene{
     this.cameras.main.fadeOut(220,0,0,0);this.cameras.main.once('camerafadeoutcomplete',()=>this.scene.start('map'));
   }
   openPack(){
+    if(MenuWindow.able()){this.openNow();showScreen(this,'gear');return;}
     this.registry.set('resume',{k:this.sys.settings.key,x:this.hero.x,y:this.hero.y});
     this.registry.set('packFrom',this.sys.settings.key);
     this.scene.start('pack');

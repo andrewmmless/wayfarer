@@ -31,7 +31,7 @@ class TouchPad{
   tick(){
     const ui=this.ui,sc=ui.scene.manager.getScenes(true).find(x=>x.sys.settings.key!=='ui'&&x.keys);
     const pl=typeof game!=='undefined'&&game&&game.player,open=ui.entries&&ui.entries.length>0&&!ui.hud?.techOn;
-    const fight=!!(sc&&ui.hud?.techOn),show=!!(sc&&pl&&!open&&!ui.pathLayer);
+    const fight=!!(sc&&ui.hud?.techOn),show=!!(sc&&pl&&!open);
     this.c.setVisible(show&&!Handheld.on()&&!Handheld.overlay()); /* phones use the HTML deck, which still writes into dir */this.vis(this.strikeB,fight);this.vis(this.dodgeB,fight);this.vis(this.chargeB,fight&&sc.live instanceof LiveFight);this.vis(this.actB,!fight);
     if(!sc)return;
     for(const k of ['LEFT','RIGHT','UP','DOWN']){const key=sc.keys[k];if(!key)continue;
