@@ -10,7 +10,7 @@
   ],
   "generated": "2026-12-26",
   "stats": {
-    "commits": 631,
+    "commits": 632,
     "activeDays": 14,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-26",
@@ -21,15 +21,6 @@
     "classes": 4
   },
   "highlights": [
-    {
-      "title": "Send someone",
-      "commit": "HEAD",
-      "tags": [
-        "life",
-        "followers"
-      ],
-      "text": "Your squires, disciples and trackers can now go on errands: scout an old road, sell at the market, or lend a hand in a village. They come back with a story and a little something, and slowly become who you ask them to be."
-    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -1185,6 +1176,16 @@
       ],
       "text": "Nine Peaks arts keep their names and follow-up hits in two-player dungeons.",
       "date": "2026-12-25"
+    },
+    {
+      "title": "Send someone",
+      "commit": "2df2b9e",
+      "tags": [
+        "life",
+        "followers"
+      ],
+      "text": "Your squires, disciples and trackers can now go on errands: scout an old road, sell at the market, or lend a hand in a village. They come back with a story and a little something, and slowly become who you ask them to be.",
+      "date": "2026-12-26"
     },
     {
       "title": "Words between blows",
@@ -4813,6 +4814,11 @@
       "hash": "cdeca4c",
       "date": "2026-12-26",
       "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "2df2b9e",
+      "date": "2026-12-26",
+      "subject": "Send your followers on errands and see who they become"
     }
   ]
 }

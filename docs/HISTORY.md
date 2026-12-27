@@ -6,7 +6,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 631
+- commits: 632
 - activeDays: 14
 - firstCommit: 2026-08-24
 - lastCommit: 2026-12-26
@@ -18,7 +18,6 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Highlights
 
-- ****: Send someone. Your squires, disciples and trackers can now go on errands: scout an old road, sell at the market, or lend a hand in a village. They come back with a story and a little something, and slowly become who you ask them to be.
 - ****: Chapter I: The Eastern Road is complete. The Whispering Woods is now a finished chapter: three Hearthglen side stories (the lost patrol, wolves at the fold, the glowing feather) with markers on the villagers, companion scenes at each waystation and guardian, a chapter checklist in the journal, and a chapter reward and epilogue that remembers who you helped when you report to Captain Elin.
 - **2026-09-14**: Console game becomes a web RPG. Started as a Java console warrior game with shop and combat; became a Spring Boot service with accounts, saves and a combat engine.
 - **2026-09-15**: Classes, story, crafting, gathering, guilds. Four classes with abilities and builds, a 12-route campaign across four regions with bosses, crafting, gathering, rivals, NPC quests and private guild halls.
@@ -143,6 +142,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 - **2026-12-25**: Quicker first load. Animals and passers-by now load just after you arrive, so the world appears sooner.
 - **2026-12-25**: Class abilities in co-op. Cindergard's oath, embers, sanctity and marks now work in two-player dungeons, each player keeping their own, with a counter by your name.
 - **2026-12-25**: Class arts in co-op. Nine Peaks arts keep their names and follow-up hits in two-player dungeons.
+- **2026-12-26**: Send someone. Your squires, disciples and trackers can now go on errands: scout an old road, sell at the market, or lend a hand in a village. They come back with a story and a little something, and slowly become who you ask them to be.
 - **2026-12-26**: Words between blows. Bandits, pirates, cultists, raiders and the great villains now have something to say when a fight starts and when it turns against them. Beasts still let their teeth do the talking.
 - **2026-12-26**: Someone at the fire. The middle stop of a road is no longer the same every time. A healer, a smith, a cook, an old soldier, a storyteller or a forager may be resting there, different people in every kingdom, each with something to offer in place of the spring or the supplies.
 - **2026-12-26**: A journal for every land. The creature journal now covers every region of every kingdom you know: what each foe fears, which weapon fitting bites it, how its boss fights, and how often you have beaten it. It is saved with your hero, so it follows you to any device.
@@ -205,6 +205,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `2df2b9e` 2026-12-26 Send your followers on errands and see who they become
 - `cdeca4c` 2026-12-26 History: hash [skip render]
 - `f36dc87` 2026-12-26 Foes who can talk say a line or two in a fight
 - `ec74642` 2026-12-26 Back up and restore every save, with a check that it works
