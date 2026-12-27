@@ -1,9 +1,11 @@
 import java.util.*;
 
 /**
- * Fights met on the open map, fought where the hero stands and over in one go. Three kinds:
+ * Fights met on the open map, fought where the hero stands and over in one go.
  *  foe:HABITAT:N      a creature or bandit of that country (experience, coins and a chance of gear; it settles qi or a prayer, but gives no
  *                     Insight or Faith by itself, so roads and each homeland's own practice stay the way to rank up);
+ *  scene:ID:HABITAT   a scene of that land (a challenger, a robbed wagon): foes in turn, then a little Insight or Faith. The next scene
+ *                     waits for five more wins (flag wf:calm:N), so none can be fished for;
  *  shrine:PLACE       what haunts a dark shrine, one foe after another; winning lights it for good (PathPractice).
  * Losing is mild: half health, a few coins, and you are still standing where you were.
  * Flag during a fight: wf:run:KIND:ID:STEP.
@@ -12,7 +14,7 @@ final class WildFight {
     private WildFight(){}
     /** Pay beside a road fight, breath between fights, and what a loss costs, in percent. */
     static final int PAY=80,DROP=45,BREATH=20,COIN_LOSS=5;
-    static final int SHRINE_FAITH=4;
+    static final int SHRINE_FAITH=4,SCENE_GIFT=3,SCENE_WINS=5;
     private static final String RUN="wf:run:";
 
     static List<KingdomData.Habitat> habitats(){List<KingdomData.Habitat> out=new ArrayList<>();for(KingdomData.Kingdom k:KingdomData.ALL)if(k.wild()!=null)out.addAll(k.wild());return out;}
@@ -49,8 +51,20 @@ final class WildFight {
             CoopDungeon.require(s!=null&&s.foes()!=null,"There is no such shrine.");CoopDungeon.require(!PathPractice.lit(flags,s),"It is already lit.");
             set(flags,"shrine",s.id(),0);return new Start(shrineFoe(s,0,p),s.area(),"The candle is cold. Something moves behind the stone.");
         }
+        if(v[0].equals("scene")&&v.length==3){
+            KingdomData.Habitat h=habitat(v[2],flags);KingdomData.Scene s=scene(v[1]);
+            CoopDungeon.require(h!=null&&s!=null&&s.where().contains(h.id()),"There is nothing here.");CoopDungeon.require(calm(flags)==0,"The road is quiet for now.");
+            set(flags,"scene",s.id()+"@"+h.id(),0);return new Start(sceneFoe(s,h,0,p),h.area(),s.title()+".");
+        }
         throw new IllegalArgumentException("There is nobody to fight here.");
     }
+    private static KingdomData.Habitat habitat(String id,Set<String> flags){return habitats().stream().filter(x->x.id().equals(id)&&!Kingdoms.hiddenFrom(x.area().getKingdom(),flags)).findFirst().orElse(null);}
+    static KingdomData.Scene scene(String id){for(KingdomData.Kingdom k:KingdomData.ALL)if(k.scenes()!=null)for(KingdomData.Scene s:k.scenes())if(s.id().equals(id))return s;return null;}
+    private static Enemy sceneFoe(KingdomData.Scene s,KingdomData.Habitat h,int step,Player p){return foe(s.foes().get(step),clamp(p.getLevel(),h.min(),h.max()),step==s.foes().size()-1);}
+    static int calm(Set<String> flags){return flags.stream().filter(f->f.startsWith("wf:calm:")).mapToInt(f->Integer.parseInt(f.substring(8))).max().orElse(0);}
+    private static void setCalm(Set<String> flags,int n){flags.removeIf(f->f.startsWith("wf:calm:"));if(n>0)flags.add("wf:calm:"+n);}
+    /** Any real win brings the next scene nearer. */
+    static void afterVictory(Set<String> flags){int n=calm(flags);if(n>0)setCalm(flags,n-1);}
     private static Enemy shrineFoe(KingdomData.Place s,int step,Player p){return foe(s.foes().get(step),clamp(p.getLevel(),s.area().getMinLevel(),s.area().getMaxLevel()),step==s.foes().size()-1);}
 
     /** After a win: the next foe already waiting, or null once it is over. Lines to say go in out. */
@@ -62,6 +76,12 @@ final class WildFight {
             if(s!=null){flags.add("pp:lit:"+s.id());HeroStats.add(flags,"shrines",1);if(Ranks.active(flags))Ranks.addFaith(flags,SHRINE_FAITH);
                 out.add(s.name()+" is lit again. +"+SHRINE_FAITH+" Faith. Kneel here to pray.");Vows.step(p,flags,"light",2).ifPresent(out::add);}
         }
+        if(r[0].equals("scene")){
+            String[] at=r[1].split("@");KingdomData.Scene s=scene(at[0]);KingdomData.Habitat h=habitat(at[1],flags);int step=Integer.parseInt(r[2])+1;
+            if(s!=null&&h!=null&&step<s.foes().size()){set(flags,"scene",r[1],step);Enemy e=sceneFoe(s,h,step,p);out.add(e.getName()+" steps up.");return e;}
+            if(s!=null){setCalm(flags,SCENE_WINS);if(Ascension.active(flags))Ascension.addInsight(flags,SCENE_GIFT);else Ranks.addFaith(flags,SCENE_GIFT);
+                out.add(s.win()+" +"+SCENE_GIFT+" "+(Ascension.active(flags)?Ascension.resource(flags):"Faith")+".");if(s.helps())Vows.step(p,flags,"road",1).ifPresent(out::add);}
+        }
         clear(flags);return null;
     }
     static String lose(Player p,Set<String> flags){
@@ -70,6 +90,13 @@ final class WildFight {
     }
     static List<Map<String,Object>> view(Set<String> flags){
         return habitats().stream().filter(h->!Kingdoms.hiddenFrom(h.area().getKingdom(),flags)).map(h->Map.<String,Object>of("id",h.id(),"biome",h.biome(),"min",h.min(),"max",h.max(),"foes",h.foes())).toList();
+    }
+    /** The scenes of every open land, or none while the road is quiet. */
+    static List<Map<String,Object>> scenes(Set<String> flags){
+        List<Map<String,Object>> out=new ArrayList<>();if(calm(flags)>0)return out;
+        for(KingdomData.Kingdom k:KingdomData.ALL)if(k.scenes()!=null&&!Kingdoms.hiddenFrom(k.id(),flags))for(KingdomData.Scene s:k.scenes())
+            out.add(Map.of("id",s.id(),"title",s.title(),"where",s.where(),"art",s.art(),"foe",s.foes().get(s.foes().size()-1),"foes",s.foes().size(),"text",s.text(),"go",s.go()));
+        return out;
     }
     /** The fight under way, for the screen. */
     static Map<String,Object> now(Set<String> flags){String[] r=run(flags);return r==null?null:Map.of("on",true,"kind",r[0],"id",r[1],"step",Integer.parseInt(r[2]));}

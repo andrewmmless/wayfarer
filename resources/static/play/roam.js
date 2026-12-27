@@ -2,7 +2,7 @@
 // something to meet wherever you walk, never a crowd, and never the same spot again soon. You see them first; those near your strength come
 // at you and can be outrun; those you have outgrown leave you alone unless you press Enter on them.
 // Part of the 2D client: plain scripts loaded in order by index.html, sharing globals.
-const ROAM={CELL:620,MOST:6,NEAR:1250,FAR:1750,SEE:215,CHASE:150,PATIENCE:4500,GRACE:5000,REST:240000,SHARE:.62};
+const ROAM={CELL:620,MOST:6,NEAR:1250,FAR:1750,SEE:215,CHASE:150,PATIENCE:4500,GRACE:5000,REST:240000,SHARE:.62,SCENES:.22};
 const roamLevel=h=>Phaser.Math.Clamp(game.player.level,h.min,h.max);
 /** The country under a spot of the map, if anything lives there. */
 const roamHabitat=(x,y)=>{const n=kingdomBiome(x/48,y/48,WORLD_COLS,WORLD_ROWS).name;return (game.roaming||[]).find(h=>h.biome===n);};
@@ -22,6 +22,9 @@ function roamSpawn(scene){
     const x=(x0+.15+.7*roll(1))*ROAM.CELL,y=(y0+.15+.7*roll(2))*ROAM.CELL,d=Math.hypot(x-hx,y-hy);
     if(d>ROAM.NEAR||d<380||view.contains(x,y)||scene.walk.blocked(x,y)||scene.inTownAt(x,y)||scene.wn.some(n=>Math.hypot(n.x-x,n.y-y)<330)||(scene.practice||[]).some(o=>Math.hypot(o.x-x,o.y-y)<150))continue;
     const h=roamHabitat(x,y);if(!h)continue;
+    const own=scene.foes.some(f=>f.scene)?[]:(game.scenes||[]).filter(s=>s.where.includes(h.id));
+    if(own.length&&roll(4)<ROAM.SCENES){
+      const def=own[Math.floor(roll(5)*own.length)],f={key,id:'wf-'+key,kind:'foe',h,scene:def,name:def.foe,x,y,sp:{x,y},label:''};scene.foes.push(f);roamDraw(scene,f);continue;}
     const n=Math.floor(roll(3)*h.foes.length),name=h.foes[n],f={key,id:'wf-'+key,kind:'foe',h,n,name,x,y,hx:x,hy:y,tx:x,ty:y,next:0,sp:{x,y},label:''};
     scene.foes.push(f);roamDraw(scene,f);
   }
@@ -30,10 +33,12 @@ function roamDraw(scene,f){
   const kind=enemyKind(f.name),an=enemyArtName(f.name,kind),make=()=>{
     if(!scene.foes.includes(f))return;
     const sp=enemyImg(scene,f.sp.x,f.sp.y,kind,56,f.name).setDepth(8).setAlpha(0);scene.walk.place(sp);f.sp=sp;f.hx=sp.x;f.hy=sp.y;scene.tweens.add({targets:sp,alpha:1,duration:400});
-    f.shadow=scene.add.ellipse(sp.x,sp.y+27,40,11,0x000000,.32).setDepth(7);};
+    f.shadow=scene.add.ellipse(sp.x,sp.y+27,40,11,0x000000,.32).setDepth(7);
+    if(f.scene){sp.setFlipX(true);f.said=scene.add.text(sp.x,sp.y-54,'…',{fontFamily:UFONT,fontSize:'24px',fontStyle:'bold',color:'#ffe0a0',stroke:'#1a1410',strokeThickness:5}).setOrigin(.5).setDepth(12);
+      if(f.scene.art)artLoad(scene,[f.scene.art],()=>{if(scene.foes.includes(f))f.prop=artStand(scene,sp.x-74,sp.y+22,f.scene.art,/^landmark/.test(f.scene.art)?120:74)?.setDepth(7.5);});}};
   if(an)artLoad(scene,[an,an+'-anim4'],make);else make();
 }
-function roamDrop(scene,f){scene.foes=scene.foes.filter(x=>x!==f);if(f.sp.destroy)f.sp.destroy();f.shadow&&f.shadow.destroy();f.mark&&f.mark.destroy();}
+function roamDrop(scene,f){scene.foes=scene.foes.filter(x=>x!==f);if(f.sp.destroy)f.sp.destroy();for(const o of [f.shadow,f.mark,f.said,f.prop])o&&o.destroy();}
 /** Moves everything near the hero. Returns a foe close enough to fight, for the prompt, or null. */
 function roamTick(scene,time,dt,mounted){
   if(!scene.foes)return null;
@@ -42,6 +47,7 @@ function roamTick(scene,time,dt,mounted){
   let near=null,nd=92;
   for(const f of scene.foes){
     const m=f.sp;if(!m.destroy)continue;
+    if(f.scene){const d=Math.hypot(scene.hero.x-m.x+30,scene.hero.y-m.y);f.x=m.x;f.y=m.y;if(m.pose)m.pose(0);if(d<nd+20&&!busy){nd=d;near=f;}continue;}
     const dx=scene.hero.x-m.x,dy=scene.hero.y-m.y,d=Math.hypot(dx,dy),keen=roamLevel(f.h)>=game.player.level-6;
     if(!f.chase&&!calm&&keen&&d<ROAM.SEE&&time>(f.tired||0)){f.chase=time+ROAM.PATIENCE;f.mark=scene.add.text(m.x,m.y-52,'!',{fontFamily:UFONT,fontSize:'24px',fontStyle:'bold',color:'#ff8a6a',stroke:'#1a1410',strokeThickness:5}).setOrigin(.5).setDepth(12);scene.time.delayedCall(700,()=>{f.mark&&f.mark.destroy();f.mark=null;});f.go=time+450;}
     if(f.chase&&(calm||time>f.chase||d>430)){f.chase=0;f.tired=time+6000;}
@@ -54,7 +60,7 @@ function roamTick(scene,time,dt,mounted){
     if(f.chase&&d<46&&scene.walk.clear(m,scene.hero)){roamFight(scene,f);return null;}
     if(d<nd&&!busy){nd=d;near=f;}
   }
-  if(near)near.label='Fight: '+near.name+' · Lv '+roamLevel(near.h);
+  if(near)near.label=near.scene?near.scene.title:'Fight: '+near.name+' · Lv '+roamLevel(near.h);
   return near;
 }
 /** Into the fight. The map sleeps meanwhile and wakes exactly as it was left. */
@@ -69,7 +75,15 @@ async function wildFight(scene,value,line){
   scene.sleptAt=CW+'x'+H;scene.registry.set('prevRoom',undefined);
   scene.scene.launch('route');scene.scene.sleep();
 }
+/** A scene asks first: read it, then step in or walk on. */
+function roamScene(scene,f){
+  const s=f.scene;scene.openNow();
+  $('panel').innerHTML='<h2>'+esc(s.title)+'</h2><p>'+esc(s.text)+'</p><button id="rs-go">'+esc(s.go)+' · Lv '+roamLevel(f.h)+(s.foes>1?', '+s.foes+' fights':'')+'</button><button id="rs-no">Walk on</button>';
+  $('rs-no').onclick=()=>scene.game.events.emit('uiClose');
+  $('rs-go').onclick=()=>{$('panel').innerHTML='';scene.roamRest.set(f.key,Date.now()+ROAM.REST);scene.fought=f;wildFight(scene,'scene:'+s.id+':'+f.h.id);};
+}
 function roamFight(scene,f){
+  if(f.scene){roamScene(scene,f);return;}
   scene.roamRest.set(f.key,Date.now()+ROAM.REST);scene.fought=f;return wildFight(scene,'foe:'+f.h.id+':'+f.n);
 }
 /** Back from a fight met on the map: wakes the sleeping map, if it is there and still the right shape. True when it did. */

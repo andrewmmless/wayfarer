@@ -14,7 +14,7 @@ final class PathPractice {
     static final int CLEAR=85,STEADY=50,FIRST_GIFT=3;
     /** Experience in fights' worth for a perfect round: on open ground, and at a marked place. */
     static final double OPEN_FIGHTS=1.6,PLACE_FIGHTS=2.6;
-    private static final String OPEN="open";
+    private static final String OPEN="open",MERIDIANS="meridians";
 
     static KingdomData.Practice of(Set<String> flags){return Kingdoms.origin(flags).practice();}
     private static String text(Set<String> flags,String key){String p="pp:"+key+":";return flags.stream().filter(f->f.startsWith(p)).map(f->f.substring(p.length())).findFirst().orElse(null);}
@@ -31,6 +31,11 @@ final class PathPractice {
         KingdomData.Practice pr=of(flags);
         CoopDungeon.require(pr!=null,"Your homeland has no such practice.");
         CoopDungeon.require(!p.isDead(),"Rest first.");
+        if(MERIDIANS.equals(value)){ // before a breakthrough: a longer round that wears the trial down
+            CoopDungeon.require(pr.kind().equals("qi")&&Ascension.ready(p,flags),"Your meridians open only when you stand ready at a wall.");
+            CoopDungeon.require(Ascension.opened(flags)<0,"Your meridians are open. Face what waits.");
+            put(flags,"on",MERIDIANS+":"+now);return "You draw the qi deeper than you ever have.";
+        }
         CoopDungeon.require(unsettled(flags)==0,pr.unsettled()+" Win "+wins(unsettled(flags))+" first.");
         String at=value==null||value.isBlank()?OPEN:value;
         if(at.equals(OPEN))CoopDungeon.require(pr.anywhere(),"Find a "+pr.place()+" first.");
@@ -50,6 +55,7 @@ final class PathPractice {
         int cut=on.lastIndexOf(':');String at=on.substring(0,cut);
         CoopDungeon.require(now-Long.parseLong(on.substring(cut+1))>=LEAST_MS,"Too soon. Take your time.");
         put(flags,"on",null);
+        if(at.equals(MERIDIANS)){Ascension.open(flags,Integer.parseInt(score));int w=Ascension.weaker(flags);return List.of("Your meridians stand open. "+(w>0?"What waits inside you is "+w+"% weaker.":"What waits inside you barely noticed."));}
         int s=Integer.parseInt(score);KingdomData.Place place=place(flags,at);
         int level=place==null?p.getLevel():Math.min(p.getLevel(),place.area().getMaxLevel());
         int xp=(int)Math.round(Balance.enemyXp(level)*(place==null?OPEN_FIGHTS:PLACE_FIGHTS)*(.4+.6*s/100));

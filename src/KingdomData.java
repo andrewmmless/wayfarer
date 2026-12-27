@@ -30,7 +30,7 @@ public final class KingdomData {
     public record Village(String id,String name,List<String> works){}
     public record Words(String follower,List<String> followers,String natal,List<String> charms,String pageText,String boardTag,List<String> boardOpponents,
                         String master,Map<String,String> dishes,Map<String,Person> townsfolk,List<Village> villages,Map<String,String> moveNames){}
-    public record Kingdom(String id,String kingdom,String about,boolean hidden,String hub,String unlockedBy,String harbour,Integer joinsRoute,Words words,Ascension ascension,Practice practice,List<Habitat> wild,List<Campaign.Region> regions,
+    public record Kingdom(String id,String kingdom,String about,boolean hidden,String hub,String unlockedBy,String harbour,Integer joinsRoute,Words words,Ascension ascension,Practice practice,List<Habitat> wild,List<Scene> scenes,List<Campaign.Region> regions,
                           List<Route> routes,List<Chapters.Chapter> chapters,List<Chapters.SideStory> sideStories,
                           List<BeatEntry> beats,List<PostGame.Bounty> bounties,List<String> bosses){
         public String name(){return kingdom;}
@@ -43,6 +43,8 @@ public final class KingdomData {
     public record Place(String id,String name,Area area,List<Integer> at,String text,List<String> foes){}
     /** What roams one kind of country on the open map (WildFight). biome is the client's name for that ground. */
     public record Habitat(String id,String biome,Area area,int min,int max,List<String> foes){}
+    /** Something met on the open map that suits its land: where (habitats), what stands there, who is fought in turn. helps: it saves a stranger. */
+    public record Scene(String id,String title,List<String> where,String art,List<String> foes,String text,String go,String win,boolean helps){}
     private record Index(String about,List<String> kingdoms){}
 
     private static final JsonMapper JSON=JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES).disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES).build();
@@ -97,6 +99,7 @@ public final class KingdomData {
         checkWords(path,k.words());
         if(k.ascension()!=null)check(k.ascension().tiers()!=null&&k.ascension().tiers().size()>=6&&k.ascension().trial()!=null,path+": ascension needs six tier names and a trial");
         if(k.practice()!=null){Set<String> places=new HashSet<>();for(Place p:k.practice().places()){check(p.area()!=null&&p.name()!=null&&p.text()!=null&&p.at()!=null&&p.at().size()==2,path+": practice place "+p.id()+" needs a name, area, text and position");check(places.add(p.id()),path+": two practice places are called "+p.id());}}
+        if(k.scenes()!=null)for(Scene s:k.scenes())check(s.id()!=null&&s.title()!=null&&s.text()!=null&&s.go()!=null&&s.win()!=null&&s.art()!=null&&s.foes()!=null&&!s.foes().isEmpty()&&s.where()!=null&&k.wild()!=null&&k.wild().stream().map(Habitat::id).toList().containsAll(s.where()),path+": scene "+s.id()+" needs words, foes and habitats of its own land");
         if(k.wild()!=null)for(Habitat h:k.wild())check(h.id()!=null&&h.biome()!=null&&h.area()!=null&&h.min()>=1&&h.min()<=h.max()&&h.max()<=Balance.MAX_LEVEL&&h.foes()!=null&&!h.foes().isEmpty(),path+": habitat "+h.id()+" needs a biome, an area, levels and foes");
         if(k.joinsRoute()!=null)check(k.joinsRoute()>=0,path+": joinsRoute must be a route index");
         return k;

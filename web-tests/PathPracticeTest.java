@@ -39,6 +39,16 @@ class PathPracticeTest {
         for(String bad:List.of("101","-1","x",""))assertThrows(IllegalArgumentException.class,()->p.command("practice_done",bad),bad);
         assertThrows(IllegalArgumentException.class,()->p.command("practice_done","100"),"too soon");
     }
+    @Test void openMeridiansWearTheHeartDemonDownOnce(){
+        Player p=new Warrior("M");GameSession g=new GameSession(p,new Random(1));g.chooseHomeland("ninepeaks");Set<String> f=new HashSet<>(g.snapshot().claimed());
+        assertThrows(IllegalArgumentException.class,()->PathPractice.start("meridians",p,f,0),"not at a wall");
+        p.setLevel(10);p.setHealth(p.getMaxHealth());Ascension.addInsight(f,99);assertTrue(Ascension.ready(p,f));f.add("pp:unsettled:3"); // stirred qi does not stop a breakthrough
+        int plain=Ascension.startTrial(p,new HashSet<>(f)).getMaxHealth(),xp=p.getXp();
+        PathPractice.start("meridians",p,f,0);assertThrows(IllegalArgumentException.class,()->PathPractice.finish("100",p,f,100));PathPractice.finish("100",p,f,20_000);
+        assertEquals(xp,p.getXp());assertThrows(IllegalArgumentException.class,()->PathPractice.start("meridians",p,f,0),"once");
+        assertEquals(plain*.8,Ascension.startTrial(p,f).getMaxHealth(),2);assertEquals(0,Ascension.weaker(f),"used up");
+        PathPractice.start("meridians",p,f,0);PathPractice.finish("0",p,f,20_000);assertEquals(plain,Ascension.startTrial(p,f).getMaxHealth(),"a bad round never harms");
+    }
     @Test void everyRegionOfAHomelandHasPlaces(){
         for(String k:List.of("cindergard","ninepeaks")){KingdomData.Practice pr=KingdomData.kingdom(k).practice();
             for(Area a:Area.of(k))assertEquals(3,pr.places().stream().filter(p->p.area()==a).count(),a.name());

@@ -10,17 +10,27 @@
   ],
   "generated": "2026-12-27",
   "stats": {
-    "commits": 655,
+    "commits": 657,
     "activeDays": 15,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-27",
-    "linesOfCode": 17657,
-    "testLines": 5097,
+    "linesOfCode": 17813,
+    "testLines": 5227,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
+    {
+      "title": "Vows, meridians and trouble on the road",
+      "commit": "HEAD",
+      "tags": [
+        "progression",
+        "world",
+        "new"
+      ],
+      "text": "In Cindergard, swear a vow at a lit shrine and be knighted for keeping your word. In the Nine Peaks, open your meridians before you face your Heart Demon. And keep your eyes open out there: robbed wagons, quiet towers and folded hands are waiting along the way."
+    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -4994,6 +5004,16 @@
       "hash": "855dca1",
       "date": "2026-12-27",
       "subject": "Foes across the open country, fought where you stand; veins and shrines on the maps"
+    },
+    {
+      "hash": "741b58f",
+      "date": "2026-12-27",
+      "subject": "Log cultivation, prayer and open-country fights [skip render]"
+    },
+    {
+      "hash": "5fcc796",
+      "date": "2026-12-27",
+      "subject": "Vows and knighting: Cindergard's ranks are earned"
     }
   ]
 }

@@ -6,18 +6,19 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 655
+- commits: 657
 - activeDays: 15
 - firstCommit: 2026-08-24
 - lastCommit: 2026-12-27
-- linesOfCode: 17657
-- testLines: 5097
+- linesOfCode: 17813
+- testLines: 5227
 - regions: 4
 - routes: 12
 - classes: 4
 
 ## Highlights
 
+- ****: Vows, meridians and trouble on the road. In Cindergard, swear a vow at a lit shrine and be knighted for keeping your word. In the Nine Peaks, open your meridians before you face your Heart Demon. And keep your eyes open out there: robbed wagons, quiet towers and folded hands are waiting along the way.
 - ****: Chapter I: The Eastern Road is complete. The Whispering Woods is now a finished chapter: three Hearthglen side stories (the lost patrol, wolves at the fold, the glowing feather) with markers on the villagers, companion scenes at each waystation and guardian, a chapter checklist in the journal, and a chapter reward and epilogue that remembers who you helped when you report to Captain Elin.
 - **2026-09-14**: Console game becomes a web RPG. Started as a Java console warrior game with shop and combat; became a Spring Boot service with accounts, saves and a combat engine.
 - **2026-09-15**: Classes, story, crafting, gathering, guilds. Four classes with abilities and builds, a 12-route campaign across four regions with bosses, crafting, gathering, rivals, NPC quests and private guild halls.
@@ -211,6 +212,8 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `5fcc796` 2026-12-27 Vows and knighting: Cindergard's ranks are earned
+- `741b58f` 2026-12-27 Log cultivation, prayer and open-country fights [skip render]
 - `855dca1` 2026-12-27 Foes across the open country, fought where you stand; veins and shrines on the maps
 - `334b7c3` 2026-12-27 Practice places, cultivation ring, bell prayer and open-country fights
 - `f4af72e` 2026-12-27 Plan: each kingdom grows in its own way

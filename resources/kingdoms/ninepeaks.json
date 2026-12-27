@@ -163,6 +163,11 @@
     {"id": "peaks", "biome": "The Sect Peaks", "area": "SECT_PEAKS", "min": 31, "max": 45, "foes": ["Ashen Moon Cultist", "Hungry Ghost", "Corrupted Monk", "Sword Puppet", "Moon Assassin"]},
     {"id": "ridge", "biome": "Heaven’s Ridge", "area": "HEAVENS_RIDGE", "min": 46, "max": 60, "foes": ["Thunder Hawk", "Demon Tiger", "Ashen Moon Elite", "Cloud Spirit", "Elder Fox Spirit"]}
   ],
+  "scenes": [
+    {"id": "challenger", "title": "A Folded Pair of Hands", "where": ["cloudfoot", "gorges", "peaks", "ridge"], "art": "", "foes": ["Rogue Disciple"], "text": "A disciple of no sect stands in the path, hands folded. “I have heard your name. I would like to hear your blade.”", "go": "Return the bow", "win": "They bow lower than they did before. “Now I have heard it.”", "helps": false},
+    {"id": "porter", "title": "The Spilled Rice", "where": ["cloudfoot", "gorges"], "art": "prop-peaks-cart", "foes": ["Black Wind Archer", "Black Wind Bandit"], "text": "A handcart stands alone, rice all over the road. The porter is up a tree. The bandits have not noticed.", "go": "Clear your throat", "win": "The porter climbs down and insists you take a rice cake. Then another.", "helps": true},
+    {"id": "pilgrim", "title": "The Pilgrim Who Does Not Look Up", "where": ["peaks", "ridge"], "art": "npc-pilgrim-ok", "foes": ["Ashen Moon Cultist", "Moon Assassin"], "text": "A pilgrim kneels by the road. Two shadows fall from them, and only one of them is kneeling.", "go": "Draw first", "win": "The robe is empty when it falls. Someone wanted you to stop here.", "helps": false}
+  ],
   "regions": [
     {
       "area": "CLOUDFOOT_VALLEY",

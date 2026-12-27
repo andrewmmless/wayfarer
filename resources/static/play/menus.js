@@ -514,7 +514,9 @@ const SCREENS={
       if(C)lines.push(C.sect?'Sect: '+C.sect.name+' · '+C.sect.technique:C.canJoin?'Choose a sect at the Sect Hall.':'Sects take disciples from stage '+C.sectLevel+'.');
       const w=ladderWords(),res=A.resource||'Insight';
       h+=add('med',w.sit+' · +3 '+res,A.meditated?'Already done this trip.':'In a town or village.',town&&!A.meditated,'meditate','',w.msg+' +3 '+res+'.');
-      h+=add('brk','Break through',A.ready?'Your '+A.trial+' rises to meet you.':w.peak+', with enough '+res+'.',town&&A.ready,'breakthrough','','Your '+A.trial+' rises.');
+      if(A.ready&&town&&scene.practice&&!A.opened){h+=BTN('pt-open','Open your meridians',{desc:'A longer round of qi first. The cleaner it is, the weaker your '+A.trial+', by up to 20%.'});
+        binds.push(['pt-open',()=>{scene.game.events.emit('uiClose');setTimeout(()=>doPractice(scene,{id:'meridians'}),60);}]);}
+      h+=add('brk','Break through',A.ready?A.opened&&A.weaker?'Your '+A.trial+' waits, '+A.weaker+'% weaker.':'Your '+A.trial+' rises to meet you.':w.peak+', with enough '+res+'.',town&&A.ready,'breakthrough','','Your '+A.trial+' rises.');
     }else{
       lines.push('Level '+pl.level+(pl.rank?' · '+pl.rank:''));
       if(R&&R.next){const V=R.vows;

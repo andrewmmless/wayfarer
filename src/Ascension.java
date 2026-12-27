@@ -49,6 +49,13 @@ public final class Ascension {
         return "You sit with your breath until the world goes quiet. +"+INSIGHT_PER_MEDITATION+" "+resource(flags)+". Health and resource restored.";
     }
 
+    /** Opening the meridians first (PathPractice) wears the trial down: up to this much less health. Flag asc:open:SCORE, used up by one trial. */
+    static final int OPEN_PERCENT=20;
+    static int opened(Set<String> flags){return flags.stream().filter(f->f.startsWith("asc:open:")).mapToInt(f->Integer.parseInt(f.substring(9))).max().orElse(-1);}
+    static void open(Set<String> flags,int score){flags.removeIf(f->f.startsWith("asc:open:"));flags.add("asc:open:"+score);}
+    static int weaker(Set<String> flags){return Math.max(0,opened(flags))*OPEN_PERCENT/100;}
+    static boolean ready(Player p,Set<String> flags){return active(flags)&&atWall(p,flags)&&insight(flags)>=need(flags);}
+
     /** Starts the trial. The caller puts the session into combat with the returned enemy. */
     public static Enemy startTrial(Player p,Set<String> flags){
         KingdomData.Ascension a=of(flags);
@@ -58,8 +65,8 @@ public final class Ascension {
         CoopDungeon.require(!p.isDead(),"Rest first.");
         p.setHealth(p.getMaxHealth());p.setResource(p.getMaxResource());
         flags.add("asc:duel");
-        boolean first=broken(flags)==0;double hp=(first?FIRST_HEALTH:LATER_HEALTH)*SectLife.trialHealth(flags),atk=first?FIRST_ATTACK:LATER_ATTACK;
-        int level=p.getLevel();
+        boolean first=broken(flags)==0;double hp=(first?FIRST_HEALTH:LATER_HEALTH)*SectLife.trialHealth(flags)*(1-weaker(flags)/100.0),atk=first?FIRST_ATTACK:LATER_ATTACK;
+        flags.removeIf(f->f.startsWith("asc:open:"));int level=p.getLevel();
         return new Enemy(a.foeName(),level,(int)(p.getMaxHealth()*hp),(int)(p.getAttackPower()*atk),4+level,0,0,0,0).asBoss();
     }
 
@@ -89,7 +96,7 @@ public final class Ascension {
         m.put("word",a.word());m.put("tier",a.tiers().get(tier(flags)));m.put("stage",stage(flags,p.getLevel()));
         m.put("title",tierName(flags,p.getLevel()));m.put("broken",broken(flags));
         m.put("insight",insight(flags));m.put("need",need(flags));m.put("atWall",atWall(p,flags));
-        m.put("ready",atWall(p,flags)&&insight(flags)>=need(flags));m.put("trial",a.trial());m.put("wallText",a.wall());
+        m.put("ready",atWall(p,flags)&&insight(flags)>=need(flags));m.put("trial",a.trial());m.put("opened",opened(flags)>=0);m.put("weaker",weaker(flags));m.put("wallText",a.wall());
         m.put("meditated",flags.contains("asc:meditated"));m.put("inTrial",flags.contains("asc:duel"));
         m.put("next",broken(flags)>=5?"":a.tiers().get(Math.min(5,broken(flags)+1)));
         m.put("resource",a.resource()==null?"Insight":a.resource());m.put("gather",a.gather()==null?"Win fights (+1), beat bosses (+3), meditate at the teahouse (+3 once per trip).":a.gather());m.put("layer",Math.min(9,stage(flags,p.getLevel())));m.put("power",p.getMaxHealth()+10*p.getAttackPower()+5*p.getDefence());m.put("tiers",a.tiers());m.put("tierIndex",tier(flags));m.put("levelCap",cap(flags));m.put("bonusPct",BONUS_PER_TIER*broken(flags));m.put("bonusPerTier",BONUS_PER_TIER);

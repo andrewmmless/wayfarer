@@ -197,6 +197,11 @@
     {"id": "ash", "biome": "Ashwatch Barrens", "area": "DRAGONS_SPIRE", "min": 46, "max": 60, "foes": ["Shadow Knight", "Storm Harpy", "Wyvern", "Frost Elemental"]},
     {"id": "march", "biome": "Wayfarers’ March", "area": "WHISPERING_WOODS", "min": 6, "max": 20, "foes": ["Bandit", "Forest Wolf", "Bandit Scout", "Wild Boar"]}
   ],
+  "scenes": [
+    {"id": "wagon", "title": "The Robbed Wagon", "where": ["forest", "estates", "coast", "march"], "art": "prop-cind-cart", "foes": ["Bandit Scout", "Bandit"], "text": "A trader has crawled under the cart with only a broom. Two men are laughing at the broom.", "go": "Stand beside them", "win": "The trader lowers the broom. “I nearly had them,” they say. You agree.", "helps": true},
+    {"id": "tower", "title": "The Quiet Tower", "where": ["fens", "heath"], "art": "landmark-watchtower-ruin", "foes": ["Skeleton Knight", "Wraith"], "text": "No bird sits on this tower. A lamp goes up the stairs, floor by floor, and nobody is carrying it.", "go": "Go in after it", "win": "You set the lamp in the top window. By evening there are birds.", "helps": false},
+    {"id": "banner", "title": "The Black Banner", "where": ["highlands", "ash"], "art": "landmark-bandit-camp", "foes": ["Dark Cultist", "Shadow Knight"], "text": "Somebody has raised a banner with the old enemy’s mark, here, on the King’s own ground.", "go": "Take it down", "win": "You burn the banner. It takes longer than cloth should.", "helps": false}
+  ],
   "regions": [
     {
       "area": "WHISPERING_WOODS",

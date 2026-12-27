@@ -9,6 +9,7 @@
     "Render"
   ],
   "highlights": [
+  {"title": "Vows, meridians and trouble on the road", "commit": "HEAD", "tags": ["progression", "world", "new"], "text": "In Cindergard, swear a vow at a lit shrine and be knighted for keeping your word. In the Nine Peaks, open your meridians before you face your Heart Demon. And keep your eyes open out there: robbed wagons, quiet towers and folded hands are waiting along the way."},
   {"title": "Two lands, two ways to grow", "commit": "855dca1", "tags": ["world", "progression", "new"], "text": "In the Nine Peaks, sit down in the open or at a spirit vein and guide your qi round your body. In Cindergard, win back dark shrines and answer their bells in prayer. And the open country is alive: beasts and bandits roam every region, and you fight them right where you stand."},
   {"title": "People talk like people", "commit": "3701543", "tags": ["interface", "story"], "text": "Conversations now show a large portrait and a name, with the words arriving a few sentences at a time and your replies after them, on computers and phones. Menus no longer cover the map, and leaving a dungeon party takes you home to your own land."},
   {"title": "Menus worth opening", "commit": "f2a9818", "tags": ["interface"], "text": "Every menu on a computer now opens in one clear window: your hero beside the main list, tabs for every page, and an equipment page with worn gear, a filtered bag and a straight comparison before you change anything."},

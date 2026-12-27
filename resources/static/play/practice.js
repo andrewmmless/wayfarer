@@ -12,7 +12,7 @@ function qiCircuit(gates,held,rnd=Math.random){
   return {slots:[1,3,5,7,9,11].slice(0,gates),hold:held?0:-1};
 }
 /** The whole sitting for a tier (0 to 5): four circuits, each a little quicker; higher realms have more gates. */
-function qiSitting(tier,rnd){return [0,1,2,3].map(i=>({...qiCircuit(Math.min(6,4+(i>1?1:0)+(tier>1?1:0)+(tier>3?1:0)),i>0,rnd),ms:Math.round((3500-i*250)*(1-.03*tier))}));}
+function qiSitting(tier,rnd,deep){return (deep?[0,1,2,3,4,5]:[0,1,2,3]).map(i=>({...qiCircuit(Math.min(6,4+(i>1?1:0)+(tier>1?1:0)+(tier>3?1:0)),i>0,rnd),ms:Math.round((3500-i*250)*(1-.03*tier))}));}
 /** Dark cloth over the world and the hero in the middle of it. Returns what both games draw on. */
 function practiceStage(scene,word){
   const cam=scene.cameras.main,cx=cam.width/2,cy=Math.min(cam.height,H)*.5,D=900,kit=[];
@@ -45,13 +45,13 @@ function practiceRun(scene,make){
   });
 }
 const QI_NOTES=[261.6,293.7,329.6,392,440,523.3,587.3,659.3]; // five-tone scale: any order sounds right
-async function qiGame(scene){
-  const st=practiceStage(scene,'Follow the qi'),tier=game.ascension?.tierIndex||0,rounds=qiSitting(tier),calm=calmPractice(),touch=TouchPad.supported();
+async function qiGame(scene,deep){
+  const st=practiceStage(scene,deep?'Open your meridians':'Follow the qi'),tier=game.ascension?.tierIndex||0,rounds=qiSitting(tier,undefined,deep),calm=calmPractice(),touch=TouchPad.supported();
   const total=rounds.reduce((n,r)=>n+r.slots.length+(r.hold>=0?1:0),0);let points=0;
   st.hint.setText(calm?'Calm: just breathe.':(touch?'Tap':'Press Space')+' as the light meets each gate. Hold across a joined pair.');
   const at=s=>-Math.PI/2+s/PRACTICE.SLOTS*Math.PI*2,xy=(s,r=st.R)=>[st.cx+Math.cos(at(s))*r,st.cy+Math.sin(at(s))*r];
   let i=0,t0=performance.now()+1300,marks=[],holding=null,flow=0;
-  const load=()=>{const r=rounds[i];marks=r.slots.map((s,k)=>({s,held:k===r.hold,at:t0+s/PRACTICE.SLOTS*r.ms,got:null}));st.title.setText('Circuit '+(i+1)+' of '+rounds.length);};load();
+  const load=()=>{const r=rounds[i];marks=r.slots.map((s,k)=>({s,held:k===r.hold,at:t0+s/PRACTICE.SLOTS*r.ms,got:null}));st.title.setText((deep?'Meridian ':'Circuit ')+(i+1)+' of '+rounds.length);};load();
   const grade=off=>Math.abs(off)<=PRACTICE.CLEAN?1:Math.abs(off)<=PRACTICE.NEAR?.5:0;
   const mark=(m,v,sound)=>{m.got=v;points+=v;flow=v===1?flow+1:v?flow:0;if(v){FX.tone(QI_NOTES[Math.min(7,sound)],.5,'sine',v===1?.13:.07);if(v===1)FX.tone(QI_NOTES[Math.min(7,sound)]*2,.35,'triangle',.04);}st.say(v===1?(flow>4?'Clear ×'+flow:'Clear'):v?'Close':'Missed',v===1?'#9ff0d8':v?'#ffe0a0':'#b7a7a7');};
   const score=await practiceRun(scene,done=>({
@@ -113,11 +113,12 @@ async function bellGame(scene){
 async function doPractice(scene,place){
   const pr=game.practice;if(!pr||scene._practice||scene._gp)return;
   if(game.mode!=='TOWN'){flash('Finish your expedition first.');return;}
-  if(pr.wins){flash(pr.unsettled+' '+(pr.wins===1?'One more won fight.':pr.wins+' more won fights.'));FX.sfx('deny');return;}
+  const deep=place?.id==='meridians';
+  if(pr.wins&&!deep){flash(pr.unsettled+' '+(pr.wins===1?'One more won fight.':pr.wins+' more won fights.'));FX.sfx('deny');return;}
   scene._practice=true;scene.openNow();scene.target=null;scene.registry.set('hint','');
   try{
     game=await api('/api/command',{version:game.version,action:'practice',value:place?place.id:''});
-    const was=game.player.level,t0=performance.now(),score=await (pr.kind==='qi'?qiGame:bellGame)(scene);
+    const was=game.player.level,t0=performance.now(),score=await (pr.kind==='qi'?qiGame:bellGame)(scene,deep);
     if(!scene.sys.isActive())return;
     if(score===null){flash('You get up again.');return;}
     const early=8300-(performance.now()-t0);if(early>0)await new Promise(f=>setTimeout(f,early)); // an unlucky short prayer still takes its time
@@ -182,6 +183,7 @@ function refreshPractice(scene){for(const o of scene.practice||[])drawPractice(s
 function vowButtons(V,town,add,lines){
   if(V.now){lines.push('Your vow: '+V.now.text+' '+V.now.at+' of '+V.now.goal+'.');return add('vow-drop','Let the vow go',V.now.name+'. It costs nothing.',town,'vow','drop','You let the vow go.');}
   if(!V.open){lines.push('Win back a dark shrine to swear your first vow.');return '';}
+  if(onPhone())lines.push(...V.offered.map(v=>v.name.replace('Vow of the ','')+': '+v.text)); // phones show a button's name alone
   return V.offered.map(v=>add('vow-'+v.id,'Swear: '+v.name,v.text,town,'vow',v.id,v.name+'.')).join('');
 }
 /** At a lit shrine that cannot be prayed at now: the vows. */

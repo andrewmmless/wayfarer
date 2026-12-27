@@ -30,9 +30,18 @@ class WildFightTest {
         RealTimeFightTest bot=new RealTimeFightTest();GameSession g=hero(PlayerClass.ROGUE,false,12,bot,3);g.command("wild","shrine:edda");
         GameSession h=GameSession.restore(g.snapshot(),new Random(2));h.useClock(()->bot.now);bot.fight(h,.97,new Random(1));clean(h);assertTrue(flags(h).contains("pp:lit:edda"));
     }
+    @Test void aSceneIsFoughtThroughGivesALittleAndThenTheRoadIsQuiet(){
+        for(KingdomData.Kingdom k:KingdomData.ALL)if(k.scenes()!=null)for(KingdomData.Scene s:k.scenes())for(String at:s.where())for(PlayerClass t:PlayerClass.values()){
+            KingdomData.Habitat h=WildFight.habitats().stream().filter(x->x.id().equals(at)).findFirst().orElseThrow();boolean peaks=k.id().equals("ninepeaks");
+            RealTimeFightTest bot=new RealTimeFightTest();GameSession g=hero(t,peaks,Math.max(3,(h.min()+h.max())/2),bot,3);assertFalse(((List<?>)g.view().get("scenes")).isEmpty());
+            int had=peaks?Ascension.insight(flags(g)):Ranks.faith(flags(g));g.command("wild","scene:"+s.id()+":"+at);bot.fight(g,.9,new Random(1));clean(g);
+            assertEquals(WildFight.SCENE_WINS,WildFight.calm(flags(g)),s.id()+" "+at+" "+t);assertTrue((peaks?Ascension.insight(flags(g)):Ranks.faith(flags(g)))>=had+WildFight.SCENE_GIFT);
+            assertTrue(((List<?>)g.view().get("scenes")).isEmpty());assertThrows(IllegalArgumentException.class,()->g.command("wild","scene:"+s.id()+":"+at));
+        }
+    }
     @Test void nonsenseIsRefused(){
         RealTimeFightTest bot=new RealTimeFightTest();GameSession g=hero(PlayerClass.WARRIOR,true,12,bot,3);
-        for(String bad:List.of("","foe","foe:cloudfoot","foe:cloudfoot:99","foe:nowhere:0","foe:mossfall:0","shrine:edda","shrine:old-pine","shrine:","x:y:z"))assertThrows(IllegalArgumentException.class,()->g.command("wild",bad),bad);
+        for(String bad:List.of("","foe","foe:cloudfoot","foe:cloudfoot:99","foe:nowhere:0","foe:mossfall:0","scene:wagon","scene:wagon:cloudfoot","scene:none:forest","shrine:edda","shrine:old-pine","shrine:","x:y:z"))assertThrows(IllegalArgumentException.class,()->g.command("wild",bad),bad);
         g.command("adventure","CLOUDFOOT_VALLEY:12");assertThrows(IllegalArgumentException.class,()->g.command("wild","foe:cloudfoot:0"),"not from a road");
     }
     /** Eight foes on end in country of your own level, with no rest: steady play gets through, standing still and mashing does worse. */

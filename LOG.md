@@ -2,6 +2,16 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-27 · Meridians, scenes on the map, and both homelands balanced
+- **By:** Claude Code. The rest of step 3, and steps 5 and 6, of the plan in `docs/POWER_SYSTEM.md`. On `main`, **not live yet**.
+- **Open your meridians** (Path page, when ready to break through): six quick circuits that make the Heart Demon up to 20% weaker, once. Optional; a bad round never harms.
+- **Scenes:** a challenger, a robbed porter, a false pilgrim (Nine Peaks); a robbed wagon, a haunted tower, a black banner (Cindergard). Read it, then
+  step in or walk on. +3 Insight or Faith, then five wins before the next. Saving someone counts for the Vow of the Open Hand.
+- **Balance** (`PathBalanceTest`, steady bots, walking times estimated): the homelands level within 15% of each other at levels 8 to 52, and
+  roads pay 98 to 135% of what the open country does, so neither is a farm.
+- **Checked:** every class wins every scene in every region it appears in. Scenes and meridians seen in a computer browser, the meridian round with
+  stand-in data. Not checked: scenes on a phone, a real phone, and a whole breakthrough played by hand.
+
 ## 2026-12-27 · Vows and knighting for Cindergard
 - **By:** Claude Code. Step 4 of the plan in `docs/POWER_SYSTEM.md`. On `main`, **not live yet**.
 - **Vows** (`Vows.java`): once a shrine is lit, swear one of three offered, at a shrine you cannot pray at right now or on the Path page. Five in all: no potion for three
