@@ -23,6 +23,10 @@ public class Enemy extends Character {
     private double frenzyScale(){return boss?0.75:0.55;}
     public void frenzySwing(Player target,java.util.Random random,java.util.List<String> events){int a=target.receiveDamage((int)Math.round(rollDamage(random,-1,1)*damageScale*hazardScale*frenzyScale()),DamageType.PHYSICAL);events.add(name+" lunges for "+a+". A second swing follows!");halfFrenzy=true;}
     public void cancelHalfFrenzy(){halfFrenzy=true;}
+    /** A martial artist who fights like a hero of this class: raised guards, gathered blows, quick chains. Null for everyone else. */
+    private String way;
+    Enemy duellist(String way){this.way=way;return this;}
+    String way(){return way;}
     /** Solo story guardians fight with their own pattern; co-op keeps the shared boss cycle. */
     public Enemy signatureFight(){signature=true;return this;}
     public boolean signatureFightOn(){return signature;}
@@ -37,7 +41,7 @@ public class Enemy extends Character {
     }
     public String phase(){return !boss?"":health*2<=maxHealth?"Desperate phase":"Opening phase";}
     public Move move(int round) {
-        if(FriendlyDuel.echo(this))return FriendlyDuel.move(name,round);
+        if(FriendlyDuel.echo(this))return FriendlyDuel.move(way,round);
         if(name.equals("Stray Wolf"))return switch(round%3){case 0->Move.ATTACK;case 1->Move.CHARGE;default->Move.HEAVY;};
         if(name.startsWith("Cedric Ashford"))return switch(round%4){case 0->Move.ATTACK;case 1->Move.GUARD;case 2->Move.CHARGE;default->Move.HEAVY;};
         if(boss && BossPattern.regional(name))return BossPattern.move(signature?name:BossPattern.shared(name),round,health*2<=maxHealth);

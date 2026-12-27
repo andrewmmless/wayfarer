@@ -49,9 +49,9 @@ class WildFightTest {
         for(KingdomData.Kingdom k:KingdomData.ALL)if(k.scenes()!=null)for(KingdomData.Scene s:k.scenes())for(String at:s.where())for(PlayerClass t:PlayerClass.values()){
             KingdomData.Habitat h=WildFight.habitats().stream().filter(x->x.id().equals(at)).findFirst().orElseThrow();boolean peaks=k.id().equals("ninepeaks");
             RealTimeFightTest bot=new RealTimeFightTest();GameSession g=hero(t,peaks,Math.max(3,(h.min()+h.max())/2),bot,3);assertFalse(((List<?>)g.view().get("scenes")).isEmpty());
-            int had=peaks?Ascension.insight(flags(g)):Ranks.faith(flags(g));g.command("wild","scene:"+s.id()+":"+at);bot.fight(g,.9,new Random(1));clean(g);
+            int had=peaks?Ascension.insight(flags(g)):Ranks.faith(flags(g));String go="scene:"+s.id()+":"+at+(s.pick()?":"+t.ordinal()%2:"");g.command("wild",go);bot.fight(g,.9,new Random(1));clean(g);
             assertEquals(WildFight.SCENE_WINS,WildFight.calm(flags(g)),s.id()+" "+at+" "+t);assertTrue((peaks?Ascension.insight(flags(g)):Ranks.faith(flags(g)))>=had+WildFight.SCENE_GIFT);
-            assertTrue(((List<?>)g.view().get("scenes")).isEmpty());assertThrows(IllegalArgumentException.class,()->g.command("wild","scene:"+s.id()+":"+at));
+            assertTrue(((List<?>)g.view().get("scenes")).isEmpty());assertThrows(IllegalArgumentException.class,()->g.command("wild",go));
         }
     }
     @Test void nonsenseIsRefused(){

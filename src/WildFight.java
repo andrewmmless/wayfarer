@@ -61,10 +61,11 @@ final class WildFight {
             CoopDungeon.require(s!=null&&s.foes()!=null,"There is no such shrine.");CoopDungeon.require(!PathPractice.lit(flags,s),"It is already lit.");
             set(flags,"shrine",s.id(),0);return new Start(shrineFoe(s,0,p),s.area(),"The candle is cold. Something moves behind the stone.");
         }
-        if(v[0].equals("scene")&&v.length==3){
+        if(v[0].equals("scene")&&(v.length==3||v.length==4&&v[3].matches("[01]"))){
             KingdomData.Habitat h=habitat(v[2],flags);KingdomData.Scene s=scene(v[1]);
-            CoopDungeon.require(h!=null&&s!=null&&s.where().contains(h.id()),"There is nothing here.");CoopDungeon.require(calm(flags)==0,"The road is quiet for now.");
-            int size=Pack.most(s.foes().size(),p.getLevel()),level=clamp(p.getLevel(),h.min(),h.max());
+            CoopDungeon.require(h!=null&&s!=null&&s.where().contains(h.id()),"There is nothing here.");CoopDungeon.require(s.pick()==(v.length==4),"Choose who to stand with.");int side=v.length==4?Integer.parseInt(v[3]):0;CoopDungeon.require(calm(flags)==0,"The road is quiet for now.");
+            if(s.pick()){int with=side;set(flags,"scene",s.id()+"@"+h.id()+"@"+with,0);return new Start(sceneFoe(s,h,1-with,p),h.area(),"You stand with "+s.foes().get(with)+".");}
+            int size=s.ways()!=null?1:Pack.most(s.foes().size(),p.getLevel()),level=clamp(p.getLevel(),h.min(),h.max());
             if(size>1&&size==s.foes().size()){set(flags,"scene",s.id()+"@"+h.id(),size-1);List<Enemy> all=new ArrayList<>();for(int i=0;i<size;i++)all.add(packed(s.foes().get(i),level,i==size-1,size));return new Start(Pack.begin(flags,all),h.area(),s.title()+".");}
             set(flags,"scene",s.id()+"@"+h.id(),0);return new Start(sceneFoe(s,h,0,p),h.area(),s.title()+".");
         }
@@ -72,7 +73,26 @@ final class WildFight {
     }
     private static KingdomData.Habitat habitat(String id,Set<String> flags){return habitats().stream().filter(x->x.id().equals(id)&&!Kingdoms.hiddenFrom(x.area().getKingdom(),flags)).findFirst().orElse(null);}
     static KingdomData.Scene scene(String id){for(KingdomData.Kingdom k:KingdomData.ALL)if(k.scenes()!=null)for(KingdomData.Scene s:k.scenes())if(s.id().equals(id))return s;return null;}
-    private static Enemy sceneFoe(KingdomData.Scene s,KingdomData.Habitat h,int step,Player p){return foe(s.foes().get(step),clamp(p.getLevel(),h.min(),h.max()),step==s.foes().size()-1);}
+    private static Enemy sceneFoe(KingdomData.Scene s,KingdomData.Habitat h,int step,Player p){return foe(s.foes().get(step),clamp(p.getLevel(),h.min(),h.max()),step==s.foes().size()-1||s.pick(),s,step,p);}
+    /** From this level a duellist fights like a hero; before it they are only a strong foe. */
+    static final int DUELS_FROM=4;
+    /** They hit harder than any leader, but no single blow takes half a full health bar (DuellistTest). */
+    static final double DUEL_HEALTH=1.9,DUEL_ATTACK=1.25;
+    private static Enemy foe(String name,int level,boolean leader,KingdomData.Scene s,int step,Player p){
+        Enemy e=foe(name,level,leader);if(s.ways()==null||p.getLevel()<DUELS_FROM)return e;
+        Enemy d=new Enemy(name,level,(int)(e.getMaxHealth()*DUEL_HEALTH),(int)(e.getAttackPower()*DUEL_ATTACK),4+level,(4+level)*PAY/100,(8+level*2)*PAY/100,pay(level),pay(level));Weakness.apply(d);
+        return d.elite(false).duellist(s.ways().get(step));
+    }
+    /** The duellist being fought, for a loaded save and the screen: class and homeland, or null. */
+    static String[] way(Set<String> flags,Player p){
+        return p.getLevel()<DUELS_FROM?null:looks(flags);
+    }
+    private static String[] looks(Set<String> flags){
+        String[] r=run(flags);if(r==null||!r[0].equals("scene"))return null;
+        String[] at=r[1].split("@");KingdomData.Scene s=scene(at[0]);if(s==null||s.ways()==null)return null;
+        return new String[]{s.ways().get(at.length>2?1-Integer.parseInt(at[2]):Integer.parseInt(r[2])),home(s)};
+    }
+    private static String home(KingdomData.Scene s){return KingdomData.ALL.stream().filter(k->k.scenes()!=null&&k.scenes().contains(s)).findFirst().map(KingdomData.Kingdom::id).orElse("cindergard");}
     static int calm(Set<String> flags){return flags.stream().filter(f->f.startsWith("wf:calm:")).mapToInt(f->Integer.parseInt(f.substring(8))).max().orElse(0);}
     private static void setCalm(Set<String> flags,int n){flags.removeIf(f->f.startsWith("wf:calm:"));if(n>0)flags.add("wf:calm:"+n);}
     /** Any real win brings the next scene nearer. */
@@ -90,9 +110,9 @@ final class WildFight {
         }
         if(r[0].equals("scene")){
             String[] at=r[1].split("@");KingdomData.Scene s=scene(at[0]);KingdomData.Habitat h=habitat(at[1],flags);int step=Integer.parseInt(r[2])+1;
-            if(s!=null&&h!=null&&step<s.foes().size()){set(flags,"scene",r[1],step);Enemy e=sceneFoe(s,h,step,p);out.add(e.getName()+" steps up.");return e;}
+            if(s!=null&&h!=null&&!s.pick()&&step<s.foes().size()){set(flags,"scene",r[1],step);Enemy e=sceneFoe(s,h,step,p);out.add(e.getName()+" steps up.");return e;}
             if(s!=null){setCalm(flags,SCENE_WINS);if(Ascension.active(flags))Ascension.addInsight(flags,SCENE_GIFT);else Ranks.addFaith(flags,SCENE_GIFT);
-                out.add(s.win()+" +"+SCENE_GIFT+" "+(Ascension.active(flags)?Ascension.resource(flags):"Faith")+".");if(s.helps())Vows.step(p,flags,"road",1).ifPresent(out::add);}
+                out.add((s.pick()&&at.length>2?s.wins().get(Integer.parseInt(at[2])):s.win())+" +"+SCENE_GIFT+" "+(Ascension.active(flags)?Ascension.resource(flags):"Faith")+".");if(s.helps())Vows.step(p,flags,"road",1).ifPresent(out::add);}
         }
         clear(flags);return null;
     }
@@ -107,9 +127,13 @@ final class WildFight {
     static List<Map<String,Object>> scenes(Set<String> flags){
         List<Map<String,Object>> out=new ArrayList<>();if(calm(flags)>0)return out;
         for(KingdomData.Kingdom k:KingdomData.ALL)if(k.scenes()!=null&&!Kingdoms.hiddenFrom(k.id(),flags))for(KingdomData.Scene s:k.scenes())
-            out.add(Map.of("id",s.id(),"title",s.title(),"where",s.where(),"art",s.art(),"foe",s.foes().get(s.foes().size()-1),"foes",s.foes().size(),"text",s.text(),"go",s.go()));
+            {Map<String,Object> m=new LinkedHashMap<>(Map.of("id",s.id(),"title",s.title(),"where",s.where(),"art",s.art(),"foe",s.foes().get(s.foes().size()-1),"foes",s.pick()?1:s.foes().size(),"text",s.text(),"go",s.go()));
+                if(s.ways()!=null){m.put("ways",s.ways());m.put("names",s.foes());m.put("home",k.id());}if(s.pick())m.put("sides",s.sides());out.add(m);}
         return out;
     }
     /** The fight under way, for the screen. */
-    static Map<String,Object> now(Set<String> flags){String[] r=run(flags);return r==null?null:Map.of("on",true,"kind",r[0],"id",r[1],"step",Integer.parseInt(r[2]));}
+    static Map<String,Object> now(Set<String> flags){
+        String[] r=run(flags),w=looks(flags);if(r==null)return null;
+        Map<String,Object> m=new LinkedHashMap<>(Map.of("on",true,"kind",r[0],"id",r[1],"step",Integer.parseInt(r[2])));if(w!=null)m.put("duellist",Map.of("type",w[0],"home",w[1]));return m;
+    }
 }

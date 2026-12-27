@@ -47,7 +47,11 @@ public final class KingdomData {
         int together(String foe){return packs==null?1:packs.getOrDefault(foe,1);}
     }
     /** Something met on the open map that suits its land: where (habitats), what stands there, who is fought in turn. helps: it saves a stranger. */
-    public record Scene(String id,String title,List<String> where,String art,List<String> foes,String text,String go,String win,boolean helps){}
+    public record Scene(String id,String title,List<String> where,String art,List<String> foes,String text,String go,String win,boolean helps,List<String> ways,List<String> sides,List<String> wins){
+        /** ways: how each foe fights when they are a duellist (a hero class, see FriendlyDuel). sides: two duellists already at it, and
+         *  the hero picks who to stand with; wins has a line for each choice. */
+        boolean pick(){return sides!=null;}
+    }
     private record Index(String about,List<String> kingdoms){}
 
     private static final JsonMapper JSON=JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES).disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES).build();

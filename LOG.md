@@ -2,6 +2,16 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-27 · Duellists on the road, and quarrels where you pick a side
+- **By:** Claude Code, asked by Andrew (more fighters against each other: "we don't rly have a whole lot on our game for either").
+- **Duellists:** the challenger, a knight with no banner and a monk who will not move fight like a hero: raised guards, gathered blows, quick chains, opening Flow for you.
+  From level 4; below that they are plain strong foes. Same rules as friendly duels (`FriendlyDuel`), health and force in `WildFight.DUEL_HEALTH` and `DUEL_ATTACK`.
+- **Quarrels:** two disciples on a bridge (Nine Peaks) and two knights over a road (Cindergard) spar on the map. Stand with one, fight the other; each choice has its own ending.
+  Scene data: `ways`, `sides`, `wins` in the kingdom files. Pay is that of any scene.
+- **Phone:** road scenes no longer show the King's face because their text mentions him.
+- **Checked:** `DuellistTest` (sides, saved fight, fairness for all classes at levels 4 to 54, no blow above 45% of full health); both quarrels played in a browser at level 1, one phone sized.
+  Not checked: the raised guard on screen in these fights (it is the friendly duel's own), a real phone.
+
 ## 2026-12-27 · Group fights: monsters come in packs
 - **By:** Claude Code, asked by Andrew ("I feel like not every fight should be 1:1").
 - **Rules** (`src/Pack.java`): wolves, goblins, bandits, cultists and the like come two or three at once in the open country; boars, serpents and other loners stay alone.

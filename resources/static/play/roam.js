@@ -30,6 +30,7 @@ function roamSpawn(scene){
   }
 }
 function roamDraw(scene,f){
+  if(f.scene?.ways){roamDuellists(scene,f);return;}
   const kind=enemyKind(f.name),an=enemyArtName(f.name,kind),make=()=>{
     if(!scene.foes.includes(f))return;
     const sp=enemyImg(scene,f.sp.x,f.sp.y,kind,56,f.name).setDepth(8).setAlpha(0);scene.walk.place(sp);f.sp=sp;f.hx=sp.x;f.hy=sp.y;scene.tweens.add({targets:sp,alpha:1,duration:400});
@@ -39,7 +40,29 @@ function roamDraw(scene,f){
       if(f.scene.art)artLoad(scene,[f.scene.art],()=>{if(scene.foes.includes(f))f.prop=artStand(scene,sp.x-74,sp.y+22,f.scene.art,/^landmark/.test(f.scene.art)?120:74)?.setDepth(7.5);});}};
   if(an)artLoad(scene,[an,an+'-anim4'],make);else make();
 }
-function roamDrop(scene,f){scene.foes=scene.foes.filter(x=>x!==f);if(f.sp.destroy)f.sp.destroy();for(const o of [f.shadow,f.mark,f.said,f.prop,...(f.mates||[]).flatMap(x=>[x.m,x.sh])])o&&o.destroy();}
+/** Martial artists on the road wear a hero's looks: one waiting for you, or two already at it, trading blows until you step in. */
+function roamDuellists(scene,f){
+  const s=f.scene,two=s.ways.length>1,all=s.ways.map(type=>({type,home:s.home}));
+  const few=d=>{const A=heroAnim(d.type,d.home);return [heroArtName(d.type,false,d.home),A.attack,A.hurt,heroReferenceName(d.type,d.home)];}; // the rest waits for the fight
+  artLoad(scene,all.flatMap(few),()=>{
+    if(!scene.foes.includes(f))return;
+    const made=all.map((d,i)=>{const sp=echoArt(scene,f.x+(two?(i?36:-36):0),f.y,64,d)||heroImg(scene,f.x,f.y,64,d.type,d.home);return sp.setDepth(8).setAlpha(0);});
+    const sp=made[0];scene.walk.place(sp);f.sp=sp;f.hx=sp.x;f.hy=sp.y;scene.tweens.add({targets:made,alpha:1,duration:400});sp.setFlipX(!two);
+    f.shadow=scene.add.ellipse(sp.x,sp.y+30,40,11,0x000000,.32).setDepth(7);
+    f.said=scene.add.text(sp.x+(two?36:0),sp.y-54,two?'!':'…',{fontFamily:UFONT,fontSize:'24px',fontStyle:'bold',color:'#ffe0a0',stroke:'#1a1410',strokeThickness:5}).setOrigin(.5).setDepth(12);
+    if(!two)return;
+    const b=made[1].setPosition(sp.x+72,sp.y).setFlipX(true);f.mates=[];f.rival={b,sh:scene.add.ellipse(b.x,b.y+30,40,11,0x000000,.32).setDepth(7),x:sp.x,at:0,turn:0};
+  });
+}
+/** Their fight, seen from the road: one steps in and strikes, the other gives ground, then the other way about. */
+function roamSpar(scene,f,time){
+  const r=f.rival,a=f.sp,b=r.b;if(time>r.at){r.at=time+1150;r.turn=1-r.turn;r.from=time;r.rang=false;}
+  const t=(time-r.from)/1150,who=r.turn?a:b,other=r.turn?b:a,dir=r.turn?1:-1,step=t<.25?t/.25:t<.5?1:Math.max(0,1-(t-.5)/.35);
+  who.x=(r.turn?r.x:r.x+72)+dir*18*step;other.x=(r.turn?r.x+72:r.x)+dir*8*(t>.25&&t<.7?1:0);
+  if(who.pose){who.pose(t<.25?1:t<.55?2:0);other.pose(t>.28&&t<.5?3:0);}
+  if(t>.27&&!r.rang){r.rang=true;if(scene.cameras.main.worldView.contains(a.x,a.y))artPuff(scene,'fx-hit-sparks',r.x+36,a.y-8,46,30,40,{add:true});}
+}
+function roamDrop(scene,f){if(f.rival){f.rival.b.destroy();f.rival.sh.destroy();}scene.foes=scene.foes.filter(x=>x!==f);if(f.sp.destroy)f.sp.destroy();for(const o of [f.shadow,f.mark,f.said,f.prop,...(f.mates||[]).flatMap(x=>[x.m,x.sh])])o&&o.destroy();}
 /** Moves everything near the hero. Returns a foe close enough to fight, for the prompt, or null. */
 function roamTick(scene,time,dt,mounted){
   if(!scene.foes)return null;
@@ -48,7 +71,7 @@ function roamTick(scene,time,dt,mounted){
   let near=null,nd=92;
   for(const f of scene.foes){
     const m=f.sp;if(!m.destroy)continue;
-    if(f.scene){const d=Math.hypot(scene.hero.x-m.x+30,scene.hero.y-m.y);f.x=m.x;f.y=m.y;if(m.pose)m.pose(0);if(d<nd+20&&!busy){nd=d;near=f;}continue;}
+    if(f.scene){const d=Math.hypot(scene.hero.x-m.x+30,scene.hero.y-m.y);f.x=m.x;f.y=m.y;if(f.rival)roamSpar(scene,f,time);else if(m.pose)m.pose(0);if(d<nd+(f.rival?50:20)&&!busy){nd=d;near=f;}continue;}
     const dx=scene.hero.x-m.x,dy=scene.hero.y-m.y,d=Math.hypot(dx,dy),keen=roamLevel(f.h)>=game.player.level-6;
     if(!f.chase&&!calm&&keen&&d<ROAM.SEE&&time>(f.tired||0)){f.chase=time+ROAM.PATIENCE;f.mark=scene.add.text(m.x,m.y-52,'!',{fontFamily:UFONT,fontSize:'24px',fontStyle:'bold',color:'#ff8a6a',stroke:'#1a1410',strokeThickness:5}).setOrigin(.5).setDepth(12);scene.time.delayedCall(700,()=>{f.mark&&f.mark.destroy();f.mark=null;});f.go=time+450;}
     if(f.chase&&(calm||time>f.chase||d>430)){f.chase=0;f.tired=time+6000;}
@@ -81,9 +104,11 @@ async function wildFight(scene,value,line){
 /** A scene asks first: read it, then step in or walk on. */
 function roamScene(scene,f){
   const s=f.scene;scene.openNow();
-  $('panel').innerHTML='<h2>'+esc(s.title)+'</h2><p>'+esc(s.text)+'</p><button id="rs-go">'+esc(s.go)+' · Lv '+roamLevel(f.h)+(s.foes>1?', '+s.foes+' foes':'')+'</button><button id="rs-no">Walk on</button>';
+  const lv=' · Lv '+roamLevel(f.h),duel=s.ways&&game.player.level>=4?'<p class="hint">A duellist: strikes bounce off a raised guard. A charged strike or a technique breaks it.</p>':'';
+  $('panel').innerHTML='<h2>'+esc(s.title)+'</h2><p>'+esc(s.text)+'</p>'+duel+(s.sides?s.sides.map((x,i)=>'<button id="rs-go'+i+'">'+esc(x)+lv+'</button>').join(''):'<button id="rs-go">'+esc(s.go)+lv+(s.foes>1?', '+s.foes+' foes':'')+'</button>')+'<button id="rs-no">'+(s.sides?'Leave them to it':'Walk on')+'</button>';
   $('rs-no').onclick=()=>scene.game.events.emit('uiClose');
-  $('rs-go').onclick=()=>{$('panel').innerHTML='';scene.roamRest.set(f.key,Date.now()+ROAM.REST);scene.fought=f;wildFight(scene,'scene:'+s.id+':'+f.h.id);};
+  const step=side=>{$('panel').innerHTML='';scene.roamRest.set(f.key,Date.now()+ROAM.REST);scene.fought=f;wildFight(scene,'scene:'+s.id+':'+f.h.id+side);};
+  if(s.sides)s.sides.forEach((x,i)=>{$('rs-go'+i).onclick=()=>step(':'+i);});else $('rs-go').onclick=()=>step('');
 }
 function roamFight(scene,f){
   if(f.scene){roamScene(scene,f);return;}

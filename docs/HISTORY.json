@@ -10,17 +10,27 @@
   ],
   "generated": "2026-12-27",
   "stats": {
-    "commits": 665,
+    "commits": 669,
     "activeDays": 15,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-27",
-    "linesOfCode": 17962,
-    "testLines": 5324,
+    "linesOfCode": 18178,
+    "testLines": 5429,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
+    {
+      "title": "Packs, duellists and quarrels",
+      "commit": "HEAD",
+      "tags": [
+        "combat",
+        "world",
+        "new"
+      ],
+      "text": "Wolves, goblins and bandits now come at you two or three at once; a charged strike hits them all. Martial artists wait on the road for a real duel, with guards to break. And when two of them are already fighting, you choose whose side to take."
+    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -5066,6 +5076,26 @@
       "hash": "c107c21",
       "date": "2026-12-27",
       "subject": "Phones: the pad walks the map again and the deck looks like a handheld; Flow rings cut right; softer flashes"
+    },
+    {
+      "hash": "4ef2288",
+      "date": "2026-12-27",
+      "subject": "History: link the handheld entry"
+    },
+    {
+      "hash": "2e62ee3",
+      "date": "2026-12-27",
+      "subject": "Phones: the direction pad walks the map, towns and dungeons again"
+    },
+    {
+      "hash": "b39e084",
+      "date": "2026-12-27",
+      "subject": "Merge the live walking fix"
+    },
+    {
+      "hash": "6c90ee3",
+      "date": "2026-12-27",
+      "subject": "Group fights: monsters come in packs that take turns, and sweeping blows hit them all"
     }
   ]
 }

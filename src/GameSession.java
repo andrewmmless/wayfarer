@@ -156,7 +156,7 @@ public final class GameSession {
             case "wild" -> {
                 inTown();WildFight.Start w=WildFight.start(value,player,claimed);
                 claimed.removeIf(f->f.startsWith("route:active:")||f.startsWith("mission:"));claimed.remove("elite:active");claimed.remove(Circuit.FOE);
-                enemy=w.foe();applyDifficulty(enemy);towerFloor=0;room=0;area=w.area();combat=movingFight();mode=Mode.COMBAT;say(w.line());
+                enemy=w.foe();applyDifficulty(enemy);towerFloor=0;room=0;area=w.area();combat=movingFight();mode=Mode.COMBAT;if(FriendlyDuel.echo(enemy))RealTime.set(claimed,"flow",Math.max(RealTime.flow(claimed),FriendlyDuel.OPENING_FLOW));say(w.line());
             }
             case "sect" -> {inTown();say(Cultivation.joinSect(value,player,claimed));}
             case "sect_task" -> {inTown();say(SectLife.accept(value,claimed,cleared));}
@@ -992,6 +992,7 @@ public final class GameSession {
         if(game.mode==Mode.COMBAT) {
             GameSave.BattleData b=Objects.requireNonNull(save.battle());int xp=WildFight.on(save.claimed())?Pack.share(WildFight.pay(b.level()),Pack.size(save.claimed())):Balance.enemyXp(b.level())*(b.boss()?2:1);
             game.enemy=new Enemy(b.name(),b.level(),b.maxHealth(),b.attack(),b.defence(),game.rivalActive()?0:4+b.level(),game.rivalActive()?0:8+b.level()*2,game.rivalActive()?0:xp,game.rivalActive()?0:xp);
+            FriendlyDuel.wake(game.enemy);String[] way=WildFight.way(game.claimed,p);if(way!=null)game.enemy.duellist(way[0]);
             if(b.boss())game.enemy.asBoss();if(b.boss()&&(game.room==4&&game.route()!=null&&game.towerFloor==0||String.valueOf(PostGame.active(game.claimed)).startsWith("rematch")))game.enemy.signatureFight();game.enemy.restoreHealth(b.health());Weakness.apply(game.enemy);if(!game.rivalActive())game.applyDifficulty(game.enemy);if(game.claimed.contains("elite:active"))game.enemy.elite(false);if(game.claimed.contains(Circuit.FOE))game.enemy.circuitPay(Circuit.PAY);game.combat=new CombatEngine(p,game.enemy,random);
             game.combat.restoreProgress(b.round(),b.cooldowns());p.restoreStatuses(b.playerStatuses());game.enemy.restoreStatuses(b.enemyStatuses());
         }

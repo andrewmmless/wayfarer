@@ -24,9 +24,12 @@ final class FriendlyDuel {
         "CLERIC",moves("ATTACK GUARD HEAVY DRAIN GUARD ATTACK"),
         "ROGUE",moves("FRENZY ATTACK HEAVY FRENZY GUARD ATTACK"));
     private static Enemy.Move[] moves(String text){return Arrays.stream(text.split(" ")).map(Enemy.Move::valueOf).toArray(Enemy.Move[]::new);}
-    static boolean echo(Enemy e){return e!=null&&e.getName().startsWith(FOE+" ");}
+    /** Anyone who fights like a hero: a friend's echo, or a duellist met on the road. */
+    static boolean echo(Enemy e){return e!=null&&e.way()!=null;}
+    /** Marks a saved echo again after loading. */
+    static void wake(Enemy e){if(e.getName().startsWith(FOE+" "))e.duellist(e.getName().substring(FOE.length()+1));}
     static Enemy.Move move(String name,int round){
-        Enemy.Move[] way=WAYS.getOrDefault(name.substring(FOE.length()+1),WAYS.get("WARRIOR"));int n=way.length,turn=Math.floorMod(round,2*n);
+        Enemy.Move[] way=WAYS.getOrDefault(name,WAYS.get("WARRIOR"));int n=way.length,turn=Math.floorMod(round,2*n);
         return way[turn<n?turn:(turn+n/2)%n];
     }
     /** Raised guard: from GUARD_UP ms before the end of its beat a plain strike is turned aside and answered. A charged strike
@@ -48,7 +51,7 @@ final class FriendlyDuel {
         int health=(int)Math.round(even.getMaxHealth()*health(me.getLevel())*match(arm,them.getMaxHealth(),plain.getMaxHealth()));
         int attack=(int)Math.round(even.getAttackPower()*attack(me.getLevel())*match(body,them.getAttackPower(),plain.getAttackPower()));
         end(flags);flags.add(FLAG+them.getPlayerClass().name()+":"+homeland+":"+them.getName());
-        return new Enemy(FOE+" "+them.getPlayerClass().name(),me.getLevel(),health,attack,4+me.getLevel()/2,0,0,0,0).asBoss();
+        return new Enemy(FOE+" "+them.getPlayerClass().name(),me.getLevel(),health,attack,4+me.getLevel()/2,0,0,0,0).asBoss().duellist(them.getPlayerClass().name());
     }
     static void end(Set<String> flags){flags.removeIf(f->f.startsWith(FLAG));}
     private static Optional<String[]> now(Set<String> flags){return flags.stream().filter(f->f.startsWith(FLAG)).findFirst().map(f->f.substring(FLAG.length()).split(":",3));}

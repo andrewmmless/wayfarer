@@ -6,18 +6,19 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 665
+- commits: 669
 - activeDays: 15
 - firstCommit: 2026-08-24
 - lastCommit: 2026-12-27
-- linesOfCode: 17962
-- testLines: 5324
+- linesOfCode: 18178
+- testLines: 5429
 - regions: 4
 - routes: 12
 - classes: 4
 
 ## Highlights
 
+- ****: Packs, duellists and quarrels. Wolves, goblins and bandits now come at you two or three at once; a charged strike hits them all. Martial artists wait on the road for a real duel, with guards to break. And when two of them are already fighting, you choose whose side to take.
 - ****: Chapter I: The Eastern Road is complete. The Whispering Woods is now a finished chapter: three Hearthglen side stories (the lost patrol, wolves at the fold, the glowing feather) with markers on the villagers, companion scenes at each waystation and guardian, a chapter checklist in the journal, and a chapter reward and epilogue that remembers who you helped when you report to Captain Elin.
 - **2026-09-14**: Console game becomes a web RPG. Started as a Java console warrior game with shop and combat; became a Spring Boot service with accounts, saves and a combat engine.
 - **2026-09-15**: Classes, story, crafting, gathering, guilds. Four classes with abilities and builds, a 12-route campaign across four regions with bosses, crafting, gathering, rivals, NPC quests and private guild halls.
@@ -213,6 +214,10 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `6c90ee3` 2026-12-27 Group fights: monsters come in packs that take turns, and sweeping blows hit them all
+- `b39e084` 2026-12-27 Merge the live walking fix
+- `2e62ee3` 2026-12-27 Phones: the direction pad walks the map, towns and dungeons again
+- `4ef2288` 2026-12-27 History: link the handheld entry
 - `c107c21` 2026-12-27 Phones: the pad walks the map again and the deck looks like a handheld; Flow rings cut right; softer flashes
 - `ab88e99` 2026-12-27 Work in progress: Flow you can see and hear, welcome screen offers cultivation and shrines
 - `9f05087` 2026-12-27 Momentum between fights; swift foes show their combo sooner
