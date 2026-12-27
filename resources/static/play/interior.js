@@ -2,6 +2,8 @@
 // the way out is the doorway at the bottom centre. Part of the 2D client: plain scripts loaded in order by index.html.
 // Which painted interior belongs to which painted building (Part 7, section G). Missing art falls back to a plain room.
 const INTERIOR_FOR={
+  'bldg-wilds-fire-hall':'int-wilds-fire-hall','bldg-wilds-lodge-a':'int-wilds-lodge','bldg-wilds-lodge-b':'int-wilds-lodge','bldg-wilds-herbalist':'int-wilds-herbalist','bldg-wilds-tanner':'int-wilds-lodge','bldg-wilds-fletcher':'int-wilds-lodge',
+
   'bldg-house-a':'int-cind-house','bldg-house-b':'int-cind-house','bldg-house-c':'int-cind-house',
   'bldg-inn':'int-cind-tavern','bldg-shop':'int-cind-shop','bldg-smithy':'int-cind-warehouse',
   'bldg-chapel':'int-cind-chapel','bldg-cathedral':'int-cind-chapel','bldg-keep':'int-cind-guild',
@@ -18,11 +20,15 @@ const INTERIOR_FOR={
   'bldg-cind-terrace-a':'int-cind-terrace','bldg-cind-terrace-b':'int-cind-terrace','bldg-cind-terrace-c':'int-cind-terrace','bldg-cind-tavern':'int-cind-tavern',
   'bldg-house':'int-peaks-house','bldg-house-2':'int-peaks-house','bldg-house-3':'int-peaks-house','bldg-pilgrim-inn':'int-peaks-teahouse','bldg-training-post':'int-peaks-dojo'
 };
-const DOOR_NAME={'bldg-peaks-alchemy':'the alchemy hall','bldg-peaks-barracks':'the barracks','bldg-peaks-bathhouse':'the bathhouse','bldg-peaks-cloud-hall':'the cloud hall','bldg-peaks-ferry-office':'the ferry office','bldg-peaks-guild':'the guild','bldg-peaks-harbour-tavern':'the harbour tavern','bldg-peaks-inn':'the inn','bldg-peaks-mountain-shrine':'the mountain shrine','bldg-peaks-noodle-shop':'the noodle shop','bldg-peaks-shop':'the shop','bldg-peaks-smithy':'the smithy','bldg-peaks-stable':'the stable','bldg-peaks-temple':'the temple','bldg-peaks-warehouse':'the warehouse','bldg-peaks-cottage-a':'a cottage','bldg-peaks-cottage-b':'a cottage','bldg-peaks-terrace-a':'a terrace house','bldg-peaks-terrace-b':'a terrace house',
+const DOOR_NAME={
+  'bldg-wilds-fire-hall':'the Fire Hall','bldg-wilds-lodge-a':'a lodge','bldg-wilds-lodge-b':'a lodge','bldg-wilds-herbalist':'the herbalist','bldg-wilds-tanner':'the tannery','bldg-wilds-fletcher':'the fletcher','bldg-wilds-lookout':'the lookout','bldg-wilds-beast-pen':'the beast pen',
+'bldg-peaks-alchemy':'the alchemy hall','bldg-peaks-barracks':'the barracks','bldg-peaks-bathhouse':'the bathhouse','bldg-peaks-cloud-hall':'the cloud hall','bldg-peaks-ferry-office':'the ferry office','bldg-peaks-guild':'the guild','bldg-peaks-harbour-tavern':'the harbour tavern','bldg-peaks-inn':'the inn','bldg-peaks-mountain-shrine':'the mountain shrine','bldg-peaks-noodle-shop':'the noodle shop','bldg-peaks-shop':'the shop','bldg-peaks-smithy':'the smithy','bldg-peaks-stable':'the stable','bldg-peaks-temple':'the temple','bldg-peaks-warehouse':'the warehouse','bldg-peaks-cottage-a':'a cottage','bldg-peaks-cottage-b':'a cottage','bldg-peaks-terrace-a':'a terrace house','bldg-peaks-terrace-b':'a terrace house',
   'bldg-cind-apothecary':'the apothecary','bldg-cind-bakery':'the bakery','bldg-cind-barracks':'the barracks','bldg-cind-cottage-a':'a cottage','bldg-cind-cottage-b':'a cottage','bldg-cind-guildhall':'the guildhall','bldg-cind-library':'the library','bldg-cind-stable':'the stable','bldg-cind-lighthouse':'the lighthouse','bldg-cind-terrace-a':'a terrace house','bldg-cind-terrace-b':'a terrace house','bldg-cind-terrace-c':'a terrace house','bldg-cind-tavern':'the tavern','bldg-inn':'the inn','bldg-shop':'the shop','bldg-smithy':'the smithy','bldg-chapel':'the chapel','bldg-cathedral':'the cathedral','bldg-keep':'the keep',
   'bldg-teahouse':'the teahouse','bldg-herb-shop':'the herb shop','bldg-sect-hall':'the sect hall','bldg-training-post':'the training hall','bldg-pilgrim-inn':'the pilgrim inn'};
 // Which village service a painted building hosts (the same panels the village scene opens).
-const VILLAGE_SERVICE={'bldg-inn':'vinn','bldg-shop':'vshop','bldg-chapel':'velder','bldg-teahouse':'vinn','bldg-herb-shop':'vshop','bldg-sect-hall':'velder'};
+const VILLAGE_SERVICE={
+  'bldg-wilds-lodge-a':'velder','bldg-wilds-fire-hall':'vinn','bldg-wilds-tanner':'vshop',
+'bldg-inn':'vinn','bldg-shop':'vshop','bldg-chapel':'velder','bldg-teahouse':'vinn','bldg-herb-shop':'vshop','bldg-sect-hall':'velder'};
 const SERVICE_KEY={vinn:'inn',vshop:'shop',velder:'elder'};
 // Villages are part of the open map: you walk up to a building and go in. The old separate village screen is no longer entered by walking onto the village.
 const OPEN_VILLAGES=true,OPEN_CAPITAL=true;

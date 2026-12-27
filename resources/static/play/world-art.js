@@ -457,7 +457,7 @@ const CAPITAL_STREET=['prop-cind-stall','prop-cind-stall','prop-cind-lamppost','
 const OUTSKIRT_YARD={cind:['prop-cind-well','prop-cind-cart','prop-barrels','prop-crates','prop-flowerpots','prop-cind-bench'],peaks:['prop-peaks-well','prop-peaks-cart','prop-peaks-laundry','prop-flowerpots','prop-peaks-bench','prop-peaks-lantern']};
 function townOutskirts(scene,n,base,{S,road,water,inEstate}){
   const peaks=PEAKS_VIDS.includes(n.vid),K=VILLAGE_SCALE,cap=n.kind==='capital';
-  const homes=(cap?CAPITAL_DISTRICT:OUTSKIRT_HOMES[peaks?'peaks':'cind']).filter(a=>artReady(scene,a)),yard=(cap?CAPITAL_STREET:OUTSKIRT_YARD[peaks?'peaks':'cind']).filter(a=>artReady(scene,a));
+  const homes=(n.vid==='elderlodge'?['bldg-wilds-lodge-a','bldg-wilds-lodge-b']:cap?CAPITAL_DISTRICT:OUTSKIRT_HOMES[peaks?'peaks':'cind']).filter(a=>artReady(scene,a)),yard=(cap?CAPITAL_STREET:OUTSKIRT_YARD[peaks?'peaks':'cind']).filter(a=>artReady(scene,a));
   if(!homes.length)return;
   const plan=townPlan(n),hw=plan?plan.hw+60:610*K,depth=plan?plan.dep-plan.oy+60:750*K,band=cap?3400:900,stepX=cap?350:330,stepY=cap?450:300; // the capital sprawls: a city of districts, villages a ring of homes
   const rnd=new Phaser.Math.RandomDataGenerator(['outskirts',n.id]);
@@ -514,16 +514,20 @@ function drawKingdomEntrance(scene,node,base){
   // Painted buildings stand in place of the drawn manors when their art is loaded (the drawn ones are the fallback).
   const PAINT=['bldg-house-a','bldg-inn','bldg-house-b','bldg-shop','bldg-house-c','bldg-smithy','bldg-chapel','bldg-cind-cottage-a','bldg-cind-bakery','bldg-cind-terrace-a','bldg-cind-apothecary','bldg-cind-cottage-b','bldg-cind-library'];
   const PEAKS_PAINT=['bldg-house','bldg-teahouse','bldg-house-2','bldg-herb-shop','bldg-house-3','bldg-sect-hall','bldg-pilgrim-inn','bldg-peaks-noodle-shop','bldg-peaks-cottage-a','bldg-peaks-terrace-a','bldg-peaks-bathhouse','bldg-peaks-cottage-b','bldg-peaks-warehouse'];
+  const lodgeArt=['lodge-b','fire-hall','lodge-a','tanner','fletcher','herbalist','lodge-a',
+    'lookout','lodge-b','beast-pen','lodge-a','lodge-b','lookout','lodge-a','lodge-b','lodge-a','lodge-b','lodge-a','lodge-b'];
   let manorN=0;const roofs=[]; // picture boxes of the buildings so far, so no bench or lantern is set down on a roof
   const onRoof=(x,y)=>roofs.some(([l,t,r,b])=>x>l&&x<r&&y>t&&y<b);
   const manor=(x,y,w,h,roof,wall)=>{
-    const list=PEAKS_VIDS.includes(node.vid)?PEAKS_PAINT:PAINT,art=list[manorN++%list.length];
+    const list=PEAKS_VIDS.includes(node.vid)?PEAKS_PAINT:PAINT;
+    const art=node.vid==='elderlodge'?'bldg-wilds-'+lodgeArt[manorN%lodgeArt.length]:list[manorN%list.length];
+    manorN++;
     if(artReady(scene,art)){
       const f=ART_FILES[art],dw=Math.min(Math.max(w*1.3,100),340);
       scene.add.image(node.x+x+w/2,base+y+6,artKey(art)).setOrigin(.5,1).setDepth(3.2).setScale(dw/f.w);
       roofs.push([x+w/2-dw/2,y+6-dw*f.h/f.w,x+w/2+dw/2,y+6]);
       solid(x,y-22,w,22);
-      (scene.doors||(scene.doors=[])).push({id:'door:'+node.id+':'+manorN,kind:'door',x:node.x+x+w/2,y:base+y+10,art,int:INTERIOR_FOR[art]||null,name:doorLabel(art,false),town:node.label,vid:node.kind==='village'?node.vid:null,cap:false,svc:node.kind==='village'?VILLAGE_SERVICE[art]||null:null,label:'Go into '+doorLabel(art,false)});
+      (scene.doors||(scene.doors=[])).push({id:'door:'+node.id+':'+manorN,kind:'door',x:node.x+x+w/2,y:base+y+10,art,int:INTERIOR_FOR[art]||null,name:doorLabel(art,false),town:node.label,vid:node.kind==='village'?node.vid:null,cap:false,svc:node.kind==='village'&&(node.vid!=='elderlodge'||manorN<=6)?VILLAGE_SERVICE[art]||null:null,label:'Go into '+doorLabel(art,false)});
       return;
     }
     masonry(x,y-h,w,h,wall);
@@ -590,6 +594,7 @@ function drawKingdomEntrance(scene,node,base){
     manor(-224,-269,137,82,roof,wall);
     manor(96,-283,143,94,roof,wall);
     manor(-75,-358,150,85,roof,wall);
+    if(node.vid==='elderlodge'&&artReady(scene,'bldg-wilds-camp'))artStand(scene,node.x-267,base-46,'bldg-wilds-camp',81)?.setDepth(3.2);
     // outer ring
     manor(-540,-50,104,62,roof,wall);manor(-540,-170,112,66,roof,wall);manor(-545,-310,116,70,roof,wall);manor(-520,-440,124,74,roof,wall);
     manor(430,-50,104,62,roof,wall);manor(425,-170,112,66,roof,wall);manor(420,-310,116,70,roof,wall);manor(410,-440,124,74,roof,wall);
@@ -604,7 +609,7 @@ function drawKingdomEntrance(scene,node,base){
       const prop=(n,x,y,h,sw)=>{n=nm(n);if(!artReady(scene,n)||onRoof(x,y))return;const im=artStand(scene,node.x+x,base+y,n,h);if(im)im.setDepth(3.3);if(sw)solid(x-sw/2,y-8,sw,8);};
       // animals and passers-by arrive just after the world does: nobody should wait at the loading screen for a cat
       const life=(n,x,y,h,flip)=>{n=nm(n);if(onRoof(x,y))return;artLoad(scene,n,()=>{const sp=lifeStrip(scene,node.x+x,base+y,n,h,260,flip);if(sp)sp.setDepth(3.3);});};
-      prop('prop-cind-fountain',0,-228,96,50);
+      prop(node.vid==='elderlodge'?'bldg-wilds-totem':'prop-cind-fountain',0,-228,96,50);
       prop('prop-cind-lamppost',-62,-70,84);prop('prop-cind-lamppost',62,-70,84);prop('prop-cind-lamppost',-62,-300,84);prop('prop-cind-lamppost',62,-300,84);
       prop('prop-cind-bench',-150,-226,46);prop('prop-cind-bench',150,-226,46,40);
       prop('prop-barrels',-175,-122,54,30);prop('prop-crates',190,-130,54,30);
@@ -710,7 +715,7 @@ const landmarks=()=>SPREAD.north?EAST_LANDMARKS.concat(WILD_LANDMARKS):EAST_LAND
 function drawCamp(scene,c,late){
   const {x,y}=c,stand=(art,dx,dy,h,solid=true)=>{if(!artOk(art))return;late.push([art,()=>{const im=artStand(scene,x+dx,y+dy,art,h);if(im){im.setDepth(3.2);scene.add.ellipse(x+dx,y+dy-2,Math.min(150,im.displayWidth*.8),14,0x000000,.22).setDepth(3.1);}}]);
     if(solid){const w=h*ART_FILES[art].w/ART_FILES[art].h;scene.walk.add(x+dx-w*.36,y+dy-26,w*.72,24);}};
-  stand(c.shelter,-20,-70,190);stand('landmark-caravan-camp',-210,20,110);stand('prop-hay-bale',-120,70,40);stand('prop-barrels',118,-62,46);
+  stand(c.shelter,-20,-70,190);stand('prop-hay-bale',-120,70,40);stand('prop-barrels',118,-62,46);
   stand('prop-cind-signpost',150,40,84);stand('prop-cind-waystone',230,-30,96);stand(c.look,-20,36,58,false);
   scene.add.text(x,y+66,c.label,{fontFamily:'Georgia',fontSize:'15px',color:'#fff',stroke:'#000',strokeThickness:4}).setOrigin(.5,0).setDepth(6);
   scene.doors.push({id:'road:'+c.vid,kind:'road',x:x+150,y:y+20,area:c.area,title:c.region,blurb:c.blurb,label:'Take the roads: '+c.region},

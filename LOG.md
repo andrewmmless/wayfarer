@@ -2,6 +2,9 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## Furnish Elderlodge and the three regional camps · Codex
+- D5. Nine exteriors, four camp variants, three rooms. Hidden Edge preview found 19 painted buildings, one of each service, all three rooms and all three camp shelters. No page errors.
+
 ## Paint the four Wilds roads and Elderlodge at dusk · Codex
 - D3. Verified all five 1152x648 backdrop textures in the hidden Playwright map after the Wilds opening. No console errors.
 

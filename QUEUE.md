@@ -3,7 +3,7 @@
 Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 
 ## In progress
-- **finish everything for tyhe wilds** (Codex, art/outlined-pixel-hero-test). D5 in progress, followed by D1 D2 D7 D8 D6 D9 D10. Keep Wilds hidden until approved.
+- **finish everything for tyhe wilds** (Codex, art/outlined-pixel-hero-test). D1 in progress, followed by D2 D7 D8 D6 D9 D10. Keep Wilds hidden.
 - **Wilds art** (Andrew). Follow the order in docs/art-packs/ORDER.md.
 - **can you finish the rest of p12** (Codex, art/outlined-pixel-hero-test). Paused after terrain exports. Map integration and full map check open. Andrew: finish it in full and write me all the parts we need to finish (Codex, art/outlined-pixel-hero-test). F and A3, B icons, G3-4, I5-6 and H UI exported. Open A1-2, B effects, C, D, E, G1-2, H effects, I1-4. Integration and browser check pending. Finish remaining sections. Keep scenes calm and readable, light martial arts influence, fewer pagodas, lanterns, red and gold accents or ornaments.
 - **"start continuous building while chatgpt does art"** (Andrew, 2026-12-26; Claude, `claude/continuous-build-1226`). Work that

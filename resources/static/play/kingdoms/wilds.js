@@ -26,11 +26,11 @@ VILLAGES.elderlodge={name:'Elderlodge',sub:'The long lodge under the old trees',
   secrets:[['A carved post','Names of hunters, and beside each the name of the beast that walked with them.'],['A sealed honey jar','For a wounded traveller, says the lid. It has been refilled many times.'],['An old snare','Rusted shut, hung high on the wall where everyone must see it.']]};
 // Camps and sights outside Elderlodge, in sketch columns and rows (negative rows are north of the old edge).
 const WILD_CAMPS=[
-  {vid:'longgrass',label:'Longgrass Camp',region:'Windsea Plains',area:'WINDSEA_PLAINS',at:[66,-46],from:'elderlodge',shelter:'landmark-waystation',look:'villager-farmer',keeper:'Herder Sill',
+  {vid:'longgrass',label:'Longgrass Camp',region:'Windsea Plains',area:'WINDSEA_PLAINS',at:[66,-46],from:'elderlodge',shelter:'bldg-wilds-camp-windsea',look:'villager-farmer',keeper:'Herder Sill',
     blurb:'Tall grass, raider smoke and hooves in the distance.',lines:['When the grass lies flat, lie down with it. The herd is coming.','The raiders took nine wagons this spring. They have learned our bells.']},
-  {vid:'snowline',label:'Snowline Camp',region:'Whitepine Taiga',area:'WHITEPINE_TAIGA',at:[338,-58],from:'elderlodge',shelter:'landmark-hermit-hut',look:'villager-old-woman',keeper:'Trapper Ysolde',
+  {vid:'snowline',label:'Snowline Camp',region:'Whitepine Taiga',area:'WHITEPINE_TAIGA',at:[338,-58],from:'elderlodge',shelter:'bldg-wilds-camp-whitepine',look:'villager-old-woman',keeper:'Trapper Ysolde',
     blurb:'Deep snow and white pines. Keep moving or keep a fire.',lines:['I pulled up every trap I own. Nothing up here is healthy enough to eat.','The pale cat sees you first. Always. Be polite about it.']},
-  {vid:'lastfire',label:'Last Fire',region:'The Heartwood',area:'HEARTWOOD',at:[520,-44],from:'snowline',shelter:'landmark-watchtower-ruin',look:'villager-guard',keeper:'Warden Hale',
+  {vid:'lastfire',label:'Last Fire',region:'The Heartwood',area:'HEARTWOOD',at:[520,-44],from:'snowline',shelter:'bldg-wilds-camp-heartwood',look:'villager-guard',keeper:'Warden Hale',
     blurb:'No birds past this point. Burn what the Rot has touched.',lines:['We light it at dusk so the others know the line still holds.','The trees moved last night. Only a little. Toward us.']}];
 const WILD_LANDMARKS=[
   ['w-stones',28,-66,'landmark-standing-stones',120,'The Tide Stones','Seven stones face the sea. Herders lay the first wool of the year here and never say for whom.'],
