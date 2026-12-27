@@ -10,12 +10,12 @@
   ],
   "generated": "2026-12-27",
   "stats": {
-    "commits": 680,
+    "commits": 687,
     "activeDays": 15,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-27",
-    "linesOfCode": 18251,
-    "testLines": 5492,
+    "linesOfCode": 18308,
+    "testLines": 5533,
     "regions": 4,
     "routes": 12,
     "classes": 4
@@ -1712,6 +1712,16 @@
         "new"
       ],
       "text": "In the Nine Peaks, sit down in the open or at a spirit vein and guide your qi round your body. In Cindergard, win back dark shrines and answer their bells in prayer. And the open country is alive: beasts and bandits roam every region, and you fight them right where you stand.",
+      "date": "2026-12-27"
+    },
+    {
+      "title": "Fights can be paused",
+      "commit": "ab9ec92",
+      "tags": [
+        "combat",
+        "interface"
+      ],
+      "text": "Opening any menu in a solo fight now stops it, and it carries on exactly where it was. On a phone held sideways, menus opened in a fight used to stay invisible while the foe kept hitting you.",
       "date": "2026-12-27"
     },
     {
@@ -5020,6 +5030,26 @@
       "subject": "History: link the dialogue entry"
     },
     {
+      "hash": "ab9ec92",
+      "date": "2026-12-27",
+      "subject": "Solo fights pause while a menu is open; menus show in a fight on a sideways phone"
+    },
+    {
+      "hash": "a1d8e4b",
+      "date": "2026-12-27",
+      "subject": "History: link the pause entry"
+    },
+    {
+      "hash": "914d9ac",
+      "date": "2026-12-27",
+      "subject": "Close the build chat: queue the next deploy, keep the menu testers"
+    },
+    {
+      "hash": "d6c1618",
+      "date": "2026-12-27",
+      "subject": "Queue: stay where you are after winning a battle"
+    },
+    {
       "hash": "ced59fa",
       "date": "2026-12-27",
       "subject": "Queue: fights across the open world"
@@ -5163,6 +5193,21 @@
       "hash": "a515ac9",
       "date": "2026-12-27",
       "subject": "Fights use a quarter of the data: a move no longer brings back what a blow cannot change"
+    },
+    {
+      "hash": "2dfc19f",
+      "date": "2026-12-27",
+      "subject": "Brawls on the road: beasts and bandits already at it, and you pick a side"
+    },
+    {
+      "hash": "74552ac",
+      "date": "2026-12-27",
+      "subject": "Whoever you side with fights beside you; close the building chat"
+    },
+    {
+      "hash": "810a96c",
+      "date": "2026-12-27",
+      "subject": "Merge the pause fix"
     }
   ]
 }

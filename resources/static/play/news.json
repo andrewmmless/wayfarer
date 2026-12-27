@@ -25,6 +25,11 @@
   "date": "2026-12-27"
  },
  {
+  "title": "Fights can be paused",
+  "text": "Opening any menu in a solo fight now stops it, and it carries on exactly where it was. On a phone held sideways, menus opened in a fight used to stay invisible while the foe kept hitting you.",
+  "date": "2026-12-27"
+ },
+ {
   "title": "People talk like people",
   "text": "Conversations now show a large portrait and a name, with the words arriving a few sentences at a time and your replies after them, on computers and phones. Menus no longer cover the map, and leaving a dungeon party takes you home to your own land.",
   "date": "2026-12-27"
@@ -52,11 +57,6 @@
  {
   "title": "Send someone",
   "text": "Your squires, disciples and trackers can now go on errands: scout an old road, sell at the market, or lend a hand in a village. They come back with a story and a little something, and slowly become who you ask them to be.",
-  "date": "2026-12-26"
- },
- {
-  "title": "Words between blows",
-  "text": "Bandits, pirates, cultists, raiders and the great villains now have something to say when a fight starts and when it turns against them. Beasts still let their teeth do the talking.",
   "date": "2026-12-26"
  }
 ]

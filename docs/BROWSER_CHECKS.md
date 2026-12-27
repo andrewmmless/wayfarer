@@ -96,3 +96,10 @@ Both homelands, all four classes, desktop and phone. Look for console errors, mi
 If every run suddenly lands on the title screen, it is the game's own limit of 30 sign-ins per 10 minutes: restart the local
 server to clear it.
 - **Phone pad:** hold `#deck [data-dir=RIGHT]` on the map and check that `hero.x` changes, from open ground (the `town` helper can drop the hero inside a building).
+
+## Random menu testers
+Two kept scripts press anything a player could for 40 seconds and report freezes, overlaps, odd text, cut-off buttons and page errors. Save `lib.js`
+as above first, and use a throwaway local server. The seed repeats the choices, not the exact timing.
+- Computer: `LIB=/path/lib.js node tests/menu_presser.cjs cindergard 11 map` (or `forge`, `market`, `route`).
+- Phone: `LIB=/path/lib.js node tests/menu_tapper.cjs ninepeaks 12 port route` (or `land`, `map`).
+- They skip leaving a guild and switching or making heroes, and don't cover co-op fights. Many runs in a row hit the sign-up limit (429): restart the local server.

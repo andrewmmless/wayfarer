@@ -205,7 +205,7 @@ const MenuWindow={
       const side=this.q('.side');side.hidden=!gear||!this.gear;side.textContent='';if(!side.hidden)this.detail(side);
       const chips=this.q('.tabs2'),doll=this.q('.doll');chips.textContent='';chips.hidden=doll.hidden=!gear;if(gear)this.doll(ui);
       const foot=this.q('.foot');list.textContent='';foot.textContent='';list.style.gridTemplateColumns='repeat('+this.cols(ui)+',minmax(0,1fr))';
-      ui.entries.forEach((e,i)=>{if(e.type==='close'){this.q('.x').dataset.i=i;return;}
+      ui.entries.forEach((e,i)=>{if(e.type==='close'){this.q('.x').dataset.i=i;if(e.label==='Close')return;}
         const f=e.type==='btn'&&this.FOOT.test(e.label);if(e.group&&!f&&!gear){const g=document.createElement('p');g.className='group';g.textContent=e.group;list.appendChild(g);}
         if(gear&&e.el.dataset.worn)return;
         const chip=gear&&/^gf-/.test(e.el.id),b=this.item(ui,e,i,f);if(chip&&e.el.hasAttribute('data-on'))b.classList.add('on');

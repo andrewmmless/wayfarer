@@ -72,8 +72,10 @@ class LiveFight{
     const kb=s.input.keyboard;
     kb.on('keydown-SPACE',()=>this.strike());kb.on('keydown-C',()=>this.charge());kb.on('keydown-SHIFT',()=>this.dodge());kb.on('keydown-K',()=>this.dodge());kb.on('keydown-E',()=>this.work());
     const ts=()=>this.strike(),td=()=>this.dodge(),tc=()=>this.charge();s.game.events.on('touchStrike',ts);s.game.events.on('touchDodge',td);s.game.events.on('touchCharge',tc);s.events.once('shutdown',()=>{s.game.events.off('touchCharge',tc);s.game.events.off('touchStrike',ts);s.game.events.off('touchDodge',td);});
+    const hold=()=>this.pause(),away=()=>{if(document.hidden)this.pause();};$('cog').addEventListener('click',hold);document.addEventListener('visibilitychange',away);
+    s.events.once('shutdown',()=>{$('cog').removeEventListener('click',hold);document.removeEventListener('visibilitychange',away);});
     s.input.mouse&&s.input.mouse.disableContextMenu();
-    s.input.on('pointerdown',p=>{if(p.y>H||TouchPad.on(p))return;if(p.rightButtonDown())this.dodge();else this.strike();});
+    s.input.on('pointerdown',p=>{if(this.paused||p.y>H||TouchPad.on(p))return;if(p.rightButtonDown())this.dodge();else this.strike();});
     s.registry.set('noNav',true);s.registry.set('coHotbar',true);s.registry.set('hint','');
     s.events.once('shutdown',()=>{this.over=true;s.registry.set('coHotbar',false);s.registry.set('noNav',false);});
     this.sync(performance.now());this.panel();this.drawBar();
@@ -84,8 +86,23 @@ class LiveFight{
   /** Turn the server's "ms until ready" timers into local clock times. */
   sync(t){const a=game.action||{},rm=game.realm;this.candleAt=rm?.on&&rm.left>=0?t+rm.left:0;this.strikeAt=t+(a.strikeIn||0);this.swingAt=t+(a.swingIn||0);this.dodgeAt=t+(a.dodgeIn||0);this.potionAt=t+(a.potionIn||0);
     this.cd={};for(const[k,v]of Object.entries(a.cooldowns||{}))this.cd[k]=t+v;this.next=a.next;this.danger=!!a.dangerous;this.counter=!!a.counter;this.tickAt=this.strikeAt+RT_GRACE+60;}
+  /** Any menu in a fight stops the clock (RealTime.pause on the server) and says so. */
+  pause(){
+    if(this.over||this.paused)return;const s=this.s;
+    this.paused=true;this.queue=null;s.registry.set('coHotbar',false);s.registry.set('noNav',false);s.openNow();s.registry.set('closable','Keep fighting');MenuWindow.leave();this.pausePanel();this.send('pause');
+  }
+  pausePanel(){
+    $('panel').innerHTML='<h2>Paused</h2><p>'+(this.candleAt?'The fight waits. The '+esc(game.realm.fuse)+' does not.':'The fight waits for you.')+'</p><button id="pz-help">How to play</button><button id="pz-set">Sound and keys</button><button id="pz-flee">Leave the fight</button>';
+    $('pz-help').onclick=()=>showScreen(this.s,'help');
+    $('pz-set').onclick=()=>setTimeout(()=>{if(!$('settings').hidden)return;$('cog').click();},0);
+    $('pz-flee').onclick=()=>{this.s.game.events.emit('uiClose');this.send('flee');};
+  }
+  resume(){
+    if(!this.paused)return;this.paused=false;if(this.over)return;const s=this.s;
+    s.registry.set('noNav',true);s.registry.set('coHotbar',true);this.panel();this.send('tick');
+  }
   async send(v){
-    if(this.over)return;
+    if(this.over||this.paused&&v!=='pause')return;
     if(this.busy){if(v==='dodge'||v==='out'&&this.queue!=='dodge'||!this.queue||this.queue==='tick')this.queue=v;return;}
     this.busy=true;this.lastSend=performance.now();
     const before={eh:game.enemy?.health,ph:game.player.health,log:(game.log||[]).slice()};
@@ -383,7 +400,7 @@ class LiveFight{
   }
   drawBar(){const e=game.enemy;if(!e)return;this.bar.width=FOE_BAR*Math.max(0,e.health)/Math.max(1,e.maxHealth);}
   update(time,dt){
-    if(this.over)return;
+    if(this.over||this.paused)return;
     const s=this.s,k=s.keys,now=performance.now();
     const dx=(k.RIGHT.isDown||k.D.isDown)-(k.LEFT.isDown||k.A.isDown),dy=(k.DOWN.isDown||k.S.isDown)-(k.UP.isDown||k.W.isDown);
     // A lunge or dodge owns x until it finishes. Vertical steering stays available.

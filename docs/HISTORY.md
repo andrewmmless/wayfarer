@@ -6,12 +6,12 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 680
+- commits: 687
 - activeDays: 15
 - firstCommit: 2026-08-24
 - lastCommit: 2026-12-27
-- linesOfCode: 18251
-- testLines: 5492
+- linesOfCode: 18308
+- testLines: 5533
 - regions: 4
 - routes: 12
 - classes: 4
@@ -198,6 +198,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 - **2026-12-27**: Closer fights, Flow you can feel, and a proper handheld. Fights are seen from closer up, foes move without jumping about, and guardians last long enough to learn. Every strike now sends a spark into your Flow; fill it, then let it go. On phones the buttons look and press like a real handheld, and the direction pad walks the map again.
 - **2026-12-27**: Vows, meridians and trouble on the road. In Cindergard, swear a vow at a lit shrine and be knighted for keeping your word. In the Nine Peaks, open your meridians before you face your Heart Demon. And keep your eyes open out there: robbed wagons, quiet towers and folded hands are waiting along the way.
 - **2026-12-27**: Two lands, two ways to grow. In the Nine Peaks, sit down in the open or at a spirit vein and guide your qi round your body. In Cindergard, win back dark shrines and answer their bells in prayer. And the open country is alive: beasts and bandits roam every region, and you fight them right where you stand.
+- **2026-12-27**: Fights can be paused. Opening any menu in a solo fight now stops it, and it carries on exactly where it was. On a phone held sideways, menus opened in a fight used to stay invisible while the foe kept hitting you.
 - **2026-12-27**: People talk like people. Conversations now show a large portrait and a name, with the words arriving a few sentences at a time and your replies after them, on computers and phones. Menus no longer cover the map, and leaving a dungeon party takes you home to your own land.
 - **2026-12-27**: Menus worth opening. Every menu on a computer now opens in one clear window: your hero beside the main list, tabs for every page, and an equipment page with worn gear, a filtered bag and a straight comparison before you change anything.
 - **2026-12-27**: Duels worth winning. The other hero now fights like their class and raises a guard that turns plain strikes aside. Break it with a charged strike or a technique, dodge the heavy blows, and earn Flow by fighting well. Every fight also starts with enough Flow to use a first technique at once.
@@ -215,6 +216,9 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `810a96c` 2026-12-27 Merge the pause fix
+- `74552ac` 2026-12-27 Whoever you side with fights beside you; close the building chat
+- `2dfc19f` 2026-12-27 Brawls on the road: beasts and bandits already at it, and you pick a side
 - `a515ac9` 2026-12-27 Fights use a quarter of the data: a move no longer brings back what a blow cannot change
 - `4a80050` 2026-12-27 Every co-op dungeon opens against two, and the second foe's blow can be read and dodged
 - `e0e08af` 2026-12-27 History: point the new entry at its commit
@@ -244,6 +248,10 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 - `334b7c3` 2026-12-27 Practice places, cultivation ring, bell prayer and open-country fights
 - `f4af72e` 2026-12-27 Plan: each kingdom grows in its own way
 - `ced59fa` 2026-12-27 Queue: fights across the open world
+- `d6c1618` 2026-12-27 Queue: stay where you are after winning a battle
+- `914d9ac` 2026-12-27 Close the build chat: queue the next deploy, keep the menu testers
+- `a1d8e4b` 2026-12-27 History: link the pause entry
+- `ab9ec92` 2026-12-27 Solo fights pause while a menu is open; menus show in a fight on a sideways phone
 - `9c0be8a` 2026-12-27 History: link the dialogue entry
 - `3701543` 2026-12-27 Dialogue on phones: portrait, typed lines, replies after them
 - `e80c8fd` 2026-12-27 Dialogue with portrait, name plate and typed lines; menus no longer overlap maps, reopen late or lead to the wrong town

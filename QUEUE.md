@@ -5,9 +5,12 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 ## New requests (Andrew, 2026-12-27)
 - **Each kingdom should play differently, and fights in more places** (Andrew, 2026-12-27; Claude, same branch): all six steps of the plan at the
   top of `docs/POWER_SYSTEM.md` are built, tested and on `main`. **Left:** go live. Three deploys were used on 2026-12-27, so push `main` to
-  `rework` on the next day (it also carries the combat review, group fights, duels, brawls with allies, two foes in every co-op dungeon, the Flow look, lighter fight data and the new phone buttons). `main` can fast-forward `rework`, and old saves were tested against it. First merge `claude/focused-faraday-xpybyv` into `main` and run all tests: it has finished work that is not on `main` (solo fights pause while a menu is open) and queue notes, and it touches the same fight files. The chat is closed (2026-12-27) and non-stop building ended with it. Then Andrew plays it on a phone and says how cultivating, praying, group fights and the open country feel.
+  `rework` on the next day (it also carries the combat review, group fights, duels, brawls with allies, two foes in every co-op dungeon, the Flow look, lighter fight data and the new phone buttons). `main` can fast-forward `rework`, and old saves were tested against it. Pausing solo fights goes in the same push. The chat is closed (2026-12-27) and non-stop building ended with it. Then Andrew plays it on a phone and says how cultivating, praying, group fights and the open country feel.
+- **Menu testing, not covered yet:** co-op fights; making, switching or deleting heroes; a real phone.
 
 ## In progress
+- **"when beating a battle don't move you back to the town"** (Andrew, 2026-12-27; Claude, `claude/vigilant-ride-h6ekcf`). Find every win that
+  ends in town (road, trial, rival, duel, realm, tower) and leave the hero where they were.
 - **"start continuous building while chatgpt does art"** (Andrew, 2026-12-26; Claude, `claude/continuous-build-1226`). Work that
   needs no art or decision. Done, sent live on 2026-12-27: Ten Bells, seasons, comfort settings, tests on every push, friendly duels,
   own keys, colour-blind cues, music and place sounds, six more hidden places, road summary, three Nine Peaks co-op dungeons, a faster first visit, road events for each homeland, the creature journal for every homeland, guests at the middle stop of each road, lines for foes who can talk, errands for followers, players no longer queueing behind each other, secret realms. Every
