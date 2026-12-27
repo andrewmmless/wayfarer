@@ -1,5 +1,9 @@
 [
  {
+  "title": "Three dungeons for the Nine Peaks",
+  "text": "The Nine Peaks now has its own two-player dungeons: the Fox Shrine for new heroes, the Boiling Grotto under the falls, and the Buried Bell Court, where a stone monk strikes like a falling bell."
+ },
+ {
   "title": "What the road gave you",
   "text": "Finishing a road now lists the XP, coins, gear and trophies you earned, and points out gear stronger than yours.",
   "date": "2026-12-26"
@@ -52,11 +56,6 @@
  {
   "title": "A stall of your own",
   "text": "Leave spare gear on the stall at home and it sells for half as much again while you are out winning fights.",
-  "date": "2026-12-26"
- },
- {
-  "title": "The Academy's hall",
-  "text": "Once your home region is cleared you can walk into the Academy: visiting masters, the Party Board, the Great Library and the way to the training yard.",
   "date": "2026-12-26"
  }
 ]

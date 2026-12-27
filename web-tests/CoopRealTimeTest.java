@@ -72,7 +72,7 @@ class CoopRealTimeTest {
     }
     @Test void harderContractsRewardDodging(){
         int skilled=0,mashers=0,n=0;
-        for(String id:List.of("FORGE","ARCHIVE"))for(int seed=0;seed<3;seed++){
+        for(String id:List.of("FORGE","ARCHIVE","HOTSPRING","BELLCOURT"))for(int seed=0;seed<3;seed++){
             PlayerClass[] pair={PlayerClass.values()[seed],PlayerClass.values()[(seed+2)%4]};int lv=DungeonContract.get(id).minLevel();n++;
             CoopDungeon a=contract(id,pair,lv);if(play(a,.85,seed).equals("VICTORY"))skilled++;
             CoopDungeon b=contract(id,pair,lv);if(play(b,0,seed).equals("VICTORY"))mashers++;

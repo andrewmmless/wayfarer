@@ -2,6 +2,16 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-26 · Three co-op dungeons for the Nine Peaks (not deployed yet)
+- **By:** Claude Code
+- **New** (tasks 27 and 59): the Fox Shrine (levels 1-6, open from the start), the Boiling Grotto (16-25, after route 14) and the Buried
+  Bell Court (31-40, after route 17). All four older dungeons were in Cindergard. They use pictures already in the game.
+- **Bosses:** the Grotto Salamander opens with poison. The Bell Arhat guards, then strikes heavily every other beat.
+- **Menu:** your homeland's dungeons come first; the other homeland's locked ones stay hidden until you earn them.
+- **Checked:** co-op bots in real time, all six class pairs: skilled pairs won 6 of 6 in each. Never dodging won 6 of 6 in the Fox Shrine
+  (meant for new heroes), 3 of 6 in the Grotto and 0 of 6 in the Bell Court. All three boss rooms seen on desktop, the Bell Court also on
+  an emulated upright phone, the menu on both phone shapes. Not played start to finish by hand, and not on a real phone.
+
 ## 2026-12-26 · Road summary; the last two unseen win screens (not deployed yet)
 - **By:** Claude Code
 - **Road summary** (task 26): finishing a road shows the XP, coins, gear, sold gear and trophy it gave, and which gear beats what you wear.

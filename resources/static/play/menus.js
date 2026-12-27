@@ -265,7 +265,7 @@ function openCoopMenu(scene,joinOnly=false){
   }else{
     panel.innerHTML=(joinOnly
       ?'<h2>Join your partner</h2><p>Ask them for the six-character party code shown in their dungeon lobby.</p>'
-      :'<h2>Play together</h2><p>Start with The Rootbound Gate. Share the party code with your partner, then start once both heroes are in the lobby.</p>'+
+      :'<h2>Play together</h2><p>Start with '+esc(contracts.find(c=>c.unlocked)?.name||'the first dungeon')+'. Share the party code with your partner, then start once both heroes are in the lobby.</p>'+
         contracts.map((c,i)=>BTN('co-host-'+i,c.name+' (Lv '+c.minLevel+'–'+c.maxLevel+')',{dis:!c.unlocked,desc:c.unlocked?c.description:c.requirement})).join(''))+
       '<input id="t-code" maxlength="16" data-label="Party code" placeholder="Party code">'+BTN('co-join','Join party')+BTN('co-back','Back');
   }

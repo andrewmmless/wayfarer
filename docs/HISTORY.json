@@ -10,17 +10,26 @@
   ],
   "generated": "2026-12-26",
   "stats": {
-    "commits": 617,
+    "commits": 618,
     "activeDays": 14,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-26",
-    "linesOfCode": 16246,
-    "testLines": 4515,
+    "linesOfCode": 16256,
+    "testLines": 4549,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
+    {
+      "title": "Three dungeons for the Nine Peaks",
+      "commit": "HEAD",
+      "tags": [
+        "co-op",
+        "nine peaks"
+      ],
+      "text": "The Nine Peaks now has its own two-player dungeons: the Fox Shrine for new heroes, the Boiling Grotto under the falls, and the Buried Bell Court, where a stone monk strikes like a falling bell."
+    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -4675,6 +4684,11 @@
       "hash": "19e3bfc",
       "date": "2026-12-26",
       "subject": "Road summary, the tally counts real-time fights, wider text in short menus"
+    },
+    {
+      "hash": "d60171f",
+      "date": "2026-12-26",
+      "subject": "History: hash [skip render]"
     }
   ]
 }

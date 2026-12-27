@@ -3,7 +3,7 @@ import java.util.*;
 /** Measurement harness (prints win rates); thresholds are asserted in CoopBalanceTest. */
 class CoopBalanceTest {
     static GameSave save(PlayerClass type,int level){Player p=type.create(type.name());p.setLevel(level);p.setHealth(p.getMaxHealth());p.setResource(p.getMaxResource());p.setPotions(3);GameSave s=new GameSession(p,new Random(1)).snapshot();
-        Equipment gear=new Equipment("w","Test weapon",Equipment.Slot.WEAPON,Equipment.Rarity.COMMON,level,2+level/3,0);Set<String> flags=new HashSet<>();for(int i=0;i<12;i++)flags.add(SubArea.get(i).key());
+        Equipment gear=new Equipment("w","Test weapon",Equipment.Slot.WEAPON,Equipment.Rarity.COMMON,level,2+level/3,0);Set<String> flags=new HashSet<>();for(int i=0;i<24;i++)flags.add(SubArea.get(i).key());
         return new GameSave(1,s.player(),"TOWN",s.area(),0,0,0,0,0,Set.of(),flags,List.of(gear),Map.of(Equipment.Slot.WEAPON,"w"),List.of(),null);}
     static String smart(CoopDungeon party,int i,boolean boss){var m=party.members.get(i);Player p=m.player();Set<String> ready=new HashSet<>();for(Ability a:p.getAvailableAbilities())if(a.cost()<=p.getResource()&&m.cooldowns.getOrDefault(a.id(),0)==0)ready.add(a.id());
         if(p.getHealth()<p.getMaxHealth()*.5&&p.getPotions()>0)return "POTION";
@@ -51,10 +51,10 @@ class CoopBalanceTest {
         for(int route=0;route<12;route++)for(PlayerClass[] pr:pairs){int ms=0,sm=0;int[] st={0,0};for(int s=0;s<12;s++){if(story(route,pr[0],pr[1],false,s,st))ms++;if(story(route,pr[0],pr[1],true,s,st))sm++;}
             System.out.println("STORY r"+route+" "+pr[0]+"+"+pr[1]+" mash "+ms+"/12 smart "+sm+"/12 avgRounds "+st[0]/24);}
     }
-    @Test void contractsStayWinnableForCarefulPairs(){for(String id:List.of("ROOTBOUND","FORGE","ARCHIVE"))for(PlayerClass[] pr:new PlayerClass[][]{{PlayerClass.WARRIOR,PlayerClass.CLERIC},{PlayerClass.MAGE,PlayerClass.ROGUE}})for(int s=0;s<5;s++)org.junit.jupiter.api.Assertions.assertTrue(run(id,pr[0],pr[1],true,s),id+" "+pr[0]+"+"+pr[1]);}
+    @Test void contractsStayWinnableForCarefulPairs(){for(String id:List.of("ROOTBOUND","FORGE","ARCHIVE","FOXSHRINE","HOTSPRING","BELLCOURT"))for(PlayerClass[] pr:new PlayerClass[][]{{PlayerClass.WARRIOR,PlayerClass.CLERIC},{PlayerClass.MAGE,PlayerClass.ROGUE}})for(int s=0;s<5;s++)org.junit.jupiter.api.Assertions.assertTrue(run(id,pr[0],pr[1],true,s),id+" "+pr[0]+"+"+pr[1]);}
     @Test void print(){
         PlayerClass[][] pairs={{PlayerClass.WARRIOR,PlayerClass.CLERIC},{PlayerClass.MAGE,PlayerClass.ROGUE},{PlayerClass.WARRIOR,PlayerClass.MAGE},{PlayerClass.CLERIC,PlayerClass.ROGUE}};
-        for(String id:List.of("ROOTBOUND","FORGE","ARCHIVE"))for(PlayerClass[] pr:pairs){int ms=0,sm=0;for(int s=0;s<3;s++){if(run(id,pr[0],pr[1],false,s))ms++;if(run(id,pr[0],pr[1],true,s))sm++;}
+        for(String id:List.of("ROOTBOUND","FORGE","ARCHIVE","FOXSHRINE","HOTSPRING","BELLCOURT"))for(PlayerClass[] pr:pairs){int ms=0,sm=0;for(int s=0;s<3;s++){if(run(id,pr[0],pr[1],false,s))ms++;if(run(id,pr[0],pr[1],true,s))sm++;}
             System.out.println("SIM "+id+" "+pr[0]+"+"+pr[1]+" mash "+ms+"/20 smart "+sm+"/20");}
     }
 }

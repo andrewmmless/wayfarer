@@ -3,12 +3,14 @@
  *  the Lich Acolyte hides behind a bone shield, and Ashwing takes to the air. */
 public final class BossPattern {
     private BossPattern() {}
-    public static boolean regional(String name){return name.equals("Ironbound Chieftain")||name.equals("Lantern Lich")||name.contains("Alpha Wolf")||name.contains("Orc Chieftain")||name.contains("Lich Acolyte")||name.contains("Ashwing")||name.contains("Old Mossback")||name.contains("Thunder Elk")||name.contains("White Lynx")||name.contains("Rootwyrm");}
+    public static boolean regional(String name){return name.equals("Ironbound Chieftain")||name.equals("Lantern Lich")||name.equals("Grotto Salamander")||name.equals("Bell Arhat")||name.contains("Alpha Wolf")||name.contains("Orc Chieftain")||name.contains("Lich Acolyte")||name.contains("Ashwing")||name.contains("Old Mossback")||name.contains("Thunder Elk")||name.contains("White Lynx")||name.contains("Rootwyrm");}
     /** Solo story bosses with their own fight; co-op bosses keep the shared cycle. */
     /** A stand-in name that keeps the boss's shared-cycle special without its signature fight. */
-    public static String shared(String name){return name.contains("Wolf")?"Wolf":name.contains("Chieftain")?"Chieftain":name.contains("Lich")?"Lich":"Boss";}
+    public static String shared(String name){return name.contains("Wolf")?"Wolf":name.contains("Chieftain")?"Chieftain":name.contains("Lich")?"Lich":name.equals("Grotto Salamander")||name.equals("Bell Arhat")?name:"Boss";}
     public static String signature(String name){return name.contains("Alpha Wolf")?"wolf":name.contains("Orc Chieftain")?"chieftain":name.contains("Lich Acolyte")?"lich":name.contains("Ashwing")?"ashwing":name.contains("Old Mossback")?"mossback":name.contains("Thunder Elk")?"elk":name.contains("White Lynx")?"lynx":name.contains("Rootwyrm")?"rootwyrm":"";}
     public static Enemy.Move move(String name,int round,boolean desperate){
+        // stone guard, then the bell falls on every other beat; cracked, it stops guarding
+        if(name.equals("Bell Arhat"))return switch(Math.floorMod(round,4)){case 0->desperate?Enemy.Move.ATTACK:Enemy.Move.GUARD;case 1->Enemy.Move.HEAVY;case 2->Enemy.Move.ATTACK;default->Enemy.Move.HEAVY;};
         return switch(signature(name)){
             // pounce, howl for a packmate, wind-up, heavy maul
             case "wolf" -> switch(Math.floorMod(round,4)){case 0->Enemy.Move.POISON;case 1->Enemy.Move.HOWL;case 2->Enemy.Move.CHARGE;default->Enemy.Move.HEAVY;};
@@ -36,7 +38,7 @@ public final class BossPattern {
                 : switch(Math.floorMod(round,4)){case 0->Enemy.Move.GUARD;case 1->Enemy.Move.POISON;case 2->Enemy.Move.CHARGE;default->Enemy.Move.HEAVY;};
             // claw, take off, dive from the sky, breathe in, fire
             case "ashwing" -> switch(Math.floorMod(round,5)){case 0->Enemy.Move.ATTACK;case 1->Enemy.Move.TAKEOFF;case 2->Enemy.Move.DIVE;case 3->Enemy.Move.CHARGE;default->Enemy.Move.HEAVY;};
-            default -> {Enemy.Move special=name.contains("Wolf")?Enemy.Move.POISON:name.contains("Chieftain")?Enemy.Move.GUARD:name.contains("Lich")?Enemy.Move.RECOVER:Enemy.Move.SAP;
+            default -> {Enemy.Move special=name.contains("Wolf")||name.equals("Grotto Salamander")?Enemy.Move.POISON:name.contains("Chieftain")?Enemy.Move.GUARD:name.contains("Lich")?Enemy.Move.RECOVER:Enemy.Move.SAP;
                 yield switch(Math.floorMod(round,4)){case 0->special;case 1->Enemy.Move.CHARGE;case 2->Enemy.Move.HEAVY;default->desperate?Enemy.Move.DRAIN:Enemy.Move.ATTACK;};}
         };
     }

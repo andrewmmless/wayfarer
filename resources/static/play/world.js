@@ -429,7 +429,7 @@ class MapScene extends Phaser.Scene{
     $('panel').innerHTML='<h2>Welcome to '+home.arrive+'</h2><p>Choose how you want to start. '+(TouchPad.supported()?'Tap your quest tracker for the Journal.':'Click your quest tracker for the Journal. Press J to hide or show it.')+'</p>'+
       BTN('start-story',home.welcome.label,{desc:home.welcome.desc})+
       BTN('start-join','Join your partner',{desc:'Enter the six-character code from your partner’s lobby.'})+
-      BTN('start-host','Host a co-op dungeon',{desc:'Open the contract list. The Rootbound Gate is open to new heroes.'});
+      BTN('start-host','Host a co-op dungeon',{desc:'Choose a dungeon. Each homeland has one open to new heroes.'});
     $('start-join').onclick=()=>openCoopMenu(this,true);
     $('start-host').onclick=()=>openCoopMenu(this);
     $('start-story').onclick=()=>{
