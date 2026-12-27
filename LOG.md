@@ -2,6 +2,12 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-27 · Fights use a quarter of the data
+- **By:** Claude Code (non-stop building; performance and usage come first).
+- Every move in a live fight used to bring back the whole game (recipes, roads, regions). Now the server leaves out what a blow cannot change and names it, and the page keeps its own copy. 13 KB a move became 3 KB, and the server's time for one fell from about 13 to 7 ms on the test machine. Fights end with the whole answer; pages opened before this still get it every time.
+- A siege stop led by an elite now says its three come one at a time, which is what they do.
+- **Checked:** new server test; a minute of random play in both homelands with reloads and menus mid-fight, no errors.
+
 ## 2026-12-27 · Every co-op dungeon opens against two
 - **By:** Claude Code, for Andrew's "I feel like not every fight should be 1:1".
 - The first room of all co-op dungeons now has a guard and a partner of its own (a wolf with the sentinel, a fox spirit with the boar, and so on). Both must fall. Each has less health, so the room is only slightly longer. Bosses stay as they were.

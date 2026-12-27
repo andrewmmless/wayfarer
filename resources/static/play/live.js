@@ -92,7 +92,7 @@ class LiveFight{
     const t0=performance.now();
     const previous=game;
     let result;
-    try{result=await api('/api/command',{version:game.version,action:'act',value:v});}
+    try{result=await api('/api/command',{version:game.version,action:'act',value:v,brief:true});for(const k of result.kept||[])result[k]=previous[k];} // what a blow cannot change is not sent again
     catch(e){if(this.over)return;if(!/Too fast|not ready|Still|recovering|resource/i.test(e.message))flash(e.message);try{result=await api('/api/game');}catch(e2){this.queue=null;this.tickAt=performance.now()+1000;return;}}
     finally{this.busy=false;}
     if(this.over||previous!==game)return;

@@ -11,6 +11,12 @@ class PackTest {
         for(int[] c:new int[][]{{1,1},{3,2},{6,3},{40,3}}){GameSession g=hero(PlayerClass.WARRIOR,c[0],new RealTimeFightTest(),3);g.command("wild","foe:cloudfoot:0");assertEquals(c[1],Pack.size(flags(g)),"level "+c[0]);assertEquals(c[1]-1,Pack.waiting(flags(g)).size());}
         GameSession g=hero(PlayerClass.WARRIOR,12,new RealTimeFightTest(),3);g.command("wild","foe:cloudfoot:2");assertFalse(Pack.on(flags(g)),"a boar walks alone");
     }
+    @Test void aBriefAnswerNamesWhatItLeftOutAndOnlyDuringAFight(){
+        GameSession g=hero(PlayerClass.WARRIOR,12,new RealTimeFightTest(),3);assertEquals(g.view().keySet(),g.view(true).keySet(),"whole in town");
+        g.command("wild","foe:cloudfoot:1");Map<String,Object> all=g.view(),brief=g.view(true);Set<String> together=new HashSet<>(brief.keySet());assertTrue(together.remove("kept"));
+        for(Object k:(List<?>)brief.get("kept"))assertTrue(together.add((String)k),k+" is either sent or named");
+        assertEquals(all.keySet(),together);for(String k:List.of("player","enemy","action","log","claimed","mode","kills"))assertTrue(brief.containsKey(k),k);
+    }
     @Test void someBringOneOfAnotherKind(){
         GameSession g=hero(PlayerClass.WARRIOR,12,new RealTimeFightTest(),3);g.command("wild","foe:cloudfoot:1");assertEquals(List.of("Black Wind Bandit","Black Wind Archer"),Pack.waiting(flags(g)).stream().map(Pack.Member::name).toList());
         for(KingdomData.Habitat h:WildFight.habitats()){
@@ -62,7 +68,7 @@ class PackTest {
         for(int route:new int[]{10,22})for(PlayerClass c:PlayerClass.values()){
             RealTimeFightTest bot=new RealTimeFightTest();GameSession g=SideContentTest.hero(c,route>=12,53,4);g.useClock(()->bot.now);g.command("rest","");g.command("adventure",SubArea.get(route).area().name()+":"+route);
             for(int i=0;i<8&&!g.snapshot().mode().equals("SHRINE");i++){g.command("continue","");if(!g.snapshot().mode().equals("COMBAT"))continue;int kills=g.snapshot().kills(),n=Pack.size(flags(g));if(g.snapshot().claimed().contains("elite:active"))n=3;else assertEquals(3,n);
-                assertTrue(String.valueOf(g.view().get("log")).contains("at once")||flags(g).contains("elite:active"));bot.fight(g,.95,new Random(i));assertEquals("TRAIL",g.snapshot().mode(),c+" road "+route);assertEquals(kills+n,g.snapshot().kills());}
+                assertTrue(String.valueOf(g.view().get("log")).contains(flags(g).contains("elite:active")?"one at a time":"at once"));bot.fight(g,.95,new Random(i));assertEquals("TRAIL",g.snapshot().mode(),c+" road "+route);assertEquals(kills+n,g.snapshot().kills());}
         }
     }
     /** Fights to the end and says how low the hero's health went. */
