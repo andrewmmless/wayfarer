@@ -42,7 +42,10 @@ public final class KingdomData {
     /** at: column and row on the map sketch. foes: what must be driven out before the place can be used, if anything. */
     public record Place(String id,String name,Area area,List<Integer> at,String text,List<String> foes){}
     /** What roams one kind of country on the open map (WildFight). biome is the client's name for that ground. */
-    public record Habitat(String id,String biome,Area area,int min,int max,List<String> foes){}
+    public record Habitat(String id,String biome,Area area,int min,int max,List<String> foes,Map<String,Integer> packs){
+        /** How many of a kind come together here; loners are not listed. */
+        int together(String foe){return packs==null?1:packs.getOrDefault(foe,1);}
+    }
     /** Something met on the open map that suits its land: where (habitats), what stands there, who is fought in turn. helps: it saves a stranger. */
     public record Scene(String id,String title,List<String> where,String art,List<String> foes,String text,String go,String win,boolean helps){}
     private record Index(String about,List<String> kingdoms){}

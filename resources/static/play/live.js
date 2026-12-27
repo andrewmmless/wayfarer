@@ -60,7 +60,7 @@ class LiveFight{
     this.brkBar=s.add.rectangle(0,0,FOE_BAR,2,0xe8e2d0).setOrigin(0,.5).setDepth(42).setVisible(false);
     this.finTxt=s.add.text(0,0,'',txt(20,'#fff2a0')).setOrigin(.5).setDepth(44);
     this.teach=s.add.text(0,0,'',txt(17,'#ffffff')).setOrigin(.5).setDepth(45);
-    this.flow=new FlowLook(s);
+    this.flow=new FlowLook(s);this.mates=new Map();this.slot=game.action?.pack?.front;
     this.shTxt=s.add.text(0,0,'',txt(13,'#9ad8ff')).setOrigin(.5).setDepth(43);
     this.feed=s.add.text(14,H-110,'',{fontFamily:UFONT,fontSize:'14px',color:'#f3e6d3',stroke:'#000',strokeThickness:4,lineSpacing:2}).setScrollFactor(0).setDepth(60);
     this.lines=[];
@@ -101,13 +101,14 @@ class LiveFight{
     if((previous.yard||previous.bells?.on||previous.duel?.on||previous.realm?.on)&&game.mode==='TOWN'){this.over=true;const tally=(game.log||[]).slice(-1)[0];setTimeout(()=>flash(tally),1600);FX.sfx('step');go(this.s);return;} // the yard, Ten Bells and secret realms: no win, no loss, only the tally
     if(v==='flee'&&game.mode==='TOWN'&&game.kills===previous.kills){this.over=true;go(this.s);return;}
     this.sync((t0+performance.now())/2);
-    this.react(before);
+    if(previous.action?.pack&&LiveFight.key()!==this.foeKey)before.now=game.action?.pack?.others.find(o=>o.slot===this.slot)?.health??0; // the one just struck is no longer in front
+    this.react(before);this.packReact(previous.action?.pack);
     if(game.mode!=='COMBAT'){this.end();return;}
     if(LiveFight.key()!==this.foeKey){this.queue=null;this.nextFoe();return;}
     const q=this.queue;this.queue=null;if(q)this.send(q);
   }
   react(b){
-    const s=this.s,eh=game.enemy?.health??0,dealt=(b.eh??eh)-eh,taken=b.ph-game.player.health;
+    const s=this.s,eh=b.now??game.enemy?.health??0,dealt=(b.eh??eh)-eh,taken=b.ph-game.player.health;
     {const half=(game.enemy?.maxHealth||0)/2;if(eh>0&&eh<=half&&(b.eh??eh)>half&&(game.enemy.boss||Math.random()<.6))this.speak('half',0);}
     if(dealt>0){this.num(this.foe.x,this.foe.y-50,dealt,0xffe08a,'#ffe08a');if(!(performance.now()-(this.struckAt||0)<400)){this.foe.setTintFill(0xffffff);s.time.delayedCall(70,()=>this.foe.active&&this.foe.clearTint());}this.foeHurt=performance.now()+220;}
     if(taken>0){this.num(this.hero.x,this.hero.y-40,taken,0xff6b6b,'#ff6b6b');FX.sfx('hurt');s.cameras.main.shake(140,.006);this.hero.setTint(0xff8080);s.time.delayedCall(160,()=>this.hero.active&&this.hero.clearTint());
@@ -178,7 +179,7 @@ class LiveFight{
     const ring=this.s.add.circle(this.hero.x,this.hero.y-20,60,0xffd24a,0).setStrokeStyle(4,0xffd24a).setDepth(45);
     if(artReady(this.s,'fx-charge-ring')){ring.setStrokeStyle(0);artPuff(this.s,'fx-charge-ring',this.hero.x,this.hero.y-20,150,44,70,{add:true});}
     this.s.tweens.add({targets:ring,scale:.2,alpha:.9,duration:420,onComplete:()=>{ring.destroy();this.charging=false;if(this.over)return;
-      moveFx(this.s,this.hero,this.foe,'slash','finisher','');learn.did('spend');FX.sfx('hit');if(game.action?.down){this.finisher(this.foe.x>this.hero.x?1:-1);game.action.down=false;}this.lastAct=this.swingAt=performance.now();this.swingAt+=900;this.send('charge');}});
+      moveFx(this.s,this.hero,this.foe,'slash','finisher','');learn.did('spend');if(this.mates.size)learn.did('sweep');FX.sfx('hit');if(game.action?.down){this.finisher(this.foe.x>this.hero.x?1:-1);game.action.down=false;}this.lastAct=this.swingAt=performance.now();this.swingAt+=900;this.send('charge');}});
   }
   /** A duellist's guard is up: a plain strike would bounce off it. */
   guardUp(now=performance.now()){const left=this.strikeAt-now;return !!game.action?.guard&&left>0&&left<=(game.action.guardUp||0);}
@@ -215,9 +216,9 @@ class LiveFight{
   /** One against many: the fallen foe drops where it stood and the next walks in from its side. The fight never stops. */
   nextFoe(){
     const s=this.s,was=this.foe,side=was.x>=this.hero.x?1:-1,e=game.enemy,b=s.walk.bounds;this.foeKey=LiveFight.key();
-    s.tweens.killTweensOf(was);was.clearTint();was.setDepth(7.5);was.pose&&was.pose(3);
-    s.tweens.add({targets:was,alpha:0,angle:side*24,y:was.y+14,duration:420,onComplete:()=>{if(this.foe===was)was.setVisible(false);else was.destroy();}});FX.sfx('victory');
-    let came=false;const come=()=>{
+    const mate=this.mates.get(game.action?.pack?.front);if(mate){this.stepUp(was,mate);return;}
+    this.fall(was,side,()=>this.foe===was);FX.sfx('victory');
+    this.slot=game.action?.pack?.front;let came=false;const come=()=>{
       if(came||this.over||!s.sys.isActive()||this.foeKey!==LiveFight.key())return;came=true;if(!was.visible)was.destroy();
       const at=Phaser.Math.Clamp(this.hero.x+side*430,b.left+40,b.right+260),f=enemyImg(s,at,this.hero.y-4,enemyKind(e.name),e.boss?150:92,e.name).setDepth(8);
       s.foe=this.foe=f;this.fx=at;this.lunge=this.knock=this.mark=null;this.foeHurt=this.foeHit=this.struckAt=0;this.lunged=0;this.wasDown=false;this.phase=undefined;this.counter=false;this.arriving=true;
@@ -227,6 +228,42 @@ class LiveFight{
       this.send('tick'); // its clock starts now
     };
     artLoad(s,enemyArtAll(e.name,enemyKind(e.name)),come);setTimeout(come,2500); // a picture that never arrives must not stop the fight
+  }
+  fall(o,side,keep){const s=this.s;s.tweens.killTweensOf(o);o.clearTint();o.setDepth(7.5);o.pose&&o.pose(3);
+    s.tweens.add({targets:o,alpha:0,angle:side*24,y:o.y+14,duration:420,onComplete:()=>{if(keep&&keep())o.setVisible(false);else o.destroy();}});}
+  /** One of the pack circling behind takes the front; the old front goes back to circling, or drops if it has fallen. */
+  stepUp(was,mate){
+    const e=game.enemy,pk=game.action.pack,old=pk.others.find(o=>o.slot===this.slot);
+    this.mates.delete(pk.front);for(const o of [mate.shadow,mate.bg,mate.bar])o.destroy();
+    was.clearTint();was.setAngle(0);
+    if(old)this.addMate(old,was);else{this.fall(was,was.x>=this.hero.x?1:-1);FX.sfx('break');}
+    this.slot=pk.front;this.s.foe=this.foe=mate.sp;mate.sp.setDepth(8);this.fx=mate.sp.x;
+    this.lunge=this.knock=this.mark=null;this.foeHurt=this.foeHit=this.struckAt=this.lunged=0;this.wasDown=false;this.phase=undefined;this.arriving=true;
+    this.isRanged=this.ranged();if(e.elite&&!mate.sp.glowed){mate.sp.glowed=true;eliteGlow(this.s,mate.sp);}
+    this.name.setText(e.name+familyTag(e.family));this.shadow.setSize(Math.max(64,mate.sp.displayWidth*.6),14);this.drawBar();this.panel();if(!old)this.send('tick');
+  }
+  addMate(o,sp){const s=this.s;sp.setDepth(7.6);
+    this.mates.set(o.slot,{sp,health:o.health,max:o.maxHealth,shadow:s.add.ellipse(sp.x,sp.y+40,56,12,0x000000,.3).setDepth(7),bg:s.add.rectangle(0,0,54,5,0x1a1410,.6).setDepth(41),bar:s.add.rectangle(0,0,50,2.5,0xc4675a).setOrigin(0,.5).setDepth(42)});}
+  /** Those circling: put on screen as the fight opens, and shown hurt or felled when a sweeping blow reaches them. */
+  packReact(before){
+    const pk=game.action?.pack;if(!pk)return;const front=pk.front;
+    for(const [slot,m] of this.mates){const o=pk.others.find(x=>x.slot===slot);if(slot===front)continue;const left=o?o.health:0,hit=m.health-left;
+      if(hit>0){this.num(m.sp.x,m.sp.y-44,hit,0xffe08a,'#ffe08a');artPuff(this.s,'fx-hit-sparks',m.sp.x,m.sp.y-20,70,46,40,{add:true});m.sp.setTintFill(0xffffff);this.s.time.delayedCall(80,()=>m.sp.active&&m.sp.clearTint());m.health=left;}
+      if(!o){this.mates.delete(slot);for(const x of [m.shadow,m.bg,m.bar])x.destroy();this.fall(m.sp,m.sp.x>=this.hero.x?1:-1);}}
+    if(this.placed)return;this.placed=true;const side=this.foe.x>=this.hero.x?1:-1;
+    pk.others.forEach((o,i)=>artLoad(this.s,enemyArtAll(o.name,enemyKind(o.name)),()=>{
+      const now=game.action?.pack;if(this.over||this.mates.has(o.slot)||!now?.others.some(x=>x.slot===o.slot))return;
+      const f=enemyImg(this.s,i?this.hero.x-side*300:this.foe.x+side*150,this.hero.y-34+i*50,enemyKind(o.name),88,o.name);this.addMate(o,f);if(o.elite){f.glowed=true;eliteGlow(this.s,f);}}));
+  }
+  /** They keep their distance, each on the side of the hero it is already on: behind the foe in front, or at the hero's back. */
+  circle(now,dt){
+    const pk=game.action?.pack;if(!pk||!this.mates.size)return;const side=this.foe.x>=this.hero.x?1:-1,b=this.s.walk.bounds,small=Handheld.portrait(),n={};
+    for(const o of pk.others){const m=this.mates.get(o.slot);if(!m)continue;const p=m.sp;
+      if(!m.side||(p.x-this.hero.x)*m.side<-40)m.side=p.x>=this.hero.x?1:-1; // it changes sides only when the hero really passes it
+      const j=n[m.side]=(n[m.side]??-1)+1,far=(m.side===side?Math.abs(this.foe.x-this.hero.x)+(small?92:125):small?125:175)+j*(small?58:95),low=(j+(m.side===side?0:1))%2;
+      const tx=Phaser.Math.Clamp(this.hero.x+m.side*far,b.left+30,b.right+200)+Math.sin(now/900+o.slot*2)*14,ty=this.hero.y+(low?34:-44)+Math.cos(now/1100+o.slot)*6,dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy),k=d>3?Math.min(1,(d>60?210:60)*dt/1000/d):0;
+      p.x+=dx*k;p.y+=dy*k;p.setFlipX(p.x<this.hero.x);if(p.pose&&!p.isTinted)p.pose(0);p.setDepth(low?8.2:7.6);
+      const top=p.y-p.displayHeight*.5-8;m.shadow.setPosition(p.x,p.y+38);m.bg.setPosition(p.x,top);m.bar.setPosition(p.x-25,top);m.bar.width=50*Math.max(0,m.health)/Math.max(1,m.max);}
   }
   /** Where the foe stands this frame: its own ground, plus a lunge out and back, plus the knock of a hit. Everything that
    *  moves it adds up here, so no two movements can fight over it and nothing ever snaps. */
@@ -365,7 +402,7 @@ class LiveFight{
     if(until<=0&&this.lunged<this.strikeAt&&this.danger&&this.isRanged){this.lunged=this.strikeAt;this.foeHit=now+200;}
     if(until<=0&&this.lunged<this.strikeAt&&this.danger){this.lunged=this.strikeAt;this.foeHit=now+260;
       this.lunge={at:now,by:Phaser.Math.Clamp(this.hero.x+side*this.gap()*.5-this.fx,-150,150),side};} // and a small hop back after the blow
-    this.foe.x=this.foeAt(now,dt);
+    this.foe.x=this.foeAt(now,dt);this.circle(now,dt);
     // Telegraph: a ring closes on the hero and reaches it as the blow lands.
     const tellTime=game.action?.tell||650,heavyHit=!!game.action?.heavy,tellOn=this.danger&&until>0&&until<tellTime&&!(game.action?.staggered&&until>tellTime-80);
     // Marked ground: the blow falls where the hero stood when it was called, so walking out of the ring is an answer too.
@@ -410,7 +447,7 @@ class LiveFight{
         else if(until<550&&!learn.knows('parry'))t=touch?'Tap ⚔ now to parry!':'Press '+KEYS.name('strike')+' now to parry!';
       }else if(guard&&!learn.knows('guard'))t=a.flow>0?(touch?'Guard up! Break it with CHARGE or a technique.':'Guard up! '+KEYS.name('charge')+' or a technique breaks it.'):'Guard up! Hold your strikes.';
       else if(full&&this.next==='CHARGE'&&until>0&&until<1400&&!learn.knows('interrupt'))t=a.flow>0?(touch?'Hit it with CHARGE or a technique!':'Press '+KEYS.name('charge')+' or a technique to stop it!'):'';
-      if(!t&&!tellOn&&!guard&&!a.down)t=this.flow.lesson(a.flow||0,a.flowMax||3,touch,this.abil.some(x=>x.flowCost));
+      if(!t&&!tellOn&&!guard&&!a.down)t=this.flow.lesson(a.flow||0,a.flowMax||3,touch,this.abil.some(x=>x.flowCost),this.mates.size>0);
       if(this.teach.text!==t)this.teach.setText(t);this.teach.setPosition(this.hero.x,this.hero.y-86);}
     // shapes: a quick blow is the closing circle alone (strike or dodge), a heavy one adds a diamond (dodge), gathering power a blue hexagon (interrupt)
     {const mg=this.markG.clear(),g=this.tellG.clear(),reading=!!game.action?.brkMax&&!game.action?.down&&until>0;
@@ -431,8 +468,9 @@ class LiveFight{
     // Ask the server to resolve a strike just after it lands, and check in now and then.
     if(!this.busy&&(now>=this.tickAt||now-this.lastSend>1200)){this.tickAt=now+700;this.send('tick');}
   }
-  static key(){const e=game.enemy||{};return e.name+'|'+e.maxHealth+'|'+(game.action?.wave||0)+'|'+(game.wild?.step||0);}
+  static key(){const e=game.enemy||{};return e.name+'|'+e.maxHealth+'|'+(game.action?.wave||0)+'|'+(game.wild?.step||0)+'|'+(game.action?.pack?.front??'');}
   end(){
+    for(const m of this.mates.values()){for(const o of [m.shadow,m.bg,m.bar])o.destroy();}
     // real time, not the scene's: its timers count capped frames, so a slow phone waited seconds here after every fight
     const leave=()=>setTimeout(()=>{if(this.s.live===this&&this.s.sys.isActive())go(this.s);},750);
     this.over=true;this.talk.setVisible(false);this.tellG.clear();this.markG.clear();this.brkBg.setVisible(false);this.brkBar.setVisible(false);this.finTxt.setText('');this.teach.setText('');this.foe.setAngle(0);this.vig&&this.vig.setVisible(false);this.sealG&&this.sealG.clear();this.flow.hide();const s=this.s;this.hz.setVisible(false);this.ring.setVisible(false);this.ringArt&&this.ringArt.setVisible(false);this.foe.pose&&this.foe.pose(0);this.heavy.setText('');this.tell.setText('');this.ready.setText('');

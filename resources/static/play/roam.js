@@ -25,7 +25,7 @@ function roamSpawn(scene){
     const own=scene.foes.some(f=>f.scene)?[]:(game.scenes||[]).filter(s=>s.where.includes(h.id));
     if(own.length&&roll(4)<ROAM.SCENES){
       const def=own[Math.floor(roll(5)*own.length)],f={key,id:'wf-'+key,kind:'foe',h,scene:def,name:def.foe,x,y,sp:{x,y},label:''};scene.foes.push(f);roamDraw(scene,f);continue;}
-    const n=Math.floor(roll(3)*h.foes.length),name=h.foes[n],f={key,id:'wf-'+key,kind:'foe',h,n,name,x,y,hx:x,hy:y,tx:x,ty:y,next:0,sp:{x,y},label:''};
+    const n=Math.floor(roll(3)*h.foes.length),name=h.foes[n],f={size:(h.packs||[])[n]||1,key,id:'wf-'+key,kind:'foe',h,n,name,x,y,hx:x,hy:y,tx:x,ty:y,next:0,sp:{x,y},label:''};
     scene.foes.push(f);roamDraw(scene,f);
   }
 }
@@ -34,11 +34,12 @@ function roamDraw(scene,f){
     if(!scene.foes.includes(f))return;
     const sp=enemyImg(scene,f.sp.x,f.sp.y,kind,56,f.name).setDepth(8).setAlpha(0);scene.walk.place(sp);f.sp=sp;f.hx=sp.x;f.hy=sp.y;scene.tweens.add({targets:sp,alpha:1,duration:400});
     f.shadow=scene.add.ellipse(sp.x,sp.y+27,40,11,0x000000,.32).setDepth(7);
+    f.mates=[];for(let i=1;i<(f.size||1);i++){const m=enemyImg(scene,sp.x-(i%2?46:34),sp.y+(i%2?-34:36),kind,50,f.name).setDepth(7.9).setAlpha(0);scene.tweens.add({targets:m,alpha:1,duration:400});f.mates.push({m,i,sh:scene.add.ellipse(m.x,m.y+24,34,9,0x000000,.28).setDepth(7)});}
     if(f.scene){sp.setFlipX(true);f.said=scene.add.text(sp.x,sp.y-54,'…',{fontFamily:UFONT,fontSize:'24px',fontStyle:'bold',color:'#ffe0a0',stroke:'#1a1410',strokeThickness:5}).setOrigin(.5).setDepth(12);
       if(f.scene.art)artLoad(scene,[f.scene.art],()=>{if(scene.foes.includes(f))f.prop=artStand(scene,sp.x-74,sp.y+22,f.scene.art,/^landmark/.test(f.scene.art)?120:74)?.setDepth(7.5);});}};
   if(an)artLoad(scene,[an,an+'-anim4'],make);else make();
 }
-function roamDrop(scene,f){scene.foes=scene.foes.filter(x=>x!==f);if(f.sp.destroy)f.sp.destroy();for(const o of [f.shadow,f.mark,f.said,f.prop])o&&o.destroy();}
+function roamDrop(scene,f){scene.foes=scene.foes.filter(x=>x!==f);if(f.sp.destroy)f.sp.destroy();for(const o of [f.shadow,f.mark,f.said,f.prop,...(f.mates||[]).flatMap(x=>[x.m,x.sh])])o&&o.destroy();}
 /** Moves everything near the hero. Returns a foe close enough to fight, for the prompt, or null. */
 function roamTick(scene,time,dt,mounted){
   if(!scene.foes)return null;
@@ -56,11 +57,12 @@ function roamTick(scene,time,dt,mounted){
     else{if(time>f.next){f.next=time+2600+Math.random()*3200;f.tx=f.hx+Phaser.Math.Between(-130,130);f.ty=f.hy+Phaser.Math.Between(-95,95);}vx=f.tx-m.x;vy=f.ty-m.y;sp=34;}
     const L=Math.hypot(vx,vy);if(L>4&&sp){const k=Math.min(1,sp*dt/1000/L);scene.walk.move(m,vx*k,vy*k);m.setFlipX(vx<0);}
     if(m.pose)m.pose(sp>50?Math.floor(time/130)%2:Math.floor(time/520+f.n)%2);
+    for(const {m:a,i,sh} of f.mates||[]){const side=m.flipX?1:-1,gx=m.x+side*(i%2?46:34)-a.x,gy=m.y+(i%2?-34:36)-a.y,g=Math.hypot(gx,gy),k=g>5?Math.min(1,Math.max(40,g*2.6)*dt/1000/g):0;a.x+=gx*k;a.y+=gy*k;a.setFlipX(m.flipX);sh.setPosition(a.x,a.y+24);if(a.pose)a.pose(g>12?Math.floor(time/130+i)%2:Math.floor(time/520+i)%2);} // the pack keeps up with its leader
     f.shadow.setPosition(m.x,m.y+27);f.mark&&f.mark.setPosition(m.x,m.y-52);f.x=m.x;f.y=m.y;
     if(f.chase&&d<46&&scene.walk.clear(m,scene.hero)){roamFight(scene,f);return null;}
     if(d<nd&&!busy){nd=d;near=f;}
   }
-  if(near)near.label=near.scene?near.scene.title:'Fight: '+near.name+' · Lv '+roamLevel(near.h);
+  if(near)near.label=near.scene?near.scene.title:'Fight: '+(near.size>1?near.size+' × ':'')+near.name+' · Lv '+roamLevel(near.h);
   return near;
 }
 /** Into the fight. The map sleeps meanwhile and wakes exactly as it was left. */
@@ -79,7 +81,7 @@ async function wildFight(scene,value,line){
 /** A scene asks first: read it, then step in or walk on. */
 function roamScene(scene,f){
   const s=f.scene;scene.openNow();
-  $('panel').innerHTML='<h2>'+esc(s.title)+'</h2><p>'+esc(s.text)+'</p><button id="rs-go">'+esc(s.go)+' · Lv '+roamLevel(f.h)+(s.foes>1?', '+s.foes+' fights':'')+'</button><button id="rs-no">Walk on</button>';
+  $('panel').innerHTML='<h2>'+esc(s.title)+'</h2><p>'+esc(s.text)+'</p><button id="rs-go">'+esc(s.go)+' · Lv '+roamLevel(f.h)+(s.foes>1?', '+s.foes+' foes':'')+'</button><button id="rs-no">Walk on</button>';
   $('rs-no').onclick=()=>scene.game.events.emit('uiClose');
   $('rs-go').onclick=()=>{$('panel').innerHTML='';scene.roamRest.set(f.key,Date.now()+ROAM.REST);scene.fought=f;wildFight(scene,'scene:'+s.id+':'+f.h.id);};
 }

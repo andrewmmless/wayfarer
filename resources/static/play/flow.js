@@ -32,7 +32,8 @@ class FlowLook{
     this.word.setVisible(!learn.knows('spend')).setPosition(hero.x,hero.y+y0+10);
   }
   /** What to do with it, until you have done it a few times. */
-  lesson(flow,max,touch,techs){
+  lesson(flow,max,touch,techs,many){
+    if(many&&flow>=1&&!learn.count('sweep'))return touch?'Surrounded! CHARGE hits them all':'Surrounded! '+KEYS.name('charge')+' hits them all';
     if(learn.knows('spend')||flow<1)return '';
     if(flow<max)return learn.count('full')?'':'Strikes build Flow ◆';
     return touch?'Flow is full! Tap CHARGE'+(techs?' or a technique':''):'Flow is full! '+KEYS.name('charge')+(techs?' or a technique':'')+' spends it';

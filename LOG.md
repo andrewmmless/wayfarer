@@ -2,6 +2,16 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-27 · Group fights: monsters come in packs
+- **By:** Claude Code, asked by Andrew ("I feel like not every fight should be 1:1").
+- **Rules** (`src/Pack.java`): wolves, goblins, bandits, cultists and the like come two or three at once in the open country; boars, serpents and other loners stay alone.
+  Pairs from level 3, threes from level 6. One attacks at a time and they swap after each blow. Strikes hit the one in front; the last blow of a chain, a charged strike and
+  techniques also hit the others for 60%. A pack pays half as much again as one foe, shared out. Which foes come together is `packs` in each kingdom file.
+- **Scenes** with as many foes as your level allows (wagons and the like) now meet you all at once instead of one after another.
+- **Screen:** everyone is shown, some at your back, each with a small health bar; packs roam the map together.
+- **Checked:** `PackTest` (turns, wounds kept, sweep, saved fight, fleeing); a skilled bot wins 6 of 6 with all four classes at levels 6 to 50, in 7 to 13 s. Pay is level with the roads.
+  Browser: one pack fight in each land, one of them phone sized. Not checked: a real phone.
+
 ## 2026-12-27 · Phones: the pad walks again, looks like a console, and Flow makes itself felt
 - **By:** Claude Code, asked by Andrew ("make the ds guy look more like a ds", in the game's own colours; "a way to make flow system feel nice").
 - **Bug:** holding the phone's direction pad never walked the map, towns or dungeons (they name their keys in lower case, the pad looked for upper case). Confirmed on a

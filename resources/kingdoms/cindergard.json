@@ -188,14 +188,14 @@
     ]
   },
   "wild": [
-    {"id": "forest", "biome": "The King’s Forest", "area": "WHISPERING_WOODS", "min": 1, "max": 15, "foes": ["Forest Wolf", "Goblin", "Wild Boar", "Bandit Scout"]},
-    {"id": "estates", "biome": "The Crown Estates", "area": "WHISPERING_WOODS", "min": 1, "max": 12, "foes": ["Rat", "Wild Boar", "Goblin", "Bandit Scout"]},
-    {"id": "coast", "biome": "Saltreach Coast", "area": "STONEFANG_CAVES", "min": 10, "max": 24, "foes": ["Bandit", "Orc Grunt", "Skeleton"]},
-    {"id": "highlands", "biome": "Stonefang Highlands", "area": "STONEFANG_CAVES", "min": 16, "max": 30, "foes": ["Orc Grunt", "Cave Spider", "Cave Troll", "Bandit"]},
-    {"id": "fens", "biome": "The Reedwater Fens", "area": "FORGOTTEN_RUINS", "min": 24, "max": 38, "foes": ["Wraith", "Skeleton Knight", "Dark Cultist"]},
-    {"id": "heath", "biome": "Lanternfall Heath", "area": "FORGOTTEN_RUINS", "min": 31, "max": 45, "foes": ["Skeleton Knight", "Wraith", "Dark Cultist", "Gargoyle"]},
-    {"id": "ash", "biome": "Ashwatch Barrens", "area": "DRAGONS_SPIRE", "min": 46, "max": 60, "foes": ["Shadow Knight", "Storm Harpy", "Wyvern", "Frost Elemental"]},
-    {"id": "march", "biome": "Wayfarers’ March", "area": "WHISPERING_WOODS", "min": 6, "max": 20, "foes": ["Bandit", "Forest Wolf", "Bandit Scout", "Wild Boar"]}
+    {"id": "forest", "biome": "The King’s Forest", "area": "WHISPERING_WOODS", "min": 1, "max": 15, "foes": ["Forest Wolf", "Goblin", "Wild Boar", "Bandit Scout"], "packs": {"Forest Wolf": 3, "Goblin": 3, "Bandit Scout": 2}},
+    {"id": "estates", "biome": "The Crown Estates", "area": "WHISPERING_WOODS", "min": 1, "max": 12, "foes": ["Rat", "Wild Boar", "Goblin", "Bandit Scout"], "packs": {"Rat": 3, "Goblin": 3, "Bandit Scout": 2}},
+    {"id": "coast", "biome": "Saltreach Coast", "area": "STONEFANG_CAVES", "min": 10, "max": 24, "foes": ["Bandit", "Orc Grunt", "Skeleton"], "packs": {"Bandit": 3, "Orc Grunt": 2, "Skeleton": 3}},
+    {"id": "highlands", "biome": "Stonefang Highlands", "area": "STONEFANG_CAVES", "min": 16, "max": 30, "foes": ["Orc Grunt", "Cave Spider", "Cave Troll", "Bandit"], "packs": {"Orc Grunt": 2, "Cave Spider": 3, "Bandit": 3}},
+    {"id": "fens", "biome": "The Reedwater Fens", "area": "FORGOTTEN_RUINS", "min": 24, "max": 38, "foes": ["Wraith", "Skeleton Knight", "Dark Cultist"], "packs": {"Wraith": 2, "Skeleton Knight": 2, "Dark Cultist": 3}},
+    {"id": "heath", "biome": "Lanternfall Heath", "area": "FORGOTTEN_RUINS", "min": 31, "max": 45, "foes": ["Skeleton Knight", "Wraith", "Dark Cultist", "Gargoyle"], "packs": {"Skeleton Knight": 2, "Wraith": 2, "Dark Cultist": 3, "Gargoyle": 2}},
+    {"id": "ash", "biome": "Ashwatch Barrens", "area": "DRAGONS_SPIRE", "min": 46, "max": 60, "foes": ["Shadow Knight", "Storm Harpy", "Wyvern", "Frost Elemental"], "packs": {"Shadow Knight": 2, "Storm Harpy": 3}},
+    {"id": "march", "biome": "Wayfarers’ March", "area": "WHISPERING_WOODS", "min": 6, "max": 20, "foes": ["Bandit", "Forest Wolf", "Bandit Scout", "Wild Boar"], "packs": {"Bandit": 3, "Forest Wolf": 3, "Bandit Scout": 2}}
   ],
   "scenes": [
     {"id": "wagon", "title": "The Robbed Wagon", "where": ["forest", "estates", "coast", "march"], "art": "prop-cind-cart", "foes": ["Bandit Scout", "Bandit"], "text": "A trader has crawled under the cart with only a broom. Two men are laughing at the broom.", "go": "Stand beside them", "win": "The trader lowers the broom. “I nearly had them,” they say. You agree.", "helps": true},

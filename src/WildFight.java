@@ -22,7 +22,7 @@ final class WildFight {
     static boolean on(Set<String> flags){return flags.stream().anyMatch(f->f.startsWith(RUN));}
     /** A passing creature: no Insight, no Faith. */
     static boolean plain(Set<String> flags){String[] r=run(flags);return r!=null&&r[0].equals("foe");}
-    static void clear(Set<String> flags){flags.removeIf(f->f.startsWith(RUN));}
+    static void clear(Set<String> flags){flags.removeIf(f->f.startsWith(RUN));Pack.clear(flags);}
     private static void set(Set<String> flags,String kind,String id,int step){clear(flags);flags.add(RUN+kind+":"+id+":"+step);}
 
     record Start(Enemy foe,Area area,String line){}
@@ -30,6 +30,15 @@ final class WildFight {
         int xp=pay(level);
         Enemy e=new Enemy(name,level,(int)(Balance.enemyHealth(level)*tough(level)),(int)((9+2*(level-1))*FIERCE),4+level,(4+level)*PAY/100,(8+level*2)*PAY/100,xp,xp);Weakness.apply(e);
         return leader?e.elite(true):e;
+    }
+    /** One of a pack of its kind: less health and pay than a lone one (Pack). */
+    static Enemy packed(String name,int level,boolean leader,int size){
+        Enemy one=foe(name,level,false),e=member(name,level,Math.max(1,(int)(one.getMaxHealth()*Pack.tough(size))),(int)Math.round(one.getAttackPower()*Pack.BITE),size);
+        return leader?e.elite(true):e;
+    }
+    static Enemy member(String name,int level,int health,int attack,int size){
+        int xp=Pack.share(pay(level),size);
+        Enemy e=new Enemy(name,level,health,attack,4+level,Pack.share((4+level)*PAY/100,size),Pack.share((8+level*2)*PAY/100,size),xp,xp);Weakness.apply(e);return e;
     }
     /** A road foe falls before it strikes once. Out here there is one foe at a time, so it lasts long enough to fight back. */
     static final double FIERCE=1.15;
@@ -43,8 +52,9 @@ final class WildFight {
         if(v[0].equals("foe")&&v.length==3&&v[2].matches("\\d{1,2}")){
             KingdomData.Habitat h=habitats().stream().filter(x->x.id().equals(v[1])).findFirst().orElse(null);int n=Integer.parseInt(v[2]);
             CoopDungeon.require(h!=null&&n<h.foes().size()&&!Kingdoms.hiddenFrom(h.area().getKingdom(),flags),"Nothing of the kind lives here.");
-            Enemy e=foe(h.foes().get(n),clamp(p.getLevel(),h.min(),h.max()),false);set(flags,"foe",h.id(),0);
-            return new Start(e,h.area(),e.getName()+" (level "+e.getLevel()+") bars your way.");
+            String name=h.foes().get(n);int level=clamp(p.getLevel(),h.min(),h.max()),size=Pack.most(h.together(name),p.getLevel());set(flags,"foe",h.id(),0);
+            if(size>1){List<Enemy> all=new ArrayList<>();for(int i=0;i<size;i++)all.add(packed(name,level,false,size));return new Start(Pack.begin(flags,all),h.area(),(size==2?"Two":"Three")+" at once: "+name+", level "+level+".");}
+            Enemy e=foe(name,level,false);return new Start(e,h.area(),e.getName()+" (level "+e.getLevel()+") bars your way.");
         }
         if(v[0].equals("shrine")&&v.length==2){
             KingdomData.Place s=PathPractice.place(flags,v[1]);
@@ -54,6 +64,8 @@ final class WildFight {
         if(v[0].equals("scene")&&v.length==3){
             KingdomData.Habitat h=habitat(v[2],flags);KingdomData.Scene s=scene(v[1]);
             CoopDungeon.require(h!=null&&s!=null&&s.where().contains(h.id()),"There is nothing here.");CoopDungeon.require(calm(flags)==0,"The road is quiet for now.");
+            int size=Pack.most(s.foes().size(),p.getLevel()),level=clamp(p.getLevel(),h.min(),h.max());
+            if(size>1&&size==s.foes().size()){set(flags,"scene",s.id()+"@"+h.id(),size-1);List<Enemy> all=new ArrayList<>();for(int i=0;i<size;i++)all.add(packed(s.foes().get(i),level,i==size-1,size));return new Start(Pack.begin(flags,all),h.area(),s.title()+".");}
             set(flags,"scene",s.id()+"@"+h.id(),0);return new Start(sceneFoe(s,h,0,p),h.area(),s.title()+".");
         }
         throw new IllegalArgumentException("There is nobody to fight here.");
@@ -88,8 +100,8 @@ final class WildFight {
         clear(flags);int coins=p.getCoins()*COIN_LOSS/100;p.spendCoins(coins);p.clearStatuses();p.setHealth(Math.max(1,p.getMaxHealth()/2));
         return "You come round by the wayside, sore but whole."+(coins>0?" "+coins+" coins are gone.":"");
     }
-    static List<Map<String,Object>> view(Set<String> flags){
-        return habitats().stream().filter(h->!Kingdoms.hiddenFrom(h.area().getKingdom(),flags)).map(h->Map.<String,Object>of("id",h.id(),"biome",h.biome(),"min",h.min(),"max",h.max(),"foes",h.foes())).toList();
+    static List<Map<String,Object>> view(Set<String> flags,int level){
+        return habitats().stream().filter(h->!Kingdoms.hiddenFrom(h.area().getKingdom(),flags)).map(h->Map.<String,Object>of("id",h.id(),"biome",h.biome(),"min",h.min(),"max",h.max(),"foes",h.foes(),"packs",h.foes().stream().map(n->Pack.most(h.together(n),level)).toList())).toList();
     }
     /** The scenes of every open land, or none while the road is quiet. */
     static List<Map<String,Object>> scenes(Set<String> flags){

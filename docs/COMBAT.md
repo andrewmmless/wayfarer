@@ -105,3 +105,4 @@ answered at once and early presses are remembered; classes strike to their own b
 | Every fight is one against one, and a second foe means a screen reload | Murim stories: one against many | The next foe walks in at once; Flow carries over (wagons, shrines, sieges) | done |
 | Nothing carries from one fight to the next | Hades, Vampire Survivors: a run builds up | Momentum: the Flow you win with is still yours if the next fight comes within 30 s | done |
 | Ordinary foes show only two or three blows | Hollow Knight: each small foe has one trick | Swift foes, the most common, now show their two-hit combo on the second blow; it was the third, after most fights had ended. Foes under level 6 stay simple | done |
+| Still only one foe on screen at a time | Murim stories: one against a gang | Packs of two or three that take turns; charged strikes and techniques sweep through them (`src/Pack.java`) | done |

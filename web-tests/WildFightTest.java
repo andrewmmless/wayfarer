@@ -10,7 +10,7 @@ class WildFightTest {
     @Test void aWonFightLeavesYouWhereYouStoodAndPaysNoInsight(){
         RealTimeFightTest bot=new RealTimeFightTest();GameSession g=hero(PlayerClass.WARRIOR,true,12,bot,3);int insight=Ascension.insight(flags(g)),xp=g.snapshot().player().xp(),kills=g.snapshot().kills();
         g.command("wild","foe:cloudfoot:0");assertEquals("COMBAT",g.snapshot().mode());assertNull(g.view().get("route"));assertEquals("foe",((Map<?,?>)g.view().get("wild")).get("kind"));
-        bot.fight(g,.97,new Random(1));clean(g);assertEquals(kills+1,g.snapshot().kills());assertTrue(g.snapshot().player().xp()>xp);assertEquals(insight,Ascension.insight(flags(g)));
+        bot.fight(g,.97,new Random(1));clean(g);assertEquals(kills+3,g.snapshot().kills());assertTrue(g.snapshot().player().xp()>xp);assertEquals(insight,Ascension.insight(flags(g)));
         assertTrue(Balance.enemyXp(12)>WildFight.pay(12));
     }
     @Test void losingIsMildAndRunningIsFree(){
@@ -31,7 +31,7 @@ class WildFightTest {
         GameSession h=GameSession.restore(g.snapshot(),new Random(2));h.useClock(()->bot.now);bot.fight(h,.97,new Random(1));clean(h);assertTrue(flags(h).contains("pp:lit:edda"));
     }
     @Test void flowCarriesOverToTheNextFoeOfTheSameFight(){
-        RealTimeFightTest bot=new RealTimeFightTest();GameSession g=hero(PlayerClass.WARRIOR,false,8,bot,3);g.command("wild","scene:wagon:forest");boolean seen=false;
+        RealTimeFightTest bot=new RealTimeFightTest();GameSession g=hero(PlayerClass.WARRIOR,false,8,bot,3);g.command("wild","shrine:edda");boolean seen=false;
         String first=((Map<?,?>)g.view().get("wild")).get("step").toString();
         for(int i=0;i<4000&&g.snapshot().mode().equals("COMBAT");i++){int flow=RealTime.flow(flags(g));RealTimeFightTest.tryAct(g,"swing");bot.now+=50;
             if(g.snapshot().mode().equals("COMBAT")&&!((Map<?,?>)g.view().get("wild")).get("step").toString().equals(first)){assertTrue(RealTime.flow(flags(g))>=Math.max(RealTime.OPENING_FLOW,flow));assertTrue(flow>RealTime.OPENING_FLOW);seen=true;break;}}

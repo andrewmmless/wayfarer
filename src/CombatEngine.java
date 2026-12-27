@@ -9,7 +9,7 @@ public final class CombatEngine {
         if(savedRound < 0 || savedCooldowns.values().stream().anyMatch(v -> v < 0)) throw new IllegalArgumentException();
         round=savedRound; cooldowns.clear(); cooldowns.putAll(savedCooldowns);
     }
-    private final Player player; private final Enemy enemy; private final Random random;
+    private final Player player; private Enemy enemy; private final Random random;
     private final Map<String,Integer> cooldowns=new HashMap<>();
     private CombatResult.Outcome outcome=CombatResult.Outcome.ACTIVE;
     public CombatEngine(Player player, Enemy enemy, Random random) {
@@ -17,6 +17,8 @@ public final class CombatEngine {
         if(player.isDead()||enemy.isDead())throw new IllegalArgumentException("Combatants must be alive");
         player.clearStatuses(); enemy.clearStatuses();
     }
+    /** Another of the pack steps in front; the round and your own state go on. */
+    void face(Enemy next){enemy=Objects.requireNonNull(next);}
     public int getCooldown(String id){return cooldowns.getOrDefault(id,0);}
     public CombatResult.Outcome getOutcome(){return outcome;}
     public CombatResult performAction(CombatAction action){return performAction(action,null);}
