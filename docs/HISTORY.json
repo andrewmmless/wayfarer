@@ -10,7 +10,7 @@
   ],
   "generated": "2026-12-26",
   "stats": {
-    "commits": 620,
+    "commits": 621,
     "activeDays": 14,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-26",
@@ -21,14 +21,6 @@
     "classes": 4
   },
   "highlights": [
-    {
-      "title": "Into the world sooner",
-      "commit": "HEAD",
-      "tags": [
-        "performance"
-      ],
-      "text": "A first visit opens about a second and a half sooner on a slower connection. Far-off towns and landmarks now arrive after you are already walking."
-    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -1184,6 +1176,15 @@
       ],
       "text": "Nine Peaks arts keep their names and follow-up hits in two-player dungeons.",
       "date": "2026-12-25"
+    },
+    {
+      "title": "Into the world sooner",
+      "commit": "2f597b2",
+      "tags": [
+        "performance"
+      ],
+      "text": "A first visit opens about a second and a half sooner on a slower connection. Far-off towns and landmarks now arrive after you are already walking.",
+      "date": "2026-12-26"
     },
     {
       "title": "Three dungeons for the Nine Peaks",
@@ -4708,6 +4709,11 @@
       "hash": "4e6337e",
       "date": "2026-12-26",
       "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "2f597b2",
+      "date": "2026-12-26",
+      "subject": "First visit opens sooner: far pictures arrive after the map does"
     }
   ]
 }
