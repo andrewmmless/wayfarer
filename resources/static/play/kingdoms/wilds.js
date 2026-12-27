@@ -6,7 +6,7 @@ KINGDOM_UI.wilds={
   classes:{WARRIOR:'Warden',MAGE:'Beastmaster',CLERIC:'Shaman',ROGUE:'Hunter'},
   pathText:{WARRIOR:'Staff, roots and thorns.',MAGE:'Fights as one with the beast.',CLERIC:'Spirits and storm.',ROGUE:'Bow, knife and weak spots.'},
   heroes:{WARRIOR:'holy-knight',MAGE:'flamebinder',CLERIC:'priest',ROGUE:'inquisitor'},
-  intro:{bg:'bg-whispering-woods',npc:'villager-old-woman',portrait:'villager-old-woman',speaker:'Lodge Mother Wren',loud:[],
+  intro:{bg:'bg-elderlodge',npc:'villager-old-woman',portrait:'villager-old-woman',speaker:'Lodge Mother Wren',loud:[],
     lines:n=>['The Wilds. Lodges under old trees, and beasts that used to keep to themselves.',
       'Wren: ‘'+n+', is it? Sit a moment. The fire is for everyone.’',
       'Wren: ‘Something is wrong in the old forest. Beasts come to our doors with black on their mouths.’',
