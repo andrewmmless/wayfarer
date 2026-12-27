@@ -10,17 +10,26 @@
   ],
   "generated": "2026-12-27",
   "stats": {
-    "commits": 650,
+    "commits": 651,
     "activeDays": 15,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-27",
-    "linesOfCode": 17197,
-    "testLines": 4997,
+    "linesOfCode": 17229,
+    "testLines": 5029,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
+    {
+      "title": "Fights can be paused",
+      "commit": "HEAD",
+      "tags": [
+        "combat",
+        "interface"
+      ],
+      "text": "Opening any menu in a solo fight now stops it, and it carries on exactly where it was. On a phone held sideways, menus opened in a fight used to stay invisible while the foe kept hitting you."
+    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -4958,6 +4967,11 @@
       "hash": "3701543",
       "date": "2026-12-27",
       "subject": "Dialogue on phones: portrait, typed lines, replies after them"
+    },
+    {
+      "hash": "9c0be8a",
+      "date": "2026-12-27",
+      "subject": "History: link the dialogue entry"
     }
   ]
 }

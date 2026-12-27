@@ -318,6 +318,7 @@ function companionMenu(scene){
 }
 
 function hub(scene,section='main'){
+  if(scene.live?.paused){scene.live.pausePanel();return;}
   pageTurn++;
   if(scene.mapUI)scene.closeWorldMap();
   scene.openNow&&scene.openNow();scene.screenRefresh=null;scene.hubSection=section;MenuWindow.enter(section==='main'?null:'h-'+section);

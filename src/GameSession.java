@@ -572,6 +572,8 @@ public final class GameSession {
     private void act(String value){
         require(actionFight(),"There is no real-time fight here.");
         value=Objects.requireNonNull(value);
+        if(value.equals("pause")){act("tick");if(actionFight())RealTime.pause(claimed,clock.getAsLong());return;} // what was already due still lands
+        RealTime.resume(claimed,clock.getAsLong());
         long now=clock.getAsLong(),strike=RealTime.get(claimed,"strike");
         if(SecretRealms.burnt(claimed,now))value="flee"; // the candle is out: whatever was pressed, the realm is over
         if(strike==0||strike<now-RealTime.STALE){RealTime.restartClock(claimed);RealTime.set(claimed,"strike",now+RealTime.FIRST);}

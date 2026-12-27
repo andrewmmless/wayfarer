@@ -9,6 +9,7 @@
     "Render"
   ],
   "highlights": [
+  {"title": "Fights can be paused", "commit": "HEAD", "tags": ["combat", "interface"], "text": "Opening any menu in a solo fight now stops it, and it carries on exactly where it was. On a phone held sideways, menus opened in a fight used to stay invisible while the foe kept hitting you."},
   {"title": "People talk like people", "commit": "3701543", "tags": ["interface", "story"], "text": "Conversations now show a large portrait and a name, with the words arriving a few sentences at a time and your replies after them, on computers and phones. Menus no longer cover the map, and leaving a dungeon party takes you home to your own land."},
   {"title": "Menus worth opening", "commit": "f2a9818", "tags": ["interface"], "text": "Every menu on a computer now opens in one clear window: your hero beside the main list, tabs for every page, and an equipment page with worn gear, a filtered bag and a straight comparison before you change anything."},
   {"title": "Duels worth winning", "commit": "b469e01", "tags": ["combat", "social"], "text": "The other hero now fights like their class and raises a guard that turns plain strikes aside. Break it with a charged strike or a technique, dodge the heavy blows, and earn Flow by fighting well. Every fight also starts with enough Flow to use a first technique at once."},

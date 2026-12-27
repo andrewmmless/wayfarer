@@ -48,7 +48,7 @@ class UIScene extends Phaser.Scene{
   }
   rebuild(force){
     const m=this.read();
-    if(this.registry.get('closable')&&(m.entries.length||m.title||m.body))m.entries.push({type:'close',label:'Close',disabled:false});
+    if(this.registry.get('closable')&&(m.entries.length||m.title||m.body)){const word=this.registry.get('closable');if(word===true)m.entries.push({type:'close',label:'Close',disabled:false});else m.entries.unshift({type:'close',label:word,disabled:false});}
     const sig=m.title+'|'+m.body+'|'+m.entries.map(e=>e.label+e.disabled).join(',')+'|'+(this.registry.get('hint')||'')+'|'+(this.typing?'T':'');
     if(!force&&sig===this.sig)return;this.sig=sig;
     const sameMenu=m.title===this.title && m.entries[0]?.el?.id===this.entries[0]?.el?.id;
@@ -211,6 +211,7 @@ class UIScene extends Phaser.Scene{
     if(on)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else(el.requestFullscreen||el.webkitRequestFullscreen).call(el);}catch(e){flash('Full screen is not available in this browser.');}}
   showHelp(){
     if(this.help){this.help.destroy();this.help=null;return;}
+    const lf=this.scene.manager.getScenes(true).find(x=>x.live&&!x.live.over)?.live;if(lf){lf.pause();showScreen(lf.s,'help');return;}
     if(onPhone()&&!this.hud?.techOn){const sc=this.scene.manager.getScenes(true).find(x=>x.sys.settings.key!=='ui'&&x.openNow);if(sc){sc.openNow();showScreen(sc,'help');return;}}
     const c=this.help=this.add.container(OFFX,0).setDepth(2000),g=this.add.graphics();
     g.fillStyle(0x000000,.72).fillRect(-OFFX,0,CW,H+DOCK).fillStyle(0x1f3327,1).fillRoundedRect(70,40,W-140,H+DOCK-80,14).fillStyle(0xf1f5ee,1).fillRoundedRect(76,46,W-152,H+DOCK-92,11);
@@ -250,6 +251,7 @@ class UIScene extends Phaser.Scene{
     }
     if(k==='f'||k==='F'){this.toggleFull();return;}
     if(k==='h'||k==='H'||k==='?'){this.showHelp();return;}
+    if(k==='Escape'&&this.registry.get('coHotbar')){this.game.events.emit('uiMenu');return;}
     if(/^[1-9]$/.test(k) && this.registry.get('coHotbar')){
       const button=$('panel').querySelector('[data-co-key="'+k+'"]');
       if(button && !button.disabled){FX.sfx('click');button.click();}
@@ -291,10 +293,11 @@ function setupInteract(scene,onOpen,onMenu){
   $('panel').innerHTML='';scene.open=false;scene.registry.set('menuOK',true);scene.registry.set('noNav',false);scene.registry.set('closable',false);scene.registry.set('hint','');
   const ev=scene.game.events;
   const interact=()=>{if(scene.open||!scene.scene.isActive())return;onOpen();};
-  const menu=()=>{if(scene.open||!scene.scene.isActive())return;scene.open=true;scene.registry.set('closable',true);onMenu();};
-  const close=()=>{if(!scene.scene.isActive())return;scene.open=false;scene.screenRefresh=null;scene.registry.set('closable',false);$('panel').innerHTML='';scene.refreshHint&&scene.refreshHint();};
+  const fighting=()=>{if(!scene.live||scene.live.over)return false;scene.live.pause();return true;}; // in a fight every menu is the pause menu
+  const menu=()=>{if(scene.open||!scene.scene.isActive()||fighting())return;scene.open=true;scene.registry.set('closable',true);onMenu();};
+  const close=()=>{if(!scene.scene.isActive())return;scene.open=false;scene.screenRefresh=null;scene.registry.set('closable',false);$('panel').innerHTML='';scene.live?.paused?scene.live.resume():scene.refreshHint&&scene.refreshHint();};
   ev.on('uiInteract',interact);ev.on('uiMenu',menu);ev.on('uiClose',close);
-  const journal=()=>{if(scene.scene.isActive()&&!scene.open){scene.openNow();showScreen(scene,'journal');}};
+  const journal=()=>{if(scene.scene.isActive()&&!scene.open&&!fighting()){scene.openNow();showScreen(scene,'journal');}};
   ev.on('uiJournal',journal);
   scene.events.once('shutdown',()=>ev.off('uiJournal',journal));
   scene.events.once('shutdown',()=>{ev.off('uiInteract',interact);ev.off('uiMenu',menu);ev.off('uiClose',close);scene.registry.set('hint','');scene.registry.set('closable',false);scene.registry.set('noNav',false);scene.registry.set('menuOK',false);$('panel').innerHTML='';});

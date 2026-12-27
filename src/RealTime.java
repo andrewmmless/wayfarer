@@ -101,6 +101,15 @@ final class RealTime {
     /** A fight left alone restarts its timers, but keeps what the player earned or spent: Flow, the boss shield and the used ultimate. */
     private static final List<String> KEEP=List.of("rt:flow:","rt:shield:","rt:shieldInit:","rt:ult:","rt:art","rt:brk","rt:cin","rt:wild");
     static void restartClock(Set<String> flags){flags.removeIf(f->f.startsWith("rt:")&&KEEP.stream().noneMatch(f::startsWith));}
+    /** The player opened a menu: the fight holds its breath. Whatever comes next moves every waiting moment on by exactly the time that
+     *  passed, so a pause neither costs a blow nor dodges one. (Counts are small; only moments in time have seven digits or more.) */
+    private static final java.util.regex.Pattern MOMENT=java.util.regex.Pattern.compile("(?<![0-9])[0-9]{7,}");
+    static void pause(Set<String> flags,long now){set(flags,"paused",now);}
+    static void resume(Set<String> flags,long now){
+        long since=get(flags,"paused");if(since==0)return;long gone=Math.max(0,now-since);
+        List<String> timed=flags.stream().filter(f->f.startsWith("rt:")).toList();flags.removeAll(timed);
+        for(String f:timed)if(!f.startsWith("rt:paused:"))flags.add(MOMENT.matcher(f).replaceAll(m->String.valueOf(Long.parseLong(m.group())+gone)));
+    }
     private static long left(Set<String> flags,String key,long plus,long now){long t=get(flags,key);return t==0?0:Math.max(0,t+plus-now);}
 
     /** Nine Peaks class mechanics (docs/NINE_PEAKS_CLASSES.md). Passive and simple: they only add to plain strike-and-dodge play.

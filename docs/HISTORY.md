@@ -6,18 +6,19 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 650
+- commits: 651
 - activeDays: 15
 - firstCommit: 2026-08-24
 - lastCommit: 2026-12-27
-- linesOfCode: 17197
-- testLines: 4997
+- linesOfCode: 17229
+- testLines: 5029
 - regions: 4
 - routes: 12
 - classes: 4
 
 ## Highlights
 
+- ****: Fights can be paused. Opening any menu in a solo fight now stops it, and it carries on exactly where it was. On a phone held sideways, menus opened in a fight used to stay invisible while the foe kept hitting you.
 - ****: Chapter I: The Eastern Road is complete. The Whispering Woods is now a finished chapter: three Hearthglen side stories (the lost patrol, wolves at the fold, the glowing feather) with markers on the villagers, companion scenes at each waystation and guardian, a chapter checklist in the journal, and a chapter reward and epilogue that remembers who you helped when you report to Captain Elin.
 - **2026-09-14**: Console game becomes a web RPG. Started as a Java console warrior game with shop and combat; became a Spring Boot service with accounts, saves and a combat engine.
 - **2026-09-15**: Classes, story, crafting, gathering, guilds. Four classes with abilities and builds, a 12-route campaign across four regions with bosses, crafting, gathering, rivals, NPC quests and private guild halls.
@@ -210,6 +211,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `9c0be8a` 2026-12-27 History: link the dialogue entry
 - `3701543` 2026-12-27 Dialogue on phones: portrait, typed lines, replies after them
 - `e80c8fd` 2026-12-27 Dialogue with portrait, name plate and typed lines; menus no longer overlap maps, reopen late or lead to the wrong town
 - `dff7662` 2026-12-27 History: hash

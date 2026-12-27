@@ -2,6 +2,16 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-27 · Fights pause when a menu is open; menus tapped at random on phones
+- **By:** Claude Code
+- **Dialogue and menu fixes went live** 2026-12-27 08:33 UTC (`9c0be8a`), third and last deploy of the day; started without errors.
+- **Bug:** opening the menu or journal in a fight did not stop it, and on a phone held sideways nothing appeared at all while the hero was being hit.
+- **Now:** Esc, Menu, Journal, Help, Settings or leaving the tab pauses a solo fight: keep fighting, how to play, sound and keys, leave. The server
+  (`RealTime.pause`) moves every timer on by the time paused, so a pause neither costs nor dodges a blow. A candle realm's candle still burns, and says so.
+  Co-op fights cannot pause.
+- **Checked:** `PauseTest`; pausing on a computer and an emulated phone upright and sideways, both homelands; a random tapper on phones (8 runs, both
+  homelands, both ways up, from the map and roads) looking for freezes, cut-off or tiny buttons, odd text and errors. Not a real phone.
+
 ## 2026-12-27 · Every menu hammered for bugs; dialogue like a proper RPG
 - **By:** Claude Code
 - **Duels and menus went live** 2026-12-27 08:07 UTC (`dff7662`), second deploy of the day; started without errors.

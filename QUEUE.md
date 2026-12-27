@@ -4,6 +4,8 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 
 ## New requests (Andrew, 2026-12-27)
 - **"start continuously build"** (Andrew, 2026-12-27; Claude, same branch): non-stop building is on in this chat only.
+  **Next deploy (2026-12-28 or later; all three for 2026-12-27 are used):** pausing solo fights, on this branch only, full test run passed. Merge to `main`
+  and `rework` with the next batch. Then: numbered tasks in `docs/NEW_AREAS.md` that need no art.
 
 ## In progress
 - **"start continuous building while chatgpt does art"** (Andrew, 2026-12-26; Claude, `claude/continuous-build-1226`). Work that
