@@ -472,8 +472,9 @@ function townOutskirts(scene,n,base,{S,road,water,inEstate}){
     if(scene.wn.some(m=>m!==n&&m.kind==='village'&&Math.abs(px-m.x)<1400&&py>m.y-1750&&py<m.y+720))continue; // not over a neighbouring town or its entrance
     if(near(px,py)||inEstate(Math.floor(px/S),Math.floor(py/S))||scene.walk.blocked(px,py-20)||scene.walk.blocked(px-120,py-20)||scene.walk.blocked(px+120,py-20))continue;
     if(rnd.frac()<(cap?.18:.22)&&yard.length){const a=rnd.pick(yard),f=ART_FILES[a];add(scene.add.image(px,py,artKey(a)).setOrigin(.5,1).setScale(110/f.h*K/2*1.6));scene.walk.add(px-40,py-30,80,26);continue;}
-    const a=rnd.pick(homes),f=ART_FILES[a],w=rnd.between(270,340);
-    add(scene.add.image(px,py,artKey(a)).setOrigin(.5,1).setScale(w/f.w).setFlipX(rnd.frac()<.5));
+    const a=rnd.pick(homes),f=ART_FILES[a],w=rnd.between(270,340),flip=rnd.frac()<.5;
+    if((scene.practice||[]).some(o=>Math.abs(o.x-px)<w*.5+130&&py>o.y-150&&py<o.y+480))continue; // no roof over a shrine or a spirit vein
+    add(scene.add.image(px,py,artKey(a)).setOrigin(.5,1).setScale(w/f.w).setFlipX(flip));
     scene.walk.add(px-w*.4,py-60,w*.8,52);
   }
 }

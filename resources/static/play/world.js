@@ -8,7 +8,7 @@ function respectLines(){
   const cind=['','Knights of the Order are always welcome here.','A Knight! Take the good bench.','Paladin, the whole street is safer with you in it.','A Champion walks our road. Tell the baker, quick.','A Saint of Cindergard. Please, bless this house.'];
   return [(A?peaks:cind)[Math.min(5,t)]];
 }
-const AURA_COLOURS=[0xffffff,0x9ad7ff,0xbfa0ff,0xffd98a,0xff9a6a,0xff6aa0],NO_FAST_TRAVEL=new Set(['practice','door','folk','stone','road','vfolk','cave','ferry']);
+const AURA_COLOURS=[0xffffff,0x9ad7ff,0xbfa0ff,0xffd98a,0xff9a6a,0xff6aa0],NO_FAST_TRAVEL=new Set(['practice','foe','door','folk','stone','road','vfolk','cave','ferry']);
 const PROP_CELL=640; // backdrop props are culled in cells this many world pixels wide
 /** Buildings only Cindergard's capital uses. A Nine Peaks hero starts far away, so these can arrive after the world does. */
 const CIND_CAPITAL_ONLY=['bldg-cind-royal-stable','bldg-cind-lodge','bldg-cind-guild-estate','prop-cind-waystone','prop-cind-coach','prop-cind-noticeboard','bldg-keep','bldg-cathedral'];
@@ -229,7 +229,7 @@ class MapScene extends Phaser.Scene{
     this.cameras.main.setBackgroundColor('#14100e');this.cameras.main.setSize(CW,H);this.cameras.main.setBounds(0,0,WW,WH);this.cameras.main.startFollow(this.hero,true,.1,.1);this.cameras.main.setRoundPixels(true);
     this.explore(WW,WH,S,mainRoad,sites,inSite,inEstate);
     this.near=cap.id;
-    setupInteract(this,()=>{if(!this.nearNode){if(game.practice?.anywhere&&!this.inTownAt(this.hero.x,this.hero.y))doPractice(this,null);return;}if(this.nearNode.kind==='practice'){usePractice(this,this.nearNode);return;}if(this.nearNode.kind==='door'){this.enterDoor(this.nearNode);return;}if(this.nearNode.kind==='racepost'){this.openNow();racePanel(this,this.nearNode.race);return;}if(this.nearNode.kind==='wayside'){workWayside(this,this.nearNode);return;}this.openNow();if(this.nearNode.kind==='folk'){TownScene.prototype.talk.call(this,this.nearNode);return;}if(this.nearNode.kind==='stone'){this.mapStone(this.nearNode);return;}if(this.nearNode.kind==='road'){this.peaksRoads(this.nearNode);return;}if(this.nearNode.kind==='vfolk'){this.vfolkTalk(this.nearNode);return;}if(this.nearNode.kind==='cave'){this.caveMenu(this.nearNode.cave);return;}if(this.nearNode.kind==='ferry'){this.ferryMenu(this.nearNode);return;}this.showPanel(this.nearNode);},()=>hub(this));
+    setupInteract(this,()=>{if(!this.nearNode){if(game.practice?.anywhere&&!this.inTownAt(this.hero.x,this.hero.y))doPractice(this,null);return;}if(this.nearNode.kind==='foe'){roamFight(this,this.nearNode);return;}if(this.nearNode.kind==='practice'){usePractice(this,this.nearNode);return;}if(this.nearNode.kind==='door'){this.enterDoor(this.nearNode);return;}if(this.nearNode.kind==='racepost'){this.openNow();racePanel(this,this.nearNode.race);return;}if(this.nearNode.kind==='wayside'){workWayside(this,this.nearNode);return;}this.openNow();if(this.nearNode.kind==='folk'){TownScene.prototype.talk.call(this,this.nearNode);return;}if(this.nearNode.kind==='stone'){this.mapStone(this.nearNode);return;}if(this.nearNode.kind==='road'){this.peaksRoads(this.nearNode);return;}if(this.nearNode.kind==='vfolk'){this.vfolkTalk(this.nearNode);return;}if(this.nearNode.kind==='cave'){this.caveMenu(this.nearNode.cave);return;}if(this.nearNode.kind==='ferry'){this.ferryMenu(this.nearNode);return;}this.showPanel(this.nearNode);},()=>hub(this));
     this.nearNode=cap;this.refreshHint=()=>this.registry.set('hint',this.nearNode?this.nearNode.kind==='door'?homeDoorLabel(this.nearNode):this.nearNode.label:'');this.refreshHint();installPresence(this,'map');this.firstRun();
   }
   explore(WW,WH,S,road,sites,inSite,inEstate){
@@ -389,16 +389,8 @@ class MapScene extends Phaser.Scene{
     this.refreshVMarks();
     this.found=found;this.poiKey=key('poi');this.fogKey=key('fog-v4');
     this.counter=this.add.text(12,118,'',{fontFamily:'Georgia',fontSize:'16px',color:'#ffe08a',stroke:'#000',strokeThickness:4}).setScrollFactor(0).setDepth(60);
-    // roaming monsters
-    const KIND={WHISPERING_WOODS:'wolf',STONEFANG_CAVES:'spider',FORGOTTEN_RUINS:'skeleton',DRAGONS_SPIRE:'winged'};
-    this.mobs=[];this.wn.filter(n=>n.kind==='region'&&n.open).forEach(n=>{for(let i=0;i<2;i++){const hx=n.x+rnd.between(-170,170),hy=n.y+rnd.between(60,170);
-      const sp=enemyImg(this,hx,hy,KIND[n.id]||'rat',54).setDepth(8);this.walk.place(sp);this.mobs.push({sp,n,hx:sp.x,hy:sp.y,tx:sp.x,ty:sp.y,next:0});}});
-    // The March is wild: bandits and wolves roam it, and fights there use the nearest open Cindergard region's encounters (real region content for the Nine Peaks side arrives later).
-    {const fall=this.wn.find(n=>n.id==='WHISPERING_WOODS'&&n.open)||this.wn.find(n=>n.kind==='region'&&n.open);
-      if(fall)[[385,150,'bandit'],[395,120,'wolf'],[410,150,'bandit'],[418,170,'wolf'],[400,100,'wolf'],[425,135,'bandit'],[392,185,'bandit'],[432,110,'wolf']].forEach(([c,r,k])=>{
-        const hx=mapCol(c)*S+rnd.between(-60,60),hy=mapRow(r)*S+rnd.between(-40,40);if(this.walk.blocked(hx,hy))return;
-        const sp=enemyImg(this,hx,hy,k,54).setDepth(8);this.walk.place(sp);this.mobs.push({sp,n:fall,hx:sp.x,hy:sp.y,tx:sp.x,ty:sp.y,next:0});});}
-    this.lastEnc=0;this.puff=0;
+    roamStart(this);
+    this.puff=0;
     // minimap
     this.mm=this.add.graphics().setScrollFactor(0).setDepth(60);this.mmW=130;this.mmH=84;
     this.visited=new Set(ls('visited',['CAPITAL']));this.visited.add('CAPITAL');if(kd().village)this.visited.add('V_'+kd().village);this.visKey=key('visited');this.mapUI=null;
@@ -481,6 +473,8 @@ class MapScene extends Phaser.Scene{
     this.wn.concat(this.camps).forEach(n=>{const cap=n.kind==='capital';if(!cap&&!this.hasSeen(n.x,n.y))return;
       const x=(n.x-x0)*sc,y=(n.y-y0)*sc;if(!cap&&(x<3||y<3||x>mw-3||y>mh-3))return;
       g.fillStyle(cap?0xffd24a:n.kind==='gather'?0x8fe0a0:0xe0705a,1).fillCircle(ox+Phaser.Math.Clamp(x,4,mw-4),10+Phaser.Math.Clamp(y,4,mh-4),3.5);});
+    // spirit veins and shrines show as small diamonds, bright when they are ready for you
+    for(const o of this.practice||[]){const x=(o.x-x0)*sc,y=(o.y-y0)*sc;if(x<5||y<5||x>mw-5||y>mh-5)continue;practicePin(g,o,ox+x,10+y,4);}
     g.lineStyle(1,0,.8).fillStyle(0xffffff,1).fillCircle(ox+mw/2,10+mh/2,3).strokeCircle(ox+mw/2,10+mh/2,3);
     g.lineStyle(2,0xf3e6d3,.9).strokeRect(ox,10,mw,mh);
   }
@@ -527,6 +521,7 @@ class MapScene extends Phaser.Scene{
         };
       });
     });
+    for(const o of this.practice||[])if(inB(o.x,o.y)&&(this.hasSeen(o.x,o.y)||practicePlace(o)?.been))practicePin(g,o,mxp(o.x),myp(o.y),7);
     if(this.ghosts)for(const gh of this.ghosts.values()){g.fillStyle(gh.friend?0xffe08a:0x7fd8ff,1).fillCircle(mxp(gh.sp.x),myp(gh.sp.y),5);g.lineStyle(1,0x000000,1).strokeCircle(mxp(gh.sp.x),myp(gh.sp.y),5);}
     if(this.waypoint){g.lineStyle(2,0xffe08a,.9).strokeCircle(mxp(this.waypoint.x),myp(this.waypoint.y),8);}
     const hx=mxp(this.hero.x),hy=myp(this.hero.y),ring=this.add.circle(hx,hy,7,0xffffff,0).setStrokeStyle(2,0xffffff);c.add(ring);this.tweens.add({targets:ring,scale:2.2,alpha:0,duration:1100,repeat:-1});
@@ -666,10 +661,11 @@ class MapScene extends Phaser.Scene{
     for(const o of (this.race?[]:this.wayside||[])){const dist=Math.hypot(this.hero.x-o.x,this.hero.y-o.y-30);if(dist<62&&dist<bd){bd=dist;best=o;}}
     for(const o of (this.race?[]:this.doors||[])){const dist=Math.hypot(this.hero.x-o.x,this.hero.y-(o.y+30));if(dist<58&&dist<bd){bd=dist;best=o;}}
     for(const o of (this.race?[]:this.practice||[])){const dist=Math.hypot(this.hero.x-o.x,this.hero.y-o.y-30);if(dist<78&&dist<bd){bd=dist;best=o;}}
+    const foe=roamTick(this,time,dt,mounted);if(this.leaving)return;if(foe){const dist=Math.hypot(this.hero.x-foe.x,this.hero.y-foe.y);if(dist<bd||!best){bd=dist;best=foe;}}
     if(this.evt){const d=Math.hypot(this.hero.x-this.evt.x,this.hero.y-this.evt.y-30);if(d<85&&d<bd){bd=d;best=this.evt;}}
     if(this.nearGhost&&game.mode==='TOWN'&&this.nearGhost.d<bd){const g=this.nearGhost;bd=g.d;best={id:'pl'+g.id,kind:'player',x:g.x,y:g.y,gid:g.id,gname:g.name,label:'Meet '+g.name};}
     if(!this.race&&!this.evt&&!this.open&&time>this.nextEvt)this.spawnEvent(time);
-    if(best&&best.kind!=='poi'&&best.kind!=='event'&&best.kind!=='wayside'&&best.kind!=='practice'&&best.kind!=='racepost'&&best.kind!=='player'&&!NO_FAST_TRAVEL.has(best.kind)&&!this.visited.has(best.id)){this.visited.add(best.id);this.saveExplore();flash('Fast travel unlocked: '+best.label);FX.sfx('level');}
+    if(best&&best.kind!=='poi'&&best.kind!=='event'&&best.kind!=='wayside'&&best.kind!=='practice'&&best.kind!=='foe'&&best.kind!=='racepost'&&best.kind!=='player'&&!NO_FAST_TRAVEL.has(best.kind)&&!this.visited.has(best.id)){this.visited.add(best.id);this.saveExplore();flash('Fast travel unlocked: '+best.label);FX.sfx('level');}
     for(const c of this.camps)if(!this.visited.has(c.id)&&Math.hypot(this.hero.x-c.x,this.hero.y-c.y)<220){this.visited.add(c.id);this.saveExplore();flash('Fast travel unlocked: '+c.label);FX.sfx('level');}
     this.drawWaypoint(time);
     // Sticky target: keep what the player is already looking at while it is still near (wider leave distance), so prompts never flicker or swap just before Enter.
@@ -682,15 +678,8 @@ class MapScene extends Phaser.Scene{
     const id=best?best.id:null;if(id!==this.near){this.near=id;this.nearNode=best;this.refreshHint();}
     {// standing still in the open with settled qi: offer to sit
       const still=!dx&&!dy&&!this.target;if(!still)this.stillAt=time;
-      const offer=!best&&still&&time-(this.stillAt||0)>1100&&!!game.practice?.anywhere&&!game.practice.wins&&!this.race&&!this.inTownAt(this.hero.x,this.hero.y);
+      const offer=!best&&still&&time-(this.stillAt||0)>1100&&!!game.practice?.anywhere&&!game.practice.wins&&!this.race&&!this.foes.some(f=>f.chase)&&!this.inTownAt(this.hero.x,this.hero.y);
       if(offer!==!!this.offer){this.offer=offer;if(!best)this.registry.set('hint',offer?game.practice.verb+' here':'');}}
-    for(const m of this.mobs){
-      const dh=Math.hypot(this.hero.x-m.sp.x,this.hero.y-m.sp.y);
-      if(dh<210&&!this.race&&time>this.lastEnc+9000){const scale=Math.min(1,70*dt/1000/Math.max(1,dh));this.walk.move(m.sp,(this.hero.x-m.sp.x)*scale,(this.hero.y-m.sp.y)*scale);m.sp.setFlipX(this.hero.x<m.sp.x);m.sp.setTint(0xffb0b0);}
-      else{m.sp.clearTint();if(time>m.next){m.next=time+2500+Math.random()*2500;m.tx=m.hx+Phaser.Math.Between(-120,120);m.ty=m.hy+Phaser.Math.Between(-90,90);}
-        const vx=m.tx-m.sp.x,vy=m.ty-m.sp.y,d=Math.hypot(vx,vy);if(d>3){const scale=Math.min(1,30*dt/1000/d);this.walk.move(m.sp,vx*scale,vy*scale);m.sp.setFlipX(vx<0);}}
-      if(dh<50&&!this.race&&this.walk.clear(m.sp,this.hero)&&time>this.lastEnc+9000){this.lastEnc=time;this.cameras.main.shake(220,.008);FX.sfx('hurt');this.nearNode=m.n;this.openNow();flash('A creature blocks your path!');this.showPanel(m.n);return;}
-    }
   }
   enterCapital(){
     this.registry.set('enterKingsGate',true);

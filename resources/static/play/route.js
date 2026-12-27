@@ -121,7 +121,7 @@ class RouteScene extends Phaser.Scene{
     return true;
   }
   create(){
-    const route=game.route||{},room=Math.min(game.room||0,4),live=game.mode==='COMBAT'&&!!game.action,area=live&&!game.route?.name&&inPeaks()&&!game.realm?.on?'CLOUDFOOT_VALLEY':game.area||(inPeaks()?'CLOUDFOOT_VALLEY':'WHISPERING_WOODS'),shrine=['SHRINE','OBJECTIVE','COMPLETE','DEFEAT'].includes(game.mode),mo=game.missionObjective;
+    const route=game.route||{},room=Math.min(game.room||0,4),live=game.mode==='COMBAT'&&!!game.action,area=live&&!game.route?.name&&inPeaks()&&!game.realm?.on&&!game.wild?'CLOUDFOOT_VALLEY':game.area||(inPeaks()?'CLOUDFOOT_VALLEY':'WHISPERING_WOODS'),shrine=['SHRINE','OBJECTIVE','COMPLETE','DEFEAT'].includes(game.mode),mo=game.missionObjective;
     const S=48,COLS=90,WW=COLS*S,WH=H,xs=[820,1580,2340,3100,3880],ROAD0=8,ROAD1=10;
     this.WW=WW;this.xs=xs;this.room=room;this.shrine=shrine;this.trig=false;this.puff=0;
     this.walk = new WalkSpace(60, ROAD0*S+30, xs[room]-70, (ROAD1+1)*S+50);

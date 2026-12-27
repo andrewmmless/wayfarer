@@ -47,6 +47,7 @@ function homeScene(scene){
   // sideways, some screens share the width with a sheet: give it back first, or the map is built twice
   const root=document.documentElement;
   if(root.classList.contains('deck-side')){root.classList.remove('deck-side','deck-sheet');const n=calcCW();if(Math.abs(n-CW)>=40){canvasWidth(scene.game,n);scene.scene.get('ui')?.scene.restart();}}
+  if(wakeMap(scene))return;
   scene.scene.start('map');
 }
 function canvasWidth(g,n){

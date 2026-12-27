@@ -396,7 +396,7 @@ class LiveFight{
     // Ask the server to resolve a strike just after it lands, and check in now and then.
     if(!this.busy&&(now>=this.tickAt||now-this.lastSend>1200)){this.tickAt=now+700;this.send('tick');}
   }
-  static key(){const e=game.enemy||{};return e.name+'|'+e.maxHealth+'|'+(game.action?.wave||0);}
+  static key(){const e=game.enemy||{};return e.name+'|'+e.maxHealth+'|'+(game.action?.wave||0)+'|'+(game.wild?.step||0);}
   end(){
     this.over=true;this.talk.setVisible(false);this.tellG.clear();this.markG.clear();this.brkBg.setVisible(false);this.brkBar.setVisible(false);this.finTxt.setText('');this.teach.setText('');this.foe.setAngle(0);this.vig&&this.vig.setVisible(false);this.sealG&&this.sealG.clear();(this.pips||[]).forEach(p=>p.setVisible(false));const s=this.s;this.hz.setVisible(false);this.ring.setVisible(false);this.ringArt&&this.ringArt.setVisible(false);this.foe.pose&&this.foe.pose(0);this.heavy.setText('');this.tell.setText('');this.ready.setText('');
     $('panel').innerHTML='';s.registry.set('coHotbar',false);

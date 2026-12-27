@@ -19,9 +19,10 @@ function practiceStage(scene,word){
   const add=o=>{kit.push(o);return o.setScrollFactor(0);};
   const veil=add(scene.add.rectangle(cx,cam.height/2,cam.width+40,cam.height+40,0x0b0f16,.8).setDepth(D).setAlpha(0));scene.tweens.add({targets:veil,alpha:1,duration:350});
   const g=add(scene.add.graphics().setDepth(D+2)),hero=add(heroImg(scene,cx,cy,84).setDepth(D+3));
-  const style=(size,color)=>({fontFamily:UFONT,fontSize:size+'px',fontStyle:'bold',color,stroke:'#0b0f16',strokeThickness:5,align:'center'});
+  const cv=scene.game.canvas,shrunk=Phaser.Math.Clamp(cv.width/(cv.clientWidth||cv.width),1,2.1); // an upright phone shows the picture small
+  const style=(size,color)=>({fontFamily:UFONT,fontSize:Math.round(size*shrunk)+'px',fontStyle:'bold',color,stroke:'#0b0f16',strokeThickness:5,align:'center'});
   const title=add(scene.add.text(cx,cy-Math.min(215,cy-22),word,style(19,'#f3ead8')).setOrigin(.5).setDepth(D+4));
-  const hint=add(scene.add.text(cx,cy+Math.min(205,cam.height-cy-30),'',style(15,'#c9d3dc')).setOrigin(.5).setDepth(D+4));
+  const hint=add(scene.add.text(cx,cy+Math.min(205,cam.height-cy-30),'',{...style(15,'#c9d3dc'),wordWrap:{width:cam.width-40}}).setOrigin(.5).setDepth(D+4));
   const call=add(scene.add.text(cx,cy-62,'',style(17,'#ffffff')).setOrigin(.5).setDepth(D+5));
   return {cx,cy,g,hero,title,hint,call,R:Math.min(150,cy-52,cam.height-cy-62),style,add,D,
     say(t,c){call.setText(t).setColor(c||'#ffffff').setAlpha(1).setY(cy-62);scene.tweens.killTweensOf(call);scene.tweens.add({targets:call,alpha:0,y:cy-78,duration:480});},
@@ -83,14 +84,14 @@ const BELL_NOTES=[392,493.9,587.3,784];
 async function bellGame(scene){
   const rank=game.ranks?.index||0,LAST=5+Math.min(3,rank),phrase=bellPhrase(LAST),calm=calmPractice(),st=practiceStage(scene,'Listen'),touch=TouchPad.supported();
   st.hero.y=st.cy+62;st.call.y=st.cy+4;
-  const gap=Math.min(110,(scene.cameras.main.width-70)/4),bx=i=>st.cx+(i-1.5)*gap,by=st.cy-52,labels=[0,1,2,3].map(i=>st.add(scene.add.text(bx(i),by+52,String(i+1),st.style(17,'#e8dcc0')).setOrigin(.5).setDepth(st.D+4)));
+  const gap=Math.min(150,(scene.cameras.main.width-70)/4),bx=i=>st.cx+(i-1.5)*gap,by=st.cy-52,labels=[0,1,2,3].map(i=>st.add(scene.add.text(bx(i),by+52,String(i+1),st.style(17,'#e8dcc0')).setOrigin(.5).setDepth(st.D+4)));
   st.hint.setText(calm?'Calm: listen, and the bells do the rest.':touch?'Tap the bells in the same order.':'Ring them back with 1 2 3 4, or click.');
   const lit=[0,0,0,0];let len=3,turn='wait',next=performance.now()+1100,k=0,slips=0,rung=0;
   const ring=(b,now)=>{lit[b]=now+420;FX.tone(BELL_NOTES[b],1.1,'sine',.15);FX.tone(BELL_NOTES[b]*2.76,.5,'sine',.035);};
   const score=await practiceRun(scene,done=>({
     press(n,code,p){if(turn!=='answer'||calm)return;let b=n-1;
-      if(b<0&&p){b=[0,1,2,3].findIndex(i=>Math.abs(p.x-bx(i))<gap/2&&Math.abs(p.y-by)<80);}if(b<0)return;
-      const now=performance.now();ring(b,now);
+      if(b<0&&p){b=[0,1,2,3].findIndex(i=>Math.abs(p.x-bx(i))<gap/2&&Math.abs(p.y-by)<140);}if(b<0)return;
+      const now=performance.now();ring(b,now);if(b!==phrase[k]||k+1>=len)st.title.setText('');
       if(b===phrase[k]){k++;rung=Math.max(rung,k);if(k>=len){if(len>=LAST){turn='over';next=now+900;st.say('Every bell','#ffe9a8');return;}len++;turn='wait';next=now+950;st.say('Yes','#ffe9a8');}}
       else{slips++;FX.tone(150,.3,'sine',.08);st.say(slips>1?'The bells fall quiet':'Listen again','#e0b0a0');turn=slips>1?'over':'wait';next=now+1200;}},
     frame(now){
@@ -131,17 +132,18 @@ async function doPractice(scene,place){
   finally{scene._practice=false;if(scene.sys.isActive()){scene.game.events.emit('uiClose');scene.refreshHud&&scene.refreshHud();}}
 }
 /** What stands at each place: painted pieces that are already in the game. */
-const PRACTICE_ART={'under-bell':['bldg-bell-tower',120],'first-seat':['landmark-standing-stones',100],'echo-gorge':['landmark-standing-stones',90]};
+const PRACTICE_ART={'under-bell':['bldg-bell-tower',120]};
 function placePractice(scene,S,inTown){
   scene.practice=[];const pr=game.practice;if(!pr)return;
+  const CLEAR=[];for(let a=-4;a<=4;a++)for(let b=-3;b<=5;b++)CLEAR.push([a,b]); // room around it, so no roof hangs over the place
   for(const p of pr.places){
     const at={x:0,y:0,setPosition(x,y){this.x=x;this.y=y;return this;}};let c=mapCol(p.at[0]),r=mapRow(p.at[1]);
     // the nearest open ground that is not in a town: a place must never be walled in
-    const ok=(c,r)=>c>4&&r>4&&c<WORLD_COLS-4&&r<WORLD_ROWS-4&&!inTown(c,r)&&[[0,0],[1,0],[-1,0],[0,1],[0,-1],[2,1],[-2,1],[0,2]].every(([a,b])=>!scene.walk.blocked((c+a+.5)*S,(r+b+.5)*S))&&!(scene.pois||[]).some(o=>Math.hypot(o.x-(c+.5)*S,o.y-(r+.5)*S)<180);
+    const ok=(c,r)=>c>4&&r>4&&c<WORLD_COLS-4&&r<WORLD_ROWS-4&&!inTown(c,r)&&CLEAR.every(([a,b])=>!scene.walk.blocked((c+a+.5)*S,(r+b+.5)*S))&&!(scene.pois||[]).some(o=>Math.hypot(o.x-(c+.5)*S,o.y-(r+.5)*S)<180);
     let hit=null;for(let k=0;k<30&&!hit;k++)for(let a=0;a<Math.max(1,k*8)&&!hit;a++){const t=a/Math.max(1,k*8)*Math.PI*2,cc=c+Math.round(Math.cos(t)*k),rr=r+Math.round(Math.sin(t)*k);if(ok(cc,rr))hit=[cc,rr];}
     if(!hit)continue;scene.walk.place(at,(hit[0]+.5)*S,(hit[1]+.5)*S);
     const o={id:'pp-'+p.id,kind:'practice',place:p.id,x:at.x,y:at.y-30,parts:[]};scene.practice.push(o);
-    const qi=pr.kind==='qi',art=qi?PRACTICE_ART[p.id]:['landmark-lone-shrine',92];
+    const qi=pr.kind==='qi',art=qi?PRACTICE_ART[p.id]||['landmark-standing-stones',84]:['landmark-lone-shrine',92];
     o.glow=scene.add.ellipse(at.x,at.y+10,qi?120:90,qi?44:32,0xffffff,.2).setDepth(3.1).setBlendMode('ADD');
     o.tw=scene.tweens.add({targets:o.glow,scale:1.22,alpha:.08,yoyo:true,repeat:-1,duration:1700,ease:'Sine.easeInOut'});
     if(qi)o.motes=scene.add.particles(at.x,at.y+8,'spark',{x:{min:-46,max:46},y:{min:-8,max:8},lifespan:2400,speedY:{min:-34,max:-14},scale:{start:.4,end:0},alpha:{start:.8,end:0},tint:0x9ff0d8,frequency:260,blendMode:'ADD'}).setDepth(4);
@@ -158,9 +160,27 @@ function drawPractice(scene,o){
   if(o.im)p.lit?o.im.clearTint():o.im.setTint(0x6f7488);
   if(o.motes)p.last?o.motes.stop():o.motes.start();
 }
+const practicePlace=o=>game.practice?.places.find(p=>p.id===o.place);
+/** Its mark on the maps: a diamond, pale jade for a vein, gold for a lit shrine, grey for a dark one, hollow while it rests. */
+function practicePin(g,o,x,y,r){
+  const p=practicePlace(o);if(!p)return;const c=!p.lit?0x8b90a4:game.practice.kind==='qi'?0x9ff0d8:0xffd98a,pts=[{x,y:y-r},{x:x+r,y},{x,y:y+r},{x:x-r,y}];
+  g.fillStyle(0x10160f,1).fillPoints(pts.map(q=>({x:x+(q.x-x)*1.5,y:y+(q.y-y)*1.5})),true);if(p.last)g.lineStyle(1.5,c,1).strokePoints(pts,true,true);else g.fillStyle(c,1).fillPoints(pts,true);
+}
+/** For the Path page: how the practice stands, and the way to the nearest place that suits you. */
+function practiceLine(){
+  const p=game.practice;if(!p)return '';
+  return p.kind==='qi'?(p.wins?'Your qi is stirred: '+p.wins+(p.wins===1?' more won fight':' more won fights')+' to settle it.':'Your qi is settled. Sit anywhere outside a town, or at a spirit vein for more.')
+    :(p.wins?'Your last prayer still rings: '+p.wins+(p.wins===1?' more won fight':' more won fights')+' first.':'You may pray at a lit shrine. Dark ones must be won back first.');
+}
+function practiceNearest(scene){
+  const pr=game.practice;if(!pr||!scene.practice?.length)return null;
+  const fit=scene.practice.filter(o=>{const p=practicePlace(o);return p&&!p.last&&p.level<=game.player.level+3;}),far=o=>Math.hypot(o.x-scene.hero.x,o.y-scene.hero.y);
+  return fit.sort((a,b)=>far(a)-far(b)||0)[0]||null;
+}
 function refreshPractice(scene){for(const o of scene.practice||[])drawPractice(scene,o);}
 async function usePractice(scene,o){
   const p=game.practice?.places.find(x=>x.id===o.place);if(!p)return;
+  if(!p.lit){wildFight(scene,'shrine:'+p.id);return;}
   if(p.last){flash(game.practice.kind==='qi'?'This vein is thin from last time. Sit somewhere else first.':'You prayed here last time. Carry the light to another shrine.');FX.sfx('deny');return;}
   doPractice(scene,p);
 }

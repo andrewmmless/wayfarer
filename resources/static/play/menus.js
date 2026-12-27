@@ -526,6 +526,10 @@ const SCREENS={
         if(!R.order&&pl.level>=10)for(const [o,n,t] of [['dawn','Dawn','+1 Faith per win'],['shield','Shield','rites cost 6'],['lance','Lance','heal 2% per win']])
           h+=add('ord-'+o,'Swear to the '+n+' (once)',t,town,'order',o,'You swear to the Order of the '+n+'.');}
     }
+    lines.push(practiceLine());
+    const spot=town&&scene.practice?practiceNearest(scene):null;
+    if(spot){h+=BTN('pt-spot','Walk to '+practicePlace(spot).name,{desc:practicePlace(spot).lit?(game.practice.kind==='qi'?'The nearest spirit vein.':'The nearest lit shrine.'):'The nearest dark shrine. Something haunts it.'});
+      binds.push(['pt-spot',()=>{scene.game.events.emit('uiClose');scene.waypoint={x:spot.x,y:spot.y+40,label:practicePlace(spot).name};scene.target={x:spot.x,y:spot.y+45};}]);}
     const names=originNames(),gift={hardy:'+defence',keen:'+attack',swift:'wider dodge'};
     if(names[game.heroOrigin])lines.push('Origin: '+names[game.heroOrigin]+' ('+gift[game.heroOrigin]+')');
     else for(const o of Object.keys(names))h+=add('org-'+o,'Origin (once): '+names[o],gift[o],town,'origin',o,'Origin set: '+names[o]+'.');

@@ -83,6 +83,7 @@ function backdropName(){
   if(/Heart Demon/i.test(e.name||''))return 'bg-heart-demon';
   if(ROUTE_BG[r.name])return ROUTE_BG[r.name];
   if(/Ashwing|Wyrm/i.test(e.name||''))return 'bg-wyrms-hollow';
+  if(game.wild)return game.area==='CLOUDFOOT_VALLEY'?'bg-misty-stair':AREA_BG[game.area]||'bg-whispering-woods';
   if(inPeaks())return game.area==='CLOUDFOOT_VALLEY'&&r.name?'bg-misty-stair':(AREA_BG[game.area]||'bg-cloud-gate');
   return AREA_BG[game.area]||'bg-whispering-woods';
 }

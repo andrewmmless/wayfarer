@@ -1,0 +1,88 @@
+// What roams the open country (server rules: src/WildFight.java). Foes live in cells of the map and appear just out of sight, so there is
+// something to meet wherever you walk, never a crowd, and never the same spot again soon. You see them first; those near your strength come
+// at you and can be outrun; those you have outgrown leave you alone unless you press Enter on them.
+// Part of the 2D client: plain scripts loaded in order by index.html, sharing globals.
+const ROAM={CELL:620,MOST:6,NEAR:1250,FAR:1750,SEE:215,CHASE:150,PATIENCE:4500,GRACE:5000,REST:240000,SHARE:.62};
+const roamLevel=h=>Phaser.Math.Clamp(game.player.level,h.min,h.max);
+/** The country under a spot of the map, if anything lives there. */
+const roamHabitat=(x,y)=>{const n=kingdomBiome(x/48,y/48,WORLD_COLS,WORLD_ROWS).name;return (game.roaming||[]).find(h=>h.biome===n);};
+function roamStart(scene){
+  scene.foes=[];scene.roamSeed=Math.floor(Math.random()*1e6);scene.roamRest=ROAM.rest||(ROAM.rest=new Map());scene.roamAt=0;scene.graceTill=scene.time.now+ROAM.GRACE;
+}
+/** A steady number from 0 to 1 for a cell: the same all visit long. */
+const roamRoll=(seed,cx,cy,n)=>{const v=Math.sin(cx*127.1+cy*311.7+seed*.013+n*74.7)*43758.5453;return v-Math.floor(v);};
+function roamSpawn(scene){
+  const hx=scene.hero.x,hy=scene.hero.y,view=scene.cameras.main.worldView,now=Date.now();
+  for(const f of [...scene.foes])if(Math.hypot(f.sp.x-hx,f.sp.y-hy)>ROAM.FAR)roamDrop(scene,f);
+  const cx=Math.floor(hx/ROAM.CELL),cy=Math.floor(hy/ROAM.CELL),R=Math.ceil(ROAM.NEAR/ROAM.CELL);
+  for(let a=-R;a<=R;a++)for(let b=-R;b<=R;b++){
+    if(scene.foes.length>=ROAM.MOST)return;
+    const x0=cx+a,y0=cy+b,key=x0+','+y0;if(scene.foes.some(f=>f.key===key)||now<(scene.roamRest.get(key)||0))continue;
+    const roll=n=>roamRoll(scene.roamSeed,x0,y0,n);if(roll(0)>ROAM.SHARE)continue;
+    const x=(x0+.15+.7*roll(1))*ROAM.CELL,y=(y0+.15+.7*roll(2))*ROAM.CELL,d=Math.hypot(x-hx,y-hy);
+    if(d>ROAM.NEAR||d<380||view.contains(x,y)||scene.walk.blocked(x,y)||scene.inTownAt(x,y)||scene.wn.some(n=>Math.hypot(n.x-x,n.y-y)<330)||(scene.practice||[]).some(o=>Math.hypot(o.x-x,o.y-y)<150))continue;
+    const h=roamHabitat(x,y);if(!h)continue;
+    const n=Math.floor(roll(3)*h.foes.length),name=h.foes[n],f={key,id:'wf-'+key,kind:'foe',h,n,name,x,y,hx:x,hy:y,tx:x,ty:y,next:0,sp:{x,y},label:''};
+    scene.foes.push(f);roamDraw(scene,f);
+  }
+}
+function roamDraw(scene,f){
+  const kind=enemyKind(f.name),an=enemyArtName(f.name,kind),make=()=>{
+    if(!scene.foes.includes(f))return;
+    const sp=enemyImg(scene,f.sp.x,f.sp.y,kind,56,f.name).setDepth(8).setAlpha(0);scene.walk.place(sp);f.sp=sp;f.hx=sp.x;f.hy=sp.y;scene.tweens.add({targets:sp,alpha:1,duration:400});
+    f.shadow=scene.add.ellipse(sp.x,sp.y+27,40,11,0x000000,.32).setDepth(7);};
+  if(an)artLoad(scene,[an,an+'-anim4'],make);else make();
+}
+function roamDrop(scene,f){scene.foes=scene.foes.filter(x=>x!==f);if(f.sp.destroy)f.sp.destroy();f.shadow&&f.shadow.destroy();f.mark&&f.mark.destroy();}
+/** Moves everything near the hero. Returns a foe close enough to fight, for the prompt, or null. */
+function roamTick(scene,time,dt,mounted){
+  if(!scene.foes)return null;
+  const busy=!!scene.race||scene._practice||scene.leaving,calm=busy||mounted||time<scene.graceTill||scene.inTownAt(scene.hero.x,scene.hero.y);
+  if(time>scene.roamAt){scene.roamAt=time+500;if(!busy)roamSpawn(scene);}
+  let near=null,nd=92;
+  for(const f of scene.foes){
+    const m=f.sp;if(!m.destroy)continue;
+    const dx=scene.hero.x-m.x,dy=scene.hero.y-m.y,d=Math.hypot(dx,dy),keen=roamLevel(f.h)>=game.player.level-6;
+    if(!f.chase&&!calm&&keen&&d<ROAM.SEE&&time>(f.tired||0)){f.chase=time+ROAM.PATIENCE;f.mark=scene.add.text(m.x,m.y-52,'!',{fontFamily:UFONT,fontSize:'24px',fontStyle:'bold',color:'#ff8a6a',stroke:'#1a1410',strokeThickness:5}).setOrigin(.5).setDepth(12);scene.time.delayedCall(700,()=>{f.mark&&f.mark.destroy();f.mark=null;});f.go=time+450;}
+    if(f.chase&&(calm||time>f.chase||d>430)){f.chase=0;f.tired=time+6000;}
+    let vx=0,vy=0,sp=0;
+    if(f.chase){if(time>f.go){vx=dx;vy=dy;sp=ROAM.CHASE;}else m.setFlipX(dx<0);}
+    else{if(time>f.next){f.next=time+2600+Math.random()*3200;f.tx=f.hx+Phaser.Math.Between(-130,130);f.ty=f.hy+Phaser.Math.Between(-95,95);}vx=f.tx-m.x;vy=f.ty-m.y;sp=34;}
+    const L=Math.hypot(vx,vy);if(L>4&&sp){const k=Math.min(1,sp*dt/1000/L);scene.walk.move(m,vx*k,vy*k);m.setFlipX(vx<0);}
+    if(m.pose)m.pose(sp>50?Math.floor(time/130)%2:Math.floor(time/520+f.n)%2);
+    f.shadow.setPosition(m.x,m.y+27);f.mark&&f.mark.setPosition(m.x,m.y-52);f.x=m.x;f.y=m.y;
+    if(f.chase&&d<46&&scene.walk.clear(m,scene.hero)){roamFight(scene,f);return null;}
+    if(d<nd&&!busy){nd=d;near=f;}
+  }
+  if(near)near.label='Fight: '+near.name+' · Lv '+roamLevel(near.h);
+  return near;
+}
+/** Into the fight. The map sleeps meanwhile and wakes exactly as it was left. */
+async function wildFight(scene,value,line){
+  if(scene.leaving||scene._practice||scene._gp)return;
+  if(game.mode!=='TOWN'){flash('Finish your expedition first.');return;}
+  scene.leaving=true;scene.open=true;scene.target=null;scene.registry.set('hint','');FX.sfx('hurt');scene.cameras.main.flash(160,255,240,220);
+  try{game=await api('/api/command',{version:game.version,action:'wild',value});}
+  catch(e){flash(e.message);FX.sfx('deny');scene.leaving=false;scene.open=false;if(e.status===409)game=await api('/api/game');scene.graceTill=scene.time.now+ROAM.GRACE;return;}
+  if(!scene.sys.isActive())return;
+  if(line)flash(line);
+  scene.sleptAt=CW+'x'+H;scene.registry.set('prevRoom',undefined);
+  scene.scene.launch('route');scene.scene.sleep();
+}
+function roamFight(scene,f){
+  scene.roamRest.set(f.key,Date.now()+ROAM.REST);scene.fought=f;return wildFight(scene,'foe:'+f.h.id+':'+f.n);
+}
+/** Back from a fight met on the map: wakes the sleeping map, if it is there and still the right shape. True when it did. */
+function wakeMap(scene){
+  const map=scene.scene.get('map');if(!map||scene===map||!map.sys.isSleeping())return false;
+  const at={k:'map',x:map.hero.x,y:map.hero.y};
+  if(map.sleptAt!==CW+'x'+H||game.mode!=='TOWN'){map.registry.set('resume',at);return false;}
+  scene.scene.stop();scene.scene.wake('map');
+  map.time.delayedCall(30,()=>{ // the fight scene clears the shared hints and flags as it closes: set the map's own again
+    map.leaving=false;map.open=false;map.near=undefined;map.offer=false;map.registry.set('menuOK',true);map.registry.set('noNav',false);map.registry.set('closable',false);
+    map.graceTill=map.time.now+ROAM.GRACE;for(const f of map.foes)f.chase=0;if(map.fought){roamDrop(map,map.fought);map.fought=null;}
+    refreshPractice(map);map.cameras.main.fadeIn(180,10,8,6);map.input.keyboard.resetKeys();map.refreshHint&&map.refreshHint();map.refreshHud&&map.refreshHud();
+    const last=(game.log||[]).slice(-1)[0];if(last)flash(last);
+  });
+  return true;
+}
