@@ -2,6 +2,16 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-26 · Road summary; the last two unseen win screens (not deployed yet)
+- **By:** Claude Code
+- **Road summary** (task 26): finishing a road shows the XP, coins, gear, sold gear and trophy it gave, and which gear beats what you wear.
+- **Bug fixed:** since fights became real time, the server's tally for a road left out everything the fights paid. Only the tally was
+  wrong; heroes always got their rewards.
+- **Menus on a computer:** a menu with much text and three buttons or fewer now gives the text a wider column.
+- **Small fixes:** a boss's name showed twice above it in a fight and stayed floating afterwards; the region message read badly in the Wilds.
+- **Checked:** full tests (new one for the tally). Seen on desktop and both emulated phone shapes: the summary, a Great Hunt win (Old
+  Mossback), a Lantern Crypt win and the co-op rescue screen. Test heroes' saves were edited to reach them quickly.
+
 ## 2026-12-26 · Music for every place, six more hidden places (not deployed yet)
 - **By:** Claude Code
 - **Music** (task 39; `play/music.js`): roads and villages were silent, because they asked for tunes that did not exist, and the rest was

@@ -20,6 +20,13 @@ class StoryDepthTest {
   GameSave.BattleData battle=new GameSave.BattleData("Alpha Wolf",10,100,1,20,10,true,1,Map.of(),List.of(),List.of());GameSession g=GameSession.restore(new GameSave(1,base.player(),"COMBAT",Area.WHISPERING_WOODS,4,0,0,0,0,Set.of(),flags,List.of(),Map.of(),List.of(),battle),new Random(1));
   g.command("combat","ATTACK");assertEquals(GameSession.Mode.COMPLETE,g.view().get("mode"));var summary=(Map<?,?>)g.view().get("expeditionRewards");assertTrue((int)summary.get("xp")>0);assertTrue((int)summary.get("coins")>0);assertEquals(1,summary.get("trophyOwned"));assertEquals(1,((List<?>)summary.get("items")).size());GameSession restored=GameSession.restore(g.snapshot(),new Random(1));assertEquals(summary,restored.view().get("expeditionRewards"));assertThrows(IllegalArgumentException.class,()->restored.command("objective",""));
  }
+ /** Fights are fought with "act" now: what they pay must be on the road's summary too. */
+ @Test void realTimeFightsCountTowardsTheRoadSummary(){
+  Player p=new Warrior("A");p.setLevel(15);p.setHealth(p.getMaxHealth());GameSave base=new GameSession(p,new Random(1)).snapshot();Set<String> flags=new HashSet<>(Set.of("route:active:2","mission:enabled","mission:ledger","mission:work:2",SubArea.get(1).key()));
+  GameSave.BattleData battle=new GameSave.BattleData("Alpha Wolf",10,100,1,20,10,true,1,Map.of(),List.of(),List.of());GameSession g=GameSession.restore(new GameSave(1,base.player(),"COMBAT",Area.WHISPERING_WOODS,4,0,0,0,0,Set.of(),flags,List.of(),Map.of(),List.of(),battle),new Random(1));
+  int coins=g.snapshot().player().coins();for(int i=0;i<50&&g.view().get("mode")==GameSession.Mode.COMBAT;i++){try{g.command("act","swing");}catch(IllegalArgumentException wait){}try{Thread.sleep(30);}catch(InterruptedException e){throw new AssertionError(e);}}
+  assertEquals(GameSession.Mode.COMPLETE,g.view().get("mode"));var summary=(Map<?,?>)g.view().get("expeditionRewards");assertTrue((int)summary.get("xp")>0);assertEquals(g.snapshot().player().coins()-coins,summary.get("coins"));
+ }
  @Test void storyXpClosesTheNextRouteGapWithoutChangingRepeatRewards(){
   Player p=new Mage("A");p.setLevel(3);p.setXp(10);p.gainXp(Balance.storyClearXp(3,10,0));assertTrue(p.getLevel()>=5);
   p.setLevel(56);p.setXp(0);p.gainXp(Balance.storyClearXp(56,0,11));assertTrue(p.getLevel()>=60);assertEquals(100,Balance.storyClearXp(10,0,0));

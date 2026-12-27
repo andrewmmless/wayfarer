@@ -187,6 +187,7 @@ class UIScene extends Phaser.Scene{
     this.draw();
   }
   layout(){
+    if(this.entries.length&&this.entries.length<=3&&(this.body||'').length>120&&this.entries.every(e=>e.type!=='field'))return {cols:1,x0:560,paged:false,rows:4,pageSize:4}; // mostly text: give it the room
     const short=this.entries.every(entry=>entry.type!=='field'&&entry.label.length<=24);
     const cols=short&&this.entries.length>8?3:2;
     const paged=this.entries.length>cols*4,rows=paged?3:4;

@@ -5,8 +5,8 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 ## In progress
 - **"start continuous building while chatgpt does art"** (Andrew, 2026-12-26; Claude, `claude/continuous-build-1226`). Work that
   needs no art or decision. Done, on `main`, waiting for the next push to `rework`: Ten Bells, seasons, comfort settings, tests on every push, friendly duels,
-  own keys, colour-blind cues, music and place sounds, six more hidden places. Three pushes to `rework` were already used on 2026-12-26, so deploy on 2026-12-27 or later. Next: bug
-  checks of every screen (not yet seen: Great Hunt win, Lantern Crypt win).
+  own keys, colour-blind cues, music and place sounds, six more hidden places, road summary. Three pushes to `rework` were already used on 2026-12-26, so deploy on 2026-12-27 or later. Every
+  win screen has now been seen. Next: more numbered tasks in `docs/NEW_AREAS.md` that need no art.
 - **"Build and plan for game development"** (Andrew, 2026-12-26; Claude, `claude/tender-dirac-ym8amr`). Everything that needs no
   art, real phone or decision is built and live since 2026-12-26 15:19 UTC (bc18d24). The chat is closed. Next: Andrew's answers
   ("Waiting on Andrew"), then art in the order of `docs/art-packs/ORDER.md` (its first prompt is there). Andrew: "when you get there you can build the wilds".
@@ -17,7 +17,6 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
   - **The Wilds is built, waiting on art** (`docs/art-packs/PART-12.md` section D; point the stand-ins in `art.js`,
     `route.js`, `wilds.js` at it). D4 is in and passed its map check on 2026-12-26, so D3 (five backdrops) is next, then D5, D1, D2,
     D7, D8, D6, D9, D10. ChatGPT stopped on 2026-12-26, nearly out of usage. For new ground sheets: no shading at cell edges. Unhide only when it looks right.
-    Not seen on screen: a Great Hunt win.
   - (3) townsfolk, life and crafts, (4) combat, classes and balance, (5) map, Academy and small items: built.
   - Town paving and outskirts (`world-art.js` `paveTown`, `OUTSKIRT_*`) only know two kingdom styles; add the Wilds with its art.
 - **A bigger continent** (Andrew, 2026-12-26). Ground, wayside spots and quick travel (map and waystones) are in. Left: a few
@@ -195,7 +194,6 @@ open: the city outside the hall (art), and a market between players (rules again
 - **From the earlier planning chat** (not found in the code, 2026-12-25):
   - A balanced auto-attack toggle (basic strikes only, off when a boss telegraphs). It was asked for in the turn-based game;
     fights are real time now and held keys deliberately don't auto-attack (`docs/HISTORY.md`, 2026-12-16), so it may be dropped.
-  - A "run complete" summary after a dungeon listing everything gained (items, coins, XP, drops).
   - Lower sell prices (`Equipment.value()` is `2 + level + 4 per rarity + 2 per upgrade`).
   - Short combat banter lines.
 - See "Later" in `docs/MASTER_PLAN.md`. Check the code before starting one.

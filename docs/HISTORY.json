@@ -10,17 +10,25 @@
   ],
   "generated": "2026-12-26",
   "stats": {
-    "commits": 615,
+    "commits": 616,
     "activeDays": 14,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-26",
-    "linesOfCode": 16235,
-    "testLines": 4508,
+    "linesOfCode": 16246,
+    "testLines": 4515,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
+    {
+      "title": "What the road gave you",
+      "commit": "HEAD",
+      "tags": [
+        "interface"
+      ],
+      "text": "Finishing a road now lists the XP, coins, gear and trophies you earned, and points out gear stronger than yours."
+    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -4656,6 +4664,11 @@
       "hash": "739ed27",
       "date": "2026-12-26",
       "subject": "Music and place sounds for every homeland, six more hidden places"
+    },
+    {
+      "hash": "3b44df8",
+      "date": "2026-12-26",
+      "subject": "History: hash [skip render]"
     }
   ]
 }

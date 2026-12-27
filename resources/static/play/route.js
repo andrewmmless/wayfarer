@@ -1,6 +1,15 @@
 // Scene routing (go/run) and the route walking scene.
 // Part of the 2D client: plain scripts loaded in order by index.html, sharing globals. boot.js starts the game.
 // Pick the right 2D scene for the current game mode; combat and other screens stay in the classic UI for now.
+/** What the whole road brought in, shown once it is finished. Gear stronger than what is worn is pointed out. */
+function tripSummary(){
+  const r=game.expeditionRewards;if(!r)return '';
+  const worn=i=>(game.inventory||[]).find(x=>x.equipped&&x.item.slot===i.slot),better=i=>i.power>(worn(i)?.item.power||0);
+  const items=[...(r.items||[])].sort((a,b)=>better(b)-better(a)||b.power-a.power),more=items.length-4;
+  const lines=[...items.slice(0,4).map(i=>'<li><b style="color:'+(RARITY_COL[i.rarity]||RARITY_COL.COMMON)+'">'+esc(i.name)+'</b> · '+esc(String(i.rarity).toLowerCase())+(better(i)?' · stronger than yours':'')+'</li>'),
+    more>0?'<li>and '+more+' more in your pack</li>':'',r.sold?'<li>Pack full: '+r.sold+(r.sold===1?' piece':' pieces')+' sold</li>':'',r.trophy?'<li>Boss trophy: '+esc(r.trophy)+' (you have '+r.trophyOwned+')</li>':''].join('');
+  return '<div class="trip"><p><b>'+r.xp+' XP</b> · <b>'+r.coins+' coins</b></p>'+(lines?'<ul>'+lines+'</ul>':'')+'</div>';
+}
 const TRAIL_MODES=['TRAIL','SHRINE','COMPLETE','DEFEAT','OBJECTIVE'];
 let lastLevel=1; // set by boot.js
 function go(scene){
@@ -168,7 +177,7 @@ class RouteScene extends Phaser.Scene{
       if(boss){ // gate
         for (const x of [sx-130, sx+90]) this.walk.add(x, ROAD0*S+108, 40, 32);
         const g=this.add.graphics().setDepth(4);if(painted)g.setAlpha(0);g.fillStyle(0x2a2230,1).fillRect(sx-130,ROAD0*S-90,40,230).fillRect(sx+90,ROAD0*S-90,40,230).fillRect(sx-130,ROAD0*S-120,260,36);g.lineStyle(3,0xffd24a,1).strokeRect(sx-130,ROAD0*S-120,260,36);
-        if(!duel)this.add.text(sx,ROAD0*S-102,route.guardian?'☠ '+route.guardian:'☠ Guardian',{fontFamily:UFONT,fontSize:'17px',color:'#ffd24a',stroke:'#000',strokeThickness:4}).setOrigin(.5).setDepth(6);
+        if(!duel&&game.mode==='TRAIL')this.add.text(sx,ROAD0*S-102,route.guardian?'☠ '+route.guardian:'☠ Guardian',{fontFamily:UFONT,fontSize:'17px',color:'#ffd24a',stroke:'#000',strokeThickness:4}).setOrigin(.5).setDepth(6);
       }
       if(i===room&&game.mode==='OBJECTIVE'){
         const esc2=mo&&mo.escort;const prop=this.add.text(sx,y,esc2?'🛒':'✦',{fontSize:esc2?'54px':'60px',color:'#9ad8ff',stroke:'#1a4a7a',strokeThickness:5}).setOrigin(.5).setDepth(8);
@@ -207,7 +216,7 @@ class RouteScene extends Phaser.Scene{
       const p=$('panel'),m=game.mode;
       p.innerHTML=m==='SHRINE'?'<h2>The waystation</h2><p>'+(route.waystation?esc(route.waystation)+'\n\n':'')+'A spring and a supply cache. Pick one.</p><button id="c-spring">Spring (+'+(area==='WHISPERING_WOODS'&&(game.claimed||[]).includes('side:done:lost_patrol')?60:45)+'% health)</button><button id="c-cache">Take supplies'+(area==='STONEFANG_CAVES'&&(game.claimed||[]).includes('side:done:night_shift')?' (+2 potions)':'')+'</button>'+(game.route?'<p>Or choose an approach instead. Rescue: relief pay when the route is done. Scout: the fights ahead start guarded.</p><button id="c-rescue"'+(game.player.resource<12?' disabled':'')+'>Rescue workers · 12 resource</button><button id="c-scout">Scout ahead</button>':'')+'<button id="c-town">Return to camp</button>'
         :m==='OBJECTIVE'?`<h2>${esc(mo?.title||'The task')}</h2><p>${esc(mo?.help||'')}</p><p>The fight is won. Press the button below once to secure the site and the road opens.${mo?.escort?' (Supply integrity '+esc(mo.integrity)+'/100)':''}</p><button id="c-obj">${esc(mo?.action||'Finish the task')}</button><button id="c-town">Return to camp</button>`
-        :m==='COMPLETE'?`<h2>${esc(route.name||'Expedition')} complete</h2><p>${esc(shortLine(route.ending||'A trail reclaimed.'))}${String(game.story?.action).startsWith('report')&&(game.routes||[]).some(r=>r.name===route.name&&r.index%3===2)?' Report to Captain Elin in Cindergard to finish the chapter.':''}</p><button id="c-town">${route.name==='Old Timberline'?'Return to Emberwick':'Return to town'}</button>`
+        :m==='COMPLETE'?`<h2>${esc(route.name||'Expedition')} complete</h2><p>${esc(shortLine(route.ending||'A trail reclaimed.'))}${String(game.story?.action).startsWith('report')&&(game.routes||[]).some(r=>r.name===route.name&&r.index%3===2)?' Report to Captain Elin in Cindergard to finish the chapter.':''}</p>${tripSummary()}<button id="c-town">${route.name==='Old Timberline'?'Return to Emberwick':'Return to town'}</button>`
         :`<h2>${game.player.health>0?'The convoy is lost':'Defeated'}</h2><p>${game.player.health>0?'Raiders broke the wagons. Next time, '+(TouchPad.supported()?'tap':'press '+esc(KEYS.name('use'))+' to')+' escort when integrity runs low.':'You fell. Tip: enemies wind up before big hits. '+(TouchPad.supported()?'Tap Dodge':'Dodge ('+esc(KEYS.name('dodge'))+')')+' as the ring closes, and use techniques.'}</p><button id="c-recover">Recover in town</button>`;
       const on=(id,a,v='')=>{const el=$(id);if(el)el.onclick=()=>{p.querySelectorAll('button').forEach(x=>x.disabled=true);run(this,a,v);};};
       on('c-spring','spring');on('c-cache','cache');on('c-rescue','road_choice','rescue');on('c-scout','road_choice','scout');on('c-obj','objective');on('c-town','town');on('c-recover','recover');

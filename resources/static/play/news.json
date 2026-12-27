@@ -1,5 +1,9 @@
 [
  {
+  "title": "What the road gave you",
+  "text": "Finishing a road now lists the XP, coins, gear and trophies you earned, and points out gear stronger than yours."
+ },
+ {
   "title": "Music for every place",
   "text": "Each homeland now has its own instrument and tunes for towns, roads, fights and bosses, with wind, birds and dripping caves around you.",
   "date": "2026-12-26"
@@ -52,11 +56,6 @@
  {
   "title": "The Academy's hall",
   "text": "Once your home region is cleared you can walk into the Academy: visiting masters, the Party Board, the Great Library and the way to the training yard.",
-  "date": "2026-12-26"
- },
- {
-  "title": "A training yard",
-  "text": "Try your moves on a wooden post or a sparring partner of your level. Nothing is won or lost, and it tells you your damage a second.",
   "date": "2026-12-26"
  }
 ]
