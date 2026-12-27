@@ -10,7 +10,7 @@
   ],
   "generated": "2026-12-26",
   "stats": {
-    "commits": 626,
+    "commits": 627,
     "activeDays": 14,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-26",
@@ -21,15 +21,6 @@
     "classes": 4
   },
   "highlights": [
-    {
-      "title": "Someone at the fire",
-      "commit": "HEAD",
-      "tags": [
-        "roads",
-        "world"
-      ],
-      "text": "The middle stop of a road is no longer the same every time. A healer, a smith, a cook, an old soldier, a storyteller or a forager may be resting there, different people in every kingdom, each with something to offer in place of the spring or the supplies."
-    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -1185,6 +1176,16 @@
       ],
       "text": "Nine Peaks arts keep their names and follow-up hits in two-player dungeons.",
       "date": "2026-12-25"
+    },
+    {
+      "title": "Someone at the fire",
+      "commit": "8a7bda6",
+      "tags": [
+        "roads",
+        "world"
+      ],
+      "text": "The middle stop of a road is no longer the same every time. A healer, a smith, a cook, an old soldier, a storyteller or a forager may be resting there, different people in every kingdom, each with something to offer in place of the spring or the supplies.",
+      "date": "2026-12-26"
     },
     {
       "title": "A journal for every land",
@@ -4768,6 +4769,11 @@
       "hash": "cb25f48",
       "date": "2026-12-26",
       "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "8a7bda6",
+      "date": "2026-12-26",
+      "subject": "Guests rest at the middle stop of each road"
     }
   ]
 }
