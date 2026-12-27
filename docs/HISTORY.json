@@ -10,7 +10,7 @@
   ],
   "generated": "2026-12-27",
   "stats": {
-    "commits": 676,
+    "commits": 677,
     "activeDays": 15,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-27",
@@ -21,16 +21,6 @@
     "classes": 4
   },
   "highlights": [
-    {
-      "title": "More monsters, and sieges against several",
-      "commit": "HEAD",
-      "tags": [
-        "combat",
-        "world",
-        "new"
-      ],
-      "text": "More kinds of foe roam the open country, and some packs bring one of another kind: bandits an archer, pirates a harpooner, cultists an assassin. Sieges and held lines are now fought against three at once."
-    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -1668,6 +1658,17 @@
       ],
       "text": "Roads are painted as soft worn paths, towns are paved in new cobble and flagstone, and the ground scatter is quieter.",
       "date": "2026-12-26"
+    },
+    {
+      "title": "More monsters, and sieges against several",
+      "commit": "34ad688",
+      "tags": [
+        "combat",
+        "world",
+        "new"
+      ],
+      "text": "More kinds of foe roam the open country, and some packs bring one of another kind: bandits an archer, pirates a harpooner, cultists an assassin. Sieges and held lines are now fought against three at once.",
+      "date": "2026-12-27"
     },
     {
       "title": "Packs, duellists and quarrels",
@@ -5142,6 +5143,11 @@
       "hash": "3d07553",
       "date": "2026-12-27",
       "subject": "The first fight in a country opens sooner: its pictures are fetched when a foe is in sight"
+    },
+    {
+      "hash": "34ad688",
+      "date": "2026-12-27",
+      "subject": "More kinds of foe in the open, packs of two kinds, and nobody off the edge of a phone"
     }
   ]
 }
