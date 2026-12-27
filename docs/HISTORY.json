@@ -10,17 +10,26 @@
   ],
   "generated": "2026-12-26",
   "stats": {
-    "commits": 633,
+    "commits": 635,
     "activeDays": 14,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-26",
-    "linesOfCode": 16746,
-    "testLines": 4831,
+    "linesOfCode": 16766,
+    "testLines": 4893,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
+    {
+      "title": "Quicker when friends are on",
+      "commit": "HEAD",
+      "tags": [
+        "speed",
+        "online"
+      ],
+      "text": "When several people play at once, your strikes and choices no longer wait for everyone else's to finish first."
+    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -4824,6 +4833,16 @@
       "hash": "c51405b",
       "date": "2026-12-26",
       "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "4b5532d",
+      "date": "2026-12-26",
+      "subject": "Practice fights stay out of the journal and win streaks; random-button test"
+    },
+    {
+      "hash": "0d55d53",
+      "date": "2026-12-26",
+      "subject": "Players no longer wait for each other's commands to finish"
     }
   ]
 }

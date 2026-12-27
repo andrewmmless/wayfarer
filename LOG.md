@@ -2,6 +2,17 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-26 · Players no longer queue behind each other (not deployed yet)
+- **By:** Claude Code
+- **Found by a load test:** every command from every player took one shared database lock, so the whole server did one command at a time.
+  The server is in Oregon and the database in Ohio, so each one also waits on several long trips.
+- **Now** solo commands share that lock (each changes only its own save, which its version number protects). Co-op, guild and hero
+  switching still run alone, and get their turn in order (`SocialStore.share` and `lock`). No table or save changed.
+- **Measured** on this PC with a simulated 50 ms distance, ten players: 2.6 to 8.8 commands a second, usual wait 2.2 to 1.0 s, worst 12.9 to
+  1.3 s. The local driver makes extra trips, so live waits should be shorter; live speed was not measured.
+- **Checked:** `SaveLockTest` (three tabs per hero pressing at once: nothing lost or paid twice; co-op work stays alone and is not starved)
+  on the local database and on real PostgreSQL in GitHub Actions; full tests.
+
 ## 2026-12-26 · Bug check of everything waiting to go live
 - **By:** Claude Code
 - **Fixed:** Ten Bells wins went into the creature journal, and Ten Bells and friendly duels counted toward wins and win streaks, so

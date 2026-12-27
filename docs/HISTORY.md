@@ -6,18 +6,19 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 633
+- commits: 635
 - activeDays: 14
 - firstCommit: 2026-08-24
 - lastCommit: 2026-12-26
-- linesOfCode: 16746
-- testLines: 4831
+- linesOfCode: 16766
+- testLines: 4893
 - regions: 4
 - routes: 12
 - classes: 4
 
 ## Highlights
 
+- ****: Quicker when friends are on. When several people play at once, your strikes and choices no longer wait for everyone else's to finish first.
 - ****: Chapter I: The Eastern Road is complete. The Whispering Woods is now a finished chapter: three Hearthglen side stories (the lost patrol, wolves at the fold, the glowing feather) with markers on the villagers, companion scenes at each waystation and guardian, a chapter checklist in the journal, and a chapter reward and epilogue that remembers who you helped when you report to Captain Elin.
 - **2026-09-14**: Console game becomes a web RPG. Started as a Java console warrior game with shop and combat; became a Spring Boot service with accounts, saves and a combat engine.
 - **2026-09-15**: Classes, story, crafting, gathering, guilds. Four classes with abilities and builds, a 12-route campaign across four regions with bosses, crafting, gathering, rivals, NPC quests and private guild halls.
@@ -205,6 +206,8 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `0d55d53` 2026-12-26 Players no longer wait for each other's commands to finish
+- `4b5532d` 2026-12-26 Practice fights stay out of the journal and win streaks; random-button test
 - `c51405b` 2026-12-26 History: hash [skip render]
 - `2df2b9e` 2026-12-26 Send your followers on errands and see who they become
 - `cdeca4c` 2026-12-26 History: hash [skip render]

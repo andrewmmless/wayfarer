@@ -1,5 +1,9 @@
 [
  {
+  "title": "Quicker when friends are on",
+  "text": "When several people play at once, your strikes and choices no longer wait for everyone else's to finish first."
+ },
+ {
   "title": "Send someone",
   "text": "Your squires, disciples and trackers can now go on errands: scout an old road, sell at the market, or lend a hand in a village. They come back with a story and a little something, and slowly become who you ask them to be.",
   "date": "2026-12-26"
@@ -52,11 +56,6 @@
  {
   "title": "Friendly duels",
   "text": "Meet another player on the map and fight their hero, played by the game. Levels are evened out and nothing is lost.",
-  "date": "2026-12-26"
- },
- {
-  "title": "Your own keys",
-  "text": "Choose your own keyboard keys under Settings. Rare gear and safe ground are now marked by shape as well as colour.",
   "date": "2026-12-26"
  }
 ]

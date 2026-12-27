@@ -5,7 +5,7 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 ## In progress
 - **"start continuous building while chatgpt does art"** (Andrew, 2026-12-26; Claude, `claude/continuous-build-1226`). Work that
   needs no art or decision. Done, on `main`, waiting for the next push to `rework`: Ten Bells, seasons, comfort settings, tests on every push, friendly duels,
-  own keys, colour-blind cues, music and place sounds, six more hidden places, road summary, three Nine Peaks co-op dungeons, a faster first visit, road events for each homeland, the creature journal for every homeland, guests at the middle stop of each road, lines for foes who can talk, errands for followers. Three pushes to `rework` were already used on 2026-12-26, so deploy on 2026-12-27 or later. Every
+  own keys, colour-blind cues, music and place sounds, six more hidden places, road summary, three Nine Peaks co-op dungeons, a faster first visit, road events for each homeland, the creature journal for every homeland, guests at the middle stop of each road, lines for foes who can talk, errands for followers, players no longer queueing behind each other. Three pushes to `rework` were already used on 2026-12-26, so deploy on 2026-12-27 or later. Every
   win screen has now been seen. Next: more numbered tasks in `docs/NEW_AREAS.md` that need no art.
 - **"Build and plan for game development"** (Andrew, 2026-12-26; Claude, `claude/tender-dirac-ym8amr`). Everything that needs no
   art, real phone or decision is built and live since 2026-12-26 15:19 UTC (bc18d24). The chat is closed. Next: Andrew's answers
@@ -146,6 +146,9 @@ The Rootbound Warden needs its own picture (a stone golem stands in). Academy st
 open: the city outside the hall (art), and a market between players (rules against abuse first).
 
 ## Waiting on Andrew
+- **Decide: move the game server next to the database?** The server is in Oregon, the database in Ohio, so every action crosses the country
+  several times. Recommended: yes, a new free Render service in Ohio. Accounts and saves stay; the web address changes, unless you own a
+  domain, and the first build uses build minutes.
 - **Make the first backup of the live saves:** run `.\scripts\backup.ps1` on your PC and paste the three `DATABASE_` values from Render
   when it asks. It only reads. Steps in `docs/DEPLOYMENT.md`, "Backups".
 - **Saber hero animation:** open `docs/art-packs/references/saber-preview.html` and decide whether it goes into the game. The
