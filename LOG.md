@@ -2,6 +2,17 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-27 · Phones: the pad walks again, looks like a console, and Flow makes itself felt
+- **By:** Claude Code, asked by Andrew ("make the ds guy look more like a ds", in the game's own colours; "a way to make flow system feel nice").
+- **Bug:** holding the phone's direction pad never walked the map, towns or dungeons (they name their keys in lower case, the pad looked for upper case). Confirmed on a
+  copy of the live version; fixed in `touch.js`. **Not live yet.**
+- **Phone deck:** moulded shell, raised buttons with dark rims, a one-piece cross. Same places, sizes and colours as before; the cross is a little shorter on the smallest phones.
+- **Flow** (`flow.js`, solo and co-op): strikes send a spark into a jade ring under the hero, one note higher each; a full row glows, lights Charge and the shell's gem;
+  spending it throws the rings at the foe. Short lines teach it until you have used it three times. The painted rings had been cut in the wrong place and are now whole.
+- **Flashes:** full-screen flashes blanked the whole picture for a moment; they now tint it at 40% at most (10% with the calm setting on).
+- **Welcome screen and Journal** offer each land's own way to grow: sit and cultivate, or win back a dark shrine.
+- **Checked:** phone emulation (small, normal, sideways). Not checked: a real phone, and the new Flow look in a co-op fight.
+
 ## 2026-12-27 · Combat review: teleporting gone, fights closer, guardians worth learning
 - **By:** Claude Code, asked by Andrew ("look for any weird gui teleporting ... why it might be fun or not fun ... use that plan to make it fun").
   The findings, comparisons and plan are at the end of `docs/COMBAT.md`. On `main`, **not live yet**.

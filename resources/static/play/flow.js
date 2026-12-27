@@ -5,10 +5,12 @@ class FlowLook{
   constructor(scene){this.s=scene;this.gems=[];this.shown=null;this.fullAt=0;
     this.glow=scene.add.ellipse(0,0,120,34,0xffd24a,.32).setDepth(4).setBlendMode(Phaser.BlendModes.ADD).setVisible(false);
     this.word=scene.add.text(0,0,'FLOW',{fontFamily:'Georgia',fontSize:'11px',fontStyle:'bold',color:'#ffe9b0',stroke:'#000',strokeThickness:4}).setOrigin(.5,0).setDepth(43);}
+  /** The strip holds two jade rings that do not sit on its even halves, so each is cut out by hand. */
+  jade(){const t=this.s.textures.get(artKey('ui-flow-pips'));if(!t.has('dim')){t.add('dim',0,0,46,82,56);t.add('lit',0,112,46,83,56);}return t.key;}
   gem(i,on){
     let g=this.gems[i];const art=artReady(this.s,'ui-flow-pips');
-    if(!g||g.painted!==art){g&&g.destroy();g=art?this.s.add.image(0,0,artKey('ui-flow-pips'),0):this.s.add.text(0,0,'◇',{fontSize:'18px',color:'#ffd24a',stroke:'#000',strokeThickness:4}).setOrigin(.5);g.painted=art;g.setDepth(43);g.on1=null;this.gems[i]=g;}
-    if(g.on1!==on){g.on1=on;if(art)g.setFrame(on?1:0).setDisplaySize(21,24);else g.setText(on?'◆':'◇');g.base=g.scaleX;g.baseY=g.scaleY;}
+    if(!g||g.painted!==art){g&&g.destroy();g=art?this.s.add.image(0,0,this.jade(),'dim'):this.s.add.text(0,0,'◇',{fontSize:'18px',color:'#ffd24a',stroke:'#000',strokeThickness:4}).setOrigin(.5);g.painted=art;g.setDepth(43);g.on1=null;this.gems[i]=g;}
+    if(g.on1!==on){g.on1=on;if(art){g.setFrame(on?'lit':'dim').setDisplaySize(22,15);on?g.clearTint().setAlpha(1):g.setTint(0x55665a).setAlpha(.7);}else g.setText(on?'◆':'◇');g.base=g.scaleX;g.baseY=g.scaleY;}
     return g;
   }
   bump(g,by){this.s.tweens.killTweensOf(g);g.setScale(g.base*by,g.baseY*by);this.s.tweens.add({targets:g,scaleX:g.base,scaleY:g.baseY,duration:220,ease:'Back.easeOut'});}
@@ -25,9 +27,9 @@ class FlowLook{
     if(flow<was){for(let i=flow;i<was;i++)if(this.gems[i])this.spark(this.gems[i],{x:foe.x,y:foe.y-20},150+(i-flow)*50);FX.tone(330,.22,'sine',.07,{slide:420});}
     if(full&&was<max){this.fullAt=now;FX.tone(784,.5,'triangle',.08,{delay:.28});FX.tone(1175,.6,'sine',.04,{delay:.32});
       const r=this.s.add.circle(hero.x,hero.y+y0,14).setStrokeStyle(4,0xffd24a,1).setDepth(44);this.s.tweens.add({targets:r,scale:4,alpha:0,duration:420,delay:180,onComplete:()=>r.destroy()});
-      if(!learn.knows('full')){learn.did('full');say('FULL FLOW');}}
+      if(!learn.knows('full'))learn.did('full');if(learn.knows('spend')&&!this.said){this.said=true;say('FULL FLOW');}}
     this.glow.setVisible(full).setPosition(hero.x,hero.y+y0-4);if(full&&!FX.still)this.glow.setScale(1+.08*Math.sin(now/170)).setAlpha(.75+.25*Math.sin(now/170));
-    this.word.setVisible(!learn.knows('spend')).setPosition(hero.x,hero.y+y0+12);
+    this.word.setVisible(!learn.knows('spend')).setPosition(hero.x,hero.y+y0+10);
   }
   /** What to do with it, until you have done it a few times. */
   lesson(flow,max,touch,techs){

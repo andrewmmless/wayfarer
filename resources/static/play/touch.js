@@ -34,9 +34,9 @@ class TouchPad{
     const fight=!!(sc&&ui.hud?.techOn),show=!!(sc&&pl&&!open);
     this.c.setVisible(show&&!Handheld.on()&&!Handheld.overlay()); /* phones use the HTML deck, which still writes into dir */this.vis(this.strikeB,fight);this.vis(this.dodgeB,fight);this.vis(this.chargeB,fight&&sc.live instanceof LiveFight);this.vis(this.actB,!fight);
     if(!sc)return;
-    for(const k of ['LEFT','RIGHT','UP','DOWN']){const key=sc.keys[k];if(!key)continue;
+    for(const k of ['LEFT','RIGHT','UP','DOWN']){const own=n=>sc.keys[n]||sc.keys[n.toLowerCase()],key=own(k);if(!key)continue; // the map, towns and dungeons name their keys in lower case
       if(this.dir[k]&&show){key.isDown=true;this.held[k]=true;}else if(this.held[k]){key.isDown=false;this.held[k]=false;}
-      const w=sc.keys[{LEFT:'A',RIGHT:'D',UP:'W',DOWN:'S'}[k]];if(w&&this.dir[k]&&show)w.isDown=true;else if(w&&this.held[k+'w']){w.isDown=false;}
+      const w=own({LEFT:'A',RIGHT:'D',UP:'W',DOWN:'S'}[k]);if(w&&this.dir[k]&&show)w.isDown=true;else if(w&&this.held[k+'w']){w.isDown=false;}
       this.held[k+'w']=!!(w&&this.dir[k]&&show);}
   }
 }

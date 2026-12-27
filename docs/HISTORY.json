@@ -10,17 +10,27 @@
   ],
   "generated": "2026-12-27",
   "stats": {
-    "commits": 658,
+    "commits": 664,
     "activeDays": 15,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-27",
-    "linesOfCode": 17813,
-    "testLines": 5227,
+    "linesOfCode": 17962,
+    "testLines": 5324,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
+    {
+      "title": "Closer fights, Flow you can feel, and a proper handheld",
+      "commit": "HEAD",
+      "tags": [
+        "combat",
+        "phone",
+        "new"
+      ],
+      "text": "Fights are seen from closer up, foes move without jumping about, and guardians last long enough to learn. Every strike now sends a spark into your Flow; fill it, then let it go. On phones the buttons look and press like a real handheld, and the direction pad walks the map again."
+    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -5020,6 +5030,36 @@
       "hash": "63ce846",
       "date": "2026-12-27",
       "subject": "Meridian opening, scenes on the open map, pace of both homelands tested"
+    },
+    {
+      "hash": "a74d183",
+      "date": "2026-12-27",
+      "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "52786d0",
+      "date": "2026-12-27",
+      "subject": "Fix: turning the screen as a fight ends no longer strands the hero on an empty road"
+    },
+    {
+      "hash": "e6dcc9c",
+      "date": "2026-12-27",
+      "subject": "Early road foes last long enough to strike back"
+    },
+    {
+      "hash": "97e7d5c",
+      "date": "2026-12-27",
+      "subject": "Combat review: no more snapping foes or jumping phone picture, closer fights, longer guardians, next foe walks in"
+    },
+    {
+      "hash": "9f05087",
+      "date": "2026-12-27",
+      "subject": "Momentum between fights; swift foes show their combo sooner"
+    },
+    {
+      "hash": "ab88e99",
+      "date": "2026-12-27",
+      "subject": "Work in progress: Flow you can see and hear, welcome screen offers cultivation and shrines"
     }
   ]
 }

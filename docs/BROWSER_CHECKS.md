@@ -95,3 +95,4 @@ Both homelands, all four classes, desktop and phone. Look for console errors, mi
 
 If every run suddenly lands on the title screen, it is the game's own limit of 30 sign-ins per 10 minutes: restart the local
 server to clear it.
+- **Phone pad:** hold `#deck [data-dir=RIGHT]` on the map and check that `hero.x` changes, from open ground (the `town` helper can drop the hero inside a building).

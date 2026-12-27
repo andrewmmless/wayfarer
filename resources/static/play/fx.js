@@ -67,6 +67,7 @@ const FX={
   toggleStill(){still=!still;keep('wf-still',still?'1':'0');return still;},
   // Standard scene setup: fade in, vignette, music, optional ambient particles.
   enter(scene,key,ambient){
+    scene.cameras.main.flashEffect.alpha=still?.1:.4; // a flash tints the picture, it never blanks it: easier on the eyes
     sparkTex(scene);const same=scene.registry.get('lastKey')===key;scene.registry.set('lastKey',key);
     if(!same)scene.cameras.main.fadeIn(450,10,6,12);
     {const cw=typeof CW!=='undefined'?CW:W,fixed=['map','route','town','village'].includes(scene.sys.settings.key),ox=fixed?0:-(cw-W)/2,key='vig'+cw+'x'+H;

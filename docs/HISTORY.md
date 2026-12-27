@@ -6,18 +6,19 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 658
+- commits: 664
 - activeDays: 15
 - firstCommit: 2026-08-24
 - lastCommit: 2026-12-27
-- linesOfCode: 17813
-- testLines: 5227
+- linesOfCode: 17962
+- testLines: 5324
 - regions: 4
 - routes: 12
 - classes: 4
 
 ## Highlights
 
+- ****: Closer fights, Flow you can feel, and a proper handheld. Fights are seen from closer up, foes move without jumping about, and guardians last long enough to learn. Every strike now sends a spark into your Flow; fill it, then let it go. On phones the buttons look and press like a real handheld, and the direction pad walks the map again.
 - ****: Chapter I: The Eastern Road is complete. The Whispering Woods is now a finished chapter: three Hearthglen side stories (the lost patrol, wolves at the fold, the glowing feather) with markers on the villagers, companion scenes at each waystation and guardian, a chapter checklist in the journal, and a chapter reward and epilogue that remembers who you helped when you report to Captain Elin.
 - **2026-09-14**: Console game becomes a web RPG. Started as a Java console warrior game with shop and combat; became a Spring Boot service with accounts, saves and a combat engine.
 - **2026-09-15**: Classes, story, crafting, gathering, guilds. Four classes with abilities and builds, a 12-route campaign across four regions with bosses, crafting, gathering, rivals, NPC quests and private guild halls.
@@ -212,6 +213,12 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `ab88e99` 2026-12-27 Work in progress: Flow you can see and hear, welcome screen offers cultivation and shrines
+- `9f05087` 2026-12-27 Momentum between fights; swift foes show their combo sooner
+- `97e7d5c` 2026-12-27 Combat review: no more snapping foes or jumping phone picture, closer fights, longer guardians, next foe walks in
+- `e6dcc9c` 2026-12-27 Early road foes last long enough to strike back
+- `52786d0` 2026-12-27 Fix: turning the screen as a fight ends no longer strands the hero on an empty road
+- `a74d183` 2026-12-27 History: hash [skip render]
 - `63ce846` 2026-12-27 Meridian opening, scenes on the open map, pace of both homelands tested
 - `5fcc796` 2026-12-27 Vows and knighting: Cindergard's ranks are earned
 - `741b58f` 2026-12-27 Log cultivation, prayer and open-country fights [skip render]
