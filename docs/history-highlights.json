@@ -9,7 +9,7 @@
     "Render"
   ],
   "highlights": [
-  {"title": "What the road gave you", "commit": "HEAD", "tags": ["interface"], "text": "Finishing a road now lists the XP, coins, gear and trophies you earned, and points out gear stronger than yours."},
+  {"title": "What the road gave you", "commit": "19e3bfc", "tags": ["interface"], "text": "Finishing a road now lists the XP, coins, gear and trophies you earned, and points out gear stronger than yours."},
   {"title": "Music for every place", "commit": "739ed27", "tags": ["interface"], "text": "Each homeland now has its own instrument and tunes for towns, roads, fights and bosses, with wind, birds and dripping caves around you."},
   {"title": "Six more hidden places", "commit": "739ed27", "tags": ["world"], "text": "Weigh out an exact toll, slide across frozen pools and turn mirrors onto crystals. Look for the glint off the roads in both homelands."},
   {"title": "Friendly duels", "commit": "2f9cf8b", "tags": ["social", "combat"], "text": "Meet another player on the map and fight their hero, played by the game. Levels are evened out and nothing is lost."},

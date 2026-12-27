@@ -10,7 +10,7 @@
   ],
   "generated": "2026-12-26",
   "stats": {
-    "commits": 616,
+    "commits": 617,
     "activeDays": 14,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-26",
@@ -21,14 +21,6 @@
     "classes": 4
   },
   "highlights": [
-    {
-      "title": "What the road gave you",
-      "commit": "HEAD",
-      "tags": [
-        "interface"
-      ],
-      "text": "Finishing a road now lists the XP, coins, gear and trophies you earned, and points out gear stronger than yours."
-    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -1184,6 +1176,15 @@
       ],
       "text": "Nine Peaks arts keep their names and follow-up hits in two-player dungeons.",
       "date": "2026-12-25"
+    },
+    {
+      "title": "What the road gave you",
+      "commit": "19e3bfc",
+      "tags": [
+        "interface"
+      ],
+      "text": "Finishing a road now lists the XP, coins, gear and trophies you earned, and points out gear stronger than yours.",
+      "date": "2026-12-26"
     },
     {
       "title": "Music for every place",
@@ -4669,6 +4670,11 @@
       "hash": "3b44df8",
       "date": "2026-12-26",
       "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "19e3bfc",
+      "date": "2026-12-26",
+      "subject": "Road summary, the tally counts real-time fights, wider text in short menus"
     }
   ]
 }

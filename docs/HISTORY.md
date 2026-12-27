@@ -6,7 +6,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 616
+- commits: 617
 - activeDays: 14
 - firstCommit: 2026-08-24
 - lastCommit: 2026-12-26
@@ -18,7 +18,6 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Highlights
 
-- ****: What the road gave you. Finishing a road now lists the XP, coins, gear and trophies you earned, and points out gear stronger than yours.
 - ****: Chapter I: The Eastern Road is complete. The Whispering Woods is now a finished chapter: three Hearthglen side stories (the lost patrol, wolves at the fold, the glowing feather) with markers on the villagers, companion scenes at each waystation and guardian, a chapter checklist in the journal, and a chapter reward and epilogue that remembers who you helped when you report to Captain Elin.
 - **2026-09-14**: Console game becomes a web RPG. Started as a Java console warrior game with shop and combat; became a Spring Boot service with accounts, saves and a combat engine.
 - **2026-09-15**: Classes, story, crafting, gathering, guilds. Four classes with abilities and builds, a 12-route campaign across four regions with bosses, crafting, gathering, rivals, NPC quests and private guild halls.
@@ -143,6 +142,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 - **2026-12-25**: Quicker first load. Animals and passers-by now load just after you arrive, so the world appears sooner.
 - **2026-12-25**: Class abilities in co-op. Cindergard's oath, embers, sanctity and marks now work in two-player dungeons, each player keeping their own, with a counter by your name.
 - **2026-12-25**: Class arts in co-op. Nine Peaks arts keep their names and follow-up hits in two-player dungeons.
+- **2026-12-26**: What the road gave you. Finishing a road now lists the XP, coins, gear and trophies you earned, and points out gear stronger than yours.
 - **2026-12-26**: Music for every place. Each homeland now has its own instrument and tunes for towns, roads, fights and bosses, with wind, birds and dripping caves around you.
 - **2026-12-26**: Six more hidden places. Weigh out an exact toll, slide across frozen pools and turn mirrors onto crystals. Look for the glint off the roads in both homelands.
 - **2026-12-26**: Friendly duels. Meet another player on the map and fight their hero, played by the game. Levels are evened out and nothing is lost.
@@ -198,6 +198,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `19e3bfc` 2026-12-26 Road summary, the tally counts real-time fights, wider text in short menus
 - `3b44df8` 2026-12-26 History: hash [skip render]
 - `739ed27` 2026-12-26 Music and place sounds for every homeland, six more hidden places
 - `281830e` 2026-12-26 Stamp scripts by the line endings git stores, so the tests agree everywhere [skip render]
