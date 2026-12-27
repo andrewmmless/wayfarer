@@ -10,7 +10,7 @@
   ],
   "generated": "2026-12-27",
   "stats": {
-    "commits": 657,
+    "commits": 658,
     "activeDays": 15,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-27",
@@ -21,16 +21,6 @@
     "classes": 4
   },
   "highlights": [
-    {
-      "title": "Vows, meridians and trouble on the road",
-      "commit": "HEAD",
-      "tags": [
-        "progression",
-        "world",
-        "new"
-      ],
-      "text": "In Cindergard, swear a vow at a lit shrine and be knighted for keeping your word. In the Nine Peaks, open your meridians before you face your Heart Demon. And keep your eyes open out there: robbed wagons, quiet towers and folded hands are waiting along the way."
-    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -1668,6 +1658,17 @@
       ],
       "text": "Roads are painted as soft worn paths, towns are paved in new cobble and flagstone, and the ground scatter is quieter.",
       "date": "2026-12-26"
+    },
+    {
+      "title": "Vows, meridians and trouble on the road",
+      "commit": "63ce846",
+      "tags": [
+        "progression",
+        "world",
+        "new"
+      ],
+      "text": "In Cindergard, swear a vow at a lit shrine and be knighted for keeping your word. In the Nine Peaks, open your meridians before you face your Heart Demon. And keep your eyes open out there: robbed wagons, quiet towers and folded hands are waiting along the way.",
+      "date": "2026-12-27"
     },
     {
       "title": "Two lands, two ways to grow",
@@ -5014,6 +5015,11 @@
       "hash": "5fcc796",
       "date": "2026-12-27",
       "subject": "Vows and knighting: Cindergard's ranks are earned"
+    },
+    {
+      "hash": "63ce846",
+      "date": "2026-12-27",
+      "subject": "Meridian opening, scenes on the open map, pace of both homelands tested"
     }
   ]
 }
