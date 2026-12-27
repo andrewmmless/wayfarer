@@ -243,6 +243,9 @@ async function workPlay(scene,{start,done:finishAction,value,say,cue,wait}){
   function cleanup(){window.removeEventListener('keydown',key,true);scene.input.off('pointerdown',tap);clearTimeout(cueT);clearTimeout(late);scene._gp=null;if(!t.active)return;sway.stop();scene.time.delayedCall(250,()=>[box,t,hint,bob].forEach(o=>o.destroy()));}
   scene._gp=true;return over;
 }
+/** Which page is open. An answer from the server may only redraw the page that asked for it, never one opened since. */
+let pageTurn=0;
+const stillHere=scene=>{const at=pageTurn;return ()=>at===pageTurn&&scene.open&&scene.sys.isActive();};
 async function sact(scene,action,value,msg){
   try{game=await api('/api/command',{version:game.version,action,value:value??''});if(msg)flash(typeof msg==='function'?msg():msg);FX.sfx(/craft|upgrade|claim|gather|survey/.test(action)?'level':'coin');}
   catch(e){flash(e.message);FX.sfx('deny');if(e.status===409)game=await api('/api/game');}
@@ -251,6 +254,7 @@ async function sact(scene,action,value,msg){
   scene.screenRefresh&&scene.screenRefresh();
 }
 function showScreen(scene,name,arg){
+  pageTurn++;if(scene.mapUI)scene.closeWorldMap(); // a page never lies over the area map
   scene.screenRefresh=()=>showScreen(scene,name,arg);
   if(!$('panel').innerHTML)scene.hubSection='main'; // opened from the world, not from a menu list
   if(['journal','path','stats','guild','gear'].includes(name))MenuWindow.enter(name==='gear'?'h-pack':'h-'+name);
@@ -314,6 +318,8 @@ function companionMenu(scene){
 }
 
 function hub(scene,section='main'){
+  pageTurn++;
+  if(scene.mapUI)scene.closeWorldMap();
   scene.openNow&&scene.openNow();scene.screenRefresh=null;scene.hubSection=section;MenuWindow.enter(section==='main'?null:'h-'+section);
   const pl=game.player,town=game.mode==='TOWN';
   const heading={main:'Menu',adventure:'Adventure tools',pastimes:'Pastimes'}[section]||'Hero & settings';
@@ -352,7 +358,7 @@ function hub(scene,section='main'){
   on('h-realms',()=>showScreen(scene,'realms'));
   on('h-relics',()=>showScreen(scene,'relics'));
   on('h-deeds',()=>showScreen(scene,'deeds'));
-  on('h-stats',async()=>{await beat();showScreen(scene,'stats');});
+  on('h-stats',async()=>{const here=stillHere(scene);await beat();if(here())showScreen(scene,'stats');});
   on('h-path',()=>showScreen(scene,'path'));
   on('h-wmap',()=>{const ui=scene.scene.get('ui');scene.game.events.emit('uiClose');ui&&openAtlas(ui);});
   on('h-adventure',()=>hub(scene,'adventure'));
@@ -368,11 +374,11 @@ function hub(scene,section='main'){
       $('ch-x').onclick=()=>hub(scene,'settings');
     }catch(e){flash(e.message);}
   });
-  on('h-diff',async()=>{const o=['story','standard','heroic'],cur=game.difficulty||'standard',n=o[(o.indexOf(cur)+1)%3];try{game=await api('/api/command',{version:game.version,action:'difficulty',value:n});flash('Difficulty: '+n);}catch(e){flash(e.message);}hub(scene,'settings');});on('h-beast',()=>showScreen(scene,'bestiary'));on('h-town',()=>{scene.open=false;run(scene,'town');});on('h-map',()=>{$('panel').innerHTML='';scene.openWorldMap();});on('h-pack',()=>{if(MenuWindow.able()){showScreen(scene,'gear');return;}scene.open=false;if(scene.city)scene.openPack();else{scene.registry.set('packFrom',scene.sys.settings.key);scene.scene.start('pack');}});on('h-journal',()=>showScreen(scene,'journal'));on('h-build',()=>showScreen(scene,'build'));
+  on('h-diff',async()=>{const here=stillHere(scene),o=['story','standard','heroic'],cur=game.difficulty||'standard',n=o[(o.indexOf(cur)+1)%3];try{game=await api('/api/command',{version:game.version,action:'difficulty',value:n});flash('Difficulty: '+n);}catch(e){flash(e.message);}if(here())hub(scene,'settings');});on('h-beast',()=>showScreen(scene,'bestiary'));on('h-town',()=>{scene.open=false;run(scene,'town');});on('h-map',()=>{$('panel').innerHTML='';scene.openWorldMap();});on('h-pack',()=>{if(MenuWindow.able()){showScreen(scene,'gear');return;}scene.open=false;if(scene.city)scene.openPack();else{scene.registry.set('packFrom',scene.sys.settings.key);scene.scene.start('pack');}});on('h-journal',()=>showScreen(scene,'journal'));on('h-build',()=>showScreen(scene,'build'));
   on('h-forge',()=>showScreen(scene,'forge'));on('h-rival',()=>showScreen(scene,'rival'));on('h-board',()=>showScreen(scene,'board'));
-  on('h-oath',async()=>{const k=Object.keys(OATHS),n=k[(k.indexOf(oathNow())+1)%k.length];try{game=await api('/api/command',{version:game.version,action:'oath',value:n});flash(OATHS[n][1]);}catch(e){flash(e.message);}hub(scene,'settings');});
-  on('h-fit',async()=>{const k=Object.keys(FITS),n=k[(k.indexOf(game.fit)+1)%k.length];try{game=await api('/api/command',{version:game.version,action:'fit',value:n});flash(FITS[n][1]);}catch(e){flash(e.message);}hub(scene,'settings');});
-  on('h-fights',async()=>{const n=(game.claimed||[]).includes('fight:plain')?'full':'plain';try{game=await api('/api/command',{version:game.version,action:'fight_style',value:n});flash(n==='plain'?'Plain fights: just strike and dodge.':'Parry, break and finish.');}catch(e){flash(e.message);}hub(scene,'settings');});
+  on('h-oath',async()=>{const here=stillHere(scene),k=Object.keys(OATHS),n=k[(k.indexOf(oathNow())+1)%k.length];try{game=await api('/api/command',{version:game.version,action:'oath',value:n});flash(OATHS[n][1]);}catch(e){flash(e.message);}if(here())hub(scene,'settings');});
+  on('h-fit',async()=>{const here=stillHere(scene),k=Object.keys(FITS),n=k[(k.indexOf(game.fit)+1)%k.length];try{game=await api('/api/command',{version:game.version,action:'fit',value:n});flash(FITS[n][1]);}catch(e){flash(e.message);}if(here())hub(scene,'settings');});
+  on('h-fights',async()=>{const here=stillHere(scene),n=(game.claimed||[]).includes('fight:plain')?'full':'plain';try{game=await api('/api/command',{version:game.version,action:'fight_style',value:n});flash(n==='plain'?'Plain fights: just strike and dodge.':'Parry, break and finish.');}catch(e){flash(e.message);}if(here())hub(scene,'settings');});
   on('h-guild',()=>{scene._social=null;scene.guildTab='main';showScreen(scene,'guild');});on('h-snd',()=>{FX.toggleMute&&FX.toggleMute();hub(scene,'settings');});
 }
 /** Delete a hero: pick one, then confirm. The server also requires confirmed:true and no co-op party. */
@@ -779,9 +785,9 @@ const SCREENS={
   guild(scene){
     const back=BTN('s-back','‹ Back'),bk=[['s-back',()=>{scene.screenRefresh=null;hub(scene);}]];
     let S=scene._social;
-    if(!S){api('/api/social').then(r=>{scene._social=r;if(scene.screenRefresh)showScreen(scene,'guild');}).catch(e=>flash(e.message));
+    if(!S){const here=stillHere(scene);api('/api/social').then(r=>{scene._social=r;if(here())showScreen(scene,'guild');}).catch(e=>flash(e.message));
       return {html:'<h2>The Guild Hall</h2><p>Opening the hall…</p>'+back,binds:bk};}
-    const act=async(action,value,msg)=>{try{scene._social=await api('/api/social',{version:S.version||0,action,value:value??''});if(action==='join'||action==='create')scene.guildTab='main';game=await api('/api/game');if(msg)flash(msg);FX.sfx('coin');}catch(e){flash(e.message);FX.sfx('deny');try{scene._social=await api('/api/social');}catch(_){}}showScreen(scene,'guild');};
+    const act=async(action,value,msg)=>{const here=stillHere(scene);try{scene._social=await api('/api/social',{version:S.version||0,action,value:value??''});if(action==='join'||action==='create')scene.guildTab='main';game=await api('/api/game');if(msg)flash(msg);FX.sfx('coin');}catch(e){flash(e.message);FX.sfx('deny');try{scene._social=await api('/api/social');}catch(_){}}if(here())showScreen(scene,'guild');};
     if(!S.joined){
       if(scene.guildTab==='join'||scene.guildTab==='create'){
         const joining=scene.guildTab==='join';
@@ -882,13 +888,13 @@ const SCREENS={
       }]]};
   },
   guildsay(scene){
-    const act=async(v)=>{try{scene._social=await api('/api/social',{version:(scene._social||{}).version||0,action:'react',value:v});flash('Posted.');}catch(e){flash(e.message);}showScreen(scene,'guild');};
+    const act=async(v)=>{const here=stillHere(scene);try{scene._social=await api('/api/social',{version:(scene._social||{}).version||0,action:'react',value:v});flash('Posted.');}catch(e){flash(e.message);}if(here())showScreen(scene,'guild');};
     const opts=[['cheer','Cheers to our next adventure!'],['thanks','Thanks for having my back.'],['ready','Ready when you are!'],['close','That was far too close.']];
     return {html:'<h2>Guestbook</h2><p>'+esc((scene._social?.guestbook||[]).slice(-2).join('\n')||'Leave the first note.')+'</p>'+opts.map(([k,l])=>BTN('rx-'+k,l)).join('')+BTN('s-back','‹ Back'),binds:[['s-back',()=>showScreen(scene,'guild')],...opts.map(([k])=>['rx-'+k,()=>act(k)])]};
   },
   guildmore(scene){
     const S=scene._social||{},em={leaf:'❧ Leaf',moon:'☾ Moon',sun:'☀ Sun',sword:'⚔ Sword'};
-    const act=async(a,v,m)=>{try{scene._social=await api('/api/social',{version:S.version||0,action:a,value:v??''});game=await api('/api/game');if(m)flash(m);}catch(e){flash(e.message);}showScreen(scene,a==='leave'?'guild':'guildmore');};
+    const act=async(a,v,m)=>{const here=stillHere(scene);try{scene._social=await api('/api/social',{version:S.version||0,action:a,value:v??''});game=await api('/api/game');if(m)flash(m);}catch(e){flash(e.message);}if(here())showScreen(scene,a==='leave'?'guild':'guildmore');};
     let h='<h2>Guild settings</h2>'+(S.owner?`<p>Invite code: ${esc(S.invite||'')}\nShare it with up to ${(S.capacity||8)-S.members.length} more adventurers.</p>`+BTN('g-inv','Renew invite code',{desc:'Make a fresh code and retire the old one.'}):'<p>Only the founder sees the invite code.</p>');
     const b=[['s-back',()=>showScreen(scene,'guild')],['g-inv',()=>act('invite','','New invite code.')]];
     Object.entries(em).forEach(([k,l])=>{h+=BTN('e-'+k,'Emblem: '+l,{dis:S.emblem===k});b.push(['e-'+k,()=>act('emblem',k,'Emblem changed.')]);});
@@ -897,7 +903,7 @@ const SCREENS={
   },
   guildleave(scene){
     const S=scene._social||{};
-    return {html:'<h2>Leave the guild?</h2><p>Contributions stay in its house. You can join another guild later.</p>'+BTN('g-yes','Yes, leave the guild')+BTN('g-no','Stay'),binds:[['g-no',()=>showScreen(scene,'guildmore')],['g-yes',async()=>{try{scene._social=await api('/api/social',{version:S.version||0,action:'leave',value:''});game=await api('/api/game');flash('You left the guild.');}catch(e){flash(e.message);}showScreen(scene,'guild');}]]};
+    return {html:'<h2>Leave the guild?</h2><p>Contributions stay in its house. You can join another guild later.</p>'+BTN('g-yes','Yes, leave the guild')+BTN('g-no','Stay'),binds:[['g-no',()=>showScreen(scene,'guildmore')],['g-yes',async()=>{const here=stillHere(scene);try{scene._social=await api('/api/social',{version:S.version||0,action:'leave',value:''});game=await api('/api/game');flash('You left the guild.');}catch(e){flash(e.message);}if(here())showScreen(scene,'guild');}]]};
   },
   rival(scene){
     const ds=(game.rivals||[]).filter(d=>d.unlocked||d.complete),binds=[];
@@ -911,7 +917,7 @@ const SCREENS={
   },
   board(scene){
     const L=scene._leaders;
-    if(!L){api('/api/leaderboard').then(r=>{scene._leaders=r;if(scene.screenRefresh)showScreen(scene,'board');}).catch(()=>{});return {html:'<h2>The adventurers</h2><p>Reading the board…</p>'+BTN('s-back','‹ Back')};}
+    if(!L){const here=stillHere(scene);api('/api/leaderboard').then(r=>{scene._leaders=r;if(here())showScreen(scene,'board');}).catch(()=>{});return {html:'<h2>The adventurers</h2><p>Reading the board…</p>'+BTN('s-back','‹ Back')};}
     let h='<h2>The adventurers</h2><p>Ranked by tower floor, bosses cleared, level, then wins.</p>';
     L.slice(0,12).forEach((p,i)=>{h+=BTN('l'+i,(i+1)+'. '+p.name+' · Lv '+p.level,{desc:String(p.type).toLowerCase()+' · '+p.kills+' wins · '+p.bosses+'/4 bosses'+(p.tower?' · tower '+p.tower:'')+(p.ranked?'':' · practice')});});
     h+=BTN('s-back','‹ Back');return {html:h};

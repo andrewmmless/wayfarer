@@ -268,6 +268,7 @@ class UIScene extends Phaser.Scene{
       }
       if(k==='Tab'&&MenuWindow.on(this)&&MenuWindow.step(ev.shiftKey?-1:1)){ev.preventDefault();return;}
       if(k==='Backspace'&&!noNav){const bi=this.entries.findIndex(e=>e.type==='btn'&&/^(‹|←|Back\b)/.test(e.label));if(bi>=0)this.choose(bi);return;}
+      if(MenuWindow.on(this)&&MenuWindow.now==='talk'&&/^(Enter| |z|Z|[1-9])$/.test(k)&&(ev.repeat||MenuWindow.advance()))return; // hear them out before answering
       if(k==='Enter'||(k===' '&&!noNav)||k==='z'||k==='Z'){this.choose(this.cursor);return;}
       if(/^[1-9]$/.test(k)){
         const size=this.layout().pageSize,offset=+k-1;
@@ -291,7 +292,7 @@ function setupInteract(scene,onOpen,onMenu){
   const ev=scene.game.events;
   const interact=()=>{if(scene.open||!scene.scene.isActive())return;onOpen();};
   const menu=()=>{if(scene.open||!scene.scene.isActive())return;scene.open=true;scene.registry.set('closable',true);onMenu();};
-  const close=()=>{if(!scene.scene.isActive())return;scene.open=false;scene.registry.set('closable',false);$('panel').innerHTML='';scene.refreshHint&&scene.refreshHint();};
+  const close=()=>{if(!scene.scene.isActive())return;scene.open=false;scene.screenRefresh=null;scene.registry.set('closable',false);$('panel').innerHTML='';scene.refreshHint&&scene.refreshHint();};
   ev.on('uiInteract',interact);ev.on('uiMenu',menu);ev.on('uiClose',close);
   const journal=()=>{if(scene.scene.isActive()&&!scene.open){scene.openNow();showScreen(scene,'journal');}};
   ev.on('uiJournal',journal);

@@ -3,6 +3,8 @@
 Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 
 ## New requests (Andrew, 2026-12-27)
+- **"take major inspiration from every other game for those menus how dialogue works etc"** (Andrew, 2026-12-27; Claude,
+  `claude/focused-faraday-xpybyv`): done on computers, on `main`, not live yet. Left: the same dialogue on phones.
 - **"start continuously build"** (Andrew, 2026-12-27; Claude, same branch): non-stop building is on in this chat only.
 
 ## In progress

@@ -348,7 +348,7 @@ class DungeonScene extends Phaser.Scene{
           destination='pack';
         }
       }
-      this.scene.start(destination);
+      if(destination==='town')homeScene(this);else this.scene.start(destination); // home is wherever your homeland is, not the old capital screen
       return true;
     }catch(e){
       flash(e.message);
@@ -399,7 +399,7 @@ class DungeonScene extends Phaser.Scene{
           if(guild.placed?.wall!==id){
             guild=await api('/api/social',{version:guild.version,action:'place',value:id});
           }
-          this.registry.set('guildRoom',{guild,from:'town'});
+          this.registry.set('guildRoom',{guild,from:'map'});
           await this.leave('guild-room');
         }catch(e){
           flash(e.message);

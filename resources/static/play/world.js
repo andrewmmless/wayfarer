@@ -483,7 +483,7 @@ class MapScene extends Phaser.Scene{
     g.lineStyle(2,0xf3e6d3,.9).strokeRect(ox,10,mw,mh);
   }
   openWorldMap(){
-    if(this.mapUI)return;this.openNow();FX.sfx('click');this.registry.set('hideHud',true);
+    if(this.mapUI)return;MenuWindow.leave();this.screenRefresh=null;this.openNow();FX.sfx('click');this.registry.set('hideHud',true);
     const hc=this.hero.x/48,north=this.hero.y/48<SPREAD.north,B=north?[0,WORLD_COLS,'The Wilds']:hc<WORLD_BASE_COLS?[0,WORLD_BASE_COLS,'Cindergard']:hc<mapCol(440)?[WORLD_BASE_COLS,mapCol(440),"Wayfarers' March"]:[mapCol(440),WORLD_COLS,'The Nine Peaks'],bx0=B[0]*48,bx1=B[1]*48,bw=bx1-bx0,
       by0=north?0:SPREAD.north*48,by1=north?(SPREAD.north+8)*48:this.WH,bh=by1-by0; // the Wilds lies above the old northern edge and has a map of its own
     const sc=Math.min((CW-80)/bw,(H-110)/bh),mw=bw*sc,mh=bh*sc,ox=(CW-mw)/2,oy=70,mxp=wx=>ox+(wx-bx0)*sc,myp=wy=>oy+(wy-by0)*sc,inB=(wx,wy)=>wx>=bx0-40&&wx<=bx1+40&&wy>=by0-40&&wy<=by1+40;

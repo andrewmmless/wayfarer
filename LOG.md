@@ -2,6 +2,17 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-27 · Every menu hammered for bugs; dialogue like a proper RPG
+- **By:** Claude Code
+- **Duels and menus went live** 2026-12-27 08:07 UTC (`dff7662`), second deploy of the day; started without errors.
+- **Dialogue on computers:** big portrait, gold name plate, words that type out a few sentences at a time, then the replies. Enter, Space or a
+  click finishes the line, then moves on. Townsfolk without a portrait use it too. No typing when the device asks for less motion.
+- **Bugs found and fixed:** a menu page could lie over the area map; a late answer from the server could pull you back to a page you had left, or
+  open a menu while walking; leaving a co-op dungeon put everyone in the old capital screen, Nine Peaks heroes included.
+- **Checked:** a random tester pressing buttons and keys: 17 full runs of 40 seconds, about 12,000 presses, both homelands, level 1 and level 60,
+  from the map, shops and a road. It looks for freezes, overlaps, odd text, things off screen and page errors. All 13 runs after the first fixes were
+  clean. Leaving co-op checked in both homelands. Not covered: fights, phones, making, switching or deleting heroes.
+
 ## 2026-12-27 · Every menu on a computer in one proper window
 - **By:** Claude Code
 - **Menus** (Andrew: "every menu in this game ... more like a polished game"): one window for all of them (`menu-window.js`), drawn sharp in HTML.

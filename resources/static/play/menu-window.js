@@ -27,7 +27,7 @@ const MenuWindow={
     if(k==='title')return 'sign';
     if(this.family)return 'page';
     if(!['map','town','village','interior','route'].includes(k)||s.mapUI||!s.open)return 'dock';
-    return portraitFor(ui.title,ui.body)?'talk':'page';
+    return portraitFor(ui.title,ui.body)||/^[“‘]/.test(ui.body||'')?'talk':'page';
   },
   gearing(){return this.family&&this.tab==='h-pack'&&this.title==='Equipment';},
   cols(ui){if(this.family&&ui.title==='Equipment')return 4;if(this.family&&ui.title==='Menu')return 1;return this.now==='sign'?1:this.now==='page'&&ui.entries.length<=4&&!this.family?1:2;},
@@ -37,11 +37,33 @@ const MenuWindow={
     document.getElementById('wrap').appendChild(el);
     this.q=s=>el.querySelector(s);
     el.addEventListener('pointerdown',e=>{if(e.target===el&&this.ui?.registry.get('closable'))this.ui.game.events.emit('uiClose');});
+    this.q('.head').onclick=e=>{if(this.now==='talk'&&!e.target.closest('.x')&&!this.advance()&&this.ui.entries.every(x=>x.type==='close'))this.ui.game.events.emit('uiClose');};
     this.q('.x').onclick=()=>{FX.sfx('click');this.ui.game.events.emit('uiClose');};
     this.q('.por').onerror=e=>{e.target.hidden=true;};
     addEventListener('resize',()=>this.place());
   },
-  hide(){if(this.el&&!this.el.hidden){this.el.hidden=true;this.sig='';this.title=null;}},
+  /** Speech, the way games tell it: a few sentences at a time, typed out, with the replies after the last of them. */
+  say(text){
+    if(text===this.said)return;this.said=text;clearInterval(this.typer);this.pages=[];let page='';
+    for(const part of text.match(/[^.!?…\n]*[.!?…]+[”’"]*[ \n]*|[^.!?…\n]*\n+|.+$/g)||[text]){if(page&&(page+part).length>210){this.pages.push(page.trim());page='';}page+=part;}
+    if(page.trim()||!this.pages.length)this.pages.push(page.trim());
+    this.leaf=0;this.type();
+  },
+  type(){
+    const p=this.q('.words p'),t=this.pages[this.leaf],on=document.createElement('span'),off=document.createElement('span');p.textContent='';off.className='yet';p.append(on,off);let n=0;clearInterval(this.typer);
+    const show=()=>{on.textContent=t.slice(0,n);off.textContent=t.slice(n);if(n>=t.length){clearInterval(this.typer);this.typer=0;}this.waiting();};
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches)n=t.length;else this.typer=setInterval(()=>{n=Math.min(t.length,n+2);show();},32);
+    this.finish=()=>{n=t.length;show();};show();
+  },
+  waiting(){const more=this.leaf<this.pages.length-1;this.el.classList.toggle('busy',!!this.typer||more);this.el.classList.toggle('more',!this.typer&&(more||this.ui.entries.every(x=>x.type==='close')));},
+  /** Enter, Space or a click: first the whole line at once, then the next one. False when there is nothing left to hear. */
+  advance(){
+    if(this.now!=='talk'||!this.el||this.el.hidden)return false;
+    if(this.typer){this.finish();return true;}
+    if(this.leaf<this.pages.length-1){this.leaf++;FX.sfx('click');this.type();return true;}
+    return false;
+  },
+  hide(){clearInterval(this.typer);this.typer=0;this.said=null;if(this.el&&!this.el.hidden){this.el.hidden=true;this.sig='';this.title=null;}},
   /** "Dodges: 12" and "Your first steps · 2 / 3": the short part goes to the right, where it can be scanned down. */
   split(label){
     label=label.replace(/^🔒\s*/,''); // a shut choice is already greyed
@@ -167,7 +189,9 @@ const MenuWindow={
       this.sig=sig;this.title=ui.title;el.hidden=false;el.className=shape+(menu?' home':'')+(this.family&&!menu?' fam':'')+(ui.entries.length<=4&&!this.family?' few':'')+(ui.registry.get('closable')?' shut':'');
       const nav=this.q('nav');nav.hidden=!this.family||menu;nav.textContent='';
       if(!nav.hidden)for(const [id,t] of this.TABS){const b=document.createElement('button');b.type='button';b.textContent=t;b.className=id===this.tab?'on':'';b.onclick=()=>{b.blur();this.go(id);};nav.appendChild(b);}
-      this.q('h2').textContent=ui.title||'';this.q('.words p').textContent=menu?'':body;this.q('.box').setAttribute('aria-label',ui.title||'Menu');
+      const talk=shape==='talk',cut=talk?(ui.title||'').split(' · '):[ui.title||''];
+      this.q('h2').textContent=cut[0];if(cut[1]){const who=document.createElement('small');who.textContent=cut.slice(1).join(' · ');this.q('h2').appendChild(who);}
+      if(talk){this.say(body);this.waiting();}else{clearInterval(this.typer);this.typer=0;this.said=null;this.q('.words p').textContent=menu?'':body;}this.q('.box').setAttribute('aria-label',ui.title||'Menu');
       const n=portraitFor(ui.title,ui.body),src=n&&ART_FILES[n]?.src,por=this.q('.por');por.hidden=!src;if(src&&por.getAttribute('src')!==src)por.src=src;
       const way=this.family&&this.tab==='h-path',gear=this.gearing();el.classList.toggle('way',way);el.classList.toggle('pack',gear);
       this.q('.hero').hidden=!menu&&!way;if(menu)this.hero();else if(way)this.ladder();
