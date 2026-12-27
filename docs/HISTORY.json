@@ -10,7 +10,7 @@
   ],
   "generated": "2026-12-27",
   "stats": {
-    "commits": 687,
+    "commits": 688,
     "activeDays": 15,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-27",
@@ -21,15 +21,6 @@
     "classes": 4
   },
   "highlights": [
-    {
-      "title": "You stay where you were",
-      "commit": "HEAD",
-      "tags": [
-        "interface",
-        "world"
-      ],
-      "text": "After a road, a duel or a trial you come back to the spot you left, not to your home town. Only a defeat still carries you home."
-    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -1667,6 +1658,16 @@
       ],
       "text": "Roads are painted as soft worn paths, towns are paved in new cobble and flagstone, and the ground scatter is quieter.",
       "date": "2026-12-26"
+    },
+    {
+      "title": "You stay where you were",
+      "commit": "00c0de0",
+      "tags": [
+        "interface",
+        "world"
+      ],
+      "text": "After a road, a duel or a trial you come back to the spot you left, not to your home town. Only a defeat still carries you home.",
+      "date": "2026-12-27"
     },
     {
       "title": "More monsters, and sieges against several",
@@ -5217,6 +5218,11 @@
       "hash": "2897c44",
       "date": "2026-12-27",
       "subject": "Merge the pause fix"
+    },
+    {
+      "hash": "00c0de0",
+      "date": "2026-12-27",
+      "subject": "You stay where you were after a fight"
     }
   ]
 }
