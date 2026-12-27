@@ -52,19 +52,28 @@ function petFollower(scene,hero,feet=24){
   let sp=null,shade=null,kind='',t=0,face=1;
   const drop=()=>{sp?.destroy();shade?.destroy();sp=shade=null;kind='';};
   const step=(time,dt)=>{
-    // a Wilds companion stands in with creature art until it has its own; it takes the place of a dog or cat
-    const beast=game?.companion?.beast,want=beast||game?.pet?.active||'';
-    if(want!==kind){drop();kind=want;const name=beast?{wolf:'enemy-forest-wolf',hawk:'enemy-thunder-hawk',bear:'enemy-mountain-bear'}[beast]:'pet-'+want;
-      if(want)artLoad(scene,[name],()=>{if(kind!==want||sp||!hero.active)return;
-      const grown=beast?({pup:.7,young:.85,grown:1,elder:1.15}[game.companion.age]||1):1,h=beast?{wolf:48,hawk:38,bear:66}[beast]*grown:want==='dog'?34:28,s=h/ART_FILES[name].h;
+    const beast=game?.companion?.beast,pet=game?.pet?.active;
+    const age=beast?['pup','young','grown','elder'].indexOf(game.companion.age):-1;
+    const stage=age<0?3:age+1;
+    const want=beast?'companion-'+beast+'-'+stage:pet?'pet-'+pet:'';
+    if(want!==kind){
+      drop();kind=want;t=0;
+      if(want)artLoad(scene,[want],()=>{
+      if(kind!==want||sp||!hero.active)return;
+      const grown=[.7,.85,1,1.15][stage-1];
+      const h=beast?{wolf:48,hawk:38,bear:66}[beast]*grown:pet==='dog'?34:28;
+      const scale=h/(ART_FILES[want].ch||ART_FILES[want].h);
       shade=scene.add.ellipse(hero.x-30,hero.y+feet,h*.8,7,0x000000,.3).setDepth(9);
-      sp=scene.add.image(hero.x-30,hero.y+feet,artKey(name)).setOrigin(.5,1).setScale(s).setDepth(9.8);sp.facesLeft=!!beast;});}
+      sp=scene.add.image(hero.x-30,hero.y+feet,artKey(want),0).setOrigin(.5,1).setScale(scale).setDepth(9.8);
+      });
+    }
     if(!sp||!hero.active)return;
     const gx=hero.x-face*30,gy=hero.y+feet-2,dx=gx-shade.x,dy=gy-shade.y,d=Math.hypot(dx,dy);
     if(d>420){shade.setPosition(gx,gy);}                       // fast travel: come along at once
     else if(d>6){const v=Math.min(d,Math.max(.09,d*.004)*dt);shade.x+=dx/d*v;shade.y+=dy/d*v;t+=dt;
-      if(Math.abs(dx)>4)sp.setFlipX((dx<0)!==sp.facesLeft);}
+      if(Math.abs(dx)>4)sp.setFlipX(dx<0);}
     else t=0;
+    if(beast)sp.setFrame(t?(d>95?2:0)+Math.floor(t/130)%2:0);
     const moved=hero.x-(step.lastX??hero.x);if(Math.abs(moved)>.3)face=Math.sign(moved);step.lastX=hero.x;
     sp.setPosition(shade.x,shade.y-(t?Math.abs(Math.sin(t/90))*5:0)).setDepth(shade.y>hero.y+feet?10.2:9.8).setVisible(hero.visible);shade.setVisible(hero.visible);
   };
@@ -269,6 +278,7 @@ const iconCache={};
 function iconFor(label){
   if(typeof ART_FILES==='undefined')return null;
   const t=String(label||'').split('·')[0].replace(/\b\d+[a-z]*\b/gi,' ').replace(/[^a-z ]/gi,' ').trim().replace(/\s+/g,' ').toLowerCase();if(!t)return null;
+  if(['wolf','hawk','bear'].includes(t)&&artOk('icon-wilds-'+t))return 'icon-wilds-'+t;
   if(t in iconCache)return iconCache[t];
   const slug=t.replace(/\s+/g,'-');let n=Object.keys(ART_FILES).find(k=>/^icon-(warrior|mage|cleric|rogue|cultivation)-/.test(k)&&k.endsWith('-'+slug))||null;
   if(!n)for(const [re,k] of ICON_ALIAS){const base=k.split('#')[0];if(re.test(t)&&artOk(base)){n=k.endsWith('#')?k+([...t].reduce((a,c)=>a+c.charCodeAt(0),0)%8):k;break;}}

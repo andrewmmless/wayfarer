@@ -92,6 +92,8 @@ STRIPS.update({'fx-move-slash': 6, 'fx-move-slash-heavy': 8, 'fx-move-bash': 6, 
                'fx-hit-sparks': 5, 'fx-hit-crit': 6, 'fx-shield-break': 8, 'fx-charge-ring': 6,
                'natal-blade': 4, 'natal-staff': 4, 'natal-mace': 4, 'natal-daggers': 4, 'ui-flow-pips': 2})
 def strip_frames(name):
+    if name.startswith('companion-'):
+        return 4
     if name in STRIPS:
         return STRIPS[name]
     if name.endswith('ult6') and name.startswith('hero-'):

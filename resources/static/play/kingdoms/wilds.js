@@ -5,7 +5,7 @@ KINGDOM_UI.wilds={
   card:{tag:'Hunters and beasts',desc:'A companion at your side, great hunts, and a Rot in the old forest.',colour:0xb6c77a},
   classes:{WARRIOR:'Warden',MAGE:'Beastmaster',CLERIC:'Shaman',ROGUE:'Hunter'},
   pathText:{WARRIOR:'Staff, roots and thorns.',MAGE:'Fights as one with the beast.',CLERIC:'Spirits and storm.',ROGUE:'Bow, knife and weak spots.'},
-  heroes:{WARRIOR:'holy-knight',MAGE:'flamebinder',CLERIC:'priest',ROGUE:'inquisitor'},
+  heroes:{WARRIOR:'warden',MAGE:'beastmaster',CLERIC:'shaman',ROGUE:'hunter'},
   intro:{bg:'bg-elderlodge',npc:'villager-old-woman',portrait:'villager-old-woman',speaker:'Lodge Mother Wren',loud:[],
     lines:n=>['The Wilds. Lodges under old trees, and beasts that used to keep to themselves.',
       'Wren: ‘'+n+', is it? Sit a moment. The fire is for everyone.’',
