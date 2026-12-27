@@ -3,7 +3,14 @@
 Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 
 ## New requests (Andrew, 2026-12-27)
-- **"start continuously build"** (Andrew, 2026-12-27; Claude, same branch): non-stop building is on in this chat only.
+- **"start continuously build"** (Andrew, 2026-12-27; Claude, same branch): non-stop building is on in this chat only,
+  on `claude/happy-hypatia-ocda6r`. "I also don't want you to stop even if you think we should close chat until 9:30 am central" (15:30 UTC, 2026-12-27).
+- **Fights feel scattered in random spots** (Andrew, 2026-12-27; Claude, same branch): "I feel like the fighting is like randomly scattered in
+  specific spots make it more in touch with a real game murim / holy knight world etc integrate it in more spots without being tedious when I'm
+  testing I feel like I gotta run to random spots to be able to fight". Cause found: the open map has 2 roaming creatures per Cindergard region,
+  8 on the border, none in the Nine Peaks, and touching one only opens a menu.
+  Plan: foes everywhere along the roads and in wild ground, met and fought where you stand, back on the same spot after; then camps and
+  homeland scenes (challengers, cult ambushes, haunted chapels, robbed wagons).
 
 ## In progress
 - **"start continuous building while chatgpt does art"** (Andrew, 2026-12-26; Claude, `claude/continuous-build-1226`). Work that
