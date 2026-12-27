@@ -6,11 +6,11 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 645
+- commits: 647
 - activeDays: 15
 - firstCommit: 2026-08-24
 - lastCommit: 2026-12-27
-- linesOfCode: 16983
+- linesOfCode: 17153
 - testLines: 4997
 - regions: 4
 - routes: 12
@@ -193,6 +193,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 - **2026-12-26**: Equipment works on phones. The equipment page has readable details and real buttons for every piece, on a phone held either way.
 - **2026-12-26**: Menu fixes on phones. Back returns to the list you came from, a closed welcome panel stays closed, and Nine Peaks heroes are no longer offered duels with a Cindergard rival.
 - **2026-12-26**: Softer roads and stone streets. Roads are painted as soft worn paths, towns are paved in new cobble and flagstone, and the ground scatter is quieter.
+- **2026-12-27**: Menus worth opening. Every menu on a computer now opens in one clear window: your hero beside the main list, tabs for every page, and an equipment page with worn gear, a filtered bag and a straight comparison before you change anything.
 - **2026-12-27**: Duels worth winning. The other hero now fights like their class and raises a guard that turns plain strikes aside. Break it with a charged strike or a technique, dodge the heavy blows, and earn Flow by fighting well. Every fight also starts with enough Flow to use a first technique at once.
 - **2026-12-27**: Secret realms. Six short trials hide behind the roads you have cleared: beat a burning candle, survive a house of glass, or choose which of three keepers to face first. Nothing is lost if you fall. Look under Menu, Adventure tools.
 
@@ -208,6 +209,8 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `f2a9818` 2026-12-27 Every menu on a computer in one window; hero, bag and details on the Equipment page; fairer Paper Pavilion
+- `8653d79` 2026-12-27 History: hash [skip render]
 - `b469e01` 2026-12-27 Duels reward skill: guards, class styles, earned Flow; ready first moves; no box over moves; M closes the World map
 - `d459980` 2026-12-27 Queue: note two old local commits [skip render]
 - `c81b933` 2026-12-27 Queue four new requests, log the deploy, close the build chat [skip render]

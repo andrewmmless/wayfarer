@@ -10,11 +10,11 @@
   ],
   "generated": "2026-12-27",
   "stats": {
-    "commits": 645,
+    "commits": 647,
     "activeDays": 15,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-27",
-    "linesOfCode": 16983,
+    "linesOfCode": 17153,
     "testLines": 4997,
     "regions": 4,
     "routes": 12,
@@ -1658,6 +1658,15 @@
       ],
       "text": "Roads are painted as soft worn paths, towns are paved in new cobble and flagstone, and the ground scatter is quieter.",
       "date": "2026-12-26"
+    },
+    {
+      "title": "Menus worth opening",
+      "commit": "f2a9818",
+      "tags": [
+        "interface"
+      ],
+      "text": "Every menu on a computer now opens in one clear window: your hero beside the main list, tabs for every page, and an equipment page with worn gear, a filtered bag and a straight comparison before you change anything.",
+      "date": "2026-12-27"
     },
     {
       "title": "Duels worth winning",
@@ -4914,6 +4923,16 @@
       "hash": "b469e01",
       "date": "2026-12-27",
       "subject": "Duels reward skill: guards, class styles, earned Flow; ready first moves; no box over moves; M closes the World map"
+    },
+    {
+      "hash": "8653d79",
+      "date": "2026-12-27",
+      "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "f2a9818",
+      "date": "2026-12-27",
+      "subject": "Every menu on a computer in one window; hero, bag and details on the Equipment page; fairer Paper Pavilion"
     }
   ]
 }
