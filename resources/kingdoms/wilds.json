@@ -441,7 +441,7 @@
       "hazard": "SIEGE",
       "hazardText": {
         "title": "The waking roots",
-        "rule": "Each stop on the way down is a wave of three. Brace to guard yourself for two rounds.",
+        "rule": "At each stop on the way down three come at once. Brace to guard yourself for two rounds.",
         "action": "Brace"
       }
     }

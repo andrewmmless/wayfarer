@@ -447,7 +447,7 @@
       "hazard": "SIEGE",
       "hazardText": {
         "title": "Palace wards",
-        "rule": "Each stop is a wave of three weaker attackers. Bracing behind a pillar guards you for two rounds.",
+        "rule": "At each stop three weaker attackers come at once. Bracing behind a pillar guards you for two rounds.",
         "action": "Brace behind a pillar"
       }
     },

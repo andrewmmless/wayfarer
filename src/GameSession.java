@@ -69,6 +69,12 @@ public final class GameSession {
     }
     private RouteHazard hazard(){return missionActive()?RouteHazard.of(route().index()):null;}
     private Enemy siegeFoe(Enemy base){int xp=Math.max(1,Balance.enemyXp(base.getLevel())/2);Enemy foe=new Enemy(base.getName(),base.getLevel(),Math.max(1,base.getMaxHealth()*45/100),base.getAttackPower(),base.getDefence(),2+base.getLevel()/2,4+base.getLevel(),xp,xp);Weakness.apply(foe);applyDifficulty(foe);return foe;}
+    /** A siege: three climb at once. An elite or the Second Circuit keeps the old way, one wave after another. */
+    private void storm(){
+        if(enemy.isElite()||claimed.contains(Circuit.ON)){enemy=siegeFoe(enemy);RouteHazard.set(claimed,"wave",1);return;}
+        List<Enemy> three=new ArrayList<>(List.of(enemy));while(three.size()<3)three.add(Campaign.encounter(area,enemy.getLevel(),false,random,0));
+        enemy=Pack.siege(claimed,three);applyDifficulty(enemy);RouteHazard.set(claimed,"wave",3);
+    }
     private int missionValue(String key,int fallback){String prefix="mission:"+key+":";return claimed.stream().filter(f->f.startsWith(prefix)).mapToInt(f->Integer.parseInt(f.substring(prefix.length()))).findFirst().orElse(fallback);}
     private void setMissionValue(String key,int value){String prefix="mission:"+key+":";claimed.removeIf(f->f.startsWith(prefix));claimed.add(prefix+value);}
     private void workObjective(){
@@ -298,9 +304,9 @@ public final class GameSession {
                     Pack.clear(claimed);if(route()!=null&&towerFloor==0&&Pack.onRoad(room)&&(hazard()==null||hazard().allowsPacks())&&!enemy.isElite()&&!claimed.contains(Circuit.ON)){enemy=Pack.company(claimed,enemy,player.getLevel());applyDifficulty(enemy);}
                     if(towerFloor>1)Circuit.shape(enemy,towerFloor,room,claimed);
                     if(towerFloor>0)Circuit.boon(enemy,claimed);
-                    RouteHazard hz=hazard();if(hz!=null){hz.startFight(claimed);if(hz==RouteHazard.SIEGE&&!enemy.isBoss()){enemy=siegeFoe(enemy);RouteHazard.set(claimed,"wave",1);}if(hz.active(enemy.isBoss()))say(hzText("title",hz.title)+": "+hzText("rule",hz.rule));}
+                    RouteHazard hz=hazard();if(hz!=null){hz.startFight(claimed);if(hz==RouteHazard.SIEGE&&!enemy.isBoss())storm();if(hz.active(enemy.isBoss()))say(hzText("title",hz.title)+": "+hzText("rule",hz.rule));}
                     combat=movingFight();if(claimed.contains("mission:scout"))player.applyStatus(new StatusEffect("scouted",StatusEffect.Kind.GUARD,0,2));mode=Mode.COMBAT;if(missionActive())setMissionValue("work",0);
-                    int many=Pack.size(claimed);say(many>1?(many==2?"Two":"Three")+" at once: "+enemy.getName()+", level "+enemy.getLevel()+".":"Encountered "+(enemy.isElite()?"an ELITE ":"")+enemy.getName()+" (level "+enemy.getLevel()+").");
+                    int many=Pack.size(claimed);say(many>1?(many==2?"Two":"Three")+" at once: "+Pack.names(claimed,enemy)+", level "+enemy.getLevel()+".":"Encountered "+(enemy.isElite()?"an ELITE ":"")+enemy.getName()+" (level "+enemy.getLevel()+").");
                 }
             }
             case "combat" -> fight(value);
@@ -478,6 +484,7 @@ public final class GameSession {
         // turn by turn a foe strikes every round anyway, so the first blow takes off the extra health it has for real-time fights
         int full=enemy.getMaxHealth();boolean sturdy=(action==CombatAction.ATTACK||action==CombatAction.ABILITY)&&route()!=null&&!claimed.contains("rt:sized")&&enemy.getHealth()==full;
         if(sturdy){enemy.resize((int)Math.ceil(full/SubArea.extra(enemy,area.getKingdom())));foeBefore=enemy.getHealth();}
+        if(hz==RouteHazard.SIEGE&&Pack.on(claimed))RouteHazard.set(claimed,"wave",3-Pack.waiting(claimed).size());
         Pack.clear(claimed); // turn by turn no blow sweeps, so there it is one foe at a time
         CombatResult result=combat.performAction(action,id);
         if(sturdy){if(result.accepted())claimed.add("rt:sized");else enemy.resize(full);}

@@ -2,6 +2,12 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-27 · Sieges and held lines are fought against several at once
+- **By:** Claude Code, asked by Andrew ("I feel like not every fight should be 1:1").
+- **Siege roads:** the three attackers of each stop now climb together instead of one after another (`Pack.siege`). Elites and the Second Circuit keep the waves.
+- **Holding the line:** packs come here too. Convoy and lamp roads stay as they were: there the fight races a clock.
+- **Checked:** `PackTest` (both siege roads, all classes), `RouteHazardTest`, `PacingTest`, pay per minute.
+
 ## 2026-12-27 · Ten more things happening on the road
 - **By:** Claude Code, asked by Andrew (more monsters, and more fighters against each other).
 - **Cindergard:** the goblin toll, wolves round a lambing field, diggers who dig from below, an old champion to duel, a sister and a mage arguing over a miracle.

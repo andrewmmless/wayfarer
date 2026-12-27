@@ -52,6 +52,13 @@ class PackTest {
             assertTrue(most>1&&rooms>1,"peaks "+peaks+": "+rooms+" packs, most "+most);
         }
     }
+    @Test void aSiegeIsThreeAtOnceAndEndsWhenTheyFall(){
+        for(int route:new int[]{10,22})for(PlayerClass c:PlayerClass.values()){
+            RealTimeFightTest bot=new RealTimeFightTest();GameSession g=SideContentTest.hero(c,route>=12,53,4);g.useClock(()->bot.now);g.command("rest","");g.command("adventure",SubArea.get(route).area().name()+":"+route);
+            for(int i=0;i<8&&!g.snapshot().mode().equals("SHRINE");i++){g.command("continue","");if(!g.snapshot().mode().equals("COMBAT"))continue;int kills=g.snapshot().kills(),n=Pack.size(flags(g));if(g.snapshot().claimed().contains("elite:active"))n=3;else assertEquals(3,n);
+                assertTrue(String.valueOf(g.view().get("log")).contains("at once")||flags(g).contains("elite:active"));bot.fight(g,.95,new Random(i));assertEquals("TRAIL",g.snapshot().mode(),c+" road "+route);assertEquals(kills+n,g.snapshot().kills());}
+        }
+    }
     /** Fights to the end and says how low the hero's health went. */
     private static int lowest(GameSession g,RealTimeFightTest bot,int seed){
         int[] low={g.player().getHealth()};g.useClock(()->{low[0]=Math.min(low[0],g.player().getHealth());return bot.now;});bot.fight(g,.85,new Random(seed));return low[0];

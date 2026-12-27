@@ -48,6 +48,11 @@ final class Pack {
         List<Enemy> all=new ArrayList<>();for(int i=0;i<n;i++)all.add(road(one.getName(),one.getLevel(),Math.max(1,(int)(one.getMaxHealth()*(n==2?ROAD_PAIR:ROAD_TRIO))),(int)Math.round(one.getAttackPower()*BITE),n));
         return begin(flags,all);
     }
+    /** The three who storm a barricade together. Weaker than other road foes, and paid like any three. */
+    static final double SIEGE=.6;
+    static Enemy siege(Set<String> flags,List<Enemy> three){
+        return begin(flags,three.stream().map(e->road(e.getName(),e.getLevel(),Math.max(1,(int)(e.getMaxHealth()*SIEGE)),(int)Math.round(e.getAttackPower()*BITE),three.size())).toList());
+    }
     /** Sets the pack out; the first steps up at once and is returned. */
     static Enemy begin(Set<String> flags,List<Enemy> foes){
         clear(flags);if(foes.size()<2)return foes.get(0);
@@ -78,6 +83,8 @@ final class Pack {
             if(left==0)fallen.add(raise(flags,m,level));else flags.add(new Member(m.slot(),left,m.max(),m.attack(),m.elite(),m.name()).flag());}
         return fallen;
     }
+    /** "Goblin" when all are alike, else each by name. */
+    static String names(Set<String> flags,Enemy front){Set<String> all=new LinkedHashSet<>(List.of(front.getName()));for(Member m:waiting(flags))all.add(m.name());return String.join(", ",all);}
     static Map<String,Object> view(Set<String> flags){
         if(!on(flags))return null;
         return Map.of("size",size(flags),"front",front(flags),"others",waiting(flags).stream().map(m->Map.of("slot",m.slot(),"name",m.name(),"health",m.health(),"maxHealth",m.max(),"elite",m.elite())).toList());
