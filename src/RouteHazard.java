@@ -21,6 +21,8 @@ public enum RouteHazard {
     RouteHazard(String title,String rule,String action,boolean onBoss){this.title=title;this.rule=rule;this.action=action;this.onBoss=onBoss;}
     /** The hazard a route names in its kingdom data file. */
     public static RouteHazard of(int route){return valueOf(KingdomData.routes().get(route).hazard());}
+    /** Whether foes may come together here. Not where the fight races a clock (convoy, lamps, holding the line) or already comes in waves. */
+    boolean allowsPacks(){return this!=CONVOY&&this!=LAMPS&&this!=HOLD_LINE&&this!=SIEGE;}
     public boolean active(boolean boss){return !boss||onBoss;}
     public boolean hasAction(){return !action.isEmpty();}
 

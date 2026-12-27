@@ -32,6 +32,26 @@ class PackTest {
         RealTimeFightTest bot=new RealTimeFightTest();GameSession g=hero(PlayerClass.ROGUE,12,bot,3);g.command("wild","foe:cloudfoot:0");
         for(int i=0;i<60&&g.snapshot().mode().equals("COMBAT");i++){bot.now+=500;RealTimeFightTest.tryAct(g,"flee");}assertTrue(flags(g).stream().noneMatch(f->f.startsWith("pk:")));
     }
+    /** The first road of the land where foes may come together. */
+    private static String open(boolean peaks){return SubArea.ALL.stream().filter(r->r.area().name().equals(peaks?"CLOUDFOOT_VALLEY":"WHISPERING_WOODS")&&RouteHazard.of(r.index()).allowsPacks()).map(r->r.area().name()+":"+r.index()).findFirst().orElseThrow();}
+    @Test void roadsHavePacksToo(){
+        for(boolean peaks:new boolean[]{false,true}){
+            RealTimeFightTest bot=new RealTimeFightTest();GameSession g=SideContentTest.hero(PlayerClass.WARRIOR,peaks,8,3);g.useClock(()->bot.now);int most=0,rooms=0;String road=open(peaks);
+            for(int run=0;run<10;run++){
+                g.command("rest","");g.command("adventure",road);
+                for(int i=0;i<12&&!g.snapshot().mode().equals("TOWN");i++){
+                    if(g.snapshot().mode().equals("SHRINE")){g.command("spring","");continue;}
+                    if(g.snapshot().mode().equals("OBJECTIVE")){g.command("objective","");continue;}
+                    if(!g.snapshot().mode().equals("TRAIL"))break;int room=g.snapshot().room();g.command("continue","");if(!g.snapshot().mode().equals("COMBAT"))continue;
+                    int n=Pack.size(flags(g)),kills=g.snapshot().kills();if(!Pack.onRoad(room))assertEquals(1,n,"room "+room);most=Math.max(most,n);
+                    if(n>1){rooms++;GameSession h=GameSession.restore(g.snapshot(),new Random(run));h.useClock(()->bot.now);g=h;}
+                    bot.fight(g,.95,new Random(run));assertEquals(1,Pack.size(flags(g)),"forgotten afterwards");if(g.snapshot().mode().equals("DEFEAT"))break;assertEquals(kills+n,g.snapshot().kills());
+                }
+                if(!g.snapshot().mode().equals("TOWN"))g.command("town","");
+            }
+            assertTrue(most>1&&rooms>1,"peaks "+peaks+": "+rooms+" packs, most "+most);
+        }
+    }
     /** Fights to the end and says how low the hero's health went. */
     private static int lowest(GameSession g,RealTimeFightTest bot,int seed){
         int[] low={g.player().getHealth()};g.useClock(()->{low[0]=Math.min(low[0],g.player().getHealth());return bot.now;});bot.fight(g,.85,new Random(seed));return low[0];

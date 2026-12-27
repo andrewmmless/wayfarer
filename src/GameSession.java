@@ -295,11 +295,12 @@ public final class GameSession {
                     applyDifficulty(enemy);claimed.remove("elite:active");claimed.remove(Circuit.FOE);
                     if(route()!=null&&room!=4&&towerFloor==0&&!enemy.isBoss()&&random.nextInt(100)<14){enemy.elite(true);claimed.add("elite:active");}
                     if(route()!=null&&towerFloor==0&&claimed.contains(Circuit.ON)&&!claimed.contains("elite:active"))Circuit.shape(enemy,route().index(),room,claimed);
+                    Pack.clear(claimed);if(route()!=null&&towerFloor==0&&Pack.onRoad(room)&&(hazard()==null||hazard().allowsPacks())&&!enemy.isElite()&&!claimed.contains(Circuit.ON)){enemy=Pack.company(claimed,enemy,player.getLevel());applyDifficulty(enemy);}
                     if(towerFloor>1)Circuit.shape(enemy,towerFloor,room,claimed);
                     if(towerFloor>0)Circuit.boon(enemy,claimed);
                     RouteHazard hz=hazard();if(hz!=null){hz.startFight(claimed);if(hz==RouteHazard.SIEGE&&!enemy.isBoss()){enemy=siegeFoe(enemy);RouteHazard.set(claimed,"wave",1);}if(hz.active(enemy.isBoss()))say(hzText("title",hz.title)+": "+hzText("rule",hz.rule));}
                     combat=movingFight();if(claimed.contains("mission:scout"))player.applyStatus(new StatusEffect("scouted",StatusEffect.Kind.GUARD,0,2));mode=Mode.COMBAT;if(missionActive())setMissionValue("work",0);
-                    say("Encountered "+(enemy.isElite()?"an ELITE ":"")+enemy.getName()+" (level "+enemy.getLevel()+").");
+                    int many=Pack.size(claimed);say(many>1?(many==2?"Two":"Three")+" at once: "+enemy.getName()+", level "+enemy.getLevel()+".":"Encountered "+(enemy.isElite()?"an ELITE ":"")+enemy.getName()+" (level "+enemy.getLevel()+").");
                 }
             }
             case "combat" -> fight(value);
@@ -477,6 +478,7 @@ public final class GameSession {
         // turn by turn a foe strikes every round anyway, so the first blow takes off the extra health it has for real-time fights
         int full=enemy.getMaxHealth();boolean sturdy=(action==CombatAction.ATTACK||action==CombatAction.ABILITY)&&route()!=null&&!claimed.contains("rt:sized")&&enemy.getHealth()==full;
         if(sturdy){enemy.resize((int)Math.ceil(full/SubArea.extra(enemy,area.getKingdom())));foeBefore=enemy.getHealth();}
+        Pack.clear(claimed); // turn by turn no blow sweeps, so there it is one foe at a time
         CombatResult result=combat.performAction(action,id);
         if(sturdy){if(result.accepted())claimed.add("rt:sized");else enemy.resize(full);}
         require(result.accepted(),String.join(" ",result.events()));
@@ -504,7 +506,8 @@ public final class GameSession {
     }
     /** Everything that follows a player action: trial and tutorial endings, duels, hazards, victory and defeat. */
     private void afterResult(CombatResult result,CombatAction action,RouteHazard hz,boolean work,boolean able,Enemy.Move planned){
-        if(result.outcome()==CombatResult.Outcome.VICTORY&&WildFight.on(claimed)&&!Pack.waiting(claimed).isEmpty()){oneDown();return;}
+        if(result.outcome()==CombatResult.Outcome.VICTORY&&!Pack.waiting(claimed).isEmpty()){oneDown();return;}
+        if(result.outcome()!=CombatResult.Outcome.ACTIVE)Pack.clear(claimed);
         String oath=result.outcome()==CombatResult.Outcome.VICTORY&&!claimed.contains("asc:duel")?CinderArts.victory(claimed,player):null; // read before the fight's memory is cleared
         if(oath!=null)say(oath);
         if(action==CombatAction.POTION)Relics.potion(claimed,player);
@@ -558,6 +561,8 @@ public final class GameSession {
             outcome=combat.settle(hz.heldOut(claimed,enemy),events);events.forEach(this::say);
             if(hz.convoyLost(claimed)&&outcome==CombatResult.Outcome.ACTIVE){mode=Mode.DEFEAT;combat=null;say("The convoy was lost. Your progress and gear are safe; regroup and try again.");return;}
         }
+        if(outcome==CombatResult.Outcome.VICTORY&&!Pack.waiting(claimed).isEmpty()){oneDown();return;} // felled by the hazard, with others still standing
+        if(outcome!=CombatResult.Outcome.ACTIVE)Pack.clear(claimed);
         switch(outcome) {
             case VICTORY -> {
                 afterVictory(enemy.isBoss());
@@ -990,7 +995,7 @@ public final class GameSession {
         game.towerBest=save.towerBest();game.towerFloor=save.towerFloor();game.cleared.addAll(save.cleared());game.claimed.addAll(save.claimed());if(Homes.size(game.claimed)>0)Homes.remember(game.claimed,game.cleared);
         game.inventory.addAll(save.inventory());game.equipped.putAll(save.equipped());game.applyEquipment();game.log.clear();game.log.addAll(save.log());
         if(game.mode==Mode.COMBAT) {
-            GameSave.BattleData b=Objects.requireNonNull(save.battle());int xp=WildFight.on(save.claimed())?Pack.share(WildFight.pay(b.level()),Pack.size(save.claimed())):Balance.enemyXp(b.level())*(b.boss()?2:1);
+            GameSave.BattleData b=Objects.requireNonNull(save.battle());int xp=WildFight.on(save.claimed())?Pack.share(WildFight.pay(b.level()),Pack.size(save.claimed())):Pack.share(Balance.enemyXp(b.level())*(b.boss()?2:1),Pack.size(save.claimed()));
             game.enemy=new Enemy(b.name(),b.level(),b.maxHealth(),b.attack(),b.defence(),game.rivalActive()?0:4+b.level(),game.rivalActive()?0:8+b.level()*2,game.rivalActive()?0:xp,game.rivalActive()?0:xp);
             FriendlyDuel.wake(game.enemy);String[] way=WildFight.way(game.claimed,p);if(way!=null)game.enemy.duellist(way[0]);
             if(b.boss())game.enemy.asBoss();if(b.boss()&&(game.room==4&&game.route()!=null&&game.towerFloor==0||String.valueOf(PostGame.active(game.claimed)).startsWith("rematch")))game.enemy.signatureFight();game.enemy.restoreHealth(b.health());Weakness.apply(game.enemy);if(!game.rivalActive())game.applyDifficulty(game.enemy);if(game.claimed.contains("elite:active"))game.enemy.elite(false);if(game.claimed.contains(Circuit.FOE))game.enemy.circuitPay(Circuit.PAY);game.combat=new CombatEngine(p,game.enemy,random);

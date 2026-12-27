@@ -36,6 +36,18 @@ final class Pack {
     /** One member's share of what a lone foe pays. */
     static int share(int pay,int size){return size<2?pay:Math.max(1,(int)Math.round(pay*PAY/size));}
 
+    /** On a named road the second and the last fight before the guardian are against several, where its foes are the kind that keep company. */
+    static boolean onRoad(int room){return room==1||room==3;}
+    static final double ROAD_PAIR=.85,ROAD_TRIO=.7;
+    private static Enemy road(String name,int level,int health,int attack,int size){
+        int xp=share(Balance.enemyXp(level),size);Enemy e=new Enemy(name,level,health,attack,4+level,share(4+level,size),share(8+level*2,size),xp,xp);Weakness.apply(e);return e;
+    }
+    /** The same road foe, but with company; alone if it is a loner or the hero is new. */
+    static Enemy company(Set<String> flags,Enemy one,int heroLevel){
+        int n=most(WildFight.habitats().stream().mapToInt(h->h.together(one.getName())).max().orElse(1),heroLevel);if(n<2)return one;
+        List<Enemy> all=new ArrayList<>();for(int i=0;i<n;i++)all.add(road(one.getName(),one.getLevel(),Math.max(1,(int)(one.getMaxHealth()*(n==2?ROAD_PAIR:ROAD_TRIO))),(int)Math.round(one.getAttackPower()*BITE),n));
+        return begin(flags,all);
+    }
     /** Sets the pack out; the first steps up at once and is returned. */
     static Enemy begin(Set<String> flags,List<Enemy> foes){
         clear(flags);if(foes.size()<2)return foes.get(0);
@@ -44,26 +56,26 @@ final class Pack {
         return foes.get(0);
     }
     private static Member of(int slot,Enemy e){return new Member(slot,e.getHealth(),e.getMaxHealth(),e.getAttackPower(),e.isElite(),e.getName());}
-    private static Enemy raise(Member m,int level,int size){
-        Enemy e=WildFight.member(m.name(),level,m.max(),m.attack(),size);if(m.elite())e.elite(false);e.restoreHealth(m.health());return e;
+    private static Enemy raise(Set<String> flags,Member m,int level){
+        Enemy e=WildFight.on(flags)?WildFight.member(m.name(),level,m.max(),m.attack(),size(flags)):road(m.name(),level,m.max(),m.attack(),size(flags));if(m.elite())e.elite(false);e.restoreHealth(m.health());return e;
     }
     /** The next one steps up. now goes back to circling, or is left out if it has fallen. Null when nobody is waiting. */
     static Enemy step(Set<String> flags,Enemy now,boolean gone){
         List<Member> w=waiting(flags);if(w.isEmpty())return null;Member m=w.get(0);
         if(!gone&&!now.isDead())flags.add(of(front(flags),now).flag());
         flags.remove(m.flag());set(flags,"pk:front:",m.slot());
-        return raise(m,now.getLevel(),size(flags));
+        return raise(flags,m,now.getLevel());
     }
     /** A foe takes its turn at the back only when nothing is under way: not stunned or marked, and not winding up a heavy blow. */
     static boolean turns(Set<String> flags,Enemy now,int round){
         if(waiting(flags).isEmpty()||now.isDead()||BreakSystem.down(flags)||!now.snapshotStatuses().isEmpty()||now.move(round)==Enemy.Move.HEAVY)return false;
-        Member m=waiting(flags).get(0);return raise(m,now.getLevel(),size(flags)).move(round)!=Enemy.Move.HEAVY; // nobody arrives in the middle of a wind-up
+        Member m=waiting(flags).get(0);return raise(flags,m,now.getLevel()).move(round)!=Enemy.Move.HEAVY; // nobody arrives in the middle of a wind-up
     }
     /** A sweeping blow reaches the others too. Returns those it felled. */
     static List<Enemy> sweep(Set<String> flags,int level,int dealt){
         List<Enemy> fallen=new ArrayList<>();int hit=(int)Math.round(dealt*SWEEP);if(hit<1)return fallen;
         for(Member m:waiting(flags)){flags.remove(m.flag());int left=Math.max(0,m.health()-hit);
-            if(left==0)fallen.add(raise(m,level,size(flags)));else flags.add(new Member(m.slot(),left,m.max(),m.attack(),m.elite(),m.name()).flag());}
+            if(left==0)fallen.add(raise(flags,m,level));else flags.add(new Member(m.slot(),left,m.max(),m.attack(),m.elite(),m.name()).flag());}
         return fallen;
     }
     static Map<String,Object> view(Set<String> flags){

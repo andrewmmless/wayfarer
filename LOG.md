@@ -2,6 +2,13 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-27 · Packs on the named roads
+- **By:** Claude Code, asked by Andrew ("I feel like not every fight should be 1:1").
+- The second fight of a road and the last one before its guardian are now against two or three, where the foes are the kind that keep company (`Pack.company`). Not on roads that race a
+  clock or already come in waves (convoy, lamps, holding the line, siege), nor for elites or the Second Circuit. Pays half as much again as one foe, shared out.
+- The old turn-based fallback on the server, which no screen uses, keeps one foe at a time.
+- **Checked:** `PackTest` (both lands, saved mid-fight), `PacingTest`, pay per minute against the open country; played in a browser in both lands, one phone sized. Not checked: a real phone.
+
 ## 2026-12-27 · Duellists on the road, and quarrels where you pick a side
 - **By:** Claude Code, asked by Andrew (more fighters against each other: "we don't rly have a whole lot on our game for either").
 - **Duellists:** the challenger, a knight with no banner and a monk who will not move fight like a hero: raised guards, gathered blows, quick chains, opening Flow for you.
