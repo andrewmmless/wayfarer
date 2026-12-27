@@ -6,12 +6,12 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 650
+- commits: 655
 - activeDays: 15
 - firstCommit: 2026-08-24
 - lastCommit: 2026-12-27
-- linesOfCode: 17197
-- testLines: 4997
+- linesOfCode: 17657
+- testLines: 5097
 - regions: 4
 - routes: 12
 - classes: 4
@@ -193,6 +193,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 - **2026-12-26**: Equipment works on phones. The equipment page has readable details and real buttons for every piece, on a phone held either way.
 - **2026-12-26**: Menu fixes on phones. Back returns to the list you came from, a closed welcome panel stays closed, and Nine Peaks heroes are no longer offered duels with a Cindergard rival.
 - **2026-12-26**: Softer roads and stone streets. Roads are painted as soft worn paths, towns are paved in new cobble and flagstone, and the ground scatter is quieter.
+- **2026-12-27**: Two lands, two ways to grow. In the Nine Peaks, sit down in the open or at a spirit vein and guide your qi round your body. In Cindergard, win back dark shrines and answer their bells in prayer. And the open country is alive: beasts and bandits roam every region, and you fight them right where you stand.
 - **2026-12-27**: People talk like people. Conversations now show a large portrait and a name, with the words arriving a few sentences at a time and your replies after them, on computers and phones. Menus no longer cover the map, and leaving a dungeon party takes you home to your own land.
 - **2026-12-27**: Menus worth opening. Every menu on a computer now opens in one clear window: your hero beside the main list, tabs for every page, and an equipment page with worn gear, a filtered bag and a straight comparison before you change anything.
 - **2026-12-27**: Duels worth winning. The other hero now fights like their class and raises a guard that turns plain strikes aside. Break it with a charged strike or a technique, dodge the heavy blows, and earn Flow by fighting well. Every fight also starts with enough Flow to use a first technique at once.
@@ -210,6 +211,11 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `855dca1` 2026-12-27 Foes across the open country, fought where you stand; veins and shrines on the maps
+- `334b7c3` 2026-12-27 Practice places, cultivation ring, bell prayer and open-country fights
+- `f4af72e` 2026-12-27 Plan: each kingdom grows in its own way
+- `ced59fa` 2026-12-27 Queue: fights across the open world
+- `9c0be8a` 2026-12-27 History: link the dialogue entry
 - `3701543` 2026-12-27 Dialogue on phones: portrait, typed lines, replies after them
 - `e80c8fd` 2026-12-27 Dialogue with portrait, name plate and typed lines; menus no longer overlap maps, reopen late or lead to the wrong town
 - `dff7662` 2026-12-27 History: hash

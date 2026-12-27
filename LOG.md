@@ -2,6 +2,20 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-27 · Cultivation, prayer, and foes across the open country
+- **By:** Claude Code. Steps 1 to 3 of the plan at the top of `docs/POWER_SYSTEM.md`, without step 3's set pieces. On `main`, **not live yet**:
+  the day's three deploys were used.
+- **Nine Peaks, cultivate:** stand still outside a town, or at one of 12 spirit veins, and follow the qi round four circuits (`practice.js`).
+- **Cindergard, pray:** 12 dark shrines, each won back in a chain of fights and then lit for good. Four bells ring a phrase to ring back.
+- **Both:** three won fights before the next round, and never the same place twice running. "Calm cultivation and prayer" in Settings plays it for you.
+  Marks on the minimap and area map; the Path page walks you to the nearest place that suits you.
+- **Foes in the open** (`WildFight.java`, `roam.js`): something to meet in every region of both lands. They come at you if near your
+  strength, can be outrun, and you return to the same spot. A loss costs half health and 5% of coins. 80% of road pay, no Insight or Faith.
+- **Checked:** all 117 test classes pass. Bots of every class won all 32 fights in each of 12 regions, 2 to 12 seconds each; careless play lost
+  0 to 26% health a fight. Browser runs in both homelands (computer: fights, shrine, bells, qi; emulated phone: looks only, both ways up).
+  Not checked: a real phone, and how fast the two homelands level side by side.
+- **Noticed:** ordinary road foes often fall before they strike once, even against a hero without gear. Queued.
+
 ## 2026-12-27 · Every menu hammered for bugs; dialogue like a proper RPG
 - **By:** Claude Code
 - **Duels and menus went live** 2026-12-27 08:07 UTC (`dff7662`), second deploy of the day; started without errors.
