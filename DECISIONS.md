@@ -2,6 +2,8 @@
 
 Lasting choices and why, newest first.
 
+- **2026-12-27: Each kingdom grows in its own way** (Andrew: "each path should have its own gimmick to leveling up ... each kingdom should play
+  differently"). Cultivation is an activity of its own; holy land heroes grow by prayer and good works. Plan at the top of `docs/POWER_SYSTEM.md`.
 - **2026-12-26: A fight shows four techniques and the ultimate.** Claude recommended it on 2026-12-22; done under Andrew's
   "auto approve everything". A saved loadout picks the four.
 - **2026-12-26: Build the Wilds now** (Andrew: "when you get there you can build the wilds"). It stays hidden from players

@@ -5,6 +5,10 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 ## New requests (Andrew, 2026-12-27)
 - **"start continuously build"** (Andrew, 2026-12-27; Claude, same branch): non-stop building is on in this chat only,
   on `claude/happy-hypatia-ocda6r`. "I also don't want you to stop even if you think we should close chat until 9:30 am central" (15:30 UTC, 2026-12-27).
+- **Each kingdom should play differently** (Andrew, 2026-12-27; Claude, same branch): "remember this is a progression game ... each path should
+  have its own gimmick to leveling up maybe like cultivation can do a mini game or like some type of way to cultivate outside of fighting and
+  maybe holy land prayers and quests to increases faith idk just create a good plan so it's not just the same thing each kingdom should play
+  differently". Plan written: top of `docs/POWER_SYSTEM.md`, with the build order. Map fights below are now step 3 of it.
 - **Fights feel scattered in random spots** (Andrew, 2026-12-27; Claude, same branch): "I feel like the fighting is like randomly scattered in
   specific spots make it more in touch with a real game murim / holy knight world etc integrate it in more spots without being tedious when I'm
   testing I feel like I gotta run to random spots to be able to fight". Cause found: the open map has 2 roaming creatures per Cindergard region,

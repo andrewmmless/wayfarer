@@ -1,5 +1,61 @@
 # Power system: one skeleton, a different Path per kingdom
 
+## The plan: each kingdom grows in its own way (Andrew, 2026-12-27; wins over the rest of this file where they disagree)
+
+**The problem:** today both kingdoms grow the same way. You win a fight and a number goes up, called Insight in one and Faith in the other.
+Faith does not even help you rank up.
+
+**The idea:** fighting gives everyone levels. What makes you *rank up* is your kingdom's own activity, and each one is played differently.
+
+| | **Nine Peaks: cultivate** | **Cindergard: serve** | **The Wilds: bond** (hidden for now) |
+|---|---|---|---|
+| Power comes from | inside you | the people and the Light | the beasts beside you |
+| Main activity | Sit and move qi through your body (timing) | Pray at shrines (listen and repeat), and keep a vow | Read tracks and calm beasts (working it out) |
+| On the map you look for | Spirit veins: waterfalls, old pines, high ledges | Dark shrines to relight, people in trouble | Fresh tracks |
+| The world changes | You do: aura, realm, how people greet you | The land does: relit shrines stay lit | Your companion does |
+| Shape of progress | Quiet stretches, a wall, then one big leap | No walls: a steady climb, one oath after another | Seasons |
+| Rank-up moment | Open your meridians, then face your Heart Demon | Keep a vow, then be knighted after a night Vigil | The Great Hunt |
+| Fights on the map | Challengers who want to test you, cult ambushes | Robbed wagons, haunted chapels: you protect someone | Sick beasts, poachers |
+
+### Nine Peaks: cultivation
+- **Sit down anywhere outside a town** and cultivate, about 20 seconds. Qi travels round a ring of gates; press as it reaches each one. Every
+  clean circuit is faster. A miss only weakens the round; it never hurts you.
+- **Gives** experience and Insight, more for a cleaner round.
+- **Where you sit matters.** Spirit veins on the map give much more, so exploring makes you stronger. Better veins lie in harder country.
+- **It cannot be farmed.** After a session your qi must settle: a few won fights, or one road. Sitting and fighting feed each other.
+- **Breakthrough:** a longer, harder circulation first. The cleaner it is, the weaker your Heart Demon starts. The duel stays.
+
+### Cindergard: faith
+- **Prayer:** at a shrine the bells ring a short phrase; ring it back. It grows by a note each time. Longer phrases give more Faith.
+- **Shrines:** dark shrines stand along the roads. Beat what haunts one, pray, and it stays lit for good. The kingdom visibly brightens.
+- **Vows instead of a quest list** (Andrew dislikes quest lists): at any lit shrine choose one vow of three, and hold one at a time. A vow
+  changes how you play for a while, such as "drink no potion for three wins", "help two strangers", "beat a foe above your level". It is
+  finished wherever you are, with no walking back, and dropping it costs nothing.
+- **Ranks are earned:** levels never stop, but Knight, Paladin, Champion and Saint now need kept vows and Faith, then a Vigil and a
+  knighting. Nobody loses a rank they already have.
+- Rites (Mending, Blessing, Valour) stay as what Faith is spent on.
+
+### The Wilds
+Tracking, calming and companions are already this kingdom's own way. Later: great beasts you have calmed can be called on.
+
+### Fights on the map
+Foes roam everywhere, fought where you stand. You can see them, outrun them and ignore weak ones. They give levels, let qi settle and complete
+vows, so they always feed your path. Set pieces suit the land they are in, as in the table.
+
+### Rules it must keep
+- One ladder, one resource, one trial per kingdom. No new currency, no timers in real hours, no random failure.
+- The activity is a third to a half of the growth. A hero who dislikes it can still rank up by fighting, only slower.
+- Neither kingdom is quicker: the same hours give about the same level (bots check this).
+- Works with one thumb on a phone, and has a calm setting without timing for those who want it.
+
+### Build order
+1. Nine Peaks: cultivate anywhere, and spirit veins.
+2. Cindergard: prayer, and dark shrines that stay lit.
+3. Foes across the open map for both, with each land's own set pieces.
+4. Vows, and knighting for ranks.
+5. Meridian opening before the Heart Demon.
+6. Balance both paths side by side.
+
 Goal: levelling should feel like becoming something, not like a number going up. Each kingdom gets its own genre of power, but they all share the same skeleton so the UI, server code and tests are written once.
 
 ## The skeleton (shared by every kingdom)
