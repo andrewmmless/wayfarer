@@ -21,8 +21,10 @@ public record SubArea(int index,Area area,String name,int minLevel,int maxLevel,
     public Enemy encounter(int room,int playerLevel,Random random){
         int level=room==4?(index==0?Math.min(maxLevel,playerLevel+1):Math.max(minLevel+2,Math.min(maxLevel,playerLevel+2))):Math.max(minLevel,Math.min(maxLevel,playerLevel));
         Enemy enemy=Campaign.encounter(area,level,room==4,random,0);
-        if(room!=4)return enemy;
+        if(room!=4)return enemy.circuit(sturdy(level,area.getKingdom()),1,1);
         int xp=Balance.enemyXp(level)*2;
         return new Enemy(guardian,level,enemy.getMaxHealth(),enemy.getAttackPower(),enemy.getDefence(),4+level,8+level*2,xp,xp).asBoss().signatureFight();
     }
+    /** Early road foes hold out long enough to strike back. Disciples hit harder than knights do, so theirs stay sturdy for longer. */
+    static double sturdy(int level,String kingdom){return kingdom.equals("ninepeaks")?Math.max(1,2.2-.055*(level-1)):Math.max(1,1.9-.055*(level-1));}
 }

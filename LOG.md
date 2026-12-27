@@ -2,6 +2,13 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-27 · Early road foes strike back
+- **By:** Claude Code. On `main` after the next full suite, **not live yet**.
+- On the first roads an ordinary foe fell in 1 to 3 seconds, and 72 to 97% never struck once. They now have up to 1.9 times the health (2.2 in the Nine Peaks),
+  fading to normal by level 17 (23 in the Nine Peaks): about 4 s a fight and 0 to 20% that never strike. Guardians, damage and pay are unchanged.
+- **Checked** (`RoadPaceTest`): 16 of 16 careful bots clear each of these roads. Attack-only bots do too, except where they already lost some
+  (Entrance Tunnels 8, Venom Marsh 13) and the Rope Bridges (12, was 16).
+
 ## 2026-12-27 · Stuck on an empty road after a fight, fixed
 - **By:** Claude Code, found by random play in a browser. On `main` after the next full suite, **not live yet**.
 - Turning the phone or resizing within a second of a fight's end left the hero on an empty road for good. The road scene now goes home when the hero is already home.

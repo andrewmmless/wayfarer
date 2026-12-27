@@ -5,10 +5,11 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 ## New requests (Andrew, 2026-12-27)
 - **"start continuously build"** (Andrew, 2026-12-27; Claude, same branch): non-stop building is on in this chat only,
   on `claude/happy-hypatia-ocda6r`. "I also don't want you to stop even if you think we should close chat until 9:30 am central" (15:30 UTC, 2026-12-27).
+- **Combat review** (Andrew, 2026-12-27; Claude, same branch, in progress): "do a bunch of combat tests and look for any weird gui teleporting or how it
+  played take in everything review it compare to games style and other games and see where the issues are" ... "And do a survey why it might be fun or not fun", "if it isn't fun create a plan and use that plan to make it fun".
 - **Each kingdom should play differently, and fights in more places** (Andrew, 2026-12-27; Claude, same branch): all six steps of the plan at the
   top of `docs/POWER_SYSTEM.md` are built, tested and on `main`. **Left:** go live. Three deploys were used on 2026-12-27, so push `main` to
   `rework` on the next day. Then Andrew plays it on a phone and says how cultivating, praying and the open country feel.
-- **Road foes die too fast** (found by Claude, 2026-12-27): most ordinary ones fall before striking once. Try more health for them, checked with the bots.
 
 ## In progress
 - **"start continuous building while chatgpt does art"** (Andrew, 2026-12-26; Claude, `claude/continuous-build-1226`). Work that

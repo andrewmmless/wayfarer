@@ -12,6 +12,8 @@ public class Enemy extends Character {
     public Enemy circuit(double health,double attack,double pay){maxHealth=(int)(maxHealth*health);this.health=maxHealth;attackPower=(int)Math.round(attackPower*attack);rewardScale*=pay;return this;}
     public void circuitPay(double pay){rewardScale*=pay;}
     public boolean isBoss() { return boss; }
+    /** An unhurt foe with a different full health. */
+    void resize(int full){maxHealth=full;health=full;}
     public void restoreHealth(int value) { if(value < 0 || value > maxHealth) throw new IllegalArgumentException(); health=value; }
     public enum Move { ATTACK, CHARGE, HEAVY, GUARD, POISON, DRAIN, SAP, RECOVER, HOWL, FRENZY, TAKEOFF, DIVE }
     private boolean signature;

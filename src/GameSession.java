@@ -474,7 +474,11 @@ public final class GameSession {
         if(hz!=null){hz.beforeRound(claimed,enemy,work&&able);enemy.hazardScale(hz.enemyScale(claimed,enemy.isBoss()));}
         if(work&&able&&StoryConsequences.objective(route().index(),claimed)==MissionObjective.SEAL)player.applyStatus(new StatusEffect("ward_cover",StatusEffect.Kind.GUARD,0,2));
         int healthBefore=player.getHealth(),foeBefore=enemy.getHealth();
+        // turn by turn a foe strikes every round anyway, so the first blow takes off the extra health it has for real-time fights
+        int full=enemy.getMaxHealth();boolean sturdy=(action==CombatAction.ATTACK||action==CombatAction.ABILITY)&&route()!=null&&!enemy.isBoss()&&enemy.getHealth()==full;
+        if(sturdy){enemy.resize((int)Math.ceil(full/SubArea.sturdy(enemy.getLevel(),area.getKingdom())));foeBefore=enemy.getHealth();}
         CombatResult result=combat.performAction(action,id);
+        if(sturdy&&!result.accepted())enemy.resize(full);
         require(result.accepted(),String.join(" ",result.events()));
         struck(foeBefore-enemy.getHealth());if(action!=CombatAction.POTION)hurt(healthBefore);
         result.events().forEach(this::say);
