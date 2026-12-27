@@ -3,8 +3,7 @@
 Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 
 ## In progress
-- **finish d4** (Codex, art/outlined-pixel-hero-test). Verify hidden map and use the Elderlodge pin and route art.
-- **give summary of what you did so far and then start that** (Codex, art/outlined-pixel-hero-test). D4 sources saved. Check in game with actual terrain and scenery loaders before D3. Then D3 D5 D1 D2 D7 D8 D6 D9 D10. Keep Wilds hidden pending art and play checks.
+- **give summary of what you did so far and then start that** (Codex, art/outlined-pixel-hero-test). D3 next (five backdrops), then D5 D1 D2 D7 D8 D6 D9 D10. Keep Wilds hidden pending art and play checks.
 - **can you finish the rest of p12** (Codex, art/outlined-pixel-hero-test). Paused after terrain exports. Map integration and full map check open. Andrew: finish it in full and write me all the parts we need to finish (Codex, art/outlined-pixel-hero-test). F and A3, B icons, G3-4, I5-6 and H UI exported. Open A1-2, B effects, C, D, E, G1-2, H effects, I1-4. Integration and browser check pending. Finish remaining sections. Keep scenes calm and readable, light martial arts influence, fewer pagodas, lanterns, red and gold accents or ornaments.
 - **"start continuous building while chatgpt does art"** (Andrew, 2026-12-26; Claude, `claude/continuous-build-1226`). Work that
   needs no art or decision. Done, on `main`, waiting for the next push to `rework`: Ten Bells, seasons, comfort settings, tests on every push, friendly duels,
@@ -18,8 +17,8 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
   - **Works:** kingdoms mostly as data; the bigger continent (1292 x 399); the Wilds hidden behind `/play/?wilds`: four
     regions, twelve roads, four great beasts, companion, Great Hunt, Elderlodge. `WildsTest` covers all four classes.
   - **The Wilds is built, waiting on art** (`docs/art-packs/PART-12.md` section D; point the stand-ins in `art.js`,
-    `route.js`, `wilds.js` at it). D4 is in and passed its map check on 2026-12-26, so D3 (five backdrops) is next, then D5, D1, D2,
-    D7, D8, D6, D9, D10. ChatGPT stopped on 2026-12-26, nearly out of usage. For new ground sheets: no shading at cell edges. Unhide only when it looks right.
+    `route.js`, `wilds.js` at it). D3 (five backdrops) is next, then D5, D1, D2,
+    D7, D8, D6, D9, D10. For new ground sheets: no shading at cell edges. Unhide only when it looks right.
   - (3) townsfolk, life and crafts, (4) combat, classes and balance, (5) map, Academy and small items: built.
   - Town paving and outskirts (`world-art.js` `paveTown`, `OUTSKIRT_*`) only know two kingdom styles; add the Wilds with its art.
 - **A bigger continent** (Andrew, 2026-12-26). Ground, wayside spots and quick travel (map and waystones) are in. Left: a few

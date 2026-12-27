@@ -62,7 +62,7 @@ const Handheld={
   },
   /** Rebuild one list of buttons only when its content changes, so a press is never lost to a redraw. */
   fill(box,items){
-    const sig=items.map(i=>i.label+'|'+i.off+(i.input?'|field':'')+(i.more||'')).join('~');
+    const sig=items.map(i=>i.label+'|'+(i.pin?.src||'')+'|'+i.off+(i.input?'|field':'')+(i.more||'')).join('~');
     if(box.dataset.sig===sig){ // same buttons: a redraw may still have replaced the game's own fields, so point at the new ones
       const boxes=box.querySelectorAll('input');items.filter(i=>i.input).forEach((i,n)=>{const f=boxes[n];if(f&&f.game!==i.input){f.game=i.input;i.input.value=f.value;}});return;}
     box.dataset.sig=sig;box.textContent='';
@@ -72,6 +72,7 @@ const Handheld={
         if(el.maxLength>0)f.maxLength=el.maxLength;f.autocapitalize='off';f.autocomplete=el.type==='password'?'current-password':el.id==='a-user'?'username':'off';
         f.game=el;f.addEventListener('input',()=>{f.game.value=f.value;});box.appendChild(f);continue;}
       const b=document.createElement('button');b.textContent=i.label;b.disabled=i.off;b.addEventListener('click',i.go);
+      if(i.pin)b.prepend(i.pin.cloneNode());
       if(i.more){const s=document.createElement('small');s.textContent=i.more;b.appendChild(s);}box.appendChild(b);}
   },
   /** The hero, the foe and what to do next, in thumb-phone type. Writes only what changed. */
@@ -133,7 +134,8 @@ const Handheld={
       const list=m.querySelector('.list'),info=m.querySelector('.info'),any=u.entries.some(e=>e.desc),more=any&&!!this.details;
       info.hidden=!any;info.setAttribute('aria-pressed',String(more));m.classList.toggle('details',more);
       const words=more?'Hide details':'Details';if(info.textContent!==words)info.textContent=words;
-      this.fill(list,u.entries.map((e,i)=>e.type==='field'?{label:e.label,off:false,input:e.el}:{label:e.label,off:!!e.disabled,more:more?e.desc:'',go:()=>u.choose(i)}));
+      this.fill(list,u.entries.map((e,i)=>e.type==='field'?{label:e.label,off:false,input:e.el}:{label:e.label,off:!!e.disabled,
+        pin:e.el?.querySelector('img.map-pin'),more:more?e.desc:'',go:()=>u.choose(i)}));
       return;
     }
     this.status(play.querySelector('.stat'));

@@ -66,9 +66,17 @@ async function run(scene,action,value){
 const STAGE={WHISPERING_WOODS:['woods','woods','kings-forest',0x7a5a38],STONEFANG_CAVES:['highland-rock','highland-rock','stonefang',0x4a4048],
   FORGOTTEN_RUINS:['heath','heath','lanternfall',0x5c5648],DRAGONS_SPIRE:['barrens','barrens','ashwatch',0x5a4440],CLOUDFOOT_VALLEY:['cloudfoot','cloudfoot','cloudfoot',0x9a8a6a],
   JADE_RIVER_GORGES:['jade-gorge','jade-gorge','jade-gorge',0x8a806a],SECT_PEAKS:['sect-stone','sect-stone','sect-peaks',0x8c8884],HEAVENS_RIDGE:['ridge','ridge','heavens-ridge',0x8e8c92],
-  // the Wilds borrow painted ground until their own art arrives
-  MOSSFALL_WOOD:['woods','woods','kings-forest',0x6a5c34],WINDSEA_PLAINS:['heath','heath','kings-forest',0x8a7a48],WHITEPINE_TAIGA:['ridge','ridge','heavens-ridge',0x8a8c98],HEARTWOOD:['cloudfoot','woods','lanternfall',0x5a5440]};
-const stageArt=area=>{const s=STAGE[area];return s?['ground-v3-'+s[0],'ground-v3-objects-'+s[1],'scenery-'+s[2]]:[];};
+};
+const WILD_STAGE={
+  MOSSFALL_WOOD:['mossfall',0x6a5c34],WINDSEA_PLAINS:['windsea',0x8a7a48],
+  WHITEPINE_TAIGA:['whitepine',0x8a8c98],HEARTWOOD:['heartwood',0x5a5440]
+};
+function stageArt(area){
+  const wild=WILD_STAGE[area];
+  if(wild)return ['ground-v2-'+wild[0],'decals-'+wild[0],'scenery-'+wild[0]];
+  const s=STAGE[area];
+  return s?['ground-v3-'+s[0],'ground-v3-objects-'+s[1],'scenery-'+s[2]]:[];
+}
 /** The road as a place: one painted ground, a worn path with ragged soft edges, scenery standing behind it and plants in
  *  front. False when the pictures are not in yet, so the old tiles are drawn. */
 function stageRoad(scene,area,top,bottom,WW,WH,seed,stops){
@@ -77,7 +85,7 @@ function stageRoad(scene,area,top,bottom,WW,WH,seed,stops){
   scene.add.tileSprite(0,top-4,WW,WH-top+4,artKey(gn)).setOrigin(0).setDepth(.5);
   const key='stage-path-'+area,pw=512,ph=bottom-top+40;
   if(!scene.textures.exists(key)){
-    const c=scene.textures.createCanvas(key,pw,ph),x=c.getContext(),col=Phaser.Display.Color.IntegerToColor(STAGE[area][3]),rgb=col.red+','+col.green+','+col.blue;
+    const c=scene.textures.createCanvas(key,pw,ph),x=c.getContext(),col=Phaser.Display.Color.IntegerToColor(WILD_STAGE[area]?.[1]??STAGE[area][3]),rgb=col.red+','+col.green+','+col.blue;
     // whole waves across the width, so the strip repeats without a seam
     const wave=(px,a,b,off)=>Math.sin(px/pw*Math.PI*2*a+off)*5+Math.sin(px/pw*Math.PI*2*b+off*2)*3;
     for(let px=0;px<pw;px+=2){const t=18+wave(px,2,7,1),d=ph-18+wave(px,3,5,4),g=x.createLinearGradient(0,t-14,0,d+14),e=28/(d-t+28);
@@ -86,15 +94,23 @@ function stageRoad(scene,area,top,bottom,WW,WH,seed,stops){
     c.refresh();
   }
   scene.add.tileSprite(0,top-20,WW,ph,key).setOrigin(0).setDepth(.6);
-  const frames=(n,w,h,count)=>{const t=scene.textures.get(artKey(n));for(let i=0;i<count;i++)if(!t.has('s'+i))t.add('s'+i,0,i*w,0,w,h);return artKey(n);};
-  const back=frames(sn,64,72,6),small=frames(on,64,64,8);
+  // Wilds scatter uses the map's 4 by 4 sheet. Older roads use one strip of eight.
+  const frames=(name,w,h,cols,rows=1)=>{
+    const texture=scene.textures.get(artKey(name));
+    for(let i=0;i<cols*rows;i++){
+      if(!texture.has('s'+i))texture.add('s'+i,0,(i%cols)*w,Math.floor(i/cols)*h,w,h);
+    }
+    return artKey(name);
+  };
+  const wild=WILD_STAGE[area],count=wild?16:8,scale=wild ? .5 : 1;
+  const back=frames(sn,64,72,6),small=wild?frames(on,128,128,4,4):frames(on,64,64,8);
   // behind the road: two rows of scenery hide where the painting meets the ground; gaps are left at the stops' gates
   for(const [y,lo,hi,step,tint] of [[top-22,1.4,2,110,0x9aa6a8],[top+4,1.7,2.7,190,0xffffff]])
     for(let x=rnd.between(0,80);x<WW;x+=rnd.between(step*.6,step*1.4)){const sc=rnd.realInRange(lo,hi);if(y>top&&stops.some(s=>Math.abs(s-x)<150))continue;
-      scene.add.image(x,y+rnd.between(-6,8),back,'s'+rnd.between(0,5)).setOrigin(.5,1).setScale(sc).setFlipX(rnd.frac()<.5).setTint(tint).setDepth(2+(y>top?.5:0));}
+      scene.add.image(x,y+rnd.between(-6,8),back,'s'+(wild?rnd.pick(WILD_MIX):rnd.between(0,5))).setOrigin(.5,1).setScale(sc).setFlipX(rnd.frac()<.5).setTint(tint).setDepth(2+(y>top?.5:0));}
   for(let x=20;x<WW;x+=rnd.between(40,100)){const near=rnd.frac()<.45,y=near?rnd.between(WH-70,WH+10):rnd.between(bottom+14,bottom+64);
-    scene.add.image(x,y,small,'s'+rnd.between(0,7)).setOrigin(.5,1).setScale(near?rnd.realInRange(1.1,1.6):rnd.realInRange(.6,1)).setFlipX(rnd.frac()<.5).setDepth(near?11:2);}
-  for(let x=60;x<WW;x+=rnd.between(130,300))scene.add.image(x,rnd.between(top+2,top+16),small,'s'+rnd.between(0,7)).setOrigin(.5,1).setScale(rnd.realInRange(.6,.95)).setDepth(3);
+    scene.add.image(x,y,small,'s'+rnd.between(0,count-1)).setOrigin(.5,1).setScale(scale*(near?rnd.realInRange(1.1,1.6):rnd.realInRange(.6,1))).setFlipX(rnd.frac()<.5).setDepth(near?11:2);}
+  for(let x=60;x<WW;x+=rnd.between(130,300))scene.add.image(x,rnd.between(top+2,top+16),small,'s'+rnd.between(0,count-1)).setOrigin(.5,1).setScale(scale*rnd.realInRange(.6,.95)).setDepth(3);
   return true;
 }
 

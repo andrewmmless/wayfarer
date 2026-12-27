@@ -15,7 +15,7 @@ const CIND_CAPITAL_ONLY=['bldg-cind-royal-stable','bldg-cind-lodge','bldg-cind-g
 const NATAL_ART={WARRIOR:'natal-blade',MAGE:'natal-staff',CLERIC:'natal-mace',ROGUE:'natal-daggers'};
 const MINIMAP_SPAN=1600; // how much of the world, in pixels, the minimap's width covers
 /** What the map must have before it can be drawn. The opening scene fetches it too, so a new player does not wait twice. */
-const mapArt=()=>[...sceneryArt(),NATAL_ART[game.player?.type],'ui-mount-badge','prop-horse-trough','bldg-gate','scenery-crown-estates',...(inPeaks()?[]:CIND_CAPITAL_ONLY),...Object.values(SITE_ART),...(inPeaks()?['bldg-peaks-noodle-shop','bldg-peaks-cottage-a','bldg-peaks-terrace-a','bldg-peaks-bathhouse','bldg-peaks-cottage-b','bldg-peaks-warehouse']:['bldg-cind-cottage-a','bldg-cind-bakery','bldg-cind-terrace-a','bldg-cind-apothecary','bldg-cind-cottage-b','bldg-cind-library']),'bldg-cind-market-hall','bldg-cind-forge','bldg-house','bldg-house-2','bldg-house-3','bldg-teahouse','bldg-herb-shop','bldg-sect-hall','bldg-pilgrim-inn','prop-peaks-statue','prop-peaks-lantern','prop-peaks-bench','prop-peaks-noticeboard','prop-peaks-cart','villager-farmer','villager-merchant','villager-old-woman','villager-guard','villager-baker','villager-child','villager-blacksmith','villager-priestess','town-icon-village','town-icon-harbour','bldg-house-a','bldg-house-b','bldg-house-c','bldg-inn','bldg-shop','bldg-smithy','bldg-chapel','prop-cind-fountain','prop-cind-lamppost','prop-cind-bench','prop-barrels','prop-crates','prop-flowerpots','prop-cind-signpost','prop-cind-cart'];
+const mapArt=()=>[...sceneryArt(),...(SPREAD.north?['town-icon-elderlodge']:[]),NATAL_ART[game.player?.type],'ui-mount-badge','prop-horse-trough','bldg-gate','scenery-crown-estates',...(inPeaks()?[]:CIND_CAPITAL_ONLY),...Object.values(SITE_ART),...(inPeaks()?['bldg-peaks-noodle-shop','bldg-peaks-cottage-a','bldg-peaks-terrace-a','bldg-peaks-bathhouse','bldg-peaks-cottage-b','bldg-peaks-warehouse']:['bldg-cind-cottage-a','bldg-cind-bakery','bldg-cind-terrace-a','bldg-cind-apothecary','bldg-cind-cottage-b','bldg-cind-library']),'bldg-cind-market-hall','bldg-cind-forge','bldg-house','bldg-house-2','bldg-house-3','bldg-teahouse','bldg-herb-shop','bldg-sect-hall','bldg-pilgrim-inn','prop-peaks-statue','prop-peaks-lantern','prop-peaks-bench','prop-peaks-noticeboard','prop-peaks-cart','villager-farmer','villager-merchant','villager-old-woman','villager-guard','villager-baker','villager-child','villager-blacksmith','villager-priestess','town-icon-village','town-icon-harbour','bldg-house-a','bldg-house-b','bldg-house-c','bldg-inn','bldg-shop','bldg-smithy','bldg-chapel','prop-cind-fountain','prop-cind-lamppost','prop-cind-bench','prop-barrels','prop-crates','prop-flowerpots','prop-cind-signpost','prop-cind-cart'];
 /** Of those, what stands far from where you start: the other homeland's towns, the wayside landmarks and your own outer streets. The map opens
  *  without waiting for these (artSoon). If you do start beside one, it fades in a moment later. */
 const mapArtFar=()=>[...Object.values(SITE_ART),'prop-horse-trough','bldg-house-2','bldg-house-3','bldg-sect-hall','bldg-house-a','bldg-house-b','bldg-house-c','bldg-inn','bldg-shop','bldg-smithy','bldg-chapel',
@@ -505,7 +505,10 @@ class MapScene extends Phaser.Scene{
       const icon=n.kind==='capital'?'castle':n.kind==='village'||n.kind==='camp'?'village':n.kind==='gather'?'gather':n.art==='caves'?'cave':n.art;
       g.fillStyle(0x2c2030,.94).fillCircle(x,y,14);
       g.lineStyle(1,vis?0xe9c477:0x807581,1).strokeCircle(x,y,14);
-      c.add(this.add.image(x,y,'atlas-'+icon).setScale(2.35).setAlpha(vis?1:.72));
+      const lodge=n.id==='V_elderlodge'&&artReady(this,'town-icon-elderlodge');
+      const marker=lodge?artFit(this.add.image(x,y,artKey('town-icon-elderlodge')),'town-icon-elderlodge',30)
+        :this.add.image(x,y,'atlas-'+icon).setScale(2.35);
+      c.add(marker.setAlpha(vis?1:.72));
       T(x,y+22,n.label+(vis?'':' (not visited)'),{fontSize:'13px'});
       const z=this.add.circle(x,y,16,0xffffff,.001).setInteractive({useHandCursor:true});c.add(z);z.on('pointerdown',()=>this.mapPick(n));
     });
@@ -533,7 +536,19 @@ class MapScene extends Phaser.Scene{
     const far=n=>Math.hypot(this.hero.x-n.x,this.hero.y-n.y),list=onPhone()?shown.sort((p,q)=>far(p)-far(q)):[];
     $('panel').innerHTML='<h2>Area map · '+B[2]+'</h2><p>'+(list.length?'Choose a place, nearest first. ✓ marks where you can travel at once.':'Click a place on the map to walk or travel there.\n\nYou can fast travel only to places you have already walked to.')+'</p>'+
       list.map((n,i)=>'<button id="m-to'+i+'">'+(this.visited.has(n.id)?'✓ ':'')+esc(n.label)+'</button>').join('')+'<button id="m-world">World map</button>';
-    list.forEach((n,i)=>{$('m-to'+i).onclick=()=>this.mapPick(n);});
+    list.forEach((n,i)=>{
+      const button=$('m-to'+i);
+      if(n.id==='V_elderlodge'&&artReady(this,'town-icon-elderlodge')){
+        const pin=new Image();
+        pin.src=ART_FILES['town-icon-elderlodge'].src;
+        pin.className='map-pin';
+        pin.alt='';
+        pin.height=26;
+        pin.style.verticalAlign='middle';
+        button.prepend(pin);
+      }
+      button.onclick=()=>this.mapPick(n);
+    });
     $('m-world').onclick=()=>{const ui=this.scene.get('ui');this.closeWorldMap(true);ui&&openAtlas(ui);};
   }
   closeWorldMap(full){

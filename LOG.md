@@ -2,6 +2,10 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## Part 12 D4 · Codex
+- Checked the game's adjusted terrain, scatter and scenery in the hidden Wilds. Connected all four road scenes to their region sheets and the Elderlodge marker to the area map and touch menu. The phone menu originally dropped the image when rebuilding the buttons.
+- Local Playwright with touch emulation at 844×390 and 390×844. Checked all four map regions, the visible pin, closing the menu by touch, and road painting for four Wilds areas plus Cindergard and Nine Peaks. No console or page errors in the final run. JavaScript syntax, WildsTest, ScriptVersionsTest and ArtTiersTest passed. No physical phone run or deployment.
+
 ## Wilds D4 sources · Codex
 - Saved four ground sheets, four decal sheets, four scenery strips and the 143x127 Elderlodge marker in docs/art-packs/D4. Checked 13 PNG/WebP pairs, previewed in isolated phone layouts and rechecked aligned edges after adjusting the 16 ground variants.
 
