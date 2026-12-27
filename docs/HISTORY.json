@@ -10,7 +10,7 @@
   ],
   "generated": "2026-12-27",
   "stats": {
-    "commits": 664,
+    "commits": 665,
     "activeDays": 15,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-27",
@@ -21,16 +21,6 @@
     "classes": 4
   },
   "highlights": [
-    {
-      "title": "Closer fights, Flow you can feel, and a proper handheld",
-      "commit": "HEAD",
-      "tags": [
-        "combat",
-        "phone",
-        "new"
-      ],
-      "text": "Fights are seen from closer up, foes move without jumping about, and guardians last long enough to learn. Every strike now sends a spark into your Flow; fill it, then let it go. On phones the buttons look and press like a real handheld, and the direction pad walks the map again."
-    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -1668,6 +1658,17 @@
       ],
       "text": "Roads are painted as soft worn paths, towns are paved in new cobble and flagstone, and the ground scatter is quieter.",
       "date": "2026-12-26"
+    },
+    {
+      "title": "Closer fights, Flow you can feel, and a proper handheld",
+      "commit": "c107c21",
+      "tags": [
+        "combat",
+        "phone",
+        "new"
+      ],
+      "text": "Fights are seen from closer up, foes move without jumping about, and guardians last long enough to learn. Every strike now sends a spark into your Flow; fill it, then let it go. On phones the buttons look and press like a real handheld, and the direction pad walks the map again.",
+      "date": "2026-12-27"
     },
     {
       "title": "Vows, meridians and trouble on the road",
@@ -5060,6 +5061,11 @@
       "hash": "ab88e99",
       "date": "2026-12-27",
       "subject": "Work in progress: Flow you can see and hear, welcome screen offers cultivation and shrines"
+    },
+    {
+      "hash": "c107c21",
+      "date": "2026-12-27",
+      "subject": "Phones: the pad walks the map again and the deck looks like a handheld; Flow rings cut right; softer flashes"
     }
   ]
 }

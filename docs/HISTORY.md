@@ -6,7 +6,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 664
+- commits: 665
 - activeDays: 15
 - firstCommit: 2026-08-24
 - lastCommit: 2026-12-27
@@ -18,7 +18,6 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Highlights
 
-- ****: Closer fights, Flow you can feel, and a proper handheld. Fights are seen from closer up, foes move without jumping about, and guardians last long enough to learn. Every strike now sends a spark into your Flow; fill it, then let it go. On phones the buttons look and press like a real handheld, and the direction pad walks the map again.
 - ****: Chapter I: The Eastern Road is complete. The Whispering Woods is now a finished chapter: three Hearthglen side stories (the lost patrol, wolves at the fold, the glowing feather) with markers on the villagers, companion scenes at each waystation and guardian, a chapter checklist in the journal, and a chapter reward and epilogue that remembers who you helped when you report to Captain Elin.
 - **2026-09-14**: Console game becomes a web RPG. Started as a Java console warrior game with shop and combat; became a Spring Boot service with accounts, saves and a combat engine.
 - **2026-09-15**: Classes, story, crafting, gathering, guilds. Four classes with abilities and builds, a 12-route campaign across four regions with bosses, crafting, gathering, rivals, NPC quests and private guild halls.
@@ -194,6 +193,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 - **2026-12-26**: Equipment works on phones. The equipment page has readable details and real buttons for every piece, on a phone held either way.
 - **2026-12-26**: Menu fixes on phones. Back returns to the list you came from, a closed welcome panel stays closed, and Nine Peaks heroes are no longer offered duels with a Cindergard rival.
 - **2026-12-26**: Softer roads and stone streets. Roads are painted as soft worn paths, towns are paved in new cobble and flagstone, and the ground scatter is quieter.
+- **2026-12-27**: Closer fights, Flow you can feel, and a proper handheld. Fights are seen from closer up, foes move without jumping about, and guardians last long enough to learn. Every strike now sends a spark into your Flow; fill it, then let it go. On phones the buttons look and press like a real handheld, and the direction pad walks the map again.
 - **2026-12-27**: Vows, meridians and trouble on the road. In Cindergard, swear a vow at a lit shrine and be knighted for keeping your word. In the Nine Peaks, open your meridians before you face your Heart Demon. And keep your eyes open out there: robbed wagons, quiet towers and folded hands are waiting along the way.
 - **2026-12-27**: Two lands, two ways to grow. In the Nine Peaks, sit down in the open or at a spirit vein and guide your qi round your body. In Cindergard, win back dark shrines and answer their bells in prayer. And the open country is alive: beasts and bandits roam every region, and you fight them right where you stand.
 - **2026-12-27**: People talk like people. Conversations now show a large portrait and a name, with the words arriving a few sentences at a time and your replies after them, on computers and phones. Menus no longer cover the map, and leaving a dungeon party takes you home to your own land.
@@ -213,6 +213,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `c107c21` 2026-12-27 Phones: the pad walks the map again and the deck looks like a handheld; Flow rings cut right; softer flashes
 - `ab88e99` 2026-12-27 Work in progress: Flow you can see and hear, welcome screen offers cultivation and shrines
 - `9f05087` 2026-12-27 Momentum between fights; swift foes show their combo sooner
 - `97e7d5c` 2026-12-27 Combat review: no more snapping foes or jumping phone picture, closer fights, longer guardians, next foe walks in
