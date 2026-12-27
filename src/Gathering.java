@@ -11,6 +11,7 @@ public enum Gathering {
     private int number(Set<String> flags,String kind){String prefix=key(kind);return flags.stream().filter(f->f.startsWith(prefix)).mapToInt(f->Integer.parseInt(f.substring(prefix.length()))).findFirst().orElse(0);}
     private void put(Set<String> flags,String kind,int value){String prefix=key(kind);flags.removeIf(f->f.startsWith(prefix));flags.add(prefix+value);}
     public int owned(Set<String> flags,int tier){return number(flags,"item"+tier);}
+    void gain(Set<String> flags,int tier,int amount){put(flags,"item"+tier,Math.min(999,owned(flags,tier)+amount));}
     public void consume(Set<String> flags,int tier,int amount){CoopDungeon.require(amount>=0&&owned(flags,tier)>=amount,"Not enough materials.");put(flags,"item"+tier,owned(flags,tier)-amount);}
     public int tool(Set<String> flags){return number(flags,"tool");}
     public String toolName(){return switch(this){case FISHING->"Fishing rod";case MINING->"Pickaxe";case FORAGING->"Forester's axe";};}

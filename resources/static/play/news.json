@@ -1,5 +1,9 @@
 [
  {
+  "title": "Someone at the fire",
+  "text": "The middle stop of a road is no longer the same every time. A healer, a smith, a cook, an old soldier, a storyteller or a forager may be resting there, different people in every kingdom, each with something to offer in place of the spring or the supplies."
+ },
+ {
   "title": "A journal for every land",
   "text": "The creature journal now covers every region of every kingdom you know: what each foe fears, which weapon fitting bites it, how its boss fights, and how often you have beaten it. It is saved with your hero, so it follows you to any device.",
   "date": "2026-12-26"
@@ -52,11 +56,6 @@
  {
   "title": "Seasons",
   "text": "The world turns through four seasons, four weeks each. Each one helps a different trade, changes the land, and sends a wanderer down roads you have already cleared.",
-  "date": "2026-12-26"
- },
- {
-  "title": "Comfort settings",
-  "text": "Set music and effects separately, turn off screen shake, and make panel text larger on a phone. This list of news is new too.",
   "date": "2026-12-26"
  }
 ]

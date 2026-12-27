@@ -2,6 +2,18 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-26 · Somebody new at the middle stop of each road (not deployed yet)
+- **By:** Claude Code
+- The middle stop of every road was the same spring-or-supplies choice. One of six guests now rests there too, different from walk to
+  walk and with their own people in Cindergard, the Nine Peaks and the Wilds: healer, smith, cook, trainer, storyteller, forager.
+- **A trade, not an extra:** taking the guest's offer uses up the stop. Settled when you set out, so reloading changes nothing; pay follows
+  the road's level (`src/Waystop.java`).
+- The stop's text ran off the panel on desktop. What each choice does now shows when you highlight it; the road's story line is in the
+  banner on arrival.
+- **Checked:** full tests (5 new). Bots of all four classes on four roads win 44-48 of 48 whichever choice they take. Seen with a hero of
+  each homeland, on desktop and both phone shapes (the last text change only on desktop and a sideways phone); no page errors. The Wilds
+  guests are tested but not seen in game.
+
 ## 2026-12-26 · Creature journal for every homeland (not deployed yet)
 - **By:** Claude Code
 - The journal only listed Cindergard's 24 monsters, for everyone, and lived in the browser. Now it covers every region of the kingdoms you

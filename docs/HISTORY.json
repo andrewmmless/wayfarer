@@ -10,17 +10,26 @@
   ],
   "generated": "2026-12-26",
   "stats": {
-    "commits": 625,
+    "commits": 626,
     "activeDays": 14,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-26",
-    "linesOfCode": 16434,
-    "testLines": 4596,
+    "linesOfCode": 16513,
+    "testLines": 4648,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
+    {
+      "title": "Someone at the fire",
+      "commit": "HEAD",
+      "tags": [
+        "roads",
+        "world"
+      ],
+      "text": "The middle stop of a road is no longer the same every time. A healer, a smith, a cook, an old soldier, a storyteller or a forager may be resting there, different people in every kingdom, each with something to offer in place of the spring or the supplies."
+    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -4754,6 +4763,11 @@
       "hash": "9ee2cf7",
       "date": "2026-12-26",
       "subject": "Creature journal covers every homeland and is kept in the save"
+    },
+    {
+      "hash": "cb25f48",
+      "date": "2026-12-26",
+      "subject": "History: hash [skip render]"
     }
   ]
 }

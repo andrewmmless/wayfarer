@@ -311,6 +311,10 @@ public final class GameSession {
                 else {claimed.add("mission:scout");say("You study the enemy approach. Start each remaining encounter guarded, but forgo the supply cache.");}
                 room++;mode=Mode.TRAIL;
             }
+            case "guest" -> {
+                require(mode==Mode.SHRINE&&route()!=null,"Nobody is resting here.");
+                say(Waystop.accept(player,claimed,route(),random));room++;mode=Mode.TRAIL;
+            }
             case "spring" -> {
                 require(mode==Mode.SHRINE,"There is no spring here.");
                 int springPercent=area==Area.WHISPERING_WOODS&&Chapters.perk("lost_patrol",claimed)?60:45;
@@ -420,7 +424,7 @@ public final class GameSession {
             case "claim" -> claim(value);
             default -> throw new IllegalArgumentException("Unknown action.");
         }
-        if(Set.of("combat","act","objective","cache","spring","road_choice").contains(action)&&!(Set.of("combat","act").contains(action)&&value!=null&&rivalWasActive)){rewardAdd("xp",Math.max(0,totalXp()-xpBefore));rewardAdd("coins",Math.max(0,player.getCoins()-coinsBefore));}
+        if(Set.of("combat","act","objective","cache","spring","guest","road_choice").contains(action)&&!(Set.of("combat","act").contains(action)&&value!=null&&rivalWasActive)){rewardAdd("xp",Math.max(0,totalXp()-xpBefore));rewardAdd("coins",Math.max(0,player.getCoins()-coinsBefore));}
         if(mode==Mode.TOWN)Chapters.completeReported(player,claimed).forEach(this::say);
         player.configureBuild(claimed,cleared);
     }
@@ -521,7 +525,7 @@ public final class GameSession {
                     say("Wave "+wave+" of 3: "+enemy.getName()+" climbs the barricade.");return;
                 }
                 if(hz==RouteHazard.LAMPS&&!enemy.isBoss()&&RouteHazard.value(claimed,"lamp",6)>0){int miners=RouteHazard.value(claimed,"miners",0)+1;RouteHazard.set(claimed,"miners",miners);say("A trapped miner follows your lamp out. Miners rescued: "+miners+".");}
-                kills++;{String map=Treasure.find(claimed,kills);if(map!=null)say(map);}Cooking.afterVictory(player,claimed).ifPresent(this::say);Crew.afterVictory(claimed).ifPresent(this::say);if(!calmed)drop(enemy.isBoss());if(towerFloor==0)Chapters.onVictory(enemy.getName(),route(),claimed,random).forEach(this::say);
+                kills++;{String map=Treasure.find(claimed,kills);if(map!=null)say(map);}Cooking.afterVictory(player,claimed).ifPresent(this::say);Waystop.afterVictory(player,claimed).ifPresent(this::say);Crew.afterVictory(claimed).ifPresent(this::say);if(!calmed)drop(enemy.isBoss());if(towerFloor==0)Chapters.onVictory(enemy.getName(),route(),claimed,random).forEach(this::say);
                 if(missionActive()&&missionValue("work",0)<2){setMissionValue("work",2);say("With the guardian down, the company secures the site.");}
                 finishRoom();
                 combat=null;
@@ -566,7 +570,7 @@ public final class GameSession {
             double cls=RealTime.classStrike(claimed,player.getPlayerClass());
             double[] beat=RealTime.rhythm(player.getPlayerClass());int place=RealTime.chain(claimed,now,beat.length);BreakSystem.swung(claimed,now);
             double finisher=BreakSystem.finish(claimed);
-            r=combat.playerMove(CombatAction.ATTACK,null,(finisher>0?finisher:RealTime.SWING_SCALE*beat[place-1]*(counter?RealTime.rule(area).counter():1))*cls*Cooking.strikeScale(claimed)*CinderArts.strikeScale(claimed,player.getPlayerClass())*Families.scale(claimed,player.getPlayerClass(),enemy.getName()));
+            r=combat.playerMove(CombatAction.ATTACK,null,(finisher>0?finisher:RealTime.SWING_SCALE*beat[place-1]*(counter?RealTime.rule(area).counter():1))*cls*Cooking.strikeScale(claimed)*Waystop.strikeScale(claimed)*CinderArts.strikeScale(claimed,player.getPlayerClass())*Families.scale(claimed,player.getPlayerClass(),enemy.getName()));
             require(r.accepted(),String.join(" ",r.events()));
             if(finisher>0)say("Finisher!");
             if(enemy.getHealth()<before){CinderArts.struck(claimed);if(finisher>0)cinder(CinderArts.burnMarks(claimed,player.getPlayerClass(),before-enemy.getHealth()));else CinderArts.mark(claimed,player.getPlayerClass());}
@@ -584,7 +588,7 @@ public final class GameSession {
             boolean counter=claimed.remove("rt:open");
             double cls=RealTime.classStrike(claimed,player.getPlayerClass());
             double finisher=BreakSystem.finish(claimed);
-            r=combat.playerMove(CombatAction.ATTACK,null,(finisher>0?finisher+RealTime.CHARGE_SCALE:RealTime.CHARGE_SCALE*(counter?RealTime.rule(area).counter():1))*cls*Cooking.strikeScale(claimed)*CinderArts.strikeScale(claimed,player.getPlayerClass())*Families.scale(claimed,player.getPlayerClass(),enemy.getName()));
+            r=combat.playerMove(CombatAction.ATTACK,null,(finisher>0?finisher+RealTime.CHARGE_SCALE:RealTime.CHARGE_SCALE*(counter?RealTime.rule(area).counter():1))*cls*Cooking.strikeScale(claimed)*Waystop.strikeScale(claimed)*CinderArts.strikeScale(claimed,player.getPlayerClass())*Families.scale(claimed,player.getPlayerClass(),enemy.getName()));
             require(r.accepted(),String.join(" ",r.events()));
             if(enemy.getHealth()<before){CinderArts.struck(claimed);if(finisher>0)cinder(CinderArts.burnMarks(claimed,player.getPlayerClass(),before-enemy.getHealth()));else CinderArts.mark(claimed,player.getPlayerClass());}
             RealTime.afterClassStrike(claimed,player.getPlayerClass(),cls).ifPresent(this::say);
@@ -947,6 +951,7 @@ public final class GameSession {
         view.put("story",StoryPath.view(claimed,cleared));view.put("storyDecision",StoryConsequences.view(claimed,cleared));view.put("storyCatchupXp",StoryConsequences.catchupXp(player,claimed,cleared));
         view.put("companion",WildArts.view(claimed));view.put("tracking",WildHunt.view(claimed,cleared));view.put("ridingHorsePrice",RIDING_HORSE_PRICE);view.put("heroOrigin",Objects.toString(Ranks.origin(claimed),"")); /* "origin" is the homeland */view.put("ranks",Ranks.view(player,claimed));view.put("postGame",PostGame.view(player,claimed,cleared));view.put("kingdom",Kingdoms.current(claimed).id());view.put("origin",Kingdoms.origin(claimed).id());view.put("ascension",Ascension.view(player,claimed));view.put("cultivation",Cultivation.view(player,claimed,cleared));view.put("kingdoms",Kingdoms.view(claimed,cleared));view.put("promotions",WorldNames.promotionView(player.getPlayerClass(),cleared));view.put("gearAdvice",gearAdvice());view.put("tutorial",claimed.contains("tutorial:active"));
         view.put("relics",Relics.view(claimed));view.put("circuit",Circuit.view(claimed,cleared));view.put("routes",SubArea.ALL.stream().filter(r->!Kingdoms.hiddenFrom(r.area().getKingdom(),claimed)).map(r->Map.of("kingdom",r.area().getKingdom(),"index",r.index(),"area",r.area(),"name",r.name(),"minLevel",r.minLevel(),"maxLevel",r.maxLevel(),"mission",r.mission(),"unlocked",r.unlocked(claimed,cleared),"complete",r.complete(claimed,cleared))).toList());
+        if(route()!=null&&mode==Mode.SHRINE)view.put("guest",Waystop.view(claimed,route()));
         if(route()!=null){Chapters.Beat beat=Chapters.beat(route().index());view.put("route",Map.of("name",route().name(),"mission",route().mission(),"opening",route().opening(),"ending",StoryConsequences.ending(route().index(),route().ending(),claimed),"guardian",route().guardian(),"waystation",beat==null?"":beat.waystation(),"guardianScene",beat==null?"":beat.guardian()));}
         List<Map<String,Object>> archive=new ArrayList<>(SubArea.ALL.stream().filter(r->r.complete(claimed,cleared)).map(r->Map.<String,Object>of("name",r.name(),"text",StoryConsequences.ending(r.index(),r.ending(),claimed))).toList());archive.addAll(Chapters.archive(claimed));view.put("storyArchive",archive);
         view.put("mode",mode);view.put("area",area);view.put("room",room);view.put("towerFloor",towerFloor);view.put("towerBest",towerBest);view.put("tower",Circuit.tower(towerOpen(),towerBest+1));
