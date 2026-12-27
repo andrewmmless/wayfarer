@@ -3,11 +3,9 @@
 Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 
 ## New requests (Andrew, 2026-12-27)
-- **"start continuously build"** (Andrew, 2026-12-27; Claude, same branch): non-stop building is on in this chat only,
-  on `claude/happy-hypatia-ocda6r`. "I also don't want you to stop even if you think we should close chat until 9:30 am central" (15:30 UTC, 2026-12-27).
 - **Each kingdom should play differently, and fights in more places** (Andrew, 2026-12-27; Claude, same branch): all six steps of the plan at the
   top of `docs/POWER_SYSTEM.md` are built, tested and on `main`. **Left:** go live. Three deploys were used on 2026-12-27, so push `main` to
-  `rework` on the next day (it also carries the combat review, group fights, duels, the Flow look and the new phone buttons). Then Andrew plays it on a phone and says how cultivating, praying and the open country feel.
+  `rework` on the next day (it also carries the combat review, group fights, duels, brawls with allies, two foes in every co-op dungeon, the Flow look, lighter fight data and the new phone buttons). `main` can fast-forward `rework`, and old saves were tested against it. First merge `claude/focused-faraday-xpybyv` into `main` and run all tests: it has finished work that is not on `main` (solo fights pause while a menu is open) and queue notes, and it touches the same fight files. The chat is closed (2026-12-27) and non-stop building ended with it. Then Andrew plays it on a phone and says how cultivating, praying, group fights and the open country feel.
 
 ## In progress
 - **"start continuous building while chatgpt does art"** (Andrew, 2026-12-26; Claude, `claude/continuous-build-1226`). Work that

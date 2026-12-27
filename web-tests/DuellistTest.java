@@ -18,6 +18,15 @@ class DuellistTest {
         RealTimeFightTest bot=new RealTimeFightTest();GameSession g=hero(PlayerClass.WARRIOR,true,20,bot,3);
         for(String bad:List.of("scene:bridge:gorges:2","scene:monk:gorges:0","scene:bridge:gorges:"))assertThrows(IllegalArgumentException.class,()->g.command("wild",bad),bad);
     }
+    @Test void whoeverYouStandWithFightsBesideYou(){
+        for(String go:List.of("scene:cave:cloudfoot:0","scene:bridge:gorges:1")){
+            RealTimeFightTest bot=new RealTimeFightTest();GameSession g=hero(PlayerClass.WARRIOR,true,20,bot,3);g.command("wild",go);String ally=WildFight.ally(g.snapshot().claimed());assertEquals(go.contains("cave")?"Mountain Bear":"Crimson Lotus Disciple",ally);
+            assertEquals(ally,((Map<?,?>)((Map<?,?>)g.view().get("wild")).get("ally")).get("name"));int blows=0,most=0,full=0;
+            for(int i=0;i<200;i++){g.player().setHealth(g.player().getMaxHealth());bot.now+=50;full=Math.max(full,g.snapshot().battle().maxHealth());RealTimeFightTest.tryAct(g,"tick");
+                for(String l:g.snapshot().log())if(l.startsWith(ally+" strikes for ")){blows++;most=Math.max(most,Integer.parseInt(l.replaceAll("\\D+","")));}}
+            assertTrue(blows>0,"the ally joined in");assertTrue(most<=full/20,"company, not a rescue: "+most+" of "+full);}
+        RealTimeFightTest bot=new RealTimeFightTest();GameSession g=hero(PlayerClass.WARRIOR,true,20,bot,3);g.command("wild","scene:monk:gorges");assertNull(WildFight.ally(g.snapshot().claimed()));
+    }
     @Test void inABrawlTheOtherSideComesTwoAtOnce(){
         for(int side=0;side<2;side++){
             RealTimeFightTest bot=new RealTimeFightTest();GameSession g=hero(PlayerClass.WARRIOR,true,10,bot,3);String other=side==0?"Black Wind Bandit":"Mountain Bear";

@@ -60,7 +60,7 @@ class LiveFight{
     this.brkBar=s.add.rectangle(0,0,FOE_BAR,2,0xe8e2d0).setOrigin(0,.5).setDepth(42).setVisible(false);
     this.finTxt=s.add.text(0,0,'',txt(20,'#fff2a0')).setOrigin(.5).setDepth(44);
     this.teach=s.add.text(0,0,'',txt(17,'#ffffff')).setOrigin(.5).setDepth(45);
-    this.flow=new FlowLook(s);this.mates=new Map();this.slot=game.action?.pack?.front;
+    this.flow=new FlowLook(s);this.mates=new Map();this.slot=game.action?.pack?.front;this.bringAlly();
     this.shTxt=s.add.text(0,0,'',txt(13,'#9ad8ff')).setOrigin(.5).setDepth(43);
     this.feed=s.add.text(14,H-110,'',{fontFamily:UFONT,fontSize:'14px',color:'#f3e6d3',stroke:'#000',strokeThickness:4,lineSpacing:2}).setScrollFactor(0).setDepth(60);
     this.lines=[];
@@ -138,6 +138,7 @@ class LiveFight{
       else if(/^Guard broken!/.test(l))this.clash('GUARD BROKEN','#ffe08a','break',this.foe.x,this.foe.y-30);
       else if(/^Interrupted!/.test(l))this.clash('INTERRUPTED','#9ad8ff','parry',this.foe.x,this.foe.y-50);
       else if(/^It hits empty ground/.test(l)){this.pop(this.foe.x,this.foe.y-95,'STUCK','#ffe08a',22);FX.sfx('break');s.cameras.main.shake(140,.009);artPuff(s,'fx-hit-sparks',this.foe.x,this.foe.y+20,130,45,50,{add:true});}
+      else if(this.ally&&l.startsWith(this.ally.name+' strikes for '))this.ally.at=performance.now();
       else if(/slip past/.test(l))this.pop(this.hero.x,this.hero.y-60,'dodged','#cfe8ff',16);
       this.lines.push(l);}
     this.lines=this.lines.slice(-3);this.feed.setText(this.lines.map(x=>shortLine(x,90)).join('\n'));this.feed.setY(H-20-this.feed.height);
@@ -254,6 +255,18 @@ class LiveFight{
     pk.others.forEach((o,i)=>artLoad(this.s,enemyArtAll(o.name,enemyKind(o.name)),()=>{
       const now=game.action?.pack;if(this.over||this.mates.has(o.slot)||!now?.others.some(x=>x.slot===o.slot))return;
       const f=enemyImg(this.s,i?this.hero.x-side*300:this.foe.x+side*150,this.hero.y-34+i*50,enemyKind(o.name),88,o.name);this.addMate(o,f);if(o.elite){f.glowed=true;eliteGlow(this.s,f);}}));
+  }
+  /** Whoever you took the side of stands at your back and steps in when the foe swings. */
+  bringAlly(){
+    const a=game.wild?.ally,s=this.s;if(!a)return;
+    artLoad(s,a.type?duellistArt(a):enemyArtAll(a.name,enemyKind(a.name)),()=>{
+      if(this.over||this.ally)return;const x=this.hero.x-150,y=this.hero.y+30,sp=a.type?echoArt(s,x,y,64,a)||heroImg(s,x,y,64,a.type,a.home):enemyImg(s,x,y,enemyKind(a.name),80,a.name);
+      this.ally={sp:sp.setAlpha(0).setDepth(8.3),name:a.name,at:0,x,y,shadow:s.add.ellipse(x,y+36,52,12,0x000000,.3).setDepth(7)};s.tweens.add({targets:sp,alpha:1,duration:300});});
+  }
+  allyTick(now,dt){
+    const a=this.ally;if(!a)return;const side=this.foe.x>=this.hero.x?1:-1,v=this.s.cameras.main.worldView,small=Handheld.portrait();
+    const tx=Phaser.Math.Clamp(this.hero.x-side*(small?72:96),v.x+36,v.right-36),ty=this.hero.y+30,k=Math.min(1,dt/220);a.x+=(tx-a.x)*k;a.y+=(ty-a.y)*k;
+    const t=(now-a.at)/420,go=t<1?Math.sin(Math.PI*t):0;a.sp.setPosition(a.x+(this.foe.x-side*46-a.x)*go,a.y).setFlipX(side<0);if(a.sp.pose)a.sp.pose(t<.25?1:t<.8?2:0);a.shadow.setPosition(a.sp.x,a.y+36);
   }
   /** They keep their distance, each on the side of the hero it is already on: behind the foe in front, or at the hero's back. */
   circle(now,dt){
@@ -403,7 +416,7 @@ class LiveFight{
     if(until<=0&&this.lunged<this.strikeAt&&this.danger&&this.isRanged){this.lunged=this.strikeAt;this.foeHit=now+200;}
     if(until<=0&&this.lunged<this.strikeAt&&this.danger){this.lunged=this.strikeAt;this.foeHit=now+260;
       this.lunge={at:now,by:Phaser.Math.Clamp(this.hero.x+side*this.gap()*.5-this.fx,-150,150),side};} // and a small hop back after the blow
-    this.foe.x=this.foeAt(now,dt);this.circle(now,dt);
+    this.foe.x=this.foeAt(now,dt);this.circle(now,dt);this.allyTick(now,dt);
     // Telegraph: a ring closes on the hero and reaches it as the blow lands.
     const tellTime=game.action?.tell||650,heavyHit=!!game.action?.heavy,tellOn=this.danger&&until>0&&until<tellTime&&!(game.action?.staggered&&until>tellTime-80);
     // Marked ground: the blow falls where the hero stood when it was called, so walking out of the ring is an answer too.
@@ -471,7 +484,7 @@ class LiveFight{
   }
   static key(){const e=game.enemy||{};return e.name+'|'+e.maxHealth+'|'+(game.action?.wave||0)+'|'+(game.wild?.step||0)+'|'+(game.action?.pack?.front??'');}
   end(){
-    for(const m of this.mates.values()){for(const o of [m.shadow,m.bg,m.bar])o.destroy();}
+    for(const m of this.mates.values()){for(const o of [m.shadow,m.bg,m.bar])o.destroy();}if(this.ally)this.ally.sp.pose&&this.ally.sp.pose(0);
     // real time, not the scene's: its timers count capped frames, so a slow phone waited seconds here after every fight
     const leave=()=>setTimeout(()=>{if(this.s.live===this&&this.s.sys.isActive())go(this.s);},750);
     this.over=true;this.talk.setVisible(false);this.tellG.clear();this.markG.clear();this.brkBg.setVisible(false);this.brkBar.setVisible(false);this.finTxt.setText('');this.teach.setText('');this.foe.setAngle(0);this.vig&&this.vig.setVisible(false);this.sealG&&this.sealG.clear();this.flow.hide();const s=this.s;this.hz.setVisible(false);this.ring.setVisible(false);this.ringArt&&this.ringArt.setVisible(false);this.foe.pose&&this.foe.pose(0);this.heavy.setText('');this.tell.setText('');this.ready.setText('');

@@ -2,6 +2,12 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-27 · Whoever you side with fights beside you
+- **By:** Claude Code, last step of the non-stop build.
+- In quarrels and brawls the side you picked now stands at your back and steps in with a light blow (4% of the foe's health) each time the foe attacks.
+- **Checked:** server test, all classes in every quarrel and brawl, seen in a browser in both lands. Not checked: a phone.
+- Also checked today: saves made by the live version (mid-road, in town, mid-dungeon) open unchanged in this one and play on.
+
 ## 2026-12-27 · Brawls on the road: beasts against bandits
 - **By:** Claude Code, for Andrew's "the only manhwa where there aren't a lot of monsters is when they're fighting eachother".
 - Six new meetings, three in each land: wolves and bandits over a deer, a bear whose cave was picked by bandits, and so on. They trade blows on the map until you choose a side or leave them to it. What is left of the other side then comes two at once (one at a time for a new hero). Each choice has its own ending.

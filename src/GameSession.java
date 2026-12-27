@@ -837,6 +837,7 @@ public final class GameSession {
             Enemy.Move planned=enemy.move(combat.getRound());
             if(CombatEngine.damaging(planned)&&burstSeals())return true; // talismans go off as the foe attacks
             if(CombatEngine.damaging(planned)&&spiritStrike(ArtTiers.swordStrike(claimed),player.getPlayerClass()==PlayerClass.MAGE?"The array flashes for ":"The floating sword strikes for "))return true;
+            if(CombatEngine.damaging(planned)&&spiritStrike(WildFight.help(claimed,enemy),WildFight.ally(claimed)+" strikes for "))return true;
             if(CombatEngine.damaging(planned)&&spiritStrike(PeaksMoves.bloom(claimed),"The venom blossom bursts for "))return true;
             int blade=!evaded&&CombatEngine.damaging(planned)&&!enemy.hasStatus(StatusEffect.Kind.STUN)?ArtTiers.block(claimed):-1;
             boolean parried=!evaded&&blade<0&&!enemy.hasStatus(StatusEffect.Kind.STUN)&&BreakSystem.parries(claimed,planned,strike);

@@ -95,6 +95,14 @@ final class WildFight {
         String[] at=r[1].split("@");KingdomData.Scene s=scene(at[0]);if(s==null||s.ways()==null)return null;
         return new String[]{s.ways().get(at.length>2?1-Integer.parseInt(at[2]):Integer.parseInt(r[2])),home(s)};
     }
+    /** Where the hero took a side: whoever they stand with, fighting beside them. Null in every other fight. */
+    static String ally(Set<String> flags){
+        String[] r=run(flags);if(r==null||!r[0].equals("scene"))return null;String[] at=r[1].split("@");
+        KingdomData.Scene s=at.length>2?scene(at[0]):null;return s==null?null:s.foes().get(Integer.parseInt(at[2]));
+    }
+    /** What an ally's blow does each time the foe strikes: company more than rescue. */
+    static final int ALLY_PERCENT=4;
+    static int help(Set<String> flags,Enemy foe){return ally(flags)==null?0:Math.max(1,foe.getMaxHealth()*ALLY_PERCENT/100);}
     private static String home(KingdomData.Scene s){return KingdomData.ALL.stream().filter(k->k.scenes()!=null&&k.scenes().contains(s)).findFirst().map(KingdomData.Kingdom::id).orElse("cindergard");}
     static int calm(Set<String> flags){return flags.stream().filter(f->f.startsWith("wf:calm:")).mapToInt(f->Integer.parseInt(f.substring(8))).max().orElse(0);}
     private static void setCalm(Set<String> flags,int n){flags.removeIf(f->f.startsWith("wf:calm:"));if(n>0)flags.add("wf:calm:"+n);}
@@ -137,6 +145,9 @@ final class WildFight {
     /** The fight under way, for the screen. */
     static Map<String,Object> now(Set<String> flags){
         String[] r=run(flags),w=looks(flags);if(r==null)return null;
-        Map<String,Object> m=new LinkedHashMap<>(Map.of("on",true,"kind",r[0],"id",r[1],"step",Integer.parseInt(r[2])));if(w!=null)m.put("duellist",Map.of("type",w[0],"home",w[1]));return m;
+        Map<String,Object> m=new LinkedHashMap<>(Map.of("on",true,"kind",r[0],"id",r[1],"step",Integer.parseInt(r[2])));if(w!=null)m.put("duellist",Map.of("type",w[0],"home",w[1]));
+        String ally=ally(flags);if(ally!=null){String[] at=r[1].split("@");KingdomData.Scene s=scene(at[0]);Map<String,Object> a=new LinkedHashMap<>(Map.of("name",ally));
+            if(s.ways()!=null){a.put("type",s.ways().get(Integer.parseInt(at[2])));a.put("home",home(s));}m.put("ally",a);}
+        return m;
     }
 }
