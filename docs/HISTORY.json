@@ -10,7 +10,7 @@
   ],
   "generated": "2026-12-27",
   "stats": {
-    "commits": 651,
+    "commits": 652,
     "activeDays": 15,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-27",
@@ -21,15 +21,6 @@
     "classes": 4
   },
   "highlights": [
-    {
-      "title": "Fights can be paused",
-      "commit": "HEAD",
-      "tags": [
-        "combat",
-        "interface"
-      ],
-      "text": "Opening any menu in a solo fight now stops it, and it carries on exactly where it was. On a phone held sideways, menus opened in a fight used to stay invisible while the foe kept hitting you."
-    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -1667,6 +1658,16 @@
       ],
       "text": "Roads are painted as soft worn paths, towns are paved in new cobble and flagstone, and the ground scatter is quieter.",
       "date": "2026-12-26"
+    },
+    {
+      "title": "Fights can be paused",
+      "commit": "ab9ec92",
+      "tags": [
+        "combat",
+        "interface"
+      ],
+      "text": "Opening any menu in a solo fight now stops it, and it carries on exactly where it was. On a phone held sideways, menus opened in a fight used to stay invisible while the foe kept hitting you.",
+      "date": "2026-12-27"
     },
     {
       "title": "People talk like people",
@@ -4972,6 +4973,11 @@
       "hash": "9c0be8a",
       "date": "2026-12-27",
       "subject": "History: link the dialogue entry"
+    },
+    {
+      "hash": "ab9ec92",
+      "date": "2026-12-27",
+      "subject": "Solo fights pause while a menu is open; menus show in a fight on a sideways phone"
     }
   ]
 }

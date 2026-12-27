@@ -6,7 +6,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 651
+- commits: 652
 - activeDays: 15
 - firstCommit: 2026-08-24
 - lastCommit: 2026-12-27
@@ -18,7 +18,6 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Highlights
 
-- ****: Fights can be paused. Opening any menu in a solo fight now stops it, and it carries on exactly where it was. On a phone held sideways, menus opened in a fight used to stay invisible while the foe kept hitting you.
 - ****: Chapter I: The Eastern Road is complete. The Whispering Woods is now a finished chapter: three Hearthglen side stories (the lost patrol, wolves at the fold, the glowing feather) with markers on the villagers, companion scenes at each waystation and guardian, a chapter checklist in the journal, and a chapter reward and epilogue that remembers who you helped when you report to Captain Elin.
 - **2026-09-14**: Console game becomes a web RPG. Started as a Java console warrior game with shop and combat; became a Spring Boot service with accounts, saves and a combat engine.
 - **2026-09-15**: Classes, story, crafting, gathering, guilds. Four classes with abilities and builds, a 12-route campaign across four regions with bosses, crafting, gathering, rivals, NPC quests and private guild halls.
@@ -194,6 +193,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 - **2026-12-26**: Equipment works on phones. The equipment page has readable details and real buttons for every piece, on a phone held either way.
 - **2026-12-26**: Menu fixes on phones. Back returns to the list you came from, a closed welcome panel stays closed, and Nine Peaks heroes are no longer offered duels with a Cindergard rival.
 - **2026-12-26**: Softer roads and stone streets. Roads are painted as soft worn paths, towns are paved in new cobble and flagstone, and the ground scatter is quieter.
+- **2026-12-27**: Fights can be paused. Opening any menu in a solo fight now stops it, and it carries on exactly where it was. On a phone held sideways, menus opened in a fight used to stay invisible while the foe kept hitting you.
 - **2026-12-27**: People talk like people. Conversations now show a large portrait and a name, with the words arriving a few sentences at a time and your replies after them, on computers and phones. Menus no longer cover the map, and leaving a dungeon party takes you home to your own land.
 - **2026-12-27**: Menus worth opening. Every menu on a computer now opens in one clear window: your hero beside the main list, tabs for every page, and an equipment page with worn gear, a filtered bag and a straight comparison before you change anything.
 - **2026-12-27**: Duels worth winning. The other hero now fights like their class and raises a guard that turns plain strikes aside. Break it with a charged strike or a technique, dodge the heavy blows, and earn Flow by fighting well. Every fight also starts with enough Flow to use a first technique at once.
@@ -211,6 +211,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `ab9ec92` 2026-12-27 Solo fights pause while a menu is open; menus show in a fight on a sideways phone
 - `9c0be8a` 2026-12-27 History: link the dialogue entry
 - `3701543` 2026-12-27 Dialogue on phones: portrait, typed lines, replies after them
 - `e80c8fd` 2026-12-27 Dialogue with portrait, name plate and typed lines; menus no longer overlap maps, reopen late or lead to the wrong town
