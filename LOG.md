@@ -2,6 +2,12 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-26 · Second server created in Ohio (not connected yet)
+- **By:** Claude Code
+- Free Render service `wayfarer-ohio`, in the same region as the database, built from `rework`. The old server is unchanged and still live.
+- It has no database values yet, so it refuses to start (`ProductionGuard`). Nothing about speed or saves has been checked on it. Next
+  steps are in `QUEUE.md`, "Waiting on Andrew".
+
 ## 2026-12-26 · Players no longer queue behind each other (not deployed yet)
 - **By:** Claude Code
 - **Found by a load test:** every command from every player took one shared database lock, so the whole server did one command at a time.

@@ -146,9 +146,13 @@ The Rootbound Warden needs its own picture (a stone golem stands in). Academy st
 open: the city outside the hall (art), and a market between players (rules against abuse first).
 
 ## Waiting on Andrew
-- **Decide: move the game server next to the database?** The server is in Oregon, the database in Ohio, so every action crosses the country
-  several times. Recommended: yes, a new free Render service in Ohio. Accounts and saves stay; the web address changes, unless you own a
-  domain, and the first build uses build minutes.
+- **Connect the Ohio server** (Andrew said yes, 2026-12-26). `wayfarer-ohio` exists on Render: free, next to the database, same `rework`
+  version, https://wayfarer-ohio.onrender.com. It cannot start until Andrew copies `DATABASE_URL`, `DATABASE_USERNAME` and
+  `DATABASE_PASSWORD` from the old service (`wayfarer`) in the Render dashboard. An AI must not enter these.
+  Then: check sign-in, saves and speed against the old server. Keep the old one until Andrew says it is proven.
+  - Automatic builds are off there, so a push to `rework` updates only the old server: deploy the new one by hand, and count its builds.
+  - It is allowed to sleep (`KEEPALIVE_URL` points at itself): the old server stays awake all month and uses about 744 of the 750 free
+    hours they share. When switching, suspend the old one, then remove `KEEPALIVE_URL` and turn on automatic builds.
 - **Make the first backup of the live saves:** run `.\scripts\backup.ps1` on your PC and paste the three `DATABASE_` values from Render
   when it asks. It only reads. Steps in `docs/DEPLOYMENT.md`, "Backups".
 - **Saber hero animation:** open `docs/art-packs/references/saber-preview.html` and decide whether it goes into the game. The
