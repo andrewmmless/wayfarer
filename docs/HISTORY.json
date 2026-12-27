@@ -8,14 +8,14 @@
     "Supabase (Postgres)",
     "Render"
   ],
-  "generated": "2026-12-26",
+  "generated": "2026-12-27",
   "stats": {
-    "commits": 636,
-    "activeDays": 14,
+    "commits": 639,
+    "activeDays": 15,
     "firstCommit": "2026-08-24",
-    "lastCommit": "2026-12-26",
-    "linesOfCode": 16766,
-    "testLines": 4893,
+    "lastCommit": "2026-12-27",
+    "linesOfCode": 16921,
+    "testLines": 4947,
     "regions": 4,
     "routes": 12,
     "classes": 4
@@ -1658,6 +1658,16 @@
       ],
       "text": "Roads are painted as soft worn paths, towns are paved in new cobble and flagstone, and the ground scatter is quieter.",
       "date": "2026-12-26"
+    },
+    {
+      "title": "Secret realms",
+      "commit": "2ec5470",
+      "tags": [
+        "combat",
+        "new"
+      ],
+      "text": "Six short trials hide behind the roads you have cleared: beat a burning candle, survive a house of glass, or choose which of three keepers to face first. Nothing is lost if you fall. Look under Menu, Adventure tools.",
+      "date": "2026-12-27"
     }
   ],
   "next": [
@@ -4849,6 +4859,21 @@
       "hash": "48487b1",
       "date": "2026-12-26",
       "subject": "Log the shared lock and its load test"
+    },
+    {
+      "hash": "3daaaab",
+      "date": "2026-12-26",
+      "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "bc577e7",
+      "date": "2026-12-26",
+      "subject": "Ohio server created; what is left to connect it [skip render]"
+    },
+    {
+      "hash": "2ec5470",
+      "date": "2026-12-27",
+      "subject": "Secret realms: six short trials with one rule each; town fights no longer show the last road"
     }
   ]
 }

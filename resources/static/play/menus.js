@@ -323,7 +323,7 @@ function hub(scene,section='main'){
       BTN('h-adventure','Adventure tools')+BTN('h-settings','Hero & settings'),
     adventure:()=> (scene.openWorldMap?BTN('h-map','Area map'):'')+BTN('h-wmap','World map')+
       (scene.city?BTN('h-directions','Town directions'):'')+
-      (game.tracking?BTN('h-track','Tracking',{dis:!town}):'')+BTN('h-beast','Creature journal')+BTN('h-deeds','Deeds book')+BTN('h-works','Village works')+BTN('h-circuit','Second Circuit')+((game.tower||{}).open?BTN('h-tower','Endless Tower'):'')+BTN('h-bells','Ten Bells',{desc:'This week’s climb: ten foes, one after another.'})+BTN('h-relics','Named treasures')+BTN('h-forge','Crafting',{dis:!town})+
+      (game.tracking?BTN('h-track','Tracking',{dis:!town}):'')+BTN('h-beast','Creature journal')+BTN('h-deeds','Deeds book')+BTN('h-works','Village works')+BTN('h-circuit','Second Circuit')+((game.tower||{}).open?BTN('h-tower','Endless Tower'):'')+BTN('h-bells','Ten Bells',{desc:'This week’s climb: ten foes, one after another.'})+((game.realms||[]).length?BTN('h-realms','Secret realms',{desc:'Three foes in a row, under one strange rule.'}):'')+BTN('h-relics','Named treasures')+BTN('h-forge','Crafting',{dis:!town})+
       BTN('h-rival','Training yard',{dis:!town})+
       BTN('h-pastimes','Pastimes')+BTN('h-board','Adventurers')+BTN('h-back','‹ Main menu'),
     pastimes:()=> BTN('h-season',seasonName(),{desc:seasonLine()})+BTN('h-fest',(game.festival?.on?'':'Next: ')+(game.festival?.name||'Festivals'),{desc:festivalLine()})+BTN('h-home',homeOwned()?'Go home · '+game.home.town:'A home of your own',{dis:!town,desc:homeOwned()?'':'Any empty house in a town is for sale. Walk in and have a look.'})+BTN('h-wf','Watchfires (board game)',{dis:!town})+(game.companion?BTN('h-companion','Companion · '+game.companion.beast,{dis:!town}):BTN('h-pet','Dog or cat',{dis:!town}))+BTN('h-places','Hidden places')+BTN('h-academy','The Academy')+BTN('h-crew','Your '+((game.crew||{}).word||'squire')+'s',{dis:!town})+BTN('h-adventure','‹ Back'),
@@ -348,6 +348,7 @@ function hub(scene,section='main'){
   on('h-crew',()=>showScreen(scene,'crew'));on('h-home',()=>goHome(scene));on('h-fest',()=>showScreen(scene,'festival'));
   on('h-tower',()=>showScreen(scene,'tower'));
   on('h-season',()=>flash(seasonLine()));on('h-bells',()=>showScreen(scene,'bells'));
+  on('h-realms',()=>showScreen(scene,'realms'));
   on('h-relics',()=>showScreen(scene,'relics'));
   on('h-deeds',()=>showScreen(scene,'deeds'));
   on('h-stats',async()=>{await beat();showScreen(scene,'stats');});
@@ -469,6 +470,26 @@ const SCREENS={
     h+=BTN('tb-who','This week’s ten',{desc:'The same for everyone. '+(b.foes||[]).map((n,i)=>(i+1)+' '+n).join(', ')+'. The fifth and tenth are great foes.'});
     return {html:h+BTN('s-back','‹ Back'),binds};
   },
+  /** Secret realms: one line each, then a page with the rule and, for the thrones, the order to choose. */
+  realms(scene){
+    const list=game.realms||[],binds=[];
+    let h='<h2>Secret realms</h2><p>Three foes in a row, under one rule that changes the fight. Nothing is lost if you fall. The first finish pays coins.</p>';
+    list.forEach((r,i)=>{h+=BTN('rm'+i,(r.done?'✓ ':'')+(r.open?r.name:'Not found yet'),{plain:true,dis:!r.open,desc:r.open?'Level '+r.level+'. '+r.rule:'Clear '+r.road+' to find it.'});
+      binds.push(['rm'+i,()=>showScreen(scene,'realm',{id:r.id,order:[]})]);});
+    return {html:h+BTN('s-back','‹ Back'),binds};
+  },
+  realm(scene,pick){
+    const r=(game.realms||[]).find(x=>x.id===pick?.id),town=game.mode==='TOWN',binds=[];if(!r)return SCREENS.realms(scene);
+    const go=value=>{scene.registry.set('resume',scene.d?.from||{k:'map',x:scene.hero.x,y:scene.hero.y});sact(scene,'realm',value,'');};
+    const pays=r.done?'Finished before, so no more coins.':'+'+r.coins+' coins the first time.';
+    let h='<h2>'+esc(r.name)+'</h2><p>'+esc(r.intro)+'\n'+(r.gifts.length?(pick.order.length?'Then who?':'Who do you face first?'):esc(r.rule))+'</p>';
+    if(!r.gifts.length){h+=BTN('rm-go',town?'Step inside':'Go to a town first',{plain:true,dis:!town,desc:'Level '+r.level+': '+r.foes.join(', ')+'. '+pays});binds.push(['rm-go',()=>go(r.id)]);}
+    else r.gifts.forEach((g,i)=>{const at=pick.order.indexOf(i);
+      h+=BTN('rm'+i,(at>=0?(at+1)+'. ':'')+r.foes[i],{plain:true,dis:!town||at>=0,desc:'Beaten: '+g.charAt(0).toLowerCase()+g.slice(1)+'. '+(town?'Level '+r.level+'. '+pays:'Go to a town first.')});
+      binds.push(['rm'+i,()=>{const o=pick.order.concat(i);if(o.length<2)showScreen(scene,'realm',{id:r.id,order:o});else go(r.id+':'+o.concat([0,1,2].filter(x=>!o.includes(x))).join(''));}]);});
+    binds.push(['s-back',()=>pick.order.length?showScreen(scene,'realm',{id:r.id,order:[]}):showScreen(scene,'realms')]);
+    return {html:h+BTN('s-back','‹ Back'),binds};
+  },
   help(){
     const rows=[['Move','Hold the arrows. Walk on and you break into a jog.'],['A','Talk, enter, dig or look closer when a name shows.'],
       ['Fights','⚔ strikes. Dodge as the ring closes. Hold back for the big red blow. Strike just before a quick one to parry.'],
@@ -520,6 +541,7 @@ const SCREENS={
       ['Expeditions',n(s.expeditions),'Times you set out.'],['Co-op clears',n(s.coop),'Dungeons finished together.'],
       ...(s.heaven?[['Heaven\'s Ladder','rank '+n(s.heaven),'Your best climb.']]:[]),
       ...(s.bells?[['Ten Bells',n(s.bells)+' of 10','Most bells rung in one climb.']]:[]),
+      ...(s.realms?[['Secret realms',n(s.realms),'Finished at least once.']]:[]),
       ...(s.duels?[['Friendly duels won',n(s.duels),'Against the heroes of players you met.']]:[]),
       ['Gathering trips',n(s.gathered),'Meals cooked: '+n(s.cooked)+'. Items crafted: '+n(s.crafted)+'.']];
     let h='<h2>Stats</h2><p>Everything but foes and falls is counted from '+since+'.</p>';

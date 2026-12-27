@@ -1,5 +1,10 @@
 [
  {
+  "title": "Secret realms",
+  "text": "Six short trials hide behind the roads you have cleared: beat a burning candle, survive a house of glass, or choose which of three keepers to face first. Nothing is lost if you fall. Look under Menu, Adventure tools.",
+  "date": "2026-12-27"
+ },
+ {
   "title": "Quicker when friends are on",
   "text": "When several people play at once, your strikes and choices no longer wait for everyone else's to finish first.",
   "date": "2026-12-26"
@@ -52,11 +57,6 @@
  {
   "title": "Six more hidden places",
   "text": "Weigh out an exact toll, slide across frozen pools and turn mirrors onto crystals. Look for the glint off the roads in both homelands.",
-  "date": "2026-12-26"
- },
- {
-  "title": "Friendly duels",
-  "text": "Meet another player on the map and fight their hero, played by the game. Levels are evened out and nothing is lost.",
   "date": "2026-12-26"
  }
 ]

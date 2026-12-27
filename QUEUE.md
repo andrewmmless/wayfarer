@@ -7,8 +7,8 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 - **Wilds art** (Andrew). Follow the order in docs/art-packs/ORDER.md.
 - **can you finish the rest of p12** (Codex, art/outlined-pixel-hero-test). Paused after terrain exports. Map integration and full map check open. Andrew: finish it in full and write me all the parts we need to finish (Codex, art/outlined-pixel-hero-test). F and A3, B icons, G3-4, I5-6 and H UI exported. Open A1-2, B effects, C, D, E, G1-2, H effects, I1-4. Integration and browser check pending. Finish remaining sections. Keep scenes calm and readable, light martial arts influence, fewer pagodas, lanterns, red and gold accents or ornaments.
 - **"start continuous building while chatgpt does art"** (Andrew, 2026-12-26; Claude, `claude/continuous-build-1226`). Work that
-  needs no art or decision. Done, on `main`, waiting for the next push to `rework`: Ten Bells, seasons, comfort settings, tests on every push, friendly duels,
-  own keys, colour-blind cues, music and place sounds, six more hidden places, road summary, three Nine Peaks co-op dungeons, a faster first visit, road events for each homeland, the creature journal for every homeland, guests at the middle stop of each road, lines for foes who can talk, errands for followers, players no longer queueing behind each other. Three pushes to `rework` were already used on 2026-12-26, so deploy on 2026-12-27 or later. Every
+  needs no art or decision. Done, sent live on 2026-12-27: Ten Bells, seasons, comfort settings, tests on every push, friendly duels,
+  own keys, colour-blind cues, music and place sounds, six more hidden places, road summary, three Nine Peaks co-op dungeons, a faster first visit, road events for each homeland, the creature journal for every homeland, guests at the middle stop of each road, lines for foes who can talk, errands for followers, players no longer queueing behind each other, secret realms. Three pushes to `rework` were already used on 2026-12-26, so deploy on 2026-12-27 or later. Every
   win screen has now been seen. Next: more numbered tasks in `docs/NEW_AREAS.md` that need no art.
 - **"Build and plan for game development"** (Andrew, 2026-12-26; Claude, `claude/tender-dirac-ym8amr`). Everything that needs no
   art, real phone or decision is built and live since 2026-12-26 15:19 UTC (bc18d24). The chat is closed. Next: Andrew's answers
@@ -87,7 +87,7 @@ the designs until the night of 2026-12-26, so everything that needs no new art c
    `docs/art-packs/ORDER.md`.
 9. **People, places, small life things:** routines, stories without errands, property, storage, bags, decorating.
 10. **Replayable fights and more to own:** Second Circuit, Tower twists (boon choice done), named treasures, secret realms, pets, sect,
-    festivals, board game (done: Watchfires), seasons. (Also done: pets with stand-in art, six hidden places as the first secret realms, squires and disciples, the Academy's Teachers' Court and Party Board; these last two wait for the next push to `rework`.)
+    festivals, board game (done: Watchfires), seasons. (Also done: pets with stand-in art, six hidden places as the first secret realms, squires and disciples, the Academy's Teachers' Court and Party Board.)
 11. **Bigger steps:** deeper kingdoms (tasks 11 to 18), the Academy, data-driven kingdoms, the Wilds, the Gate Lands.
 - Gaps in the new work: rebuilt villages look no different (needs art).
 
@@ -148,15 +148,17 @@ The Rootbound Warden needs its own picture (a stone golem stands in). Academy st
 open: the city outside the hall (art), and a market between players (rules against abuse first).
 
 ## Waiting on Andrew
-- **Connect the Ohio server** (Andrew said yes, 2026-12-26). `wayfarer-ohio` exists on Render: free, next to the database, same `rework`
+- **First find out where the live database is** (2026-12-27). It was called "in Ohio" by mistake: the Supabase project the AI can see is
+  another project's and holds no game tables. Ask Andrew for the region in the host part of `DATABASE_URL` (such as `us-east-2`; nothing
+  else from it). Ohio (`us-east-2`): connect the server below. Oregon (`us-west-2`): the old server is already right, so ask to delete
+  the new one. Elsewhere: work out which Render region is nearest.
+- **Connect the Ohio server, only if the database is there** (Andrew said yes, 2026-12-26). `wayfarer-ohio` exists on Render: free, same `rework`
   version, https://wayfarer-ohio.onrender.com. It cannot start until Andrew copies `DATABASE_URL`, `DATABASE_USERNAME` and
   `DATABASE_PASSWORD` from the old service (`wayfarer`) in the Render dashboard. An AI must not enter these.
   Then: check sign-in, saves and speed against the old server. Keep the old one until Andrew says it is proven.
   - Automatic builds are off there, so a push to `rework` updates only the old server: deploy the new one by hand, and count its builds.
   - It is allowed to sleep (`KEEPALIVE_URL` points at itself): the old server stays awake all month and uses about 744 of the 750 free
     hours they share. When switching, suspend the old one, then remove `KEEPALIVE_URL` and turn on automatic builds.
-- **Make the first backup of the live saves:** run `.\scripts\backup.ps1` on your PC and paste the three `DATABASE_` values from Render
-  when it asks. It only reads. Steps in `docs/DEPLOYMENT.md`, "Backups".
 - **Saber hero animation:** open `docs/art-packs/references/saber-preview.html` and decide whether it goes into the game. The
   walk has a high step, and it is untried on a real phone. The live hero is unchanged.
 - **Listen to the new music** (once live): too loud, too busy or dull anywhere? It was only measured, not heard.

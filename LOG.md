@@ -26,16 +26,36 @@ What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md
 
 ## F4 Whispering Woods · Codex
 - Saved the greener oak and fern revision at 1920x640 under docs/art-packs/F4/cindergard. Verified opaque PNG and lossless WebP dimensions.
+## 2026-12-27 · First save backup; the database's place is unknown
+- **By:** Claude Code (Andrew ran the backup)
+- `scripts/backup.ps1` saved to `wayfarer-backups` in Andrew's user folder. Its own check passes: 5 accounts, 4 saves. Not compared with the live
+  database, which the AI cannot see. Restoring it has only been tried on test databases.
+- **Correction:** the entries below say the database is in Ohio. That was read from another project's Supabase. The real region is unknown,
+  so the Ohio server may not help. It is still not connected.
+
+## 2026-12-27 · Secret realms (in the 2026-12-27 deploy)
+- **By:** Claude Code
+- Task 57. Six short trials (three per homeland), found by clearing a road: Menu, Adventure tools, Secret realms. Three foes in a row under
+  one rule: a candle (or incense stick) that burns down, a place where you start on less than half health with no draughts, or three keepers you face in the order you
+  choose, each helping with the rest. Optional; a loss costs nothing; coins once; a deed and a line in Stats. Existing art only.
+- Rules in `src/SecretRealms.java`, command `realm`. No table or save format changed.
+- **Fixed on the way:** fights that start in town (Ten Bells, duels, caves, the yard, trials) showed the last road walked, "Stop 1 of 5"
+  and "Back to camp".
+- **Checked:** `SecretRealmsTest`: 24 runs per class and skill in every realm; blind attacking never beat more than a quarter, careful
+  play won at least half, sharp play at least three quarters. In the browser: Lamplighter's Stair on desktop (one loss to blows, one to the
+  candle), Incense Hall won on an upright phone. The candle is 100 s, not the 75 s the bots needed, because people also walk. Glass
+  and Thrones were fought only by bots. Not tried on a real phone.
+
 ## 2026-12-26 · Second server created in Ohio (not connected yet)
 - **By:** Claude Code
-- Free Render service `wayfarer-ohio`, in the same region as the database, built from `rework`. The old server is unchanged and still live.
+- Free Render service `wayfarer-ohio`, built from `rework`. The old server is unchanged and still live.
 - It has no database values yet, so it refuses to start (`ProductionGuard`). Nothing about speed or saves has been checked on it. Next
   steps are in `QUEUE.md`, "Waiting on Andrew".
 
-## 2026-12-26 · Players no longer queue behind each other (not deployed yet)
+## 2026-12-26 · Players no longer queue behind each other (in the 2026-12-27 deploy)
 - **By:** Claude Code
 - **Found by a load test:** every command from every player took one shared database lock, so the whole server did one command at a time.
-  The server is in Oregon and the database in Ohio, so each one also waits on several long trips.
+  Each one also waits on several trips to the database (its region is unknown; see the correction above).
 - **Now** solo commands share that lock (each changes only its own save, which its version number protects). Co-op, guild and hero
   switching still run alone, and get their turn in order (`SocialStore.share` and `lock`). No table or save changed.
 - **Measured** on this PC with a simulated 50 ms distance, ten players: 2.6 to 8.8 commands a second, usual wait 2.2 to 1.0 s, worst 12.9 to
@@ -53,7 +73,7 @@ What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md
 - **Old saves:** 120 saves written by the live version's own code, some mid-fight, opened unchanged in the new one and played on.
 - Server, duel, key, sound and music changes were also read through; nothing else found. Not checked on a real phone.
 
-## 2026-12-26 · Errands for your squires and disciples (task 73, not deployed yet)
+## 2026-12-26 · Errands for your squires and disciples (task 73, in the 2026-12-27 deploy)
 - **By:** Claude Code
 - Followers only fetched materials. Now you can send each on an errand (scout, market, village). It lasts five won fights, never a clock,
   and they fetch nothing meanwhile. Back in town they tell you how it went (18 short tales), bring a little, and grow braver, sharper or
@@ -62,7 +82,7 @@ What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md
   5 and about a fifth later, and a test holds it there.
 - **Checked:** full tests (4 new, one through real fights); seen with a Nine Peaks hero on desktop and an upright phone, no page errors.
 
-## 2026-12-26 · Foes who can talk, talk (not deployed yet)
+## 2026-12-26 · Foes who can talk, talk (in the 2026-12-27 deploy)
 - **By:** Claude Code
 - Bandits, pirates, cultists, raiders, goblins and the named bosses say a short line at the start of some fights and at half health
   (`play/banter.js`). At most two a fight, hidden while a blow is coming, never the same line twice running. Beasts stay silent.
@@ -76,7 +96,7 @@ What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md
 - **Checked:** round trip on the local database and, in GitHub Actions, on real PostgreSQL 17 (new `backup` job); damaged files, occupied
   databases and forgotten tables are tested. **Never run on the live database:** no backup of the live saves exists yet.
 
-## 2026-12-26 · Somebody new at the middle stop of each road (not deployed yet)
+## 2026-12-26 · Somebody new at the middle stop of each road (in the 2026-12-27 deploy)
 - **By:** Claude Code
 - The middle stop of every road was the same spring-or-supplies choice. One of six guests now rests there too, different from walk to
   walk and with their own people in Cindergard, the Nine Peaks and the Wilds: healer, smith, cook, trainer, storyteller, forager.
@@ -88,7 +108,7 @@ What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md
   each homeland, on desktop and both phone shapes (the last text change only on desktop and a sideways phone); no page errors. The Wilds
   guests are tested but not seen in game.
 
-## 2026-12-26 · Creature journal for every homeland (not deployed yet)
+## 2026-12-26 · Creature journal for every homeland (in the 2026-12-27 deploy)
 - **By:** Claude Code
 - The journal only listed Cindergard's 24 monsters, for everyone, and lived in the browser. Now it covers every region of the kingdoms you
   know, your homeland first, with each foe's weakness, resistance, the fitting that bites it, boss advice and how often you beat it.
@@ -97,7 +117,7 @@ What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md
 - **Not counted:** practice fights, duels, co-op.
 - **Checked:** full tests (4 new); two real fights on a Nine Peaks road recorded; seen on desktop and at phone size, no page errors.
 
-## 2026-12-26 · Road events for each homeland (not deployed yet)
+## 2026-12-26 · Road events for each homeland (in the 2026-12-27 deploy)
 - **By:** Claude Code
 - **People on the road** (task 63): 21 small meetings on the map instead of 6. Four can happen anywhere, seven belong to Cindergard, six to
   the Nine Peaks and four to the Wilds; the place you stand in decides. None repeats until you have seen them all. They use the animated
@@ -106,7 +126,7 @@ What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md
 - **Checked:** full tests (every choice does something, none kills, both sides offer the same choices); all seen on the map, one played
   through at phone size.
 
-## 2026-12-26 · First visit opens about 1.5 seconds sooner (not deployed yet)
+## 2026-12-26 · First visit opens about 1.5 seconds sooner (in the 2026-12-27 deploy)
 - **By:** Claude Code
 - The map no longer waits for pictures the player can't see at the start (the other homeland's towns, landmarks, outer streets, riding
   strips). See-through stand-ins hold their place and the pictures fade in (`artSoon` in `art.js`, list `mapArtFar` in `world.js`).
@@ -115,7 +135,7 @@ What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md
 - **Checked:** every deferred picture ends up in place at its right size; leaving the map mid-download and coming back works (a bug there
   was found and fixed); no page errors; full tests. Not on a real phone.
 
-## 2026-12-26 · Three co-op dungeons for the Nine Peaks (not deployed yet)
+## 2026-12-26 · Three co-op dungeons for the Nine Peaks (in the 2026-12-27 deploy)
 - **By:** Claude Code
 - **New** (tasks 27 and 59): the Fox Shrine (levels 1-6, open from the start), the Boiling Grotto (16-25, after route 14) and the Buried
   Bell Court (31-40, after route 17). All four older dungeons were in Cindergard. They use pictures already in the game.
@@ -125,7 +145,7 @@ What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md
   (meant for new heroes), 3 of 6 in the Grotto and 0 of 6 in the Bell Court. All three boss rooms seen on desktop, the Bell Court also on
   an emulated upright phone, the menu on both phone shapes. Not played start to finish by hand, and not on a real phone.
 
-## 2026-12-26 · Road summary; the last two unseen win screens (not deployed yet)
+## 2026-12-26 · Road summary; the last two unseen win screens (in the 2026-12-27 deploy)
 - **By:** Claude Code
 - **Road summary** (task 26): finishing a road shows the XP, coins, gear, sold gear and trophy it gave, and which gear beats what you wear.
 - **Bug fixed:** since fights became real time, the server's tally for a road left out everything the fights paid. Only the tally was
@@ -135,7 +155,7 @@ What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md
 - **Checked:** full tests (new one for the tally). Seen on desktop and both emulated phone shapes: the summary, a Great Hunt win (Old
   Mossback), a Lantern Crypt win and the co-op rescue screen. Test heroes' saves were edited to reach them quickly.
 
-## 2026-12-26 · Music for every place, six more hidden places (not deployed yet)
+## 2026-12-26 · Music for every place, six more hidden places (in the 2026-12-27 deploy)
 - **By:** Claude Code
 - **Music** (task 39; `play/music.js`): roads and villages were silent, because they asked for tunes that did not exist, and the rest was
   random notes. Now each homeland has its own instrument and scale, with a tune for the map, towns, villages, roads, the pack, fights and
@@ -157,7 +177,7 @@ What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md
 - **Checked:** full tests; all four regions on desktop, Whitepine and Heartwood on phone sizes, a Cindergard map; no page errors. Not on
   a real phone.
 
-## 2026-12-26 · Friendly duels, your own keys, clearer signs (not deployed yet)
+## 2026-12-26 · Friendly duels, your own keys, clearer signs (in the 2026-12-27 deploy)
 - **By:** Claude Code
 - **Friendly duels** (task 60): on the map, "Meet" another player, then Friendly duel. You fight a copy of their hero, played by the
   game, so lag can't spoil it. They must be online to be challenged, and they are not told. Levels are evened out; part of what
@@ -172,7 +192,7 @@ What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md
   changes, gear dots and the CLEAR sign on desktop. Settings, What's new, Ten Bells and larger text also looked right on the upright phone; Ten Bells and the pack
   sideways too. Not seen: a duel won on screen, a real phone.
 
-## 2026-12-26 · Ten Bells, seasons, comfort settings, tests on every push (not deployed yet)
+## 2026-12-26 · Ten Bells, seasons, comfort settings, tests on every push (in the 2026-12-27 deploy)
 - **By:** Claude Code
 - **Ten Bells** (task 58; Menu, Adventure tools): ten foes in a row, the same for everyone that week, from level 10. Best score and
   time are kept for the week, coins once a week at 3, 6 and 10 bells, nothing lost by falling. No board of other players' scores:

@@ -6,12 +6,12 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 636
-- activeDays: 14
+- commits: 639
+- activeDays: 15
 - firstCommit: 2026-08-24
-- lastCommit: 2026-12-26
-- linesOfCode: 16766
-- testLines: 4893
+- lastCommit: 2026-12-27
+- linesOfCode: 16921
+- testLines: 4947
 - regions: 4
 - routes: 12
 - classes: 4
@@ -193,6 +193,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 - **2026-12-26**: Equipment works on phones. The equipment page has readable details and real buttons for every piece, on a phone held either way.
 - **2026-12-26**: Menu fixes on phones. Back returns to the list you came from, a closed welcome panel stays closed, and Nine Peaks heroes are no longer offered duels with a Cindergard rival.
 - **2026-12-26**: Softer roads and stone streets. Roads are painted as soft worn paths, towns are paved in new cobble and flagstone, and the ground scatter is quieter.
+- **2026-12-27**: Secret realms. Six short trials hide behind the roads you have cleared: beat a burning candle, survive a house of glass, or choose which of three keepers to face first. Nothing is lost if you fall. Look under Menu, Adventure tools.
 
 ## Up next
 
@@ -206,6 +207,9 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `2ec5470` 2026-12-27 Secret realms: six short trials with one rule each; town fights no longer show the last road
+- `bc577e7` 2026-12-26 Ohio server created; what is left to connect it [skip render]
+- `3daaaab` 2026-12-26 History: hash [skip render]
 - `48487b1` 2026-12-26 Log the shared lock and its load test
 - `0d55d53` 2026-12-26 Players no longer wait for each other's commands to finish
 - `4b5532d` 2026-12-26 Practice fights stay out of the journal and win streaks; random-button test
