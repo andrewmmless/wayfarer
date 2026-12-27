@@ -2,6 +2,11 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-27 · Flow can be seen in co-op
+- **By:** Claude Code, follow-up to Andrew's "make flow system feel nice".
+- The battle log lay on top of the Flow rings in co-op fights; it now keeps two lines and sits below them. On phones the co-op deck shows the Flow row, and its gem lights up when it is full.
+- **Checked:** a two-player fight in a browser, on a computer and phone sized. Not checked: a real phone.
+
 ## 2026-12-27 · Sieges and held lines are fought against several at once
 - **By:** Claude Code, asked by Andrew ("I feel like not every fight should be 1:1").
 - **Siege roads:** the three attackers of each stop now climb together instead of one after another (`Pack.siege`). Elites and the Second Circuit keep the waves.

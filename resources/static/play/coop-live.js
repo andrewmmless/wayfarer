@@ -95,7 +95,7 @@ class CoopLive{
       else if(d<0)digitPop(s,h.img.x,h.img.y-50,-d,0x7bff9a);});
     // new log lines into the feed
     const log=party.log||[],last=b.log[b.log.length-1],k=last===undefined?-1:log.lastIndexOf(last);log.slice(k+1).slice(-4).forEach(l=>this.lines.push(l));
-    this.lines=this.lines.slice(-5);this.feed.setText(this.lines.join('\n')).setY(H-96-this.feed.height); // above the technique bar
+    this.lines=this.lines.slice(-2);this.feed.setText(this.lines.join('\n')).setY(H-96-this.feed.height); // above the technique bar, and short enough to leave the Flow rings at your feet in the clear
   }
   pop(x,y,t,color,size){LiveFight.prototype.pop.call({s:this.s},x,y,t,color,size);}
   paintTarget(){for(const [slot,fo] of Object.entries(this.foes))fo.name.setColor(slot===this.target&&this.foes.support?'#f0d9a8':'#efe6d8').setText((slot===this.target&&this.foes.support?'▶ ':'')+(slot==='primary'?party.enemy.name:party.supportEnemy?.name||''));}
