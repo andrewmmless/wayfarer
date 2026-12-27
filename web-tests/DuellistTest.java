@@ -18,10 +18,18 @@ class DuellistTest {
         RealTimeFightTest bot=new RealTimeFightTest();GameSession g=hero(PlayerClass.WARRIOR,true,20,bot,3);
         for(String bad:List.of("scene:bridge:gorges:2","scene:monk:gorges:0","scene:bridge:gorges:"))assertThrows(IllegalArgumentException.class,()->g.command("wild",bad),bad);
     }
+    @Test void inABrawlTheOtherSideComesTwoAtOnce(){
+        for(int side=0;side<2;side++){
+            RealTimeFightTest bot=new RealTimeFightTest();GameSession g=hero(PlayerClass.WARRIOR,true,10,bot,3);String other=side==0?"Black Wind Bandit":"Mountain Bear";
+            g.command("wild","scene:cave:cloudfoot:"+side);assertEquals(other,g.snapshot().battle().name());assertEquals(List.of(other),Pack.waiting(g.snapshot().claimed()).stream().map(Pack.Member::name).toList());assertNull(g.fightView().get("guardUp"));
+            bot.fight(g,.95,new Random(1));assertEquals("TOWN",g.snapshot().mode());String line=WildFight.scene("cave").wins().get(side);assertTrue(g.snapshot().log().stream().anyMatch(l->l.startsWith(line)),g.snapshot().log().toString());
+            assertEquals(WildFight.SCENE_WINS,WildFight.calm(g.snapshot().claimed()));assertEquals(2,g.snapshot().kills());}
+        RealTimeFightTest bot=new RealTimeFightTest();GameSession g=hero(PlayerClass.WARRIOR,true,1,bot,3);g.command("wild","scene:cave:cloudfoot:0");assertFalse(Pack.on(g.snapshot().claimed()),"one is enough for a new hero");
+    }
     @Test void everyDuellistHasAWayAndEveryChoiceAnEnding(){
         for(KingdomData.Kingdom k:KingdomData.ALL)if(k.scenes()!=null)for(KingdomData.Scene s:k.scenes()){
             if(s.ways()!=null){assertEquals(s.foes().size(),s.ways().size(),s.id());s.ways().forEach(PlayerClass::valueOf);}
-            if(s.pick()){assertEquals(2,s.foes().size());assertEquals(2,s.sides().size());assertEquals(2,s.wins().size());assertNotNull(s.ways());}
+            if(s.pick()){assertEquals(2,s.foes().size());assertEquals(2,s.sides().size());assertEquals(2,s.wins().size());assertNotEquals(s.foes().get(0),s.foes().get(1));s.sides().forEach(x->assertTrue(x.startsWith("Stand with "),x));}
         }
     }
     @Test void aNewHeroMeetsThemAsPlainFoes(){

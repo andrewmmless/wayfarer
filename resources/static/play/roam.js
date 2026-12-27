@@ -38,7 +38,7 @@ function roamStage(scene,h){
 }
 function roamDraw(scene,f){
   roamStage(scene,f.h);
-  if(f.scene?.ways){roamDuellists(scene,f);return;}
+  if(f.scene?.ways||f.scene?.sides){roamDuellists(scene,f);return;}
   const kind=enemyKind(f.name),an=enemyArtName(f.name,kind),make=()=>{
     if(!scene.foes.includes(f))return;
     const sp=enemyImg(scene,f.sp.x,f.sp.y,kind,56,f.name).setDepth(8).setAlpha(0);scene.walk.place(sp);f.sp=sp;f.hx=sp.x;f.hy=sp.y;scene.tweens.add({targets:sp,alpha:1,duration:400});
@@ -48,12 +48,13 @@ function roamDraw(scene,f){
       if(f.scene.art)artLoad(scene,[f.scene.art],()=>{if(scene.foes.includes(f))f.prop=artStand(scene,sp.x-74,sp.y+22,f.scene.art,/^landmark/.test(f.scene.art)?120:74)?.setDepth(7.5);});}};
   if(an)artLoad(scene,[an,...(f.scene?.names||(f.size>1&&f.h.with?.[f.name]?[f.h.with[f.name]]:[])).map(n=>enemyArtName(n,enemyKind(n))).filter(Boolean)].flatMap(n=>[n,n+'-anim4']),make);else make();
 }
-/** Martial artists on the road wear a hero's looks: one waiting for you, or two already at it, trading blows until you step in. */
+/** Martial artists on the road wear a hero's looks: one waiting for you, or two already at it, trading blows until you step in.
+ *  A brawl is the same with beasts and bandits. */
 function roamDuellists(scene,f){
-  const s=f.scene,two=s.ways.length>1,all=s.ways.map(type=>({type,home:s.home}));
-  artLoad(scene,all.flatMap(duellistArt),()=>{
+  const s=f.scene,brawl=!s.ways,two=brawl||s.ways.length>1,all=brawl?s.names:s.ways.map(type=>({type,home:s.home}));
+  artLoad(scene,brawl?all.map(n=>enemyArtName(n,enemyKind(n))).filter(Boolean).flatMap(n=>[n,n+'-anim4']):all.flatMap(duellistArt),()=>{
     if(!scene.foes.includes(f))return;
-    const made=all.map((d,i)=>{const sp=echoArt(scene,f.x+(two?(i?36:-36):0),f.y,64,d)||heroImg(scene,f.x,f.y,64,d.type,d.home);return sp.setDepth(8).setAlpha(0);});
+    const made=all.map((d,i)=>{const sp=brawl?enemyImg(scene,f.x+(i?36:-36),f.y,enemyKind(d),58,d):echoArt(scene,f.x+(two?(i?36:-36):0),f.y,64,d)||heroImg(scene,f.x,f.y,64,d.type,d.home);return sp.setDepth(8).setAlpha(0);});
     const sp=made[0];scene.walk.place(sp);f.sp=sp;f.hx=sp.x;f.hy=sp.y;scene.tweens.add({targets:made,alpha:1,duration:400});sp.setFlipX(!two);
     f.shadow=scene.add.ellipse(sp.x,sp.y+30,40,11,0x000000,.32).setDepth(7);
     f.said=scene.add.text(sp.x+(two?36:0),sp.y-(two?54:66),two?'!':'…',{fontFamily:UFONT,fontSize:'24px',fontStyle:'bold',color:'#ffe0a0',stroke:'#1a1410',strokeThickness:5}).setOrigin(.5).setDepth(12);

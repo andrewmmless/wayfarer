@@ -6,12 +6,12 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 678
+- commits: 680
 - activeDays: 15
 - firstCommit: 2026-08-24
 - lastCommit: 2026-12-27
-- linesOfCode: 18238
-- testLines: 5478
+- linesOfCode: 18251
+- testLines: 5492
 - regions: 4
 - routes: 12
 - classes: 4
@@ -193,7 +193,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 - **2026-12-26**: Equipment works on phones. The equipment page has readable details and real buttons for every piece, on a phone held either way.
 - **2026-12-26**: Menu fixes on phones. Back returns to the list you came from, a closed welcome panel stays closed, and Nine Peaks heroes are no longer offered duels with a Cindergard rival.
 - **2026-12-26**: Softer roads and stone streets. Roads are painted as soft worn paths, towns are paved in new cobble and flagstone, and the ground scatter is quieter.
-- **2026-12-27**: More monsters, and sieges against several. More kinds of foe roam the open country, and some packs bring one of another kind: bandits an archer, pirates a harpooner, cultists an assassin. Sieges and held lines are now fought against three at once. Every co-op dungeon opens against two.
+- **2026-12-27**: More monsters, and sieges against several. More kinds of foe roam the open country, and some packs bring one of another kind: bandits an archer, pirates a harpooner, cultists an assassin. Sieges and held lines are now fought against three at once. Every co-op dungeon opens against two. And beasts and bandits are at each other on the roads: pick a side.
 - **2026-12-27**: Packs, duellists and quarrels. Wolves, goblins and bandits now come at you two or three at once; a charged strike hits them all. Martial artists wait on the road for a real duel, with guards to break. And when two of them are already fighting, you choose whose side to take.
 - **2026-12-27**: Closer fights, Flow you can feel, and a proper handheld. Fights are seen from closer up, foes move without jumping about, and guardians last long enough to learn. Every strike now sends a spark into your Flow; fill it, then let it go. On phones the buttons look and press like a real handheld, and the direction pad walks the map again.
 - **2026-12-27**: Vows, meridians and trouble on the road. In Cindergard, swear a vow at a lit shrine and be knighted for keeping your word. In the Nine Peaks, open your meridians before you face your Heart Demon. And keep your eyes open out there: robbed wagons, quiet towers and folded hands are waiting along the way.
@@ -215,6 +215,8 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `a515ac9` 2026-12-27 Fights use a quarter of the data: a move no longer brings back what a blow cannot change
+- `4a80050` 2026-12-27 Every co-op dungeon opens against two, and the second foe's blow can be read and dodged
 - `e0e08af` 2026-12-27 History: point the new entry at its commit
 - `34ad688` 2026-12-27 More kinds of foe in the open, packs of two kinds, and nobody off the edge of a phone
 - `3d07553` 2026-12-27 The first fight in a country opens sooner: its pictures are fetched when a foe is in sight

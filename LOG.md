@@ -2,6 +2,12 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-27 · Brawls on the road: beasts against bandits
+- **By:** Claude Code, for Andrew's "the only manhwa where there aren't a lot of monsters is when they're fighting eachother".
+- Six new meetings, three in each land: wolves and bandits over a deer, a bear whose cave was picked by bandits, and so on. They trade blows on the map until you choose a side or leave them to it. What is left of the other side then comes two at once (one at a time for a new hero). Each choice has its own ending.
+- They are data in the kingdom files: a scene with `sides` and no `ways`.
+- **Checked:** every class wins every one in every place it can appear; seen in a browser in both lands. Not checked: a real phone.
+
 ## 2026-12-27 · Fights use a quarter of the data
 - **By:** Claude Code (non-stop building; performance and usage come first).
 - Every move in a live fight used to bring back the whole game (recipes, roads, regions). Now the server leaves out what a blow cannot change and names it, and the page keeps its own copy. 13 KB a move became 3 KB, and the server's time for one fell from about 13 to 7 ms on the test machine. Fights end with the whole answer; pages opened before this still get it every time.

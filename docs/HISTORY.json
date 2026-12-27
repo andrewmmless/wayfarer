@@ -10,12 +10,12 @@
   ],
   "generated": "2026-12-27",
   "stats": {
-    "commits": 678,
+    "commits": 680,
     "activeDays": 15,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-27",
-    "linesOfCode": 18238,
-    "testLines": 5478,
+    "linesOfCode": 18251,
+    "testLines": 5492,
     "regions": 4,
     "routes": 12,
     "classes": 4
@@ -1667,7 +1667,7 @@
         "world",
         "new"
       ],
-      "text": "More kinds of foe roam the open country, and some packs bring one of another kind: bandits an archer, pirates a harpooner, cultists an assassin. Sieges and held lines are now fought against three at once. Every co-op dungeon opens against two.",
+      "text": "More kinds of foe roam the open country, and some packs bring one of another kind: bandits an archer, pirates a harpooner, cultists an assassin. Sieges and held lines are now fought against three at once. Every co-op dungeon opens against two. And beasts and bandits are at each other on the roads: pick a side.",
       "date": "2026-12-27"
     },
     {
@@ -5153,6 +5153,16 @@
       "hash": "e0e08af",
       "date": "2026-12-27",
       "subject": "History: point the new entry at its commit"
+    },
+    {
+      "hash": "4a80050",
+      "date": "2026-12-27",
+      "subject": "Every co-op dungeon opens against two, and the second foe's blow can be read and dodged"
+    },
+    {
+      "hash": "a515ac9",
+      "date": "2026-12-27",
+      "subject": "Fights use a quarter of the data: a move no longer brings back what a blow cannot change"
     }
   ]
 }

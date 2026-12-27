@@ -64,7 +64,10 @@ final class WildFight {
         if(v[0].equals("scene")&&(v.length==3||v.length==4&&v[3].matches("[01]"))){
             KingdomData.Habitat h=habitat(v[2],flags);KingdomData.Scene s=scene(v[1]);
             CoopDungeon.require(h!=null&&s!=null&&s.where().contains(h.id()),"There is nothing here.");CoopDungeon.require(s.pick()==(v.length==4),"Choose who to stand with.");int side=v.length==4?Integer.parseInt(v[3]):0;CoopDungeon.require(calm(flags)==0,"The road is quiet for now.");
-            if(s.pick()){int with=side;set(flags,"scene",s.id()+"@"+h.id()+"@"+with,0);return new Start(sceneFoe(s,h,1-with,p),h.area(),"You stand with "+s.foes().get(with)+".");}
+            if(s.pick()){int with=side;String stood="You s"+s.sides().get(with).substring(1);set(flags,"scene",s.id()+"@"+h.id()+"@"+with,0);
+                if(s.ways()==null&&Pack.most(2,p.getLevel())==2){String other=s.foes().get(1-with);int level=clamp(p.getLevel(),h.min(),h.max()); // a brawl: what is left of the other side comes two at once
+                    return new Start(Pack.begin(flags,List.of(packed(other,level,false,2),packed(other,level,true,2))),h.area(),stood+". Two at once.");}
+                return new Start(sceneFoe(s,h,1-with,p),h.area(),stood+".");}
             int size=s.ways()!=null?1:Pack.most(s.foes().size(),p.getLevel()),level=clamp(p.getLevel(),h.min(),h.max());
             if(size>1&&size==s.foes().size()){set(flags,"scene",s.id()+"@"+h.id(),size-1);List<Enemy> all=new ArrayList<>();for(int i=0;i<size;i++)all.add(packed(s.foes().get(i),level,i==size-1,size));return new Start(Pack.begin(flags,all),h.area(),s.title()+".");}
             set(flags,"scene",s.id()+"@"+h.id(),0);return new Start(sceneFoe(s,h,0,p),h.area(),s.title()+".");
