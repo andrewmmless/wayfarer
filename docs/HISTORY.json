@@ -10,7 +10,7 @@
   ],
   "generated": "2026-12-26",
   "stats": {
-    "commits": 629,
+    "commits": 630,
     "activeDays": 14,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-26",
@@ -21,15 +21,6 @@
     "classes": 4
   },
   "highlights": [
-    {
-      "title": "Words between blows",
-      "commit": "HEAD",
-      "tags": [
-        "combat",
-        "world"
-      ],
-      "text": "Bandits, pirates, cultists, raiders and the great villains now have something to say when a fight starts and when it turns against them. Beasts still let their teeth do the talking."
-    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -1185,6 +1176,16 @@
       ],
       "text": "Nine Peaks arts keep their names and follow-up hits in two-player dungeons.",
       "date": "2026-12-25"
+    },
+    {
+      "title": "Words between blows",
+      "commit": "f36dc87",
+      "tags": [
+        "combat",
+        "world"
+      ],
+      "text": "Bandits, pirates, cultists, raiders and the great villains now have something to say when a fight starts and when it turns against them. Beasts still let their teeth do the talking.",
+      "date": "2026-12-26"
     },
     {
       "title": "Someone at the fire",
@@ -4793,6 +4794,11 @@
       "hash": "ec74642",
       "date": "2026-12-26",
       "subject": "Back up and restore every save, with a check that it works"
+    },
+    {
+      "hash": "f36dc87",
+      "date": "2026-12-26",
+      "subject": "Foes who can talk say a line or two in a fight"
     }
   ]
 }
