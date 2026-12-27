@@ -10,17 +10,26 @@
   ],
   "generated": "2026-12-27",
   "stats": {
-    "commits": 647,
+    "commits": 649,
     "activeDays": 15,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-27",
-    "linesOfCode": 17153,
+    "linesOfCode": 17197,
     "testLines": 4997,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
+    {
+      "title": "People talk like people",
+      "commit": "HEAD",
+      "tags": [
+        "interface",
+        "story"
+      ],
+      "text": "Conversations now show a large portrait and a name, with the words arriving a few sentences at a time and your replies after them, on computers and phones. Menus no longer cover the map, and leaving a dungeon party takes you home to your own land."
+    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -4933,6 +4942,16 @@
       "hash": "f2a9818",
       "date": "2026-12-27",
       "subject": "Every menu on a computer in one window; hero, bag and details on the Equipment page; fairer Paper Pavilion"
+    },
+    {
+      "hash": "dff7662",
+      "date": "2026-12-27",
+      "subject": "History: hash"
+    },
+    {
+      "hash": "e80c8fd",
+      "date": "2026-12-27",
+      "subject": "Dialogue with portrait, name plate and typed lines; menus no longer overlap maps, reopen late or lead to the wrong town"
     }
   ]
 }

@@ -1,6 +1,31 @@
 // Every menu on a computer or a landscape tablet: one window, drawn in HTML so the type is sharp, lists scroll and each choice says
 // what it does. Menus still write plain buttons into #panel; ui.js reads them, keeps the cursor and the keys, and this file
 // draws what it read. Phones keep their own sheet (handheld.js). Part of the 2D client: plain scripts, shared globals.
+/** Speech, the way games tell it: a few sentences at a time, typed out, with the replies after the last of them. */
+class Speech{
+  constructor(p,changed){this.p=p;this.changed=changed;this.text=null;this.typing=0;this.pages=[];this.leaf=0;}
+  stop(){clearInterval(this.typing);this.typing=0;this.text=null;}
+  left(){return this.leaf<this.pages.length-1;}
+  busy(){return !!this.typing||this.left();}
+  say(text){
+    if(text===this.text)return;this.stop();this.text=text;this.pages=[];let page='';
+    for(const part of text.match(/[^.!?…\n]*[.!?…]+[”’"]*[ \n]*|[^.!?…\n]*\n+|.+$/g)||[text]){if(page&&(page+part).length>210){this.pages.push(page.trim());page='';}page+=part;}
+    if(page.trim()||!this.pages.length)this.pages.push(page.trim());
+    this.leaf=0;this.type();
+  }
+  type(){
+    const t=this.pages[this.leaf],on=document.createElement('span'),off=document.createElement('span');this.p.textContent='';off.className='yet';this.p.append(on,off);let n=0;clearInterval(this.typing);this.typing=0;
+    const show=()=>{on.textContent=t.slice(0,n);off.textContent=t.slice(n);if(n>=t.length){clearInterval(this.typing);this.typing=0;}this.changed();}; // the unsaid part holds its place, so nothing jumps
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches)n=t.length;else this.typing=setInterval(()=>{n=Math.min(t.length,n+2);show();},32);
+    this.finish=()=>{n=t.length;show();};show();
+  }
+  /** First the whole line at once, then the next one. */
+  advance(){
+    if(this.typing){this.finish();return true;}
+    if(this.left()){this.leaf++;FX.sfx('click');this.type();return true;}
+    return false;
+  }
+}
 const MenuWindow={
   /** The pages of the main menu, always one press apart. Each is a button of hub() in menus.js. */
   TABS:[['h-journal','Quests'],['h-path','Path'],['h-pack','Equipment'],['h-stats','Stats'],['h-guild','Guild'],['h-adventure','Adventure'],['h-pastimes','Pastimes'],['h-settings','Hero']],
@@ -35,35 +60,17 @@ const MenuWindow={
     const el=this.el=document.createElement('div');el.id='win';el.hidden=true;
     el.innerHTML='<div class="box" role="dialog"><nav></nav><div class="head"><img class="por" alt=""><div class="words"><h2></h2><p></p></div><button type="button" class="x" aria-label="Close">✕</button></div><div class="hero"></div><div class="tabs2"></div><div class="mid"><div class="doll"></div><div class="list"></div><div class="side"></div></div><div class="foot"></div></div>';
     document.getElementById('wrap').appendChild(el);
-    this.q=s=>el.querySelector(s);
+    this.q=s=>el.querySelector(s);this.voice=new Speech(this.q('.words p'),()=>this.waiting());
     el.addEventListener('pointerdown',e=>{if(e.target===el&&this.ui?.registry.get('closable'))this.ui.game.events.emit('uiClose');});
     this.q('.head').onclick=e=>{if(this.now==='talk'&&!e.target.closest('.x')&&!this.advance()&&this.ui.entries.every(x=>x.type==='close'))this.ui.game.events.emit('uiClose');};
     this.q('.x').onclick=()=>{FX.sfx('click');this.ui.game.events.emit('uiClose');};
     this.q('.por').onerror=e=>{e.target.hidden=true;};
     addEventListener('resize',()=>this.place());
   },
-  /** Speech, the way games tell it: a few sentences at a time, typed out, with the replies after the last of them. */
-  say(text){
-    if(text===this.said)return;this.said=text;clearInterval(this.typer);this.pages=[];let page='';
-    for(const part of text.match(/[^.!?…\n]*[.!?…]+[”’"]*[ \n]*|[^.!?…\n]*\n+|.+$/g)||[text]){if(page&&(page+part).length>210){this.pages.push(page.trim());page='';}page+=part;}
-    if(page.trim()||!this.pages.length)this.pages.push(page.trim());
-    this.leaf=0;this.type();
-  },
-  type(){
-    const p=this.q('.words p'),t=this.pages[this.leaf],on=document.createElement('span'),off=document.createElement('span');p.textContent='';off.className='yet';p.append(on,off);let n=0;clearInterval(this.typer);
-    const show=()=>{on.textContent=t.slice(0,n);off.textContent=t.slice(n);if(n>=t.length){clearInterval(this.typer);this.typer=0;}this.waiting();};
-    if(matchMedia('(prefers-reduced-motion:reduce)').matches)n=t.length;else this.typer=setInterval(()=>{n=Math.min(t.length,n+2);show();},32);
-    this.finish=()=>{n=t.length;show();};show();
-  },
-  waiting(){const more=this.leaf<this.pages.length-1;this.el.classList.toggle('busy',!!this.typer||more);this.el.classList.toggle('more',!this.typer&&(more||this.ui.entries.every(x=>x.type==='close')));},
-  /** Enter, Space or a click: first the whole line at once, then the next one. False when there is nothing left to hear. */
-  advance(){
-    if(this.now!=='talk'||!this.el||this.el.hidden)return false;
-    if(this.typer){this.finish();return true;}
-    if(this.leaf<this.pages.length-1){this.leaf++;FX.sfx('click');this.type();return true;}
-    return false;
-  },
-  hide(){clearInterval(this.typer);this.typer=0;this.said=null;if(this.el&&!this.el.hidden){this.el.hidden=true;this.sig='';this.title=null;}},
+  waiting(){const v=this.voice;this.el.classList.toggle('busy',v.busy());this.el.classList.toggle('more',!v.typing&&(v.left()||this.ui.entries.every(x=>x.type==='close')));},
+  /** Enter, Space or a click while someone speaks. False when there is nothing left to hear. */
+  advance(){return this.now==='talk'&&!!this.el&&!this.el.hidden&&this.voice.advance();},
+  hide(){this.voice?.stop();if(this.el&&!this.el.hidden){this.el.hidden=true;this.sig='';this.title=null;}},
   /** "Dodges: 12" and "Your first steps · 2 / 3": the short part goes to the right, where it can be scanned down. */
   split(label){
     label=label.replace(/^🔒\s*/,''); // a shut choice is already greyed
@@ -191,7 +198,7 @@ const MenuWindow={
       if(!nav.hidden)for(const [id,t] of this.TABS){const b=document.createElement('button');b.type='button';b.textContent=t;b.className=id===this.tab?'on':'';b.onclick=()=>{b.blur();this.go(id);};nav.appendChild(b);}
       const talk=shape==='talk',cut=talk?(ui.title||'').split(' · '):[ui.title||''];
       this.q('h2').textContent=cut[0];if(cut[1]){const who=document.createElement('small');who.textContent=cut.slice(1).join(' · ');this.q('h2').appendChild(who);}
-      if(talk){this.say(body);this.waiting();}else{clearInterval(this.typer);this.typer=0;this.said=null;this.q('.words p').textContent=menu?'':body;}this.q('.box').setAttribute('aria-label',ui.title||'Menu');
+      if(talk){this.voice.say(body);this.waiting();}else{this.voice.stop();this.q('.words p').textContent=menu?'':body;}this.q('.box').setAttribute('aria-label',ui.title||'Menu');
       const n=portraitFor(ui.title,ui.body),src=n&&ART_FILES[n]?.src,por=this.q('.por');por.hidden=!src;if(src&&por.getAttribute('src')!==src)por.src=src;
       const way=this.family&&this.tab==='h-path',gear=this.gearing();el.classList.toggle('way',way);el.classList.toggle('pack',gear);
       this.q('.hero').hidden=!menu&&!way;if(menu)this.hero();else if(way)this.ladder();

@@ -44,13 +44,14 @@ const Handheld={
   },
   build(){
     const d=this.deck=document.createElement('div');d.id='deck';d.hidden=true;
-    d.innerHTML='<div id="deck-menu"><button type="button" class="info" hidden aria-pressed="false">Details</button><h2></h2><p></p><div class="list"></div></div>'
+    d.innerHTML='<div id="deck-menu"><button type="button" class="info" hidden aria-pressed="false">Details</button><img class="por" alt="" hidden><h2></h2><p></p><div class="list"></div></div>'
       +'<div id="deck-play"><div class="stat"><div class="who"><b></b><span></span></div>'
       +['hp','rs','xp','foe'].map(k=>'<div class="bar '+k+'"><i></i><em></em></div>').join('')+'<div class="goal"></div></div><div class="hint"></div><div class="techs"></div>'
       +'<div class="pad"><div class="cross">'+[['UP','▲'],['LEFT','◀'],['RIGHT','▶'],['DOWN','▼']].map(([k,t])=>'<button data-dir="'+k+'" aria-label="'+k.toLowerCase()+'">'+t+'</button>').join('')+'</div>'
       +'<div class="keys"><button data-act="uiInteract" class="a">A</button><button data-act="touchStrike" class="strike">⚔</button><button data-act="touchDodge" class="dodge">Dodge</button><button data-act="touchCharge" class="charge">Charge</button></div></div>'
       +'<div class="foot"><button data-act="uiMenu">☰ Menu</button><button data-act="map" class="map">Map</button><button data-act="uiJournal">Journal</button><button data-act="help">?</button></div></div>';
     document.getElementById('wrap').appendChild(d);
+    const say=d.querySelector('#deck-menu>p');this.voice=new Speech(say,()=>say.parentNode.classList.toggle('busy',this.voice.busy()));say.addEventListener('click',()=>this.voice.text!==null&&this.voice.advance());
     for(const b of d.querySelectorAll('[data-dir]')){const set=v=>{const p=window.__touchPad;if(p)p.dir[b.dataset.dir]=v;};
       b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);set(1);});
       for(const up of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(up,()=>set(0));}
@@ -118,7 +119,7 @@ const Handheld={
       d.style.setProperty('--dock',Math.max(0,innerHeight-c.bottom+c.height*(view-H)/view)+'px');}
     if(!on&&!sheet&&!wide)return;
     const tale=this.story();
-    if(tale){const t=tale.deckStory(),m=d.querySelector('#deck-menu');m.hidden=false;d.querySelector('#deck-play').hidden=true;
+    if(tale){this.voice.stop();d.querySelector('#deck-menu').classList.remove('talk','busy');d.querySelector('#deck-menu .por').hidden=true;const t=tale.deckStory(),m=d.querySelector('#deck-menu');m.hidden=false;d.querySelector('#deck-play').hidden=true;
       const h=m.querySelector('h2'),p=m.querySelector('p');if(h.textContent!==t.who)h.textContent=t.who;if(p.textContent!==t.line)p.textContent=t.line;
       m.classList.add('tale');m.classList.remove('details');m.querySelector('.info').hidden=true;this.fill(m.querySelector('.list'),t.buttons.map(([label,go])=>({label,off:false,go})));return;}
     d.querySelector('#deck-menu').classList.remove('tale');
@@ -126,10 +127,12 @@ const Handheld={
     const fight=!!u.hud.techOn&&!this.world()?.open,menu=!wide&&!fight&&u.entries.length>0;
     const m=d.querySelector('#deck-menu'),play=d.querySelector('#deck-play');
     m.hidden=!menu;play.hidden=menu;
+    const talk=menu&&!!this.world()&&MenuWindow.shape(u)==='talk',por=m.querySelector('.por'),face=talk&&ART_FILES[portraitFor(u.title,u.body)]?.src;
+    m.classList.toggle('talk',talk);por.hidden=!face;if(face&&por.getAttribute('src')!==face)por.src=face;if(!talk){this.voice.stop();m.classList.remove('busy');}
     if(menu){
       const h=m.querySelector('h2'),p=m.querySelector('p');
       if(h.textContent!==(u.title||''))h.textContent=u.title||'';
-      if(p.textContent!==(u.body||''))p.textContent=u.body||'';
+      if(talk)this.voice.say(u.body||'');else if(p.textContent!==(u.body||''))p.textContent=u.body||'';
       const list=m.querySelector('.list'),info=m.querySelector('.info'),any=u.entries.some(e=>e.desc),more=any&&!!this.details;
       info.hidden=!any;info.setAttribute('aria-pressed',String(more));m.classList.toggle('details',more);
       const words=more?'Hide details':'Details';if(info.textContent!==words)info.textContent=words;

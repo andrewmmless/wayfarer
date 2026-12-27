@@ -3,8 +3,6 @@
 Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 
 ## New requests (Andrew, 2026-12-27)
-- **"take major inspiration from every other game for those menus how dialogue works etc"** (Andrew, 2026-12-27; Claude,
-  `claude/focused-faraday-xpybyv`): done on computers, on `main`, not live yet. Left: the same dialogue on phones.
 - **"start continuously build"** (Andrew, 2026-12-27; Claude, same branch): non-stop building is on in this chat only.
 
 ## In progress
@@ -154,7 +152,7 @@ The Rootbound Warden needs its own picture (a stone golem stands in). Academy st
 open: the city outside the hall (art), and a market between players (rules against abuse first).
 
 ## Waiting on Andrew
-- **New menus** (2026-12-27): use them on your own computer and say what still feels wrong. Phones keep their sheet for now.
+- **New menus and dialogue** (2026-12-27): use them on your own computer and phone and say what still feels wrong. Phones keep their own menu sheet.
 - **Try the new duels** (built 2026-12-27): is losing to a raised guard clear, and is it too hard or still too easy? Bots only so far.
 - **Check your hero after the 2026-12-27 update:** sign in, check level, coins and gear, win one fight. The backup from just before is in
   `wayfarer-backups` in your user folder.
