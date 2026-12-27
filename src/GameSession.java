@@ -221,6 +221,8 @@ public final class GameSession {
             case "home_harvest" -> {inTown();say(Homes.harvest(value,player,claimed));tradeXp(8);}
             case "bag_upgrade" -> {inTown();say(Bags.upgrade(claimed,player));}
             case "place" -> {inTown();say(HiddenPlaces.solve(value,player,claimed));}
+            case "errand" -> {inTown();say(Errands.send(value,claimed));}
+            case "errand_hear" -> {inTown();say(Errands.hear(value,player,claimed));}
             case "recruit" -> {inTown();say(Crew.recruit(value,player,claimed));}
             case "pet" -> {inTown();say(Pets.choose(value,player,claimed));}
             case "academy_learn" -> {inTown();say(Academy.learn(value,player,claimed,cleared));}
@@ -525,7 +527,7 @@ public final class GameSession {
                     say("Wave "+wave+" of 3: "+enemy.getName()+" climbs the barricade.");return;
                 }
                 if(hz==RouteHazard.LAMPS&&!enemy.isBoss()&&RouteHazard.value(claimed,"lamp",6)>0){int miners=RouteHazard.value(claimed,"miners",0)+1;RouteHazard.set(claimed,"miners",miners);say("A trapped miner follows your lamp out. Miners rescued: "+miners+".");}
-                kills++;{String map=Treasure.find(claimed,kills);if(map!=null)say(map);}Cooking.afterVictory(player,claimed).ifPresent(this::say);Waystop.afterVictory(player,claimed).ifPresent(this::say);Crew.afterVictory(claimed).ifPresent(this::say);if(!calmed)drop(enemy.isBoss());if(towerFloor==0)Chapters.onVictory(enemy.getName(),route(),claimed,random).forEach(this::say);
+                kills++;{String map=Treasure.find(claimed,kills);if(map!=null)say(map);}Cooking.afterVictory(player,claimed).ifPresent(this::say);Waystop.afterVictory(player,claimed).ifPresent(this::say);Crew.afterVictory(claimed).ifPresent(this::say);Errands.afterVictory(claimed).ifPresent(this::say);if(!calmed)drop(enemy.isBoss());if(towerFloor==0)Chapters.onVictory(enemy.getName(),route(),claimed,random).forEach(this::say);
                 if(missionActive()&&missionValue("work",0)<2){setMissionValue("work",2);say("With the guardian down, the company secures the site.");}
                 finishRoom();
                 combat=null;

@@ -9,6 +9,7 @@
     "Render"
   ],
   "highlights": [
+  {"title": "Send someone", "commit": "HEAD", "tags": ["life", "followers"], "text": "Your squires, disciples and trackers can now go on errands: scout an old road, sell at the market, or lend a hand in a village. They come back with a story and a little something, and slowly become who you ask them to be."},
   {"title": "Words between blows", "commit": "f36dc87", "tags": ["combat", "world"], "text": "Bandits, pirates, cultists, raiders and the great villains now have something to say when a fight starts and when it turns against them. Beasts still let their teeth do the talking."},
   {"title": "Someone at the fire", "commit": "8a7bda6", "tags": ["roads", "world"], "text": "The middle stop of a road is no longer the same every time. A healer, a smith, a cook, an old soldier, a storyteller or a forager may be resting there, different people in every kingdom, each with something to offer in place of the spring or the supplies."},
   {"title": "A journal for every land", "commit": "9ee2cf7", "tags": ["journal", "world"], "text": "The creature journal now covers every region of every kingdom you know: what each foe fears, which weapon fitting bites it, how its boss fights, and how often you have beaten it. It is saved with your hero, so it follows you to any device."},

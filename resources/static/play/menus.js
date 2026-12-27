@@ -413,6 +413,7 @@ function festivalLine(){
   const f=game.festival;if(!f)return '';const n=f.hours>36?Math.round(f.hours/24)+' days':f.hours>1?f.hours+' hours':'an hour';
   return f.on?f.done?'You have done your part. Ends in '+n+'.':'On now, for '+n+' more.':'Begins in '+n+'.';
 }
+let followerTale=null; // what a follower just told you, shown until you leave their page
 const SCREENS={
   festival(scene){
     const f=game.festival,town=game.mode==='TOWN',binds=[];let h='<h2>'+esc(f.name)+'</h2><p>'+esc(f.text)+'\n'+festivalLine()+'</p>';
@@ -693,12 +694,23 @@ const SCREENS={
   /** Your own squires or disciples: each tends one craft and brings materials back as you fight. */
   crew(scene){
     const c=game.crew||{all:[],word:'squire'},binds=[];
-    let h='<h2>Your '+c.word+'s</h2><p>One for each craft. Every third fight you win, each brings back one material, finer as they learn.'+(game.player.level<c.minLevel?' Anyone will follow you from level '+c.minLevel+'.':'')+'</p>';
-    c.all.forEach((m,i)=>{h+=BTN('r'+i,m.joined?m.name+' · '+m.craft:'Take on '+m.name+' · '+c.price+' coins',
-        {dis:m.joined||game.player.level<c.minLevel||game.player.coins<c.price,desc:m.joined?'Brings '+m.brings+'. '+(m.trips<30?m.trips+' trips so far.':'A veteran.'):
+    let h='<h2>Your '+c.word+'s</h2><p>One for each craft. Every third fight you win, each brings back one material. Or send one on an errand.'+(game.player.level<c.minLevel?' Anyone will follow you from level '+c.minLevel+'.':'')+'</p>';
+    c.all.forEach((m,i)=>{
+      if(m.joined){h+=BTN('r'+i,m.name+(m.left===0?' · back, with a story':m.left>0?' · away':' · '+m.craft),{plain:true,desc:m.nature+' '+(m.left===0?'Hear how it went.':m.left>0?m.errand+'. Back after '+m.left+(m.left===1?' won fight.':' won fights.'):'Brings '+m.brings+'. '+(m.trips<30?m.trips+' trips so far.':'A veteran.'))});
+        binds.push(['r'+i,async()=>{if(m.left===0)await sact(scene,'errand_hear',m.id,()=>{followerTale={id:m.id,text:(game.log||[]).slice(-1)[0]||''};return m.name+' is back.';});if(game.mode==='TOWN')showScreen(scene,'follower',m.id);}]);return;}
+      h+=BTN('r'+i,'Take on '+m.name+' · '+c.price+' coins',
+        {dis:game.player.level<c.minLevel||game.player.coins<c.price,desc:
           game.player.level<c.minLevel?'Reach level '+c.minLevel+' first.':'Looks after '+m.craft.toLowerCase()+'.'});
       binds.push(['r'+i,()=>sact(scene,'recruit',m.id,()=>(game.log||[]).slice(-1)[0]||'Joined.')]);});
     return {html:h+BTN('s-back','‹ Back'),binds};
+  },
+  /** One squire or disciple: who they are becoming, and what to ask of them. */
+  follower(scene,id){
+    const c=game.crew||{all:[]},m=c.all.find(x=>x.id===id),binds=[];if(!m)return SCREENS.crew(scene);
+    const tale=followerTale&&followerTale.id===id&&m.left<0?followerTale.text:'';
+    let h='<h2>'+esc(m.name)+'</h2><p>'+(tale?esc(tale):esc(m.nature)+(m.left>0?' Away now: '+esc(m.errand.toLowerCase())+'. Back after '+m.left+(m.left===1?' won fight.':' won fights.'):' An errand lasts five won fights. They fetch nothing for you meanwhile.'))+'</p>';
+    if(!(m.left>=0))(c.errands||[]).forEach((e,i)=>{h+=BTN('e'+i,e.ask,{plain:true,desc:e.brings+'. It makes them '+(e.trait==='sharp'?'sharper':e.trait==='brave'?'braver':'kinder')+'.'});binds.push(['e'+i,()=>{followerTale=null;sact(scene,'errand',m.id+':'+e.id,()=>(game.log||[]).slice(-1)[0]||'Off they go.');}]);});
+    binds.push(['s-back',()=>{followerTale=null;showScreen(scene,'crew');}]);return {html:h+BTN('s-back','‹ Back'),binds};
   },
   gather(scene,id){
     const g=(game.gathering||[]).find(x=>x.id===id),binds=[];

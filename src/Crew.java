@@ -14,6 +14,7 @@ final class Crew {
     private static void put(Set<String> flags,String prefix,int value){flags.removeIf(f->f.startsWith(prefix));flags.add(prefix+value);}
     static boolean has(Set<String> flags,Gathering g){return flags.stream().anyMatch(f->f.startsWith(key(g)));}
     static int trips(Set<String> flags,Gathering g){return number(flags,key(g));}
+    static int tier(Set<String> flags,Gathering g){return trips(flags,g)>=VETERAN?2:trips(flags,g)>=SEASONED?1:0;}
     static int count(Set<String> flags){return (int)Arrays.stream(Gathering.values()).filter(g->has(flags,g)).count();}
     static int price(Set<String> flags){return COST[Math.min(2,count(flags))];}
 
@@ -36,7 +37,7 @@ final class Crew {
         if(wins<FIGHTS_PER_TRIP){put(flags,"crewwins:",wins);return Optional.empty();}
         put(flags,"crewwins:",0);List<String> brought=new ArrayList<>();
         for(Gathering g:Gathering.values()){
-            if(!has(flags,g))continue;
+            if(!has(flags,g)||Errands.away(flags,g))continue;
             int trips=trips(flags,g)+1,tier=trips>=VETERAN?2:trips>=SEASONED?1:0;put(flags,key(g),Math.min(VETERAN,trips));
             String item="gather:"+g.name()+":item"+tier+":";int owned=number(flags,item);
             if(owned>=999)continue;
@@ -46,8 +47,8 @@ final class Crew {
     }
 
     static Map<String,Object> view(Set<String> flags){
-        List<Map<String,Object>> all=Arrays.stream(Gathering.values()).map(g->Map.<String,Object>of("id",g.name(),"name",name(flags,g),"craft",g.label,"joined",has(flags,g),"trips",trips(flags,g),
-            "brings",g.materials[trips(flags,g)>=VETERAN?2:trips(flags,g)>=SEASONED?1:0])).toList();
-        return Map.of("word",word(flags),"price",price(flags),"minLevel",MIN_LEVEL,"all",all);
+        List<Map<String,Object>> all=Arrays.stream(Gathering.values()).map(g->{Map<String,Object> m=new LinkedHashMap<>(Errands.view(flags,g));m.putAll(Map.<String,Object>of("id",g.name(),"name",name(flags,g),"craft",g.label,"joined",has(flags,g),"trips",trips(flags,g),
+            "brings",g.materials[tier(flags,g)]));return m;}).toList();
+        return Map.of("word",word(flags),"price",price(flags),"minLevel",MIN_LEVEL,"all",all,"errands",Errands.kinds());
     }
 }

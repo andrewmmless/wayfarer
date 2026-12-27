@@ -2,6 +2,15 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-26 · Errands for your squires and disciples (task 73, not deployed yet)
+- **By:** Claude Code
+- Followers only fetched materials. Now you can send each on an errand (scout, market, village). It lasts five won fights, never a clock,
+  and they fetch nothing meanwhile. Back in town they tell you how it went (18 short tales), bring a little, and grow braver, sharper or
+  kinder by what you ask of them (`src/Errands.java`; flags `errand:` and `grown:`, no database change).
+- **Rewards:** the first pay nearly doubled early coins when all three went to market; cut to under half a fight's coins per fight at level
+  5 and about a fifth later, and a test holds it there.
+- **Checked:** full tests (4 new, one through real fights); seen with a Nine Peaks hero on desktop and an upright phone, no page errors.
+
 ## 2026-12-26 · Foes who can talk, talk (not deployed yet)
 - **By:** Claude Code
 - Bandits, pirates, cultists, raiders, goblins and the named bosses say a short line at the start of some fights and at half health

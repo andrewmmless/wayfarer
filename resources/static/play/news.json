@@ -1,5 +1,9 @@
 [
  {
+  "title": "Send someone",
+  "text": "Your squires, disciples and trackers can now go on errands: scout an old road, sell at the market, or lend a hand in a village. They come back with a story and a little something, and slowly become who you ask them to be."
+ },
+ {
   "title": "Words between blows",
   "text": "Bandits, pirates, cultists, raiders and the great villains now have something to say when a fight starts and when it turns against them. Beasts still let their teeth do the talking.",
   "date": "2026-12-26"
@@ -52,11 +56,6 @@
  {
   "title": "Your own keys",
   "text": "Choose your own keyboard keys under Settings. Rare gear and safe ground are now marked by shape as well as colour.",
-  "date": "2026-12-26"
- },
- {
-  "title": "Ten Bells",
-  "text": "A new climb every week: ten foes in a row, the same for everyone. See how many bells you can ring. Nothing is lost if you fall.",
   "date": "2026-12-26"
  }
 ]

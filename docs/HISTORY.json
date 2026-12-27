@@ -10,17 +10,26 @@
   ],
   "generated": "2026-12-26",
   "stats": {
-    "commits": 630,
+    "commits": 631,
     "activeDays": 14,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-26",
-    "linesOfCode": 16650,
-    "testLines": 4715,
+    "linesOfCode": 16745,
+    "testLines": 4756,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
+    {
+      "title": "Send someone",
+      "commit": "HEAD",
+      "tags": [
+        "life",
+        "followers"
+      ],
+      "text": "Your squires, disciples and trackers can now go on errands: scout an old road, sell at the market, or lend a hand in a village. They come back with a story and a little something, and slowly become who you ask them to be."
+    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -4799,6 +4808,11 @@
       "hash": "f36dc87",
       "date": "2026-12-26",
       "subject": "Foes who can talk say a line or two in a fight"
+    },
+    {
+      "hash": "cdeca4c",
+      "date": "2026-12-26",
+      "subject": "History: hash [skip render]"
     }
   ]
 }
