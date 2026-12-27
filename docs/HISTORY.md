@@ -6,7 +6,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 624
+- commits: 625
 - activeDays: 14
 - firstCommit: 2026-08-24
 - lastCommit: 2026-12-26
@@ -18,7 +18,6 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Highlights
 
-- ****: A journal for every land. The creature journal now covers every region of every kingdom you know: what each foe fears, which weapon fitting bites it, how its boss fights, and how often you have beaten it. It is saved with your hero, so it follows you to any device.
 - ****: Chapter I: The Eastern Road is complete. The Whispering Woods is now a finished chapter: three Hearthglen side stories (the lost patrol, wolves at the fold, the glowing feather) with markers on the villagers, companion scenes at each waystation and guardian, a chapter checklist in the journal, and a chapter reward and epilogue that remembers who you helped when you report to Captain Elin.
 - **2026-09-14**: Console game becomes a web RPG. Started as a Java console warrior game with shop and combat; became a Spring Boot service with accounts, saves and a combat engine.
 - **2026-09-15**: Classes, story, crafting, gathering, guilds. Four classes with abilities and builds, a 12-route campaign across four regions with bosses, crafting, gathering, rivals, NPC quests and private guild halls.
@@ -143,6 +142,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 - **2026-12-25**: Quicker first load. Animals and passers-by now load just after you arrive, so the world appears sooner.
 - **2026-12-25**: Class abilities in co-op. Cindergard's oath, embers, sanctity and marks now work in two-player dungeons, each player keeping their own, with a counter by your name.
 - **2026-12-25**: Class arts in co-op. Nine Peaks arts keep their names and follow-up hits in two-player dungeons.
+- **2026-12-26**: A journal for every land. The creature journal now covers every region of every kingdom you know: what each foe fears, which weapon fitting bites it, how its boss fights, and how often you have beaten it. It is saved with your hero, so it follows you to any device.
 - **2026-12-26**: New faces on the road. Fifteen new meetings on the open road. Pump the bellows for a stranded smith in Cindergard, race a porter up the stair in the Nine Peaks, or sit with the monk who sweeps the mountain.
 - **2026-12-26**: Into the world sooner. A first visit opens about a second and a half sooner on a slower connection. Far-off towns and landmarks now arrive after you are already walking.
 - **2026-12-26**: Three dungeons for the Nine Peaks. The Nine Peaks now has its own two-player dungeons: the Fox Shrine for new heroes, the Boiling Grotto under the falls, and the Buried Bell Court, where a stone monk strikes like a falling bell.
@@ -202,6 +202,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `9ee2cf7` 2026-12-26 Creature journal covers every homeland and is kept in the save
 - `3bbb25d` 2026-12-26 History: hash [skip render]
 - `6825519` 2026-12-26 Road events for each homeland, with painted townsfolk
 - `856c631` 2026-12-26 History: hash [skip render]

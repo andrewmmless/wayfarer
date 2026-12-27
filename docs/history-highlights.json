@@ -9,7 +9,7 @@
     "Render"
   ],
   "highlights": [
-  {"title": "A journal for every land", "commit": "HEAD", "tags": ["journal", "world"], "text": "The creature journal now covers every region of every kingdom you know: what each foe fears, which weapon fitting bites it, how its boss fights, and how often you have beaten it. It is saved with your hero, so it follows you to any device."},
+  {"title": "A journal for every land", "commit": "9ee2cf7", "tags": ["journal", "world"], "text": "The creature journal now covers every region of every kingdom you know: what each foe fears, which weapon fitting bites it, how its boss fights, and how often you have beaten it. It is saved with your hero, so it follows you to any device."},
   {"title": "New faces on the road", "commit": "6825519", "tags": ["world", "events"], "text": "Fifteen new meetings on the open road. Pump the bellows for a stranded smith in Cindergard, race a porter up the stair in the Nine Peaks, or sit with the monk who sweeps the mountain."},
   {"title": "Into the world sooner", "commit": "2f597b2", "tags": ["performance"], "text": "A first visit opens about a second and a half sooner on a slower connection. Far-off towns and landmarks now arrive after you are already walking."},
   {"title": "Three dungeons for the Nine Peaks", "commit": "dbfc164", "tags": ["co-op", "nine peaks"], "text": "The Nine Peaks now has its own two-player dungeons: the Fox Shrine for new heroes, the Boiling Grotto under the falls, and the Buried Bell Court, where a stone monk strikes like a falling bell."},

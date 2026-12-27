@@ -10,7 +10,7 @@
   ],
   "generated": "2026-12-26",
   "stats": {
-    "commits": 624,
+    "commits": 625,
     "activeDays": 14,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-26",
@@ -21,15 +21,6 @@
     "classes": 4
   },
   "highlights": [
-    {
-      "title": "A journal for every land",
-      "commit": "HEAD",
-      "tags": [
-        "journal",
-        "world"
-      ],
-      "text": "The creature journal now covers every region of every kingdom you know: what each foe fears, which weapon fitting bites it, how its boss fights, and how often you have beaten it. It is saved with your hero, so it follows you to any device."
-    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -1185,6 +1176,16 @@
       ],
       "text": "Nine Peaks arts keep their names and follow-up hits in two-player dungeons.",
       "date": "2026-12-25"
+    },
+    {
+      "title": "A journal for every land",
+      "commit": "9ee2cf7",
+      "tags": [
+        "journal",
+        "world"
+      ],
+      "text": "The creature journal now covers every region of every kingdom you know: what each foe fears, which weapon fitting bites it, how its boss fights, and how often you have beaten it. It is saved with your hero, so it follows you to any device.",
+      "date": "2026-12-26"
     },
     {
       "title": "New faces on the road",
@@ -4748,6 +4749,11 @@
       "hash": "3bbb25d",
       "date": "2026-12-26",
       "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "9ee2cf7",
+      "date": "2026-12-26",
+      "subject": "Creature journal covers every homeland and is kept in the save"
     }
   ]
 }
