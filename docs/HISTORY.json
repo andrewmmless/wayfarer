@@ -10,7 +10,7 @@
   ],
   "generated": "2026-12-26",
   "stats": {
-    "commits": 622,
+    "commits": 623,
     "activeDays": 14,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-26",
@@ -21,15 +21,6 @@
     "classes": 4
   },
   "highlights": [
-    {
-      "title": "New faces on the road",
-      "commit": "HEAD",
-      "tags": [
-        "world",
-        "events"
-      ],
-      "text": "Fifteen new meetings on the open road. Pump the bellows for a stranded smith in Cindergard, race a porter up the stair in the Nine Peaks, or sit with the monk who sweeps the mountain."
-    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -1185,6 +1176,16 @@
       ],
       "text": "Nine Peaks arts keep their names and follow-up hits in two-player dungeons.",
       "date": "2026-12-25"
+    },
+    {
+      "title": "New faces on the road",
+      "commit": "6825519",
+      "tags": [
+        "world",
+        "events"
+      ],
+      "text": "Fifteen new meetings on the open road. Pump the bellows for a stranded smith in Cindergard, race a porter up the stair in the Nine Peaks, or sit with the monk who sweeps the mountain.",
+      "date": "2026-12-26"
     },
     {
       "title": "Into the world sooner",
@@ -4728,6 +4729,11 @@
       "hash": "856c631",
       "date": "2026-12-26",
       "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "6825519",
+      "date": "2026-12-26",
+      "subject": "Road events for each homeland, with painted townsfolk"
     }
   ]
 }

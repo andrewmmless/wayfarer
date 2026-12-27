@@ -9,7 +9,7 @@
     "Render"
   ],
   "highlights": [
-  {"title": "New faces on the road", "commit": "HEAD", "tags": ["world", "events"], "text": "Fifteen new meetings on the open road. Pump the bellows for a stranded smith in Cindergard, race a porter up the stair in the Nine Peaks, or sit with the monk who sweeps the mountain."},
+  {"title": "New faces on the road", "commit": "6825519", "tags": ["world", "events"], "text": "Fifteen new meetings on the open road. Pump the bellows for a stranded smith in Cindergard, race a porter up the stair in the Nine Peaks, or sit with the monk who sweeps the mountain."},
   {"title": "Into the world sooner", "commit": "2f597b2", "tags": ["performance"], "text": "A first visit opens about a second and a half sooner on a slower connection. Far-off towns and landmarks now arrive after you are already walking."},
   {"title": "Three dungeons for the Nine Peaks", "commit": "dbfc164", "tags": ["co-op", "nine peaks"], "text": "The Nine Peaks now has its own two-player dungeons: the Fox Shrine for new heroes, the Boiling Grotto under the falls, and the Buried Bell Court, where a stone monk strikes like a falling bell."},
   {"title": "What the road gave you", "commit": "19e3bfc", "tags": ["interface"], "text": "Finishing a road now lists the XP, coins, gear and trophies you earned, and points out gear stronger than yours."},
