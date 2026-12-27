@@ -500,6 +500,7 @@ const SCREENS={
   help(){
     const rows=[['Move','Hold the arrows. Walk on and you break into a jog.'],['A','Talk, enter, dig or look closer when a name shows.'],
       ['Fights','⚔ strikes. Dodge as the ring closes. Hold back for the big red blow. Strike just before a quick one to parry.'],
+      ['Flow ◆','Strikes and perfect dodges fill the gems under you. Charged strikes and techniques spend them for much bigger blows. Win and fight again within 30 seconds to keep them.'],
       ['Your beat',({WARRIOR:'Every third strike in a row is a heavy one.',MAGE:'Every second strike in a row hits harder.',CLERIC:'Every third strike in a row hits harder.',ROGUE:'Five quick strikes in a row, and the fifth cuts deep.'})[game.player.type]],
       ['Menu','Journal shows what is worth doing. Map moves you about.']];
     return {html:'<h2>How to play</h2><p>'+rows.map(([a,b])=>a+': '+b).join('\n')+'</p>'+BTN('s-back','‹ Back'),binds:[]};
@@ -534,7 +535,7 @@ const SCREENS={
     lines.push(practiceLine());
     const spot=town&&scene.practice?practiceNearest(scene):null;
     if(spot){h+=BTN('pt-spot','Walk to '+practicePlace(spot).name,{desc:practicePlace(spot).lit?(game.practice.kind==='qi'?'The nearest spirit vein.':'The nearest lit shrine.'):'The nearest dark shrine. Something haunts it.'});
-      binds.push(['pt-spot',()=>{scene.game.events.emit('uiClose');scene.waypoint={x:spot.x,y:spot.y+40,label:practicePlace(spot).name};scene.target={x:spot.x,y:spot.y+45};}]);}
+      binds.push(['pt-spot',()=>walkToPractice(scene,spot)]);}
     const names=originNames(),gift={hardy:'+defence',keen:'+attack',swift:'wider dodge'};
     if(names[game.heroOrigin])lines.push('Origin: '+names[game.heroOrigin]+' ('+gift[game.heroOrigin]+')');
     else for(const o of Object.keys(names))h+=add('org-'+o,'Origin (once): '+names[o],gift[o],town,'origin',o,'Origin set: '+names[o]+'.');
@@ -594,10 +595,10 @@ const SCREENS={
     const extra=()=>{if(!(game.storyCatchupXp>0))return '';binds.push(['j-catch',()=>sact(scene,'story_catchup','','Training caught up.')]);
       return BTN('j-catch','Claim +'+game.storyCatchupXp+' XP · campaign training',{dis:game.mode!=='TOWN',desc:'Catches your level up with the story you have finished. Claim it in town.'});};
     if(scene.city||scene.wn){
-      const list=horizons(),pin=pinned()||'story';
+      const list=horizons(),pin=pinned()||'story',way=scene.practice?practiceHorizon():null;if(way)list.splice(1,0,way);
       if(list.length)h='<h2>Journal · What’s worth doing</h2><p>Pick one to be guided there, or ignore them and wander.</p>';
       list.forEach((quest,i)=>{h+=BTN('j-h'+i,(quest.id===pin?'◆ ':'')+quest.kind+': '+quest.label,{desc:shortLine(quest.detail||quest.label,140)});
-        binds.push(['j-h'+i,()=>{if(quest.screen){showScreen(scene,quest.screen);return;}if(quest.clue){flash(quest.detail);return;}pinHorizon(quest.id);scene.game.events.emit('uiClose');guideTo(scene,quest);}]);});
+        binds.push(['j-h'+i,()=>{if(quest.practice){walkToPractice(scene);return;}if(quest.screen){showScreen(scene,quest.screen);return;}if(quest.clue){flash(quest.detail);return;}pinHorizon(quest.id);scene.game.events.emit('uiClose');guideTo(scene,quest);}]);});
     }
     h+=extra();
     qs.forEach((q,i)=>{const done=game.claimed.includes(q.id),can=q.complete&&!done&&game.mode!=='COMBAT';

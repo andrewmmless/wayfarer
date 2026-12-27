@@ -5,6 +5,10 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 ## New requests (Andrew, 2026-12-27)
 - **"start continuously build"** (Andrew, 2026-12-27; Claude, same branch): non-stop building is on in this chat only,
   on `claude/happy-hypatia-ocda6r`. "I also don't want you to stop even if you think we should close chat until 9:30 am central" (15:30 UTC, 2026-12-27).
+- **Group fights** (Andrew, 2026-12-27; Claude, same branch, in progress): "I feel like not every fight should be 1:1". Several foes on screen at once, taking turns
+  to come at you, big blows hit them all. The next foe walking in after the last falls is not enough.
+- **Flow should feel nice** (Andrew, 2026-12-27; Claude, same branch, in progress): "Integrate a way to make flow system feel nice since I've never heard of it
+  til you told me while playing".
 - **Combat review** (Andrew, 2026-12-27; Claude, same branch, in progress): "do a bunch of combat tests and look for any weird gui teleporting or how it
   played take in everything review it compare to games style and other games and see where the issues are" ... "And do a survey why it might be fun or not fun", "if it isn't fun create a plan and use that plan to make it fun".
 - **Each kingdom should play differently, and fights in more places** (Andrew, 2026-12-27; Claude, same branch): all six steps of the plan at the

@@ -94,5 +94,5 @@ KINGDOM_UI.cindergard={
       'Elin: ‘Grain wagons are stranded on Old Timberline. A watch has gone silent. Someone took the ward-stones.’',
       'Elin: ‘I need people who come back. Before I hand you a commission, show me how you fight.’'],
     wolf:'A stray wolf slinks out of the trees by the gate…'},
-  welcome:{label:'Start the story',desc:'Enter Cindergard and report to Captain Elin at the barracks for your first commission.'}
+  welcome:{way:'Win back a dark shrine',wayText:'Drive out what haunts it, then pray there for Faith. Faith and vows make a knight.',label:'Start the story',desc:'Enter Cindergard and report to Captain Elin at the barracks for your first commission.'}
 };

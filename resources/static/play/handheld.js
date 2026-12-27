@@ -87,7 +87,8 @@ const Handheld={
       bar('hp',me.health,me.maxHealth,'Health '+me.health+' / '+me.maxHealth);bar('rs',me.resource,me.maxResource,me.resource+' / '+me.maxResource);bar('xp',0,0,'');
       bar('foe',foe&&foe.health>0?foe.health:0,foe&&foe.health>0?foe.maxHealth:0,foe?foe.name+' · '+foe.health+' / '+foe.maxHealth:'');
       set('.goal',mate?mate.name+' · health '+mate.health+' / '+mate.maxHealth:'Waiting for your partner');return;}
-    set('.who b',p.name+' · Lv '+p.level);set('.who span',p.coins+' coins · '+p.potions+' potion'+(p.potions===1?'':'s'));
+    set('.who b',p.name+' · Lv '+p.level);{const a=game.action||{};box.classList.toggle('flowing',game.mode==='COMBAT'&&a.flow>=(a.flowMax||3));}
+    set('.who span',(game.mode==='COMBAT'&&game.action?.flowMax?flowText(game.action.flow||0,game.action.flowMax):p.coins+' coins')+' · '+p.potions+' potion'+(p.potions===1?'':'s'));
     bar('hp',p.health,p.maxHealth,'Health '+p.health+' / '+p.maxHealth);bar('rs',p.resource,p.maxResource,p.resource+' / '+p.maxResource);
     box.classList.toggle('fighting',game.mode==='COMBAT');
     if(a&&a.atWall)bar('xp',a.insight,a.need,'Insight '+a.insight+' / '+a.need);else bar('xp',p.xp,p.nextXp,'XP '+p.xp+' / '+p.nextXp);

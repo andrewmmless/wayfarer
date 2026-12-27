@@ -60,7 +60,7 @@ class LiveFight{
     this.brkBar=s.add.rectangle(0,0,FOE_BAR,2,0xe8e2d0).setOrigin(0,.5).setDepth(42).setVisible(false);
     this.finTxt=s.add.text(0,0,'',txt(20,'#fff2a0')).setOrigin(.5).setDepth(44);
     this.teach=s.add.text(0,0,'',txt(17,'#ffffff')).setOrigin(.5).setDepth(45);
-    this.flowTxt=s.add.text(0,0,'',txt(16,'#ffd24a')).setOrigin(.5).setDepth(43);
+    this.flow=new FlowLook(s);
     this.shTxt=s.add.text(0,0,'',txt(13,'#9ad8ff')).setOrigin(.5).setDepth(43);
     this.feed=s.add.text(14,H-110,'',{fontFamily:UFONT,fontSize:'14px',color:'#f3e6d3',stroke:'#000',strokeThickness:4,lineSpacing:2}).setScrollFactor(0).setDepth(60);
     this.lines=[];
@@ -172,13 +172,13 @@ class LiveFight{
   /** Charged strike (C): a short gathering ring, then one heavy blow that costs a Flow pip. */
   charge(){
     if(this.over||this.charging||this.stepping)return;const now=performance.now();if(now<this.swingAt-40){this.buffer(()=>this.charge());return;}
-    if((game.action?.flow||0)<1){FX.sfx('deny');flash('A charged strike needs 1 Flow.');return;}
+    if((game.action?.flow||0)<1){FX.sfx('deny');flash('A charged strike spends 1 Flow ◆. Land a strike first.');return;}
     if(!this.near()){this.stepIn(()=>this.charge());return;}
     this.charging=true;this.swingAt=now+1400;
     const ring=this.s.add.circle(this.hero.x,this.hero.y-20,60,0xffd24a,0).setStrokeStyle(4,0xffd24a).setDepth(45);
     if(artReady(this.s,'fx-charge-ring')){ring.setStrokeStyle(0);artPuff(this.s,'fx-charge-ring',this.hero.x,this.hero.y-20,150,44,70,{add:true});}
     this.s.tweens.add({targets:ring,scale:.2,alpha:.9,duration:420,onComplete:()=>{ring.destroy();this.charging=false;if(this.over)return;
-      moveFx(this.s,this.hero,this.foe,'slash','finisher','');FX.sfx('hit');if(game.action?.down){this.finisher(this.foe.x>this.hero.x?1:-1);game.action.down=false;}this.lastAct=this.swingAt=performance.now();this.swingAt+=900;this.send('charge');}});
+      moveFx(this.s,this.hero,this.foe,'slash','finisher','');learn.did('spend');FX.sfx('hit');if(game.action?.down){this.finisher(this.foe.x>this.hero.x?1:-1);game.action.down=false;}this.lastAct=this.swingAt=performance.now();this.swingAt+=900;this.send('charge');}});
   }
   /** A duellist's guard is up: a plain strike would bounce off it. */
   guardUp(now=performance.now()){const left=this.strikeAt-now;return !!game.action?.guard&&left>0&&left<=(game.action.guardUp||0);}
@@ -274,7 +274,7 @@ class LiveFight{
     // an ultimate gathers over a marked patch of ground first; the blow itself is sent at once, so nothing is slower
     if(a.role==='ultimate'){this.ultCharge(a);this.s.time.delayedCall(320,()=>{if(this.foe&&this.foe.scene)show();});}else show();
     if(/River Cut$/.test(a.name))for(const ms of [130,260])this.s.time.delayedCall(ms,()=>{if(!this.over)moveFx(this.s,this.hero,this.foe,'slash','opener','');});
-    this.lastAct=now;this.swingAt=now+700;this.send('ability:'+a.id);
+    if(need)learn.did('spend');this.lastAct=now;this.swingAt=now+700;this.send('ability:'+a.id);
   }
   ultCharge(a){
     const col=MOVE_COL[a.kind]||0xffd24a,s=this.s,add=Phaser.BlendModes.ADD;
@@ -307,7 +307,7 @@ class LiveFight{
     this.abil=fightTechniques();
     const p=$('panel');
     const taught=['dodge','parry'].every(k=>learn.knows(k)); // once you do it yourself, the reminder goes
-    p.innerHTML='<h2>'+esc(game.enemy.name)+'</h2><p>'+(taught?esc(game.action?.rule||''):TouchPad.supported()?'⚔ strike · CHARGE charged strike · DODGE as the ring closes · tap a technique below':KEYS.name('strike')+' strike · '+KEYS.name('charge')+' charged strike · '+KEYS.name('dodge')+' dodge as the ring closes (red diamond: heavy, dodge it; strike just before a quick blow to parry)'+(this.abil.length?' · '+(this.abil.length>1?'1–'+this.abil.length:'1')+' technique'+(this.abil.length>1?'s':''):''))+'</p>'+
+    p.innerHTML='<h2>'+esc(game.enemy.name)+'</h2><p>'+(taught?esc(game.action?.rule||''):TouchPad.supported()?'⚔ strike · CHARGE charged strike (1 ◆) · DODGE as the ring closes · tap a technique below':KEYS.name('strike')+' strike · '+KEYS.name('charge')+' charged strike (1 ◆) · '+KEYS.name('dodge')+' dodge as the ring closes (red diamond: heavy, dodge it; strike just before a quick blow to parry)'+(this.abil.length?' · '+(this.abil.length>1?'1–'+this.abil.length:'1')+' technique'+(this.abil.length>1?'s':''):''))+'</p>'+
       (game.missionObjective?`<button id="lf-o" title="${esc(game.missionObjective.help||'')}">${esc(game.missionObjective.action)} (${esc(KEYS.name('use'))})</button>`:'')+
       this.abil.map((a,i)=>`<button data-co-key="${i+1}" id="lf-${i}">${esc(a.name)}</button>`).join('')+
       (this.trial?'':`<button data-co-key="${this.abil.length+1}" id="lf-p">Potion</button>`)+'<button id="lf-f">Flee</button>'+(game.action?.beast?'<button id="lf-k" title="A worn-down beast can be calmed: stop striking and let two blows miss." disabled>Calm</button>':'');
@@ -387,11 +387,7 @@ class LiveFight{
     this.tell.setText(!this.danger&&until>0&&until<1400?(MOVE_TELL[this.next]||'')+(this.next==='CHARGE'&&game.action?.brkMax?' Interrupt it!':this.next==='GUARD'&&game.action?.guard?': break it':''):'').setPosition(this.foe.x,this.foe.y+56);
     this.ready.setText(this.counter?'COUNTER READY':'').setPosition(this.hero.x,this.hero.y-56);
     {const sh=game.action?.shield||0,sm=game.action?.shieldMax||0,t=sm&&sh>0?'◈ SPIRIT SHIELD '+Math.ceil(100*sh/sm)+'%':'';if(this.shTxt.text!==t)this.shTxt.setText(t);this.shTxt.setPosition(this.foe.x,this.foe.y-this.foe.displayHeight-20);}
-    {const f=game.action?.flow||0,mx=game.action?.flowMax||3,t='◆'.repeat(f)+'◇'.repeat(mx-f);if(this.flowTxt.text!==t){this.flowTxt.setText(t);if(f>(this.lastFlow||0))this.s.tweens.add({targets:this.flowTxt,scale:{from:1.5,to:1},duration:160});this.lastFlow=f;}this.flowTxt.setPosition(this.hero.x,this.hero.y+44).setColor(f>=mx?'#fff2a0':'#ffd24a');}
-      // painted Flow pips (Part 10) replace the text diamonds once the strip is loaded
-      if(artReady(this.s,'ui-flow-pips')){const f=game.action?.flow||0,mx=game.action?.flowMax||3;this.flowTxt.setVisible(false);
-        if(!this.pips||this.pips.length!==mx){(this.pips||[]).forEach(p=>p.destroy());this.pips=[];for(let i=0;i<mx;i++)this.pips.push(this.s.add.image(0,0,artKey('ui-flow-pips'),0).setDisplaySize(17,19).setDepth(43));}
-        this.pips.forEach((p,i)=>{const on=i<f;if(p.frame.name!==(on?1:0)){p.setFrame(on?1:0).setDisplaySize(17,19);if(on)this.s.tweens.add({targets:p,scale:{from:p.scale*1.6,to:p.scale},duration:160});}p.setPosition(this.hero.x+(i-(mx-1)/2)*19,this.hero.y+44);});}
+    this.flow.update(this.hero,this.foe,game.action?.flow||0,game.action?.flowMax||3,46,t=>this.pop(this.hero.x,this.hero.y-70,t,'#ffe08a',22));
     const top=this.foe.y-(game.enemy.boss?100:62);
     {const on=(this.talkTill||0)>performance.now()&&!tellOn,v=this.s.cameras.main.worldView,w=this.talk.width/2+6;this.talk.setVisible(on);if(on)this.talk.setPosition(Phaser.Math.Clamp(this.foe.x,v.x+w,Math.max(v.x+w,v.right-w)),top-24);}
     this.name.setPosition(this.foe.x,top-12);this.barBg.setPosition(this.foe.x,top);this.bar.setPosition(this.foe.x-FOE_BAR/2,top);
@@ -414,6 +410,7 @@ class LiveFight{
         else if(until<550&&!learn.knows('parry'))t=touch?'Tap ⚔ now to parry!':'Press '+KEYS.name('strike')+' now to parry!';
       }else if(guard&&!learn.knows('guard'))t=a.flow>0?(touch?'Guard up! Break it with CHARGE or a technique.':'Guard up! '+KEYS.name('charge')+' or a technique breaks it.'):'Guard up! Hold your strikes.';
       else if(full&&this.next==='CHARGE'&&until>0&&until<1400&&!learn.knows('interrupt'))t=a.flow>0?(touch?'Hit it with CHARGE or a technique!':'Press '+KEYS.name('charge')+' or a technique to stop it!'):'';
+      if(!t&&!tellOn&&!guard&&!a.down)t=this.flow.lesson(a.flow||0,a.flowMax||3,touch,this.abil.some(x=>x.flowCost));
       if(this.teach.text!==t)this.teach.setText(t);this.teach.setPosition(this.hero.x,this.hero.y-86);}
     // shapes: a quick blow is the closing circle alone (strike or dodge), a heavy one adds a diamond (dodge), gathering power a blue hexagon (interrupt)
     {const mg=this.markG.clear(),g=this.tellG.clear(),reading=!!game.action?.brkMax&&!game.action?.down&&until>0;
@@ -438,7 +435,7 @@ class LiveFight{
   end(){
     // real time, not the scene's: its timers count capped frames, so a slow phone waited seconds here after every fight
     const leave=()=>setTimeout(()=>{if(this.s.live===this&&this.s.sys.isActive())go(this.s);},750);
-    this.over=true;this.talk.setVisible(false);this.tellG.clear();this.markG.clear();this.brkBg.setVisible(false);this.brkBar.setVisible(false);this.finTxt.setText('');this.teach.setText('');this.foe.setAngle(0);this.vig&&this.vig.setVisible(false);this.sealG&&this.sealG.clear();(this.pips||[]).forEach(p=>p.setVisible(false));const s=this.s;this.hz.setVisible(false);this.ring.setVisible(false);this.ringArt&&this.ringArt.setVisible(false);this.foe.pose&&this.foe.pose(0);this.heavy.setText('');this.tell.setText('');this.ready.setText('');
+    this.over=true;this.talk.setVisible(false);this.tellG.clear();this.markG.clear();this.brkBg.setVisible(false);this.brkBar.setVisible(false);this.finTxt.setText('');this.teach.setText('');this.foe.setAngle(0);this.vig&&this.vig.setVisible(false);this.sealG&&this.sealG.clear();this.flow.hide();const s=this.s;this.hz.setVisible(false);this.ring.setVisible(false);this.ringArt&&this.ringArt.setVisible(false);this.foe.pose&&this.foe.pose(0);this.heavy.setText('');this.tell.setText('');this.ready.setText('');
     $('panel').innerHTML='';s.registry.set('coHotbar',false);
     if(game.mode==='DEFEAT'||game.player.health<=0&&game.mode!=='TOWN'){FX.sfx('defeat');if(this.hero.play&&artReady(s,heroAnim(game.player.type).hurt))this.hero.play('death');else s.tweens.add({targets:this.hero,angle:90,alpha:.4,duration:600});leave();return;}
     FX.sfx('victory');FX.burst(s,this.foe.x,this.foe.y,0xffd24a,40,380);this.foe.pose&&this.foe.pose(3);this.hero.stance='front';

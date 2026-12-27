@@ -431,8 +431,10 @@ class MapScene extends Phaser.Scene{
     const home=kd();
     $('panel').innerHTML='<h2>Welcome to '+home.arrive+'</h2><p>Choose how you want to start. '+(TouchPad.supported()?'Tap your quest tracker for the Journal.':'Click your quest tracker for the Journal. Press J to hide or show it.')+'</p>'+
       BTN('start-story',home.welcome.label,{desc:home.welcome.desc})+
+      (this.practice?.length&&home.welcome.way?BTN('start-way',home.welcome.way,{desc:home.welcome.wayText}):'')+
       BTN('start-join','Join your partner',{desc:'Enter the six-character code from your partner’s lobby.'})+
       BTN('start-host','Host a co-op dungeon',{desc:'Choose a dungeon. Each homeland has one open to new heroes.'});
+    const way=$('start-way');if(way)way.onclick=()=>{if(game.practice.anywhere){this.game.events.emit('uiClose');setTimeout(()=>doPractice(this,null),60);}else walkToPractice(this);};
     $('start-join').onclick=()=>openCoopMenu(this,true);
     $('start-host').onclick=()=>openCoopMenu(this);
     $('start-story').onclick=()=>{

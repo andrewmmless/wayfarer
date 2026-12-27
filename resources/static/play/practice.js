@@ -178,6 +178,17 @@ function practiceNearest(scene){
   const fit=scene.practice.filter(o=>{const p=practicePlace(o);return p&&!p.last&&p.level<=game.player.level+3;}),far=o=>Math.hypot(o.x-scene.hero.x,o.y-scene.hero.y);
   return fit.sort((a,b)=>far(a)-far(b)||0)[0]||null;
 }
+/** Set out for the nearest place that suits the hero. */
+function walkToPractice(scene,spot=practiceNearest(scene)){
+  scene.game.events.emit('uiClose');if(!spot){flash('Nothing near suits you yet.');return;}
+  scene.waypoint={x:spot.x,y:spot.y+40,label:practicePlace(spot).name};scene.target={x:spot.x,y:spot.y+45};
+}
+/** This land's own way to grow, for the Journal, whenever it is ready. */
+function practiceHorizon(){
+  const p=game.practice;if(!p||p.wins)return null;const lit=p.places.some(x=>x.lit);
+  return {id:'practice',kind:'Your way',practice:true,label:p.kind==='qi'?'Cultivate at a spirit vein':lit?'Pray at a shrine':'Win back a dark shrine',
+    detail:p.kind==='qi'?'Your qi is settled. Guide it well and you grow without a fight.':lit?'Repeat the bells and the light answers with Faith.':'Drive out what haunts it. Then you can pray there, and swear vows.'};
+}
 function refreshPractice(scene){for(const o of scene.practice||[])drawPractice(scene,o);}
 /** The vow you hold, or the three offered, as buttons. add and lines belong to the page that shows them. */
 function vowButtons(V,town,add,lines){
