@@ -82,7 +82,7 @@ const Handheld={
       if(e.firstChild.style.width!==w)e.firstChild.style.width=w;if(e.lastChild.textContent!==label)e.lastChild.textContent=label;};
     // in a two-player dungeon the numbers are the party's, not the hero who stayed at home
     const team=typeof party!=='undefined'&&party.joined&&this.world()?.sys.settings.key==='dungeon'?party.members||[]:[],me=team.find(m=>m.you);
-    if(me){const mate=team.find(m=>!m.you),foe=party.enemy;
+    if(me){const mate=team.find(m=>!m.you),two=party.supportEnemy,foe=two&&two.health>0&&(!(party.enemy?.health>0)||this.world()?.live?.target==='support')?two:party.enemy; // the one you are aiming at
       set('.who b',me.name+' · Lv '+me.level);const l=party.state==='BATTLE'&&party.live,top=l&&l.flowMax||3;box.classList.toggle('flowing',!!l&&l.flow>=top);
       set('.who span',(me.art?me.art+' · ':'')+(l?flowText(l.flow||0,top)+' · ':'')+me.potions+' potion'+(me.potions===1?'':'s'));box.classList.add('fighting');
       bar('hp',me.health,me.maxHealth,'Health '+me.health+' / '+me.maxHealth);bar('rs',me.resource,me.maxResource,me.resource+' / '+me.maxResource);bar('xp',0,0,'');

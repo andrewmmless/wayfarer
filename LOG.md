@@ -2,6 +2,12 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-27 · Every co-op dungeon opens against two
+- **By:** Claude Code, for Andrew's "I feel like not every fight should be 1:1".
+- The first room of all co-op dungeons now has a guard and a partner of its own (a wolf with the sentinel, a fox spirit with the boar, and so on). Both must fall. Each has less health, so the room is only slightly longer. Bosses stay as they were.
+- The second foe's blow is now shown with a ring and can be dodged, in Bridgewatch too; before, it could not be avoided. A Warrior's floating swords help against whichever foe is left, and the phone's foe bar follows the one you aim at.
+- **Checked:** bots clear all dungeons with every class pair as before; two real players' screens in a browser, both homelands, one of them phone sized. Not checked: a real phone.
+
 ## 2026-12-27 · More kinds of foe in the open, and packs of two kinds
 - **By:** Claude Code, for Andrew's "there aren't a lot of monsters".
 - Foes that only stood on named roads now also roam their country: cave spiders and rats on the coast, stone golems in the fens and heath, mountain bears and stone lions round Cloud Gate, lotus thralls in the sect peaks, and more.

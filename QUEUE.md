@@ -5,7 +5,6 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 ## New requests (Andrew, 2026-12-27)
 - **"start continuously build"** (Andrew, 2026-12-27; Claude, same branch): non-stop building is on in this chat only,
   on `claude/happy-hypatia-ocda6r`. "I also don't want you to stop even if you think we should close chat until 9:30 am central" (15:30 UTC, 2026-12-27).
-- **Group fights and duels, what is left** (Andrew, 2026-12-27): co-op dungeons have at most two foes, and only in places.
 - **Each kingdom should play differently, and fights in more places** (Andrew, 2026-12-27; Claude, same branch): all six steps of the plan at the
   top of `docs/POWER_SYSTEM.md` are built, tested and on `main`. **Left:** go live. Three deploys were used on 2026-12-27, so push `main` to
   `rework` on the next day (it also carries the combat review, group fights, duels, the Flow look and the new phone buttons). Then Andrew plays it on a phone and says how cultivating, praying and the open country feel.

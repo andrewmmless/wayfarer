@@ -10,12 +10,12 @@
   ],
   "generated": "2026-12-27",
   "stats": {
-    "commits": 677,
+    "commits": 678,
     "activeDays": 15,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-27",
-    "linesOfCode": 18224,
-    "testLines": 5463,
+    "linesOfCode": 18238,
+    "testLines": 5478,
     "regions": 4,
     "routes": 12,
     "classes": 4
@@ -1667,7 +1667,7 @@
         "world",
         "new"
       ],
-      "text": "More kinds of foe roam the open country, and some packs bring one of another kind: bandits an archer, pirates a harpooner, cultists an assassin. Sieges and held lines are now fought against three at once.",
+      "text": "More kinds of foe roam the open country, and some packs bring one of another kind: bandits an archer, pirates a harpooner, cultists an assassin. Sieges and held lines are now fought against three at once. Every co-op dungeon opens against two.",
       "date": "2026-12-27"
     },
     {
@@ -5148,6 +5148,11 @@
       "hash": "34ad688",
       "date": "2026-12-27",
       "subject": "More kinds of foe in the open, packs of two kinds, and nobody off the edge of a phone"
+    },
+    {
+      "hash": "e0e08af",
+      "date": "2026-12-27",
+      "subject": "History: point the new entry at its commit"
     }
   ]
 }

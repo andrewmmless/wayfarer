@@ -19,10 +19,10 @@ class CoopPeaksArtTest {
     /** At the top tier the ring of blades takes the next blows and the floating sword strikes back, and both run out. */
     @Test void theSwordRingGuardsAndTheSwordStrikes(){
         CoopDungeon p=party(PlayerClass.WARRIOR,"ko_slash",true);CoopDungeon.Member m=p.members.get(0);assertEquals("sword 3, blades 3",p.artCount(m));Random r=new Random(5);
-        for(int i=0;i<8&&p.state.equals("BATTLE")&&p.enemyHealth>0;i++){int hp=m.health,foe=p.enemyHealth;int blades=ArtTiers.blades(m.art),swords=ArtTiers.swordStrikes(m.art);boolean aimed=p.targets().contains(0);
+        for(int i=0;i<8&&p.state.equals("BATTLE");i++){if(i==1)p.enemyHealth=0;int hp=m.health,foe=p.enemyHealth+p.supportHealth;int blades=ArtTiers.blades(m.art),swords=ArtTiers.swordStrikes(m.art);boolean aimed=p.targets().contains(0)||p.secondAims()==0,any=!p.targets().isEmpty()||p.secondAims()>=0;
             p.act("p0","tick",p.strikeAt+CoopDungeon.GRACE,r);
             if(aimed&&blades>0){assertTrue(m.health>=hp,"a blade took it");assertEquals(blades-1,ArtTiers.blades(m.art));}
-            if(swords>0)assertTrue(p.enemyHealth<foe,"the sword struck");}
+            if(swords>0&&any)assertTrue(p.enemyHealth+p.supportHealth<foe,"the sword struck, whichever foe is left");}
         assertEquals(0,ArtTiers.swordStrikes(m.art));
     }
     @Test void aNoviceLeavesNoHelpersBehind(){CoopDungeon p=party(PlayerClass.WARRIOR,"ko_slash",false);assertEquals("",p.artCount(p.members.get(0)));}

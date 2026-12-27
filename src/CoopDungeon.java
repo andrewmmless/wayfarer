@@ -30,7 +30,14 @@ public class CoopDungeon {
     public int supportHealth,supportMaxHealth;
     public List<Character.StatusState> supportStatuses=new ArrayList<>();
     public boolean bridgewatch(){return dungeonRun()&&DungeonContract.BRIDGEWATCH.equals(contractId);}
-    public String supportName(){return "Mistbinder";}
+    public String supportName(){return bridgewatch()?"Mistbinder":contract().second();}
+    /** Who the second foe strikes on the next blow, or -1. While its ally stands it acts every other time: the Mistbinder heals in
+     *  between, the others circle. Alone, it strikes every time, at each partner in turn. */
+    int secondAims(){
+        if(!state.equals("BATTLE")||supportHealth<=0||supportStatuses.stream().anyMatch(s->s.effect().kind()==StatusEffect.Kind.STUN))return -1;
+        return enemyHealth==0?1-round%2:round%2==0?-1:round/2%2;
+    }
+    public String secondIntent(){return secondAims()>=0?bridgewatch()?"Casts an arcane strike":"Strikes":bridgewatch()&&enemyHealth>0?"Heals its ally this round":"Circles you";}
 
     public long deadline;
     public int rescuesUsed;
@@ -86,7 +93,7 @@ public class CoopDungeon {
         supportStatuses=new ArrayList<>();
 
         switch(room){
-            case 0->{state="BATTLE";enemyMaxHealth=70+12*(level-1);enemyHealth=enemyMaxHealth;say("Room 1/4: "+contract().guard()+" bars the way.");}
+            case 0->{state="BATTLE";enemyMaxHealth=46+8*(level-1);enemyHealth=enemyMaxHealth;supportHealth=supportMaxHealth=32+5*(level-1);say("Room 1/4: "+contract().guard()+" bars the way"+(bridgewatch()?".":", and "+contract().second()+" is with it. Choose which to attack."));}
             case 1->{state="CHOICE";enemyHealth=0;say("Room 2/4, the crossroads: a sealed vault glints to one side, a quiet shrine to the other. The host chooses.");}
             case 2->{state="HAZARD";enemyHealth=0;say("Room 3/4: "+contract().hazard()+"! Disarm it (3 turns of work between you) while it strikes every turn.");}
             default->{state="BATTLE";enemyMaxHealth=160+28*(level-1);enemyHealth=enemyMaxHealth;say("Room 4/4: "+contract().boss()+". "+contract().taskHelp());}
@@ -146,7 +153,7 @@ public class CoopDungeon {
             else break;
         }
         validate(member,action);
-        if(support)require(state.equals("BATTLE")&&bridgewatch()&&supportHealth>0&&
+        if(support)require(state.equals("BATTLE")&&supportHealth>0&&
             (action.equals("ATTACK")||action.startsWith("ability:")),"Choose a living target for your attack.");
         member.action=action;
         member.high=high;
@@ -231,7 +238,7 @@ public class CoopDungeon {
             if(target==enemy&&action.startsWith("ability:")&&before>target.getHealth())damagingAbility=true;
             p.getWeaponAttribute().apply(kind,before-target.getHealth(),p,target,effects);
             if(before>target.getHealth() && (comboTarget==null||comboTarget.isDead()))comboTarget=target;
-            if(target==support&&before>0&&support.isDead())say(supportName()+" falls. No more healing.");
+            if(target==support&&before>0&&support.isDead())say(supportName()+" falls."+(bridgewatch()?" No more healing.":""));
             for(String line:effects)say(p.getName()+": "+line);p.endTurn();
         }
         if(dungeonRun() && room==3 && "ROOTBOUND".equals(contractId) &&
@@ -270,14 +277,14 @@ public class CoopDungeon {
         if(support!=null&&!support.isDead()){
             if(support.hasStatus(StatusEffect.Kind.STUN)){
                 say(supportName()+" is stunned.");
-            }else if(!enemy.isDead()&&round%2==0){
+            }else if(bridgewatch()&&!enemy.isDead()&&round%2==0){
                 int before=enemy.getHealth();
                 enemy.heal(Math.max(1,enemyMaxHealth/11));
                 say(supportName()+" restores "+(enemy.getHealth()-before)+" health to "+enemyName()+".");
-            }else{
-                int target=1-round%2,recipient=protector[target]>=0?protector[target]:target;
-                int damage=players[recipient].receiveDamage(5+level,DamageType.ARCANE);
-                say(supportName()+" strikes "+players[recipient].getName()+" for "+damage+".");
+            }else if(secondAims()>=0){
+                int target=secondAims(),recipient=protector[target]>=0?protector[target]:target;
+                if(liveBeat&&members.get(recipient).dodge)say(jumps(recipient,players[recipient].getName()," slips past "+supportName()+"."));
+                else say(supportName()+" strikes "+players[recipient].getName()+" for "+players[recipient].receiveDamage(5+level,bridgewatch()?DamageType.ARCANE:DamageType.PHYSICAL)+".");
             }
             support.endTurn();
         }
@@ -368,16 +375,17 @@ public class CoopDungeon {
         if(e>0)say(p.getName()+"'s shadow repeats it for "+target.receiveDamage(e,DamageType.TRUE)+".");
     }
     /** As the foe strikes: a floating sword or array hits it, and a blade or bell takes the blow for whoever it would land on. */
-    private void helpers(){
+    private void helpers(Set<Integer> aimed){
         int back=0;
         for(Member m:members){Set<String> f=artFlags(m);if(m.health<=0||!RealTime.peaks(f))continue;
             int hit=ArtTiers.swordStrike(f);if(hit>0){back+=hit;say(m.original.player().name()+(m.original.player().type()==PlayerClass.MAGE?"'s array flashes for ":"'s floating sword strikes for ")+hit+".");}
             keepArt(m,f);}
-        for(int t:targets()){int r="PROTECT".equals(members.get(1-t).stance)?1-t:t;Member m=members.get(r);Set<String> f=artFlags(m);
+        for(int t:aimed){int r="PROTECT".equals(members.get(1-t).stance)?1-t:t;Member m=members.get(r);Set<String> f=artFlags(m);
             if(m.health<=0||m.dodge||!RealTime.peaks(f))continue;int blade=ArtTiers.block(f);if(blade<0)continue;
             m.dodge=true;covered.add(r);keepArt(m,f);back+=blade;
             say(m.original.player().type()==PlayerClass.CLERIC?"The Golden Bell takes the blow.":m.original.player().type()==PlayerClass.MAGE?"The Spirit Ward takes the blow.":"A blade of the Sword Ring takes the blow.");}
-        if(back>0){Enemy e=foe(1);e.receiveDamage(back,DamageType.TRUE);enemyHealth=e.getHealth();enemyStatuses=e.snapshotStatuses();}
+        if(back>0&&enemyHealth==0)supportHealth=Math.max(0,supportHealth-back);
+        else if(back>0){Enemy e=foe(1);e.receiveDamage(back,DamageType.TRUE);enemyHealth=e.getHealth();enemyStatuses=e.snapshotStatuses();}
     }
     /** Whose blow a helper took this time, so it is not also called a jump; and the time of the move being made. */
     private final Set<Integer> covered=new HashSet<>();
@@ -423,7 +431,7 @@ public class CoopDungeon {
             require(m.stance==null,"You already have a move ready for the next strike.");
             m.stance=action;m.timers.put("swing",now+LOCK);return;
         }
-        if(atSupport)require(state.equals("BATTLE")&&bridgewatch()&&supportHealth>0,"Choose a living target for your attack.");
+        if(atSupport)require(state.equals("BATTLE")&&supportHealth>0,"Choose a living target for your attack.");
         if(action.equals("ATTACK")||action.startsWith("ability:"))require(state.equals("BATTLE")&&(enemyHealth>0||supportHealth>0),"Nothing left to strike. Finish the task.");
         Ability ability=null;
         if(action.startsWith("ability:")){String id=action.substring(8);ability=m.player().getAvailableAbilities().stream().filter(a->a.id().equals(id)).findFirst().orElseThrow();require(now>=timer(m,"cd:"+id),ability.name()+" is not ready.");require(flow(m)>=Moves.flowCost(ability,m.player().getBuildFlags()),"Build Flow with strikes first ("+Moves.flowCost(ability,m.player().getBuildFlags())+" needed).");}
@@ -463,7 +471,7 @@ public class CoopDungeon {
         if(target!=null&&target==enemy){beatDamage+=dealt;if(action.startsWith("ability:")&&dealt>0)beatAbilityHit=true;}
         if(dealt>0)m.hit=action.equals("ATTACK")?"ATTACK":action;
         p.getWeaponAttribute().apply(kind,dealt,p,target==null?foe(1):target,effects);
-        if(target!=null&&target==support&&before>0&&support.isDead())say(supportName()+" falls. No more healing.");
+        if(target!=null&&target==support&&before>0&&support.isDead())say(supportName()+" falls."+(bridgewatch()?" No more healing.":""));
         for(String line:effects)say(p.getName()+": "+line);
         if(enemy!=null){enemyHealth=enemy.getHealth();enemyStatuses=enemy.snapshotStatuses();}
         if(support!=null){supportHealth=support.getHealth();supportStatuses=support.snapshotStatuses();}
@@ -477,7 +485,7 @@ public class CoopDungeon {
             int fill=0;boolean quick=quickBlow(),real=state.equals("BATTLE")&&enemyHealth>0&&!foe(1).hasStatus(StatusEffect.Kind.STUN)&&(!regionalBoss()||CombatEngine.damaging(foe(1).move(round)));
             if(real)for(int t:targets()){Member m=members.get(t);if(m.health<=0||!reads(m))continue;
                 if(m.dodge)fill+=PAIR_DODGE;else if(quick&&parried(m)&&!"PROTECT".equals(members.get(1-t).stance)){m.dodge=true;fill+=BreakSystem.PARRIED;say("Parry! "+m.original.player().name()+" turns the blow aside.");}}
-            covered.clear();if(real)helpers();
+            covered.clear();Set<Integer> aimed=new TreeSet<>(real?targets():List.of());int second=secondAims();if(second>=0)aimed.add(second);if(!aimed.isEmpty())helpers(aimed);
             liveBeat=true;try{resolve(now,random);}finally{liveBeat=false;}
             for(Member m:members){m.stance=null;m.hit=null;m.action=null;m.dodge=false;}
             beatDamage=0;beatAbilityHit=false;strikeAt+=BEAT;long landed=strikeAt-BEAT;if(cutShort){cutShort=false;fill+=BreakSystem.INTERRUPT;}
@@ -493,13 +501,13 @@ public class CoopDungeon {
         v.put("strikeIn",strikeAt==0?FIRST:Math.max(0,strikeAt-now));v.put("beat",BEAT);v.put("window",WINDOW);
         List<Integer> targets=new ArrayList<>();boolean heavy=false,danger=true;String next="ATTACK";
         if(state.equals("HAZARD")){targets.add(0);targets.add(1);next="HAZARD";}
-        else if(enemyHealth==0){danger=false;next="DOWN";}
+        else if(enemyHealth==0){danger=false;next=supportHealth>0?"ATTACK":"DOWN";}
         else{Enemy e=foe(1);
             if(e.hasStatus(StatusEffect.Kind.STUN)){danger=false;next="STUNNED";}
             else if(regionalBoss()){Enemy.Move mv=e.move(round);next=mv.name();heavy=mv==Enemy.Move.HEAVY;danger=CombatEngine.damaging(mv);if(heavy){targets.add(0);targets.add(1);}else targets.add(round%2);}
             else if(round%3==1){targets.add(0);targets.add(1);next="SWEEP";}
             else{targets.add(round%2);heavy=round%3==2;next=heavy?"HEAVY":"ATTACK";}}
-        v.put("targets",targets);v.put("heavy",heavy);v.put("tell",heavy?900:650);v.put("dangerous",danger);v.put("next",next);v.put("quick",quickBlow());v.put("brk",brk);v.put("brkMax",brkMax());v.put("down",isDown(now));v.put("downIn",Math.max(0,downUntil-now));v.put("finished",finished.contains(user)); // co-op keeps a steady beat (two players share it); solo fights have the varied rhythm
+        v.put("targets",targets);v.put("second",secondAims());v.put("heavy",heavy);v.put("tell",heavy?900:650);v.put("dangerous",danger);v.put("next",next);v.put("quick",quickBlow());v.put("brk",brk);v.put("brkMax",brkMax());v.put("down",isDown(now));v.put("downIn",Math.max(0,downUntil-now));v.put("finished",finished.contains(user)); // co-op keeps a steady beat (two players share it); solo fights have the varied rhythm
         Member me=members.stream().filter(m->m.username.equals(user)).findFirst().orElse(null);
         if(me!=null){v.put("you",members.indexOf(me));v.put("swingIn",Math.max(0,timer(me,"swing")-now));v.put("dodgeIn",Math.max(0,me.dodgeAt+DODGE_COOLDOWN-now));v.put("potionIn",Math.max(0,timer(me,"potion")-now));
             Map<String,Long> cd=new LinkedHashMap<>();for(Ability a:me.player().getAvailableAbilities())cd.put(a.id(),Math.max(0,timer(me,"cd:"+a.id())-now));v.put("cooldowns",cd);v.put("flow",flow(me));v.put("flowMax",RealTime.FLOW_MAX);}

@@ -54,8 +54,23 @@ class BridgewatchTest {
         assertEquals("CHOICE",dungeon.state);
     }
 
+    @Test void everyDungeonOpensAgainstTwoWhoBothMustFall(){
+        for(DungeonContract c:DungeonContract.ALL){if(c.requiredRoute()>=0){assertNotEquals("Bandit",c.second());continue;} // the later ones open with the roads
+            CoopDungeon d=start(c.id(),false);assertTrue(d.supportHealth>0,c.id());assertNotEquals(d.enemyName(),d.supportName());
+            d.enemyHealth=1;round(d,"ATTACK","DEFEND");assertEquals("BATTLE",d.state);
+            assertTrue(d.secondAims()>=0);d.supportHealth=1;round(d,"ATTACK","DEFEND");assertEquals("CHOICE",d.state);}
+    }
+
+    @Test void theSecondFoeTakesTurnsWithItsAllyAndCanBeDodged(){
+        CoopDungeon d=start("ROOTBOUND",false);assertEquals(-1,d.secondAims(),"it circles first");
+        d.round=1;assertEquals(0,d.secondAims());d.round=3;assertEquals(1,d.secondAims());
+        d.enemyHealth=0;Random r=new Random(3);d.act("a","tick",1000,r);long next=d.strikeAt;int who=d.secondAims(),before=d.members.get(who).health;
+        assertEquals(who,d.liveView("a",1000).get("second"));
+        d.act(who==0?"a":"b","dodge",next-100,r);d.act("a","tick",next+300,r);assertEquals(before,d.members.get(who).health,d.log.toString());
+    }
+
     @Test void oldContractsRejectMissingSupportAndWaybondWorksInCoop(){
-        CoopDungeon dungeon=start("ROOTBOUND",true);
+        CoopDungeon dungeon=start("ROOTBOUND",true);dungeon.supportHealth=0;
         assertThrows(IllegalArgumentException.class,()->dungeon.choose("a",0,"ATTACK@support",1,new Random(2)));
         dungeon.members.get(1).resource=0;
         round(dungeon,"PROTECT","ATTACK");

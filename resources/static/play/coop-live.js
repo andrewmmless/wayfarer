@@ -2,6 +2,8 @@
 // guard and work between strikes. Part of the 2D client: plain scripts loaded in order by index.html.
 const COOP_HS=64; // hero size on the dungeon floor
 const COOP_TELL={ATTACK:'Strike',HEAVY:'HEAVY',SWEEP:'Sweep: both of you',HAZARD:'The trap fires at both of you',DOWN:'',STUNNED:'Stunned'};
+/** The second foe's kind: Bridgewatch's Mistbinder is a caster, the others are known by name. */
+const secondKind=()=>party.supportEnemy.name==='Mistbinder'?'cultist':enemyKind(party.supportEnemy.name);
 class CoopLive{
   static sig(){return [party.state,party.dungeon?.room,party.enemy?.name,party.enemy?.maxHealth,party.supportEnemy?.maxHealth||0].join('|');}
   constructor(s){
@@ -28,7 +30,7 @@ class CoopLive{
           fill=s.add.rectangle(x-46,GY-size-16,92,3,0xc4675a).setOrigin(0,.5).setDepth(31); // the same quiet foe bar as solo fights
         const brk=slot==='primary'?s.add.rectangle(x-46,GY-size-11,0,3,0xffd24a).setOrigin(0,.5).setDepth(31):null; // the shared break bar, under the health bar as in solo fights
         this.foes[slot]={f,name,fb,fill,brk,x,size,home:x};if(f.artName&&artReady(s,'enemy-elite-glow')&&boss)eliteGlow(s,f);};
-      if(pair){add('primary',e,600,enemyKind(e.name),boss?190:150);add('support',party.supportEnemy,790,'cultist',125);}
+      if(pair){add('primary',e,600,enemyKind(e.name),boss?190:150);add('support',party.supportEnemy,790,secondKind(),125);}
       else add('primary',e,720,s.dk,boss?(s.dk==='dragon'?250:s.dk==='warden'?185:230):180);
       this.paintTarget();
     }
@@ -101,7 +103,7 @@ class CoopLive{
   paintTarget(){for(const [slot,fo] of Object.entries(this.foes))fo.name.setColor(slot===this.target&&this.foes.support?'#f0d9a8':'#efe6d8').setText((slot===this.target&&this.foes.support?'▶ ':'')+(slot==='primary'?party.enemy.name:party.supportEnemy?.name||''));}
   draw(){
     const e=party.enemy,se=party.supportEnemy;
-    const bar=(fo,en)=>{if(!fo||!en)return;fo.fill.width=92*Math.max(0,en.health)/Math.max(1,en.maxHealth);if(en.health<=0&&fo.f.alpha>.2){fo.f.setAlpha(.15);fo.name.setAlpha(.4);if(this.target==='support'&&fo===this.foes.support){this.target='primary';this.paintTarget();}}};
+    const bar=(fo,en)=>{if(!fo||!en)return;fo.fill.width=92*Math.max(0,en.health)/Math.max(1,en.maxHealth);if(en.health<=0&&fo.f.alpha>.2){fo.f.setAlpha(.15);fo.name.setAlpha(.4);const fell=fo===this.foes.support?'support':'primary',left=fell==='support'?'primary':'support';if(this.target===fell&&this.foes[left]&&(left==='support'?se:e)?.health>0){this.target=left;this.paintTarget();}}};
     const lv=party.live||{},pb=this.foes.primary?.brk;if(pb)pb.width=lv.down?92:92*(lv.brk||0)/Math.max(1,lv.brkMax||1);
     bar(this.foes.primary,e);bar(this.foes.support,se);
     party.members.forEach((m,i)=>{const h=this.heroes[i];if(!h)return;h.tag.setText(m.name+(m.you?' ★':'')+'  '+m.health+'/'+m.maxHealth+(m.art?'  · '+m.art:''));h.bar.width=72*Math.max(0,m.health)/Math.max(1,m.maxHealth);
@@ -178,19 +180,20 @@ class CoopLive{
     if(this.over)return;const s=this.s,now=performance.now(),l=party.live||{},until=this.strikeAt-now;
     this.heroes.forEach(h=>{h.tag.setPosition(h.img.x,h.img.y-COOP_HS*.95);h.bg.setPosition(h.img.x,h.img.y-COOP_HS*.85);h.bar.setPosition(h.img.x-36,h.img.y-COOP_HS*.85);h.mark.setPosition(h.img.x,h.img.y-COOP_HS*1.25);});
     const at=(this.foes?.[this.target]||this.foes?.primary)?.f;if(this.me&&at){this.flow=this.flow||new FlowLook(s);this.flow.update(this.me.img,at,l.flow||0,l.flowMax||3,COOP_HS/2+14,()=>{});}
-    const heavy=!!l.heavy,tellTime=l.tell||(heavy?900:650),on=!!l.dangerous&&until>0&&until<tellTime,targets=l.targets||[];
+    const heavy=!!l.heavy,tellTime=l.tell||(heavy?900:650),second=l.second??-1,on=(!!l.dangerous||second>=0)&&until>0&&until<tellTime,first=l.dangerous?l.targets||[]:[],targets=second>=0&&!first.includes(second)?[...first,second]:first;
     this.rings.forEach((r,k)=>{const idx=targets[k],h=idx!=null&&this.heroes[idx];const vis=on&&!!h&&party.members[idx]?.health>0;r.setVisible(vis);if(!vis)return;
       const f=until/tellTime,rad=30+60*f,col=until<450?0xffe08a:0xff5a3a;r.setPosition(h.img.x,h.img.y+COOP_HS/2-4);
-      if(this.ringArt)r.setFrame(heavy?1:0).setDisplaySize(rad*2.3,rad*1.15).setAlpha(.55+.45*(1-f)).setTint(col);
+      const heavy=!!l.heavy&&first.includes(idx);if(this.ringArt)r.setFrame(heavy?1:0).setDisplaySize(rad*2.3,rad*1.15).setAlpha(.55+.45*(1-f)).setTint(col);
       else r.setSize(rad*2.2,rad*.8).setStrokeStyle(heavy?7:4,col,.5+.5*(1-f));});
     const mine=targets.includes(l.you),down=!!l.down&&until>0;
     if(this.foes.primary&&!down&&this.foes.primary.f.angle)this.foes.primary.f.setAngle(0);
-    if(down)this.tell.setText(l.finished?'Your partner can finish it':TouchPad.supported()?'It is down! ⚔ to finish':'It is down! Strike to finish').setColor('#ffd24a');else this.tell.setText(on||until>0&&until<1400&&l.next&&!l.dangerous?(COOP_TELL[l.next]||l.next)+(on&&mine?l.quick?' · DODGE, or strike late to parry':' · DODGE!':''):'').setColor(heavy?'#ff6b4a':'#ffd0a0');
+    if(down)this.tell.setText(l.finished?'Your partner can finish it':TouchPad.supported()?'It is down! ⚔ to finish':'It is down! Strike to finish').setColor('#ffd24a');else this.tell.setText(on||until>0&&until<1400&&l.next&&!l.dangerous&&second<0?(COOP_TELL[l.next]||l.next)+(on&&mine?l.quick&&second!==l.you?' · DODGE, or strike late to parry':' · DODGE!':''):'').setColor(heavy?'#ff6b4a':'#ffd0a0');
     // the enemy winds up, then lunges at its target as the blow lands
     const fo=this.foes.primary;
-    if(fo&&fo.f.pose)fo.f.pose(on?1:0);
-    if(fo&&until<=0&&this.lunged<this.strikeAt&&l.dangerous&&targets.length){this.lunged=this.strikeAt;const h=this.heroes[targets[0]];if(h){const x0=fo.home;fo.f.pose&&fo.f.pose(2);
-      s.tweens.add({targets:fo.f,x:Phaser.Math.Linear(x0,h.img.x+80,.45),duration:110,yoyo:true,ease:'Quad.easeIn',onComplete:()=>{fo.f.x=x0;}});}
+    const two=this.foes.support;if(fo&&fo.f.pose)fo.f.pose(on&&first.length?1:0);if(two&&two.f.pose)two.f.pose(on&&second>=0?1:0);
+    if((fo||this.hz)&&until<=0&&this.lunged<this.strikeAt&&targets.length){this.lunged=this.strikeAt;
+      const lunge=(who,h)=>{if(!who||!h)return;const x0=who.home;who.f.pose&&who.f.pose(2);s.tweens.add({targets:who.f,x:Phaser.Math.Linear(x0,h.img.x+80,.45),duration:110,yoyo:true,ease:'Quad.easeIn',onComplete:()=>{who.f.x=x0;}});};
+      lunge(fo,this.heroes[first[0]]);lunge(two,this.heroes[second]);
       if(this.hz)this.blades&&this.blades.forEach(b=>b.setFillStyle(0xffe08a));}
     else if(this.hz&&until>200)this.blades&&this.blades.forEach(b=>b.fillColor===0xffe08a&&b.setFillStyle(b.strokeColor===0x7a2a10?0xe8742a:b.strokeColor===0x3a2a6a?0xa78bfa:0x5fae4f));
     // tell the server when you stand on a ledge
