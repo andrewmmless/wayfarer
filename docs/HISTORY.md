@@ -6,7 +6,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 635
+- commits: 636
 - activeDays: 14
 - firstCommit: 2026-08-24
 - lastCommit: 2026-12-26
@@ -18,7 +18,6 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Highlights
 
-- ****: Quicker when friends are on. When several people play at once, your strikes and choices no longer wait for everyone else's to finish first.
 - ****: Chapter I: The Eastern Road is complete. The Whispering Woods is now a finished chapter: three Hearthglen side stories (the lost patrol, wolves at the fold, the glowing feather) with markers on the villagers, companion scenes at each waystation and guardian, a chapter checklist in the journal, and a chapter reward and epilogue that remembers who you helped when you report to Captain Elin.
 - **2026-09-14**: Console game becomes a web RPG. Started as a Java console warrior game with shop and combat; became a Spring Boot service with accounts, saves and a combat engine.
 - **2026-09-15**: Classes, story, crafting, gathering, guilds. Four classes with abilities and builds, a 12-route campaign across four regions with bosses, crafting, gathering, rivals, NPC quests and private guild halls.
@@ -143,6 +142,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 - **2026-12-25**: Quicker first load. Animals and passers-by now load just after you arrive, so the world appears sooner.
 - **2026-12-25**: Class abilities in co-op. Cindergard's oath, embers, sanctity and marks now work in two-player dungeons, each player keeping their own, with a counter by your name.
 - **2026-12-25**: Class arts in co-op. Nine Peaks arts keep their names and follow-up hits in two-player dungeons.
+- **2026-12-26**: Quicker when friends are on. When several people play at once, your strikes and choices no longer wait for everyone else's to finish first.
 - **2026-12-26**: Send someone. Your squires, disciples and trackers can now go on errands: scout an old road, sell at the market, or lend a hand in a village. They come back with a story and a little something, and slowly become who you ask them to be.
 - **2026-12-26**: Words between blows. Bandits, pirates, cultists, raiders and the great villains now have something to say when a fight starts and when it turns against them. Beasts still let their teeth do the talking.
 - **2026-12-26**: Someone at the fire. The middle stop of a road is no longer the same every time. A healer, a smith, a cook, an old soldier, a storyteller or a forager may be resting there, different people in every kingdom, each with something to offer in place of the spring or the supplies.
@@ -206,6 +206,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `48487b1` 2026-12-26 Log the shared lock and its load test
 - `0d55d53` 2026-12-26 Players no longer wait for each other's commands to finish
 - `4b5532d` 2026-12-26 Practice fights stay out of the journal and win streaks; random-button test
 - `c51405b` 2026-12-26 History: hash [skip render]

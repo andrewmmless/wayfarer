@@ -10,7 +10,7 @@
   ],
   "generated": "2026-12-26",
   "stats": {
-    "commits": 635,
+    "commits": 636,
     "activeDays": 14,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-26",
@@ -21,15 +21,6 @@
     "classes": 4
   },
   "highlights": [
-    {
-      "title": "Quicker when friends are on",
-      "commit": "HEAD",
-      "tags": [
-        "speed",
-        "online"
-      ],
-      "text": "When several people play at once, your strikes and choices no longer wait for everyone else's to finish first."
-    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -1185,6 +1176,16 @@
       ],
       "text": "Nine Peaks arts keep their names and follow-up hits in two-player dungeons.",
       "date": "2026-12-25"
+    },
+    {
+      "title": "Quicker when friends are on",
+      "commit": "48487b1",
+      "tags": [
+        "speed",
+        "online"
+      ],
+      "text": "When several people play at once, your strikes and choices no longer wait for everyone else's to finish first.",
+      "date": "2026-12-26"
     },
     {
       "title": "Send someone",
@@ -4843,6 +4844,11 @@
       "hash": "0d55d53",
       "date": "2026-12-26",
       "subject": "Players no longer wait for each other's commands to finish"
+    },
+    {
+      "hash": "48487b1",
+      "date": "2026-12-26",
+      "subject": "Log the shared lock and its load test"
     }
   ]
 }
