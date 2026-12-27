@@ -3,6 +3,8 @@
 Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 
 ## New requests (Andrew, 2026-12-27)
+- **"when beating a battle don't move you back to the town"** (Andrew, 2026-12-27): not started. Find every win that ends in town (road, trial, rival,
+  duel, realm, tower) and leave the hero where they were.
 - **Next deploy** (2026-12-28 or later; all three for 2026-12-27 are used): pausing solo fights is finished on branch `claude/focused-faraday-xpybyv`,
   not on `main` or `rework`; full test run passed. Send it with the next batch.
 - **"start continuously build"** (Andrew, 2026-12-27): that chat is closed, so non-stop building is off. Next work: numbered tasks in
