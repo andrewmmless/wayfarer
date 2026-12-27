@@ -19,6 +19,22 @@ jobs:
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17', cache: maven}
       - run: bash ./mvnw -q test -DforkCount=3 -DreuseForks=true
+  backup: # the save backup, on the same kind of database the live game uses
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env: {POSTGRES_PASSWORD: postgres} # a throwaway database that lives only for this run
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17', cache: maven}
+      - run: bash ./mvnw -q test -Dtest=SaveBackupTest
+        env: {BACKUP_TEST_POSTGRES: 'jdbc:postgresql://localhost:5432/'}
+      - run: grep -q 'skipped="0"' target/surefire-reports/TEST-SaveBackupTest.xml
   client:
     runs-on: ubuntu-latest
     timeout-minutes: 5

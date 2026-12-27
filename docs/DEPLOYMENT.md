@@ -21,7 +21,20 @@ Free service availability and limits can change; verify the chosen plan before c
 
 Develop and test on rework; deploy a reviewed checkpoint. The running website changes when the new application is deployed, and persistent database saves remain. Keep backups before any save-format or schema migration. Sessions live in memory; the 30-day stay-signed-in cookie signs players back in after an update. The last accepted action is always saved. This release targets one app instance; distributed rate limiting and persistent shared sessions are future scaling work.
 
-Before a broader public launch, add account recovery and review dependency updates, abuse controls, backups, and accessibility with real players. Email recovery needs a mail provider and verified domain; it is not silently simulated here.
+## Backups
+
+`scripts/backup.ps1` copies every account and save into one file in your user folder, `wayfarer-backups`. It only reads, and it checks the
+file before saying it worked. Take one before any database or save-format change. Build the game first (`.\mvnw -q package -DskipTests`).
+
+- Save: `.\scripts\backup.ps1`, then paste the three `DATABASE_` values from Render when asked. They are not stored.
+- Check a file: `.\scripts\backup.ps1 check <file>`
+- Restore: make a new, empty database, then `.\scripts\backup.ps1 restore <file>` with that database's details. It refuses a database that already
+  has players. Then point Render at the new database.
+
+The file holds password hashes and every save. Keep it private; the tool refuses to write it inside a git folder. A new table in
+`schema.sql` must be added to `SaveBackup.TABLES`; a test fails until it is.
+
+Before a broader public launch, add account recovery and review dependency updates, abuse controls, and accessibility with real players. Email recovery needs a mail provider and verified domain; it is not silently simulated here.
 
 Official references: [Render Docker](https://render.com/docs/docker), [Render Blueprints](https://render.com/docs/blueprint-spec), [Supabase PostgreSQL connections](https://supabase.com/docs/guides/database/connecting-to-postgres), [Spring Boot SQL](https://docs.spring.io/spring-boot/reference/data/sql.html).
 
