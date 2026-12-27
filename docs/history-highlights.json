@@ -9,6 +9,7 @@
     "Render"
   ],
   "highlights": [
+  {"title": "Words between blows", "commit": "HEAD", "tags": ["combat", "world"], "text": "Bandits, pirates, cultists, raiders and the great villains now have something to say when a fight starts and when it turns against them. Beasts still let their teeth do the talking."},
   {"title": "Someone at the fire", "commit": "8a7bda6", "tags": ["roads", "world"], "text": "The middle stop of a road is no longer the same every time. A healer, a smith, a cook, an old soldier, a storyteller or a forager may be resting there, different people in every kingdom, each with something to offer in place of the spring or the supplies."},
   {"title": "A journal for every land", "commit": "9ee2cf7", "tags": ["journal", "world"], "text": "The creature journal now covers every region of every kingdom you know: what each foe fears, which weapon fitting bites it, how its boss fights, and how often you have beaten it. It is saved with your hero, so it follows you to any device."},
   {"title": "New faces on the road", "commit": "6825519", "tags": ["world", "events"], "text": "Fifteen new meetings on the open road. Pump the bellows for a stranded smith in Cindergard, race a porter up the stair in the Nine Peaks, or sit with the monk who sweeps the mountain."},

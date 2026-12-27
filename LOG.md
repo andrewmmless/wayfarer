@@ -2,6 +2,20 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-26 · Foes who can talk, talk (not deployed yet)
+- **By:** Claude Code
+- Bandits, pirates, cultists, raiders, goblins and the named bosses say a short line at the start of some fights and at half health
+  (`play/banter.js`). At most two a fight, hidden while a blow is coming, never the same line twice running. Beasts stay silent.
+- **Checked:** a boss fight on desktop (both lines, none over a tell); the look on both phone shapes; no page errors. Not in co-op.
+
+## 2026-12-26 · A tested backup for every save (task 40)
+- **By:** Claude Code
+- `scripts/backup.ps1` saves, checks and restores every account and save (`src/web/SaveBackup.java`; how-to in `docs/DEPLOYMENT.md`). Saving
+  only reads. Restoring refuses a database that has players, and a damaged file. It won't write inside a git folder, because the file
+  holds password hashes and this repo is public.
+- **Checked:** round trip on the local database and, in GitHub Actions, on real PostgreSQL 17 (new `backup` job); damaged files, occupied
+  databases and forgotten tables are tested. **Never run on the live database:** no backup of the live saves exists yet.
+
 ## 2026-12-26 · Somebody new at the middle stop of each road (not deployed yet)
 - **By:** Claude Code
 - The middle stop of every road was the same spring-or-supplies choice. One of six guests now rests there too, different from walk to

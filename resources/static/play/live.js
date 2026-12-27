@@ -62,6 +62,9 @@ class LiveFight{
     this.shTxt=s.add.text(0,0,'',txt(13,'#9ad8ff')).setOrigin(.5).setDepth(43);
     this.feed=s.add.text(14,H-110,'',{fontFamily:UFONT,fontSize:'14px',color:'#f3e6d3',stroke:'#000',strokeThickness:4,lineSpacing:2}).setScrollFactor(0).setDepth(60);
     this.lines=[];
+    const shrunk=Phaser.Math.Clamp(s.game.canvas.width/(s.game.canvas.clientWidth||s.game.canvas.width),1,2.1); // an upright phone shows the picture small
+    this.talk=s.add.text(0,0,'',{align:'center',fontFamily:UFONT,fontSize:Math.round(14*shrunk)+'px',fontStyle:'italic',color:'#f3ead8',backgroundColor:'#14100ecc',padding:{x:8,y:4},wordWrap:{width:Math.round(210*shrunk)}}).setOrigin(.5,1).setDepth(46).setVisible(false);
+    if(game.enemy.boss||Math.random()<.5)this.speak('open',game.enemy.boss?2600:600);
     this.foeKey=LiveFight.key();this.isRanged=this.ranged();
     this.hz=s.add.text(s.cameras.main.width-14,136,'',{align:'right',fontFamily:UFONT,fontSize:'14px',color:'#f3e6d3',backgroundColor:'#1a120cdd',padding:{x:10,y:6},stroke:'#000',strokeThickness:2,lineSpacing:3}).setOrigin(1,0).setScrollFactor(0).setDepth(60);
     const kb=s.input.keyboard;
@@ -103,6 +106,7 @@ class LiveFight{
   }
   react(b){
     const s=this.s,eh=game.enemy?.health??0,dealt=(b.eh??eh)-eh,taken=b.ph-game.player.health;
+    {const half=(game.enemy?.maxHealth||0)/2;if(eh>0&&eh<=half&&(b.eh??eh)>half&&(game.enemy.boss||Math.random()<.6))this.speak('half',0);}
     if(dealt>0){this.num(this.foe.x,this.foe.y-50,dealt,0xffe08a,'#ffe08a');if(!(performance.now()-(this.struckAt||0)<400)){this.foe.setTintFill(0xffffff);s.time.delayedCall(70,()=>this.foe.active&&this.foe.clearTint());}this.foeHurt=performance.now()+220;}
     if(taken>0){this.num(this.hero.x,this.hero.y-40,taken,0xff6b6b,'#ff6b6b');FX.sfx('hurt');s.cameras.main.shake(140,.006);this.hero.setTint(0xff8080);s.time.delayedCall(160,()=>this.hero.active&&this.hero.clearTint());
       if(game.player.health>0&&this.hero.play&&this.hero.playing!=='attack')this.hero.play('hurt');
@@ -149,6 +153,8 @@ class LiveFight{
     artPuff(s,'fx-hit-crit',x,y,190,47,55,{add:true});
   }
   num(x,y,n,tint,color){if(!digitPop(this.s,x,y,n,tint))this.pop(x,y,(color==='#ff6b6b'?'-':'')+n,color);}
+  /** A short line over the foe. It steps aside while a blow is coming, so the tell is never covered. */
+  speak(when,delay){this.s.time.delayedCall(delay,()=>{if(this.over)return;const l=Banter.line(game.enemy?.name,when);if(l){this.talk.setText(l);this.talkTill=performance.now()+2600;}});}
   pop(x,y,t,color,size=26){const o=this.s.add.text(x,y,t,{fontFamily:'Georgia',fontSize:size+'px',fontStyle:'bold',color,stroke:'#000',strokeThickness:6}).setOrigin(.5).setDepth(70);
     this.s.tweens.add({targets:o,y:y-50,alpha:0,duration:900,ease:'Quad.easeOut',onComplete:()=>o.destroy()});}
   /** Casters, scouts and spirits fight from range: they keep their distance and fire a bolt that lands with the blow. */
@@ -343,6 +349,7 @@ class LiveFight{
         if(!this.pips||this.pips.length!==mx){(this.pips||[]).forEach(p=>p.destroy());this.pips=[];for(let i=0;i<mx;i++)this.pips.push(this.s.add.image(0,0,artKey('ui-flow-pips'),0).setDisplaySize(17,19).setDepth(43));}
         this.pips.forEach((p,i)=>{const on=i<f;if(p.frame.name!==(on?1:0)){p.setFrame(on?1:0).setDisplaySize(17,19);if(on)this.s.tweens.add({targets:p,scale:{from:p.scale*1.6,to:p.scale},duration:160});}p.setPosition(this.hero.x+(i-(mx-1)/2)*19,this.hero.y+44);});}
     const top=this.foe.y-(game.enemy.boss?100:62);
+    {const on=(this.talkTill||0)>performance.now()&&!tellOn,v=this.s.cameras.main.worldView,w=this.talk.width/2+6;this.talk.setVisible(on);if(on)this.talk.setPosition(Phaser.Math.Clamp(this.foe.x,v.x+w,Math.max(v.x+w,v.right-w)),top-24);}
     this.name.setPosition(this.foe.x,top-12);this.barBg.setPosition(this.foe.x,top);this.bar.setPosition(this.foe.x-FOE_BAR/2,top);
     this.shadow.setPosition(this.foe.x,this.foe.y+40);
     {const bm=game.action?.brkMax||0,down=!!game.action?.down,b=bm?Math.min(1,(game.action?.brk||0)/bm):0;
@@ -379,7 +386,7 @@ class LiveFight{
   }
   static key(){const e=game.enemy||{};return e.name+'|'+e.maxHealth+'|'+(game.action?.wave||0);}
   end(){
-    this.over=true;this.tellG.clear();this.markG.clear();this.brkBg.setVisible(false);this.brkBar.setVisible(false);this.finTxt.setText('');this.teach.setText('');this.foe.setAngle(0);this.vig&&this.vig.setVisible(false);this.sealG&&this.sealG.clear();(this.pips||[]).forEach(p=>p.setVisible(false));const s=this.s;this.hz.setVisible(false);this.ring.setVisible(false);this.ringArt&&this.ringArt.setVisible(false);this.foe.pose&&this.foe.pose(0);this.heavy.setText('');this.tell.setText('');this.ready.setText('');
+    this.over=true;this.talk.setVisible(false);this.tellG.clear();this.markG.clear();this.brkBg.setVisible(false);this.brkBar.setVisible(false);this.finTxt.setText('');this.teach.setText('');this.foe.setAngle(0);this.vig&&this.vig.setVisible(false);this.sealG&&this.sealG.clear();(this.pips||[]).forEach(p=>p.setVisible(false));const s=this.s;this.hz.setVisible(false);this.ring.setVisible(false);this.ringArt&&this.ringArt.setVisible(false);this.foe.pose&&this.foe.pose(0);this.heavy.setText('');this.tell.setText('');this.ready.setText('');
     $('panel').innerHTML='';s.registry.set('coHotbar',false);
     if(game.mode==='DEFEAT'||game.player.health<=0&&game.mode!=='TOWN'){FX.sfx('defeat');if(this.hero.play&&artReady(s,heroAnim(game.player.type).hurt))this.hero.play('death');else s.tweens.add({targets:this.hero,angle:90,alpha:.4,duration:600});s.time.delayedCall(900,()=>go(s));return;}
     FX.sfx('victory');FX.burst(s,this.foe.x,this.foe.y,0xffd24a,40,380);this.foe.pose&&this.foe.pose(3);this.hero.stance='front';

@@ -10,17 +10,26 @@
   ],
   "generated": "2026-12-26",
   "stats": {
-    "commits": 627,
+    "commits": 629,
     "activeDays": 14,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-26",
-    "linesOfCode": 16513,
-    "testLines": 4648,
+    "linesOfCode": 16650,
+    "testLines": 4715,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
+    {
+      "title": "Words between blows",
+      "commit": "HEAD",
+      "tags": [
+        "combat",
+        "world"
+      ],
+      "text": "Bandits, pirates, cultists, raiders and the great villains now have something to say when a fight starts and when it turns against them. Beasts still let their teeth do the talking."
+    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -4774,6 +4783,16 @@
       "hash": "8a7bda6",
       "date": "2026-12-26",
       "subject": "Guests rest at the middle stop of each road"
+    },
+    {
+      "hash": "8bf4891",
+      "date": "2026-12-26",
+      "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "ec74642",
+      "date": "2026-12-26",
+      "subject": "Back up and restore every save, with a check that it works"
     }
   ]
 }
