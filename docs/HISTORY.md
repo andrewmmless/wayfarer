@@ -6,18 +6,19 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 621
+- commits: 622
 - activeDays: 14
 - firstCommit: 2026-08-24
 - lastCommit: 2026-12-26
-- linesOfCode: 16287
-- testLines: 4549
+- linesOfCode: 16371
+- testLines: 4566
 - regions: 4
 - routes: 12
 - classes: 4
 
 ## Highlights
 
+- ****: New faces on the road. Fifteen new meetings on the open road. Pump the bellows for a stranded smith in Cindergard, race a porter up the stair in the Nine Peaks, or sit with the monk who sweeps the mountain.
 - ****: Chapter I: The Eastern Road is complete. The Whispering Woods is now a finished chapter: three Hearthglen side stories (the lost patrol, wolves at the fold, the glowing feather) with markers on the villagers, companion scenes at each waystation and guardian, a chapter checklist in the journal, and a chapter reward and epilogue that remembers who you helped when you report to Captain Elin.
 - **2026-09-14**: Console game becomes a web RPG. Started as a Java console warrior game with shop and combat; became a Spring Boot service with accounts, saves and a combat engine.
 - **2026-09-15**: Classes, story, crafting, gathering, guilds. Four classes with abilities and builds, a 12-route campaign across four regions with bosses, crafting, gathering, rivals, NPC quests and private guild halls.
@@ -200,6 +201,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `856c631` 2026-12-26 History: hash [skip render]
 - `2f597b2` 2026-12-26 First visit opens sooner: far pictures arrive after the map does
 - `4e6337e` 2026-12-26 History: hash [skip render]
 - `dbfc164` 2026-12-26 Three Nine Peaks co-op dungeons, homeland dungeons listed first

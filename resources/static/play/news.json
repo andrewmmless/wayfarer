@@ -1,5 +1,9 @@
 [
  {
+  "title": "New faces on the road",
+  "text": "Fifteen new meetings on the open road. Pump the bellows for a stranded smith in Cindergard, race a porter up the stair in the Nine Peaks, or sit with the monk who sweeps the mountain."
+ },
+ {
   "title": "Into the world sooner",
   "text": "A first visit opens about a second and a half sooner on a slower connection. Far-off towns and landmarks now arrive after you are already walking.",
   "date": "2026-12-26"
@@ -52,11 +56,6 @@
  {
   "title": "Road stops on a sideways phone",
   "text": "The waystation, task, victory and defeat screens on the roads show their choices again when you hold your phone sideways.",
-  "date": "2026-12-26"
- },
- {
-  "title": "Dungeons you can read on a phone",
-  "text": "Two-player dungeons tell you what to do in readable words, put the room's own button first and list the rewards at the end.",
   "date": "2026-12-26"
  }
 ]

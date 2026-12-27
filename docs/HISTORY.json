@@ -10,17 +10,26 @@
   ],
   "generated": "2026-12-26",
   "stats": {
-    "commits": 621,
+    "commits": 622,
     "activeDays": 14,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-26",
-    "linesOfCode": 16287,
-    "testLines": 4549,
+    "linesOfCode": 16371,
+    "testLines": 4566,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
+    {
+      "title": "New faces on the road",
+      "commit": "HEAD",
+      "tags": [
+        "world",
+        "events"
+      ],
+      "text": "Fifteen new meetings on the open road. Pump the bellows for a stranded smith in Cindergard, race a porter up the stair in the Nine Peaks, or sit with the monk who sweeps the mountain."
+    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -4714,6 +4723,11 @@
       "hash": "2f597b2",
       "date": "2026-12-26",
       "subject": "First visit opens sooner: far pictures arrive after the map does"
+    },
+    {
+      "hash": "856c631",
+      "date": "2026-12-26",
+      "subject": "History: hash [skip render]"
     }
   ]
 }

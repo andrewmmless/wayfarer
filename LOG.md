@@ -2,6 +2,15 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-26 · Road events for each homeland (not deployed yet)
+- **By:** Claude Code
+- **People on the road** (task 63): 21 small meetings on the map instead of 6. Four can happen anywhere, seven belong to Cindergard, six to
+  the Nine Peaks and four to the Wilds; the place you stand in decides. None repeats until you have seen them all. They use the animated
+  townsfolk already in the game instead of old tiles. Outcomes are in `RoadEvents.java`, words in `core.js`.
+- **Balance:** no choice pays more on average than about one fight's XP, or more coins than the old best choice. The cap of 15 a day stays.
+- **Checked:** full tests (every choice does something, none kills, both sides offer the same choices); all seen on the map, one played
+  through at phone size.
+
 ## 2026-12-26 · First visit opens about 1.5 seconds sooner (not deployed yet)
 - **By:** Claude Code
 - The map no longer waits for pictures the player can't see at the start (the other homeland's towns, landmarks, outer streets, riding

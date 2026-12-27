@@ -452,13 +452,15 @@ class MapScene extends Phaser.Scene{
     this.time.delayedCall(50000,()=>tipOnce(this,'map','Press M for your world map, or Esc for the menu.',{x:CW/2,y:120,fixed:true}));
   }
   spawnEvent(time){
-    const e=Phaser.Utils.Array.GetRandom(ROAD_EVENTS);
+    const b=kingdomBiome(this.hero.x/48,this.hero.y/48,WORLD_COLS,WORLD_ROWS),land=KINGDOM_BIOMES.includes(b)?'cindergard':WILD_BIOMES.includes(b)?'wilds':b===EAST_BIOMES[0]?'':'ninepeaks';
     for(let i=0;i<30;i++){
       const a=Math.random()*6.283,r=170+Math.random()*120,x=Phaser.Math.Clamp(this.hero.x+Math.cos(a)*r,100,this.WW-100),y=Phaser.Math.Clamp(this.hero.y+Math.sin(a)*r,100,this.WH-100);
       if(this.walk.blocked(x,y)||this.wn.some(n=>Math.hypot(n.x-x,n.y-y)<150))continue;
-      const sp=this.add.image(x,y,'kd',e.npc).setDisplaySize(50,50).setDepth(9),glow=this.add.circle(x,y+12,34,0xffe08a,.28).setDepth(8),q=this.add.text(x,y-44,'?',{fontFamily:'Georgia',fontSize:'30px',fontStyle:'bold',color:'#ffe08a',stroke:'#000',strokeThickness:5}).setOrigin(.5).setDepth(9);
+      const e=nextRoadEvent(land),h=e.art?e.art[1]:50;
+      const sp=this.add.image(x,y,'kd',e.npc||0).setDisplaySize(50,50).setDepth(9).setVisible(!!e.npc&&!e.art),glow=this.add.circle(x,y+12,34,0xffe08a,.28).setDepth(8),q=this.add.text(x,y+26-h-20,'?',{fontFamily:'Georgia',fontSize:'30px',fontStyle:'bold',color:'#ffe08a',stroke:'#000',strokeThickness:5}).setOrigin(.5).setDepth(9);
       this.tweens.add({targets:glow,scale:1.45,alpha:.08,yoyo:true,repeat:-1,duration:800});this.tweens.add({targets:q,y:q.y-8,yoyo:true,repeat:-1,duration:500});
-      this.evt={id:'evt',kind:'event',x,y:y-30,def:e,label:'Talk: '+e.title,objs:[sp,glow,q]};
+      this.evt={id:'evt',kind:'event',x,y:y-30,def:e,label:(e.npc?'Talk: ':'Look: ')+e.title,objs:[sp,glow,q]};
+      if(e.art)artLoad(this,[e.art[0]],()=>{const ev=this.evt;if(!ev||ev.def!==e||!sp.active)return;const im=/^life-/.test(e.art[0])?lifeStrip(this,x,y+26,e.art[0],h):artStand(this,x,y+26,e.art[0],h);if(im)ev.objs.push(im.setDepth(9));else sp.setVisible(true);});
       if(!this.waypoint)this.waypoint={x,y:y+30,label:'Something on the road'};
       flash('Someone is on the road nearby…');FX.sfx('coin');return;
     }

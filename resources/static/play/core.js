@@ -184,14 +184,38 @@ const BEAST_ALL=['Rat','Goblin','Wild Boar','Bandit Scout','Forest Wolf','Alpha 
 const beastKey=()=>'wf-bestiary-'+(game.player.name||'x');
 const beastLoad=()=>{try{return JSON.parse(localStorage.getItem(beastKey()))||{};}catch(e){return {};}};
 function beastNote(e,kill){try{const b=beastLoad(),o=b[e.name]||{seen:0,kills:0};if(kill)o.kills++;else{o.seen++;o.level=e.level;o.boss=!!e.boss;o.weak=e.weak||[];o.resists=e.resists||[];}b[e.name]=o;localStorage.setItem(beastKey(),JSON.stringify(b));}catch(err){}}
+// Road events. land: where they happen (none: anywhere). art: [picture or life strip, height]; npc: the old tile, if the picture is missing. With neither, only a glow in the grass.
+// What each choice does lives in src/RoadEvents.java.
 const ROAD_EVENTS=[
-  {id:'merchant',npc:85,title:'A stranded merchant',text:'His cart wheel is cracked and the road is empty. "Please, friend. A hand, or at least a fair price?"',choices:[['help','Help fix the cart'],['haggle','Haggle for his goods'],['ignore','Walk on']]},
-  {id:'knight',npc:97,title:'A wounded knight',text:'A knight of the old Watch leans against a tree, her armour dented. "Not dead yet. Spare a drink, or take what you will."',choices:[['aid','Tend her wounds'],['loot','Take her purse'],['leave','Leave her be']]},
-  {id:'pup',npc:100,title:'A lost pup',text:'A hunting pup circles your boots and whines, then trots a few steps away and looks back at you.',choices:[['follow','Follow the pup'],['ignore','Ignore it']]},
-  {id:'shrine',npc:98,title:'A roadside shrine',text:'A small hearth-shrine, its candle still burning. Someone has been here recently.',choices:[['pray','Say a prayer'],['offer','Leave 10 coins'],['leave','Walk on']]},
-  {id:'fork',npc:88,title:'A fork in the path',text:'A scout waves you down. "The safe path is long. The ridge is fast, but the ground there is poor."',choices:[['safe','Take the safe path'],['risky','Take the ridge']]},
-  {id:'trap',npc:86,title:'A hunter\'s trap',text:'Half-hidden in the leaves, a snare trap with a broken trigger. You could disarm it, or just spring it.',choices:[['disarm','Disarm it'],['spring','Spring it'],['leave','Step around it']]}
+  {id:'merchant',npc:85,art:['villager-merchant',62],title:'A stranded merchant',text:'His cart wheel is cracked and the road is empty. "Please, friend. A hand, or at least a fair price?"',choices:[['help','Help fix the cart'],['haggle','Haggle for his goods'],['ignore','Walk on']]},
+  {id:'pup',npc:100,art:['life-dog',44],title:'A lost pup',text:'A hunting pup circles your boots and whines, then trots a few steps away and looks back at you.',choices:[['follow','Follow the pup'],['ignore','Ignore it']]},
+  {id:'fork',npc:88,art:['villager-farmer',62],title:'A fork in the path',text:'A farmer waves you down. "The safe path is long. The ridge is fast, but the ground there is poor."',choices:[['safe','Take the safe path'],['risky','Take the ridge']]},
+  {id:'trap',title:'A hunter\'s trap',text:'Half-hidden in the leaves, a snare trap with a broken trigger. You could disarm it, or just spring it.',choices:[['disarm','Disarm it'],['spring','Spring it'],['leave','Step around it']]},
+  {id:'knight',land:'cindergard',npc:97,art:['villager-guard',64],title:'A wounded knight',text:'A knight of the old Watch leans on her spear, her armour dented. "Not dead yet. Spare a drink, or take what you will."',choices:[['aid','Tend her wounds'],['loot','Take her purse'],['leave','Leave her be']]},
+  {id:'shrine',land:'cindergard',npc:98,art:['landmark-lone-shrine',84],title:'A roadside shrine',text:'A small hearth-shrine, its candle still burning. Someone has been here recently.',choices:[['pray','Say a prayer'],['offer','Leave 10 coins'],['leave','Walk on']]},
+  {id:'sweeper',land:'cindergard',npc:98,art:['life-cind-sweeper',66],title:'Leaves on the lane',text:'"The Bishop rides through at noon," she says, "and look at it." She holds out a second broom.',choices:[['sweep','Take the broom'],['look','Kick through the leaves'],['leave','Wish her luck']]},
+  {id:'smith',land:'cindergard',npc:86,art:['life-cind-smith',68],title:'A smith at the roadside',text:'He has set his anvil down where the axle broke. "No boy to pump the bellows, and a blade half done."',choices:[['pump','Work the bellows'],['buy','Ask what he can spare'],['leave','Walk on']]},
+  {id:'children',land:'cindergard',npc:100,art:['life-cind-children',56],title:'Knights with wooden swords',text:'A very small knight bars the road. "Halt! Are you a teacher or a dragon?"',choices:[['teach','Show them a stance'],['play','Be the dragon'],['leave','Surrender and pass']]},
+  {id:'sentry',land:'cindergard',npc:97,art:['villager-guard',64],title:'A bored sentry',text:'"Nine hours and nothing but crows. Cross blades with me? Or sleep, if you like. I am awake anyway."',choices:[['spar','Cross blades'],['rest','Rest by his fire'],['leave','Salute and pass']]},
+  {id:'cloth',land:'cindergard',npc:85,art:['life-cind-merchant',84],title:'A cloth stall and dark clouds',text:'"Rain on the way and forty bales in the open! Help me, or guess where this wool is from and win double."',choices:[['carry','Carry the bales'],['guess','Feel the wool and guess'],['leave','Walk on']]},
+  {id:'teaseller',land:'ninepeaks',npc:98,art:['life-peaks-tea',80],title:'Tea at the bend',text:'An old woman pours before you sit down. "Six coins. Or fetch my water, and we will call it a lesson."',choices:[['sit','Drink (6 coins)'],['water','Fetch the water'],['leave','Bow and walk on']]},
+  {id:'cook',land:'ninepeaks',npc:85,art:['life-peaks-cook',72],title:'A wok by the road',text:'Flames leap past his eyebrows. "Eat! Or cut radish, if you are too proud to eat for free."',choices:[['eat','Try the noodles'],['chop','Cut the radish'],['leave','Walk on']]},
+  {id:'porter',land:'ninepeaks',npc:88,art:['life-peaks-porter',74],title:'A porter on the stair',text:'"Two baskets, nine hundred steps. Take an end, or race me to the bend. I will even keep the baskets."',choices:[['shoulder','Take an end'],['race','Race him'],['leave','Let him pass']]},
+  {id:'monk',land:'ninepeaks',npc:98,art:['life-peaks-monk',66],title:'The monk who sweeps the mountain',text:'He has cleared one step. There are a great many steps. He does not look worried.',choices:[['breathe','Breathe with him'],['sweep','Sweep the next step'],['leave','Walk on softly']]},
+  {id:'angler',land:'ninepeaks',npc:88,art:['life-peaks-fisher',62],title:'An angler far from water',text:'His line hangs in a puddle. "The river comes up under here. Sit. Or take the rod, if you think you are lucky."',choices:[['wait','Sit and wait'],['pull','Take the rod'],['leave','Leave him to it']]},
+  {id:'disciples',land:'ninepeaks',npc:97,art:['life-peaks-disciples',62],title:'Practice in the open',text:'Outer disciples run one form over and over. The youngest looks at your hands. "Senior, is it right?"',choices:[['correct','Correct the form'],['spar','"Come at me."'],['leave','Nod and pass']]},
+  {id:'cairn',land:'wilds',npc:86,art:['landmark-standing-stones',84],title:'A cairn on the ridge',text:'Every traveller has added a stone. Some have tucked other things between them.',choices:[['stone','Add a stone'],['search','Feel between the stones'],['leave','Walk on']]},
+  {id:'honey',land:'wilds',title:'A humming tree',text:'Honey runs down the bark. The hum inside is not a friendly one.',choices:[['smoke','Smoke them first'],['grab','Reach in now'],['leave','Back away slowly']]},
+  {id:'calf',land:'wilds',title:'A calf in the roots',text:'It has a leg caught and has stopped struggling. Something large is breathing in the trees.',choices:[['free','Cut it loose'],['leave','Leave it']]},
+  {id:'teller',land:'wilds',npc:98,art:['villager-old-woman',60],title:'A fire and a story',text:'"Sit. I give one story for nothing, or trade for a good one."',choices:[['listen','Listen'],['trade','Trade a story'],['leave','Walk on']]}
 ];
+/** The next road event for a land: its own and the ones that happen anywhere, none twice until all have been seen. */
+const roadSeen=new Set();
+function nextRoadEvent(land,pick=Phaser.Utils.Array.GetRandom){
+  const all=ROAD_EVENTS.filter(e=>!e.land||e.land===land);let left=all.filter(e=>!roadSeen.has(e.id));
+  if(!left.length){all.forEach(e=>roadSeen.delete(e.id));left=all;}
+  const e=pick(left);roadSeen.add(e.id);return e;
+}
 const ENEMY_FRAME={rat:120,wolf:123,boar:124,spider:122,orc:112,knight:97,skeleton:121,caster:84,golem:109,elemental:108,winged:120,bandit:110};
 function kload(scene,noHero){
   if(!scene.textures.exists('kt'))scene.load.spritesheet('kt','/play/art/kenney/town.png',{frameWidth:16,frameHeight:16});
