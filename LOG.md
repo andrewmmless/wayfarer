@@ -5,7 +5,7 @@ What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md
 ## 2026-12-27 · Phones: the pad walks again, looks like a console, and Flow makes itself felt
 - **By:** Claude Code, asked by Andrew ("make the ds guy look more like a ds", in the game's own colours; "a way to make flow system feel nice").
 - **Bug:** holding the phone's direction pad never walked the map, towns or dungeons (they name their keys in lower case, the pad looked for upper case). Confirmed on a
-  copy of the live version; fixed in `touch.js`. **Not live yet.**
+  copy of the live version; fixed in `touch.js`. Sent live by itself (2e62ee3), a fourth deploy that day, as a broken-game fix. The rest is not live yet.
 - **Phone deck:** moulded shell, raised buttons with dark rims, a one-piece cross. Same places, sizes and colours as before; the cross is a little shorter on the smallest phones.
 - **Flow** (`flow.js`, solo and co-op): strikes send a spark into a jade ring under the hero, one note higher each; a full row glows, lights Charge and the shell's gem;
   spending it throws the rings at the foe. Short lines teach it until you have used it three times. The painted rings had been cut in the wrong place and are now whole.

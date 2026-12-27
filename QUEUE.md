@@ -5,9 +5,7 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 ## New requests (Andrew, 2026-12-27)
 - **"start continuously build"** (Andrew, 2026-12-27; Claude, same branch): non-stop building is on in this chat only,
   on `claude/happy-hypatia-ocda6r`. "I also don't want you to stop even if you think we should close chat until 9:30 am central" (15:30 UTC, 2026-12-27).
-- **Phone direction pad does not walk the map on the live game** (found 2026-12-27, broken there since the pad was added): fixed on this branch and `main`; tested alone
-  on a copy of the live version (full suite passed). Still to do: get it onto `rework`.
-- **Group fights** (Andrew, 2026-12-27; Claude, same branch, planned, no code yet): "I feel like not every fight should be 1:1". Several foes on screen at once, taking turns
+- **Group fights** (Andrew, 2026-12-27; Claude, same branch, in progress): "I feel like not every fight should be 1:1". Several foes on screen at once, taking turns
   to come at you, big blows hit them all. The next foe walking in after the last falls is not enough.
 - **More monsters, and more fighters against each other** (Andrew, 2026-12-27): "I feel like the only manhwa where there aren't a lot of monsters is when they're
   fighting eachother but we don't rly have a whole lot on our game for either". Direction: monsters come in packs, one-on-one is for duels between martial artists.
