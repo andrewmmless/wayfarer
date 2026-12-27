@@ -1,5 +1,9 @@
 [
  {
+  "title": "You stay where you were",
+  "text": "After a road, a duel or a trial you come back to the spot you left, not to your home town. Only a defeat still carries you home."
+ },
+ {
   "title": "More monsters, and sieges against several",
   "text": "More kinds of foe roam the open country, and some packs bring one of another kind: bandits an archer, pirates a harpooner, cultists an assassin. Sieges and held lines are now fought against three at once. Every co-op dungeon opens against two. And beasts and bandits are at each other on the roads: pick a side.",
   "date": "2026-12-27"
@@ -52,11 +56,6 @@
  {
   "title": "Quicker when friends are on",
   "text": "When several people play at once, your strikes and choices no longer wait for everyone else's to finish first.",
-  "date": "2026-12-26"
- },
- {
-  "title": "Send someone",
-  "text": "Your squires, disciples and trackers can now go on errands: scout an old road, sell at the market, or lend a hand in a village. They come back with a story and a little something, and slowly become who you ask them to be.",
   "date": "2026-12-26"
  }
 ]

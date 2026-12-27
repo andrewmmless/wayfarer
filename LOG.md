@@ -2,6 +2,14 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-27 · You stay where you were after a fight
+- **By:** Claude Code, for Andrew's "when beating a battle don't move you back to the town". Also merged the pause fix into `main`.
+- The map remembered your spot only for some fights; after a road or most others it put you at your home town. Now it remembers it every time
+  you leave the map. A defeat still carries you home, and so does crossing to another kingdom (the spot is per kingdom).
+- If the page is reloaded mid-fight, you still start at home.
+- **Checked:** full tests; in a browser in both lands, leaving a road returns you to the spot and a defeat sends you home. A won fight uses
+  the same path but was not played through; other kinds of fight and a real phone were not checked.
+
 ## 2026-12-27 · Whoever you side with fights beside you
 - **By:** Claude Code, last step of the non-stop build.
 - In quarrels and brawls the side you picked now stands at your back and steps in with a light blow (4% of the foe's health) each time the foe attacks.

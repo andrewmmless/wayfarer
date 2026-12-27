@@ -201,7 +201,9 @@ class MapScene extends Phaser.Scene{
     for(let i=0;i<7;i++){const c=this.add.image(Phaser.Math.Between(0,WW),120+i*190,'cloud').setDisplaySize(170,64).setDepth(28).setAlpha(.5);
       this.tweens.add({targets:c,x:WW+140,duration:90000+i*12000,repeat:-1,onRepeat:()=>{c.x=-140;}});}
     // hero
-    this.hshadow=this.add.ellipse(cap.x,cap.y-66,36,12,0x000000,.38).setDepth(9);this.hero=heroImg(this,cap.x,cap.y-90,52).setDepth(10);{const rs=this.game.registry.get('resume');if(rs&&rs.k==='map'){this.hero.setPosition(rs.x,rs.y);this.game.registry.remove('resume');}else if(kd().village){const home=this.wn.find(n=>n.vid===kd().village);if(home)this.hero.setPosition(home.x,home.y+170);}}this.at=null;this.near=undefined;this.target=null;this.armed=new Set();this.leaving=false;
+    this.hshadow=this.add.ellipse(cap.x,cap.y-66,36,12,0x000000,.38).setDepth(9);this.hero=heroImg(this,cap.x,cap.y-90,52).setDepth(10);{const rs=this.game.registry.get('resume');this.game.registry.remove('resume');if(rs&&rs.k==='map'&&(!rs.land||rs.land===game.kingdom)){this.hero.setPosition(rs.x,rs.y);}else if(kd().village){const home=this.wn.find(n=>n.vid===kd().village);if(home)this.hero.setPosition(home.x,home.y+170);}}this.at=null;this.near=undefined;this.target=null;this.armed=new Set();this.leaving=false;
+    // whatever takes the hero off the map (any fight, a building, a menu page), they come back to the same spot; another kingdom is another place
+    {const land=game.kingdom;this.events.once('shutdown',()=>this.registry.set('resume',{k:'map',x:this.hero.x,y:this.hero.y,land}));}
     this.walk.place(this.hero);
     petFollower(this,this.hero);
     this.horse=this.add.graphics().setDepth(9.5).setVisible(false);

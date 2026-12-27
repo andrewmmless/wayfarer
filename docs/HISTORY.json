@@ -14,13 +14,22 @@
     "activeDays": 15,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-27",
-    "linesOfCode": 18308,
+    "linesOfCode": 18311,
     "testLines": 5533,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
+    {
+      "title": "You stay where you were",
+      "commit": "HEAD",
+      "tags": [
+        "interface",
+        "world"
+      ],
+      "text": "After a road, a duel or a trial you come back to the spot you left, not to your home town. Only a defeat still carries you home."
+    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -5205,7 +5214,7 @@
       "subject": "Whoever you side with fights beside you; close the building chat"
     },
     {
-      "hash": "810a96c",
+      "hash": "2897c44",
       "date": "2026-12-27",
       "subject": "Merge the pause fix"
     }

@@ -10,7 +10,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 - activeDays: 15
 - firstCommit: 2026-08-24
 - lastCommit: 2026-12-27
-- linesOfCode: 18308
+- linesOfCode: 18311
 - testLines: 5533
 - regions: 4
 - routes: 12
@@ -18,6 +18,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Highlights
 
+- ****: You stay where you were. After a road, a duel or a trial you come back to the spot you left, not to your home town. Only a defeat still carries you home.
 - ****: Chapter I: The Eastern Road is complete. The Whispering Woods is now a finished chapter: three Hearthglen side stories (the lost patrol, wolves at the fold, the glowing feather) with markers on the villagers, companion scenes at each waystation and guardian, a chapter checklist in the journal, and a chapter reward and epilogue that remembers who you helped when you report to Captain Elin.
 - **2026-09-14**: Console game becomes a web RPG. Started as a Java console warrior game with shop and combat; became a Spring Boot service with accounts, saves and a combat engine.
 - **2026-09-15**: Classes, story, crafting, gathering, guilds. Four classes with abilities and builds, a 12-route campaign across four regions with bosses, crafting, gathering, rivals, NPC quests and private guild halls.
@@ -216,7 +217,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
-- `810a96c` 2026-12-27 Merge the pause fix
+- `2897c44` 2026-12-27 Merge the pause fix
 - `74552ac` 2026-12-27 Whoever you side with fights beside you; close the building chat
 - `2dfc19f` 2026-12-27 Brawls on the road: beasts and bandits already at it, and you pick a side
 - `a515ac9` 2026-12-27 Fights use a quarter of the data: a move no longer brings back what a blow cannot change
