@@ -27,4 +27,10 @@ class JournalTest {
         assertNotNull(g.snapshot().battle(),"a fight started");String name=g.snapshot().battle().name();
         assertTrue(g.snapshot().claimed().stream().anyMatch(c->c.startsWith("beast:"+name+":")),name+" is in the journal");
     }
+    @Test void theBellsAndOtherPracticeFightsAreNotCounted(){
+        GameSession g=new GameSession(PlayerClass.WARRIOR.create("B"),new Random(3));g.chooseHomeland("cindergard");g.player().setLevel(40);RealTimeFightTest bot=new RealTimeFightTest();g.useClock(()->bot.now);
+        g.command("bells","");bot.fight(g,1,new Random(1));
+        assertTrue(HeroStats.get(g.snapshot().claimed(),"bells")>0,"at least one bell was rung");
+        assertEquals(List.of(),g.snapshot().claimed().stream().filter(f->f.startsWith("beast:")).toList());assertEquals(0,HeroStats.get(g.snapshot().claimed(),"won"));assertEquals(0,HeroStats.get(g.snapshot().claimed(),"lost"));
+    }
 }

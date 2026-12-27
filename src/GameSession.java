@@ -80,6 +80,7 @@ public final class GameSession {
     public void command(String action,String value) {
         Mode before=mode;CombatEngine fight=combat;Enemy foe=enemy;int coins=player.getCoins(),fallen=deaths;
         Set<String> lessons=yard()?new HashSet<>(claimed):null;
+        boolean friendly=rivalActive()&&rivalValue("active")>=TenBells.ID; // Ten Bells and duels: neither the journal nor the streak hears of them
         apply(action,value);
         if(lessons!=null){ // nothing done in the training yard counts for anything: not mastery, not deeds, not meals
             Set<String> fightOnly=new HashSet<>(claimed);fightOnly.removeIf(f->!f.startsWith("rt:")&&!f.startsWith("rival:"));lessons.removeIf(f->f.startsWith("rt:")||f.startsWith("rival:active:")||f.startsWith("rival:hp:")||f.startsWith("rival:resource:")||f.startsWith("rival:potions:")||f.startsWith("rival:began:"));
@@ -87,7 +88,7 @@ public final class GameSession {
             if(yard()&&rivalValue("active")==YARD)player.setHealth(player.getMaxHealth());
             return;
         }
-        record(action,value==null?"":value,before,fight,foe,coins,deaths>fallen);
+        record(action,value==null?"":value,before,friendly?null:fight,foe,coins,deaths>fallen);
     }
     /** Starts a friendly duel with a copy of another player's hero. The other session is only read. */
     void duel(GameSession other){

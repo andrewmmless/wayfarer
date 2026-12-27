@@ -2,6 +2,16 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-26 · Bug check of everything waiting to go live
+- **By:** Claude Code
+- **Fixed:** Ten Bells wins went into the creature journal, and Ten Bells and friendly duels counted toward wins and win streaks, so
+  losing a duel "for nothing" reset your streak. Neither counts now (found before it went live).
+- **New test, `RandomButtonsTest`:** bots press every command in random order with values the game shows, in all three homelands and at four
+  levels, and check for crashes, impossible amounts and saves that won't reload. A one-minute run was clean; 18 rarer commands were never
+  accepted in it (such as gifts, home decorating, puzzles and the tower), so they rest on their own tests. New commands join by themselves.
+- **Old saves:** 120 saves written by the live version's own code, some mid-fight, opened unchanged in the new one and played on.
+- Server, duel, key, sound and music changes were also read through; nothing else found. Not checked on a real phone.
+
 ## 2026-12-26 · Errands for your squires and disciples (task 73, not deployed yet)
 - **By:** Claude Code
 - Followers only fetched materials. Now you can send each on an errand (scout, market, village). It lasts five won fights, never a clock,
