@@ -102,9 +102,11 @@ public final class GameSession {
         HeroStats.started(claimed,clock.getAsLong());
         int change=player.getCoins()-coins;
         if(change>0)HeroStats.add(claimed,"earned",change);else if(!died)HeroStats.add(claimed,"spent",-change);
+        if(mode==Mode.COMBAT&&enemy!=null&&!rivalActive())Journal.meet(claimed,enemy.getName());
         if(before==Mode.COMBAT&&fight!=null){
             CombatResult.Outcome o=fight.getOutcome();
             if(o==CombatResult.Outcome.VICTORY){
+                Journal.beat(claimed,foe.getName());
                 HeroStats.add(claimed,"won",1);HeroStats.add(claimed,"streak",1);HeroStats.max(claimed,"beststreak",HeroStats.get(claimed,"streak"));
                 if(foe.isBoss())HeroStats.add(claimed,"bosses",1);
                 if(foe.isElite())HeroStats.add(claimed,"elites",1);
@@ -128,6 +130,7 @@ public final class GameSession {
     /** A heartbeat from the browser, for time played. */
     public void beat(){HeroStats.beat(claimed,clock.getAsLong());}
     public Map<String,Object> stats(){return HeroStats.view(claimed);}
+    public List<Map<String,Object>> journal(){return Journal.view(claimed,cleared);}
     private void hurt(int healthBefore){HeroStats.add(claimed,"taken",healthBefore-player.getHealth());}
     private void struck(int dealt){HeroStats.add(claimed,"damage",dealt);HeroStats.max(claimed,"biggest",dealt);}
     private void apply(String action,String value) {

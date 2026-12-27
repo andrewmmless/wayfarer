@@ -179,8 +179,7 @@ function tipOnce(scene,id,text,pos){
   scene.tweens.add({targets:[box,tx],alpha:1,duration:300});
   scene.time.delayedCall(7000,()=>scene.tweens.add({targets:[box,tx],alpha:0,duration:600,onComplete:()=>{box.destroy();tx.destroy();scene.tipBusy=false;}}));
 }
-// Creature journal: remembers every enemy you have met, what it is weak to, and how many you have beaten.
-const BEAST_ALL=['Rat','Goblin','Wild Boar','Bandit Scout','Forest Wolf','Alpha Wolf','Cave Spider','Skeleton','Bandit','Orc Grunt','Cave Troll','Orc Chieftain','Skeleton Knight','Wraith','Stone Golem','Dark Cultist','Gargoyle','Lich Acolyte','Wyvern','Frost Elemental','Shadow Knight','Storm Harpy','Ancient Guardian','Ashwing, the Red Wyrm'];
+// What this browser noted before the server kept the creature journal (src/Journal.java); still written, and read by the journal screen.
 const beastKey=()=>'wf-bestiary-'+(game.player.name||'x');
 const beastLoad=()=>{try{return JSON.parse(localStorage.getItem(beastKey()))||{};}catch(e){return {};}};
 function beastNote(e,kill){try{const b=beastLoad(),o=b[e.name]||{seen:0,kills:0};if(kill)o.kills++;else{o.seen++;o.level=e.level;o.boss=!!e.boss;o.weak=e.weak||[];o.resists=e.resists||[];}b[e.name]=o;localStorage.setItem(beastKey(),JSON.stringify(b));}catch(err){}}

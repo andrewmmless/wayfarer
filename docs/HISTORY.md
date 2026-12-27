@@ -6,18 +6,19 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 623
+- commits: 624
 - activeDays: 14
 - firstCommit: 2026-08-24
 - lastCommit: 2026-12-26
-- linesOfCode: 16371
-- testLines: 4566
+- linesOfCode: 16434
+- testLines: 4596
 - regions: 4
 - routes: 12
 - classes: 4
 
 ## Highlights
 
+- ****: A journal for every land. The creature journal now covers every region of every kingdom you know: what each foe fears, which weapon fitting bites it, how its boss fights, and how often you have beaten it. It is saved with your hero, so it follows you to any device.
 - ****: Chapter I: The Eastern Road is complete. The Whispering Woods is now a finished chapter: three Hearthglen side stories (the lost patrol, wolves at the fold, the glowing feather) with markers on the villagers, companion scenes at each waystation and guardian, a chapter checklist in the journal, and a chapter reward and epilogue that remembers who you helped when you report to Captain Elin.
 - **2026-09-14**: Console game becomes a web RPG. Started as a Java console warrior game with shop and combat; became a Spring Boot service with accounts, saves and a combat engine.
 - **2026-09-15**: Classes, story, crafting, gathering, guilds. Four classes with abilities and builds, a 12-route campaign across four regions with bosses, crafting, gathering, rivals, NPC quests and private guild halls.
@@ -201,6 +202,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `3bbb25d` 2026-12-26 History: hash [skip render]
 - `6825519` 2026-12-26 Road events for each homeland, with painted townsfolk
 - `856c631` 2026-12-26 History: hash [skip render]
 - `2f597b2` 2026-12-26 First visit opens sooner: far pictures arrive after the map does

@@ -207,7 +207,7 @@ function openPlace(id){
   const start=()=>{const p=find();moves=p&&p.kind==='stones'?[p.board.replace(/\|/g,'').indexOf('S')]:[];};
   start();draw();
 }
-const BTN=(id,label,o={})=>`<button id="${id}" ${o.dis?'disabled':''} data-desc="${esc(o.desc||'')}">${esc(label)}</button>`;
+const BTN=(id,label,o={})=>`<button id="${id}" ${o.dis?'disabled':''} ${o.plain?'data-plain':''} data-desc="${esc(o.desc||'')}">${esc(label)}</button>`;
 /** Hands-on gathering: cast (or wind up), wait for the cue, then press (Space, Enter, click or tap). The server times it:
     acting on the cue earns one extra material; a miss, or no press at all, still gathers normally. */
 function gatherPlay(scene,id,tier){
@@ -579,12 +579,22 @@ const SCREENS={
       if(v.next)binds.push(['vw'+i,()=>sact(scene,'works',v.id,()=>(game.log||[]).slice(-2)[0]||'Done.')]);});
     h+=BTN('s-back','‹ Back');return {html:h,binds};
   },
-  bestiary(scene){
-    const b=beastLoad(),seen=BEAST_ALL.filter(n=>b[n]),extra=Object.keys(b).filter(n=>!BEAST_ALL.includes(n)&&b[n].seen);
-    let h=`<h2>Creature journal</h2><p>Discovered ${seen.length+extra.length} of ${BEAST_ALL.length}. ${onPhone()?'Tap Details':'Highlight one'} to read what each fears.</p>`;
-    [...seen,...extra].forEach((n,i)=>{const o=b[n];h+=BTN('b'+i,(o.boss?'☠ ':'')+n+(o.level?' · Lv '+o.level:''),{desc:(o.weak.length?'Weak to: '+o.weak.join(', ')+'. ':'No known weakness. ')+(o.resists.length?'Resists: '+o.resists.join(', ')+'. ':'')+'Met '+o.seen+'x, defeated '+(o.kills||0)+'x.'});});
-    if(!seen.length&&!extra.length)h+='<p>You have not met any creatures yet.</p>';
-    h+=BTN('s-back','‹ Back');return {html:h,binds:[]};
+  /** The creature journal: regions first, then the foes of one. The server keeps it; what this browser noted before that still counts as met. */
+  bestiary(scene,area){
+    const J=game.journalBook,binds=[];
+    if(!J){api('/api/journal').then(b=>{game.journalBook=b;if($('jr-wait'))showScreen(scene,'bestiary',area);}).catch(e=>flash(e.message));return {html:'<h2>Creature journal</h2><p id="jr-wait">Turning the pages…</p>'+BTN('s-back','‹ Back'),binds};}
+    const old=beastLoad(),met=f=>f.met||!!old[f.name]?.seen,count=r=>r.foes.filter(met).length,R=J.find(r=>r.id===area);
+    if(!R){
+      let h=`<h2>Creature journal</h2><p>You know ${J.reduce((t,r)=>t+count(r),0)} of ${J.reduce((t,r)=>t+r.foes.length,0)} foes. Open a region to read what each one fears.</p>`;
+      J.forEach((r,i)=>{h+=BTN('jr'+i,(count(r)===r.foes.length?'✓ ':'')+r.name+' · '+count(r)+'/'+r.foes.length,{plain:true,desc:count(r)?'':'You have met nothing from here yet.'});binds.push(['jr'+i,()=>showScreen(scene,'bestiary',r.id)]);});
+      return {html:h+BTN('s-back','‹ Back'),binds};
+    }
+    const FAM={armoured:'Armoured: a heavy fitting bites it.',swift:'Swift: a keen fitting bites it.',caster:'Caster: a needle fitting bites it.'},left=R.foes.length-count(R);
+    let h=`<h2>${esc(R.name)}</h2><p>${left?left+' still unknown.':'You know everything that walks here.'} ${onPhone()?'Tap Details':'Highlight one'} to read about it.</p>`;
+    R.foes.filter(met).forEach((f,i)=>{const w=Math.max(f.wins,old[f.name]?.kills||0);
+      h+=BTN('jf'+i,(f.boss?'☠ ':'')+f.name+(w?' · '+w:''),{plain:true,desc:[f.weak.length?'Weak to: '+f.weak.join(', ')+'.':'No known weakness.',f.resists.length?'Resists: '+f.resists.join(', ')+'.':'',FAM[f.family]||'',f.lesson,w?'Beaten '+w+(w===1?' time.':' times.'):'Not beaten yet.'].filter(Boolean).join(' ')});});
+    binds.push(['s-back',()=>showScreen(scene,'bestiary')]);
+    return {html:h+BTN('s-back','‹ Back'),binds};
   },
   chapter(scene,num){
     const ch=(num&&(game.chapters||[]).find(c=>c.number===num))||game.chapter,binds=[['s-back',()=>showScreen(scene,'journal')]];

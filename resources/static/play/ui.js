@@ -29,7 +29,7 @@ class UIScene extends Phaser.Scene{
   read(){
     const p=$('panel'),clone=p.cloneNode(true),entries=[];
     p.querySelectorAll('button,input').forEach(el=>{
-      if(el.tagName==='BUTTON')entries.push({type:'btn',el,label:el.textContent.replace(/\s+/g,' ').trim(),disabled:el.disabled,desc:el.getAttribute('data-desc')||''});
+      if(el.tagName==='BUTTON')entries.push({type:'btn',el,label:el.textContent.replace(/\s+/g,' ').trim(),disabled:el.disabled,desc:el.getAttribute('data-desc')||'',plain:el.hasAttribute('data-plain')});
       else entries.push({type:'field',el,label:el.getAttribute('data-label')||'Code'});});
     clone.querySelectorAll('button,input').forEach(e=>e.remove());
     const h=clone.querySelector('h2,h3');let title='';if(h){title=h.textContent.replace(/\s+/g,' ').trim();h.remove();}
@@ -128,7 +128,7 @@ class UIScene extends Phaser.Scene{
     });
     if(!hasMenu)return;
 
-    {const need=this.entries.map(e=>e.type==='field'?null:iconFor(e.label)?.split('#')[0]).filter(n=>n&&!artReady(this,n));if(need.length&&!artReady(this,'ui-hotbar-slot'))need.push('ui-hotbar-slot');
+    {const need=this.entries.map(e=>e.type==='field'||e.plain?null:iconFor(e.label)?.split('#')[0]).filter(n=>n&&!artReady(this,n));if(need.length&&!artReady(this,'ui-hotbar-slot'))need.push('ui-hotbar-slot');
      if(need.length&&!this.iconWait){this.iconWait=true;artLoad(this,need,()=>{this.iconWait=false;this.draw();});}}
     const cw=Math.floor((W-x0-28)/cols),ch=Math.floor((menuH-32)/4);
     const panelX=x0-10;
@@ -151,7 +151,7 @@ class UIScene extends Phaser.Scene{
         const value=e.el.type==='password'?'•'.repeat(e.el.value.length):e.el.value;
         label=e.label+(value?' · '+value:'')+(sel&&Math.floor(Date.now()/500)%2===0?' |':'');
       }
-      const [icon,iconFr]=(e.type==='field'?'':iconFor(e.label)||'').split('#');let iconW=0;
+      const [icon,iconFr]=(e.type==='field'||e.plain?'':iconFor(e.label)||'').split('#');let iconW=0;
       if(icon&&artReady(this,icon)){iconW=Math.min(bh-6,40);const ix=x+bw-6-iconW/2;
         if(artReady(this,'ui-hotbar-slot'))add(this.add.image(ix,yy+bh/2,artKey('ui-hotbar-slot'),sel?1:0).setDisplaySize(iconW+6,iconW+6).setAlpha(e.disabled?.5:1));
         add(this.add.image(ix,yy+bh/2,artKey(icon),iconFr!==undefined?+iconFr:undefined).setDisplaySize(iconW-8,iconW-8).setAlpha(e.disabled?.4:1));iconW+=6;}

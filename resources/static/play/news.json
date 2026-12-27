@@ -1,5 +1,9 @@
 [
  {
+  "title": "A journal for every land",
+  "text": "The creature journal now covers every region of every kingdom you know: what each foe fears, which weapon fitting bites it, how its boss fights, and how often you have beaten it. It is saved with your hero, so it follows you to any device."
+ },
+ {
   "title": "New faces on the road",
   "text": "Fifteen new meetings on the open road. Pump the bellows for a stranded smith in Cindergard, race a porter up the stair in the Nine Peaks, or sit with the monk who sweeps the mountain.",
   "date": "2026-12-26"
@@ -52,11 +56,6 @@
  {
   "title": "Comfort settings",
   "text": "Set music and effects separately, turn off screen shake, and make panel text larger on a phone. This list of news is new too.",
-  "date": "2026-12-26"
- },
- {
-  "title": "Road stops on a sideways phone",
-  "text": "The waystation, task, victory and defeat screens on the roads show their choices again when you hold your phone sideways.",
   "date": "2026-12-26"
  }
 ]

@@ -61,6 +61,8 @@ public class GameRepository {
     public Map<String,Object> load(String user) {
         return transactions.execute(status->{SocialStore.lock(jdbc);Account a=account(user);return a.row()==null?Map.of("needsCharacter",true,"generation",a.generation()):response(a,decode(a.row().payload()),a.row().version());});
     }
+    /** The creature journal, read only when someone opens it: too long to send with every command. */
+    public List<Map<String,Object>> journal(String user) {Row r=row(user);return r==null?List.of():decode(r.payload()).journal();}
     /** The room of another player, for a visitor: read only, and refused unless they opened their door. */
     public Map<String,Object> visitHome(String user) {Row r=row(user);if(r==null)throw new IllegalArgumentException("Nobody answers the door.");return Homes.visit(decode(r.payload()).snapshot());}
     public Map<String,Object> create(String user,String name,String className,long generation) {return create(user,name,className,generation,null);}

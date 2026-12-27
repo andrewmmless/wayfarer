@@ -2,6 +2,15 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-26 · Creature journal for every homeland (not deployed yet)
+- **By:** Claude Code
+- The journal only listed Cindergard's 24 monsters, for everyone, and lived in the browser. Now it covers every region of the kingdoms you
+  know, your homeland first, with each foe's weakness, resistance, the fitting that bites it, boss advice and how often you beat it.
+- **Kept in the save** (`src/Journal.java`, flags `beast:<name>:<wins>`; no database change). Older heroes keep what their browser noted,
+  and guardians of roads they cleared count as beaten. It is fetched only when opened (`/api/journal`).
+- **Not counted:** practice fights, duels, co-op.
+- **Checked:** full tests (4 new); two real fights on a Nine Peaks road recorded; seen on desktop and at phone size, no page errors.
+
 ## 2026-12-26 · Road events for each homeland (not deployed yet)
 - **By:** Claude Code
 - **People on the road** (task 63): 21 small meetings on the map instead of 6. Four can happen anywhere, seven belong to Cindergard, six to

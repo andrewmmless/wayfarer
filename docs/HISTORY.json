@@ -10,17 +10,26 @@
   ],
   "generated": "2026-12-26",
   "stats": {
-    "commits": 623,
+    "commits": 624,
     "activeDays": 14,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-26",
-    "linesOfCode": 16371,
-    "testLines": 4566,
+    "linesOfCode": 16434,
+    "testLines": 4596,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
+    {
+      "title": "A journal for every land",
+      "commit": "HEAD",
+      "tags": [
+        "journal",
+        "world"
+      ],
+      "text": "The creature journal now covers every region of every kingdom you know: what each foe fears, which weapon fitting bites it, how its boss fights, and how often you have beaten it. It is saved with your hero, so it follows you to any device."
+    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -4734,6 +4743,11 @@
       "hash": "6825519",
       "date": "2026-12-26",
       "subject": "Road events for each homeland, with painted townsfolk"
+    },
+    {
+      "hash": "3bbb25d",
+      "date": "2026-12-26",
+      "subject": "History: hash [skip render]"
     }
   ]
 }

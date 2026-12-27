@@ -19,6 +19,7 @@ public class GameController {
     @PostMapping("/api/register") @ResponseStatus(HttpStatus.CREATED) public void register(@RequestBody Registration body) {games.register(body.username(),body.password(),encoder);}
     @GetMapping("/api/leaderboard") public List<Map<String,Object>> leaderboard() {return games.leaderboard();}
     @GetMapping("/api/game") public Map<String,Object> game(Principal principal) {return games.load(principal.getName());}
+    @GetMapping("/api/journal") public List<Map<String,Object>> journal(Principal principal) {return games.journal(principal.getName());}
     @PostMapping("/api/character") public Map<String,Object> create(Principal principal,@RequestBody Creation body) {return games.create(principal.getName(),body.name(),body.playerClass(),body.generation(),body.homeland());}
     @PostMapping("/api/command") public Map<String,Object> command(Principal principal,@RequestBody Command body) {return games.command(principal.getName(),body.version(),body.action(),body.value(),body.generation());}
     @PostMapping("/api/playtime") public Map<String,Object> playtime(Principal principal,@RequestBody Beat body) {return games.beat(principal.getName(),body.generation());}
