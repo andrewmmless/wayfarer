@@ -2,6 +2,14 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-27 · Big update live; Wilds heroes and companions saved; chat closed
+- **By:** Claude Code (art by Codex)
+- **Live** 2026-12-27 07:03 UTC (`c00ceb6`), first deploy of the day: secret realms, creature journal, road guests, errands, duels, music and the
+  shared saves lock. It started without errors, the sign-in page loads and all 42 page files answer. Not checked: a signed-in hero on
+  the live game (Andrew), a real phone, live speed.
+- **Art branch, not on `main`:** Codex's D1 and D2 (52 hero files, 12 companion strips, 3 icons) reviewed, given version tags and pushed with the
+  latest game merged in; full suite passes there. Open checks are in `QUEUE.md`.
+
 ## 2026-12-27 · First save backup; the database's place is unknown
 - **By:** Claude Code (Andrew ran the backup)
 - `scripts/backup.ps1` saved to `wayfarer-backups` in Andrew's user folder. Its own check passes: 5 accounts, 4 saves. Not compared with the live
