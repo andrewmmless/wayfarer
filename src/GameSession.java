@@ -475,10 +475,10 @@ public final class GameSession {
         if(work&&able&&StoryConsequences.objective(route().index(),claimed)==MissionObjective.SEAL)player.applyStatus(new StatusEffect("ward_cover",StatusEffect.Kind.GUARD,0,2));
         int healthBefore=player.getHealth(),foeBefore=enemy.getHealth();
         // turn by turn a foe strikes every round anyway, so the first blow takes off the extra health it has for real-time fights
-        int full=enemy.getMaxHealth();boolean sturdy=(action==CombatAction.ATTACK||action==CombatAction.ABILITY)&&route()!=null&&!enemy.isBoss()&&enemy.getHealth()==full;
-        if(sturdy){enemy.resize((int)Math.ceil(full/SubArea.sturdy(enemy.getLevel(),area.getKingdom())));foeBefore=enemy.getHealth();}
+        int full=enemy.getMaxHealth();boolean sturdy=(action==CombatAction.ATTACK||action==CombatAction.ABILITY)&&route()!=null&&!claimed.contains("rt:sized")&&enemy.getHealth()==full;
+        if(sturdy){enemy.resize((int)Math.ceil(full/SubArea.extra(enemy,area.getKingdom())));foeBefore=enemy.getHealth();}
         CombatResult result=combat.performAction(action,id);
-        if(sturdy&&!result.accepted())enemy.resize(full);
+        if(sturdy){if(result.accepted())claimed.add("rt:sized");else enemy.resize(full);}
         require(result.accepted(),String.join(" ",result.events()));
         struck(foeBefore-enemy.getHealth());if(action!=CombatAction.POTION)hurt(healthBefore);
         result.events().forEach(this::say);
@@ -490,7 +490,7 @@ public final class GameSession {
         String oath=result.outcome()==CombatResult.Outcome.VICTORY&&!claimed.contains("asc:duel")?CinderArts.victory(claimed,player):null; // read before the fight's memory is cleared
         if(oath!=null)say(oath);
         if(action==CombatAction.POTION)Relics.potion(claimed,player);
-        if(result.outcome()!=CombatResult.Outcome.ACTIVE)RealTime.clear(claimed);
+        if(result.outcome()!=CombatResult.Outcome.ACTIVE){builtUp=RealTime.flow(claimed);RealTime.clear(claimed);}
         if(claimed.contains("asc:duel")&&result.outcome()!=CombatResult.Outcome.ACTIVE){
             mode=Mode.TOWN;enemy=null;combat=null;player.clearStatuses();
             Ascension.endTrial(player,claimed,result.outcome()==CombatResult.Outcome.VICTORY).forEach(this::say);
@@ -550,14 +550,14 @@ public final class GameSession {
                     kills++;{String map=Treasure.find(claimed,kills);if(map!=null)say(map);}Cooking.afterVictory(player,claimed).ifPresent(this::say);Crew.afterVictory(claimed).ifPresent(this::say);Errands.afterVictory(claimed).ifPresent(this::say);
                     if(!calmed&&(enemy.isElite()||random.nextInt(100)<WildFight.DROP))drop(false);
                     List<String> lines=new ArrayList<>();Enemy next=WildFight.next(player,claimed,lines);claimed.remove("elite:active");lines.forEach(this::say);
-                    if(next!=null){enemy=next;applyDifficulty(enemy);if(next.isElite())claimed.add("elite:active");combat=newFight();return;}
+                    if(next!=null){enemy=next;applyDifficulty(enemy);if(next.isElite())claimed.add("elite:active");combat=nextFight();return;}
                     mode=Mode.TOWN;enemy=null;combat=null;return;
                 }
                 if(WildHunt.fighting(claimed)){kills++;WildHunt.win(claimed).forEach(this::say);if(!calmed)drop(false);mode=Mode.TOWN;enemy=null;combat=null;return;}
                 if(PostGame.active(claimed)!=null){kills++;PostGame.win(player,inventory,claimed,random).forEach(this::say);mode=Mode.TOWN;enemy=null;combat=null;return;}
                 if(hz!=null&&hz==RouteHazard.SIEGE&&!enemy.isBoss()&&RouteHazard.value(claimed,"wave",1)<3){
                     int wave=RouteHazard.value(claimed,"wave",1)+1;RouteHazard.set(claimed,"wave",wave);kills++;
-                    enemy=siegeFoe(Campaign.encounter(area,Math.max(route().minLevel(),Math.min(route().maxLevel(),player.getLevel())),false,random,0));combat=newFight();
+                    enemy=siegeFoe(Campaign.encounter(area,Math.max(route().minLevel(),Math.min(route().maxLevel(),player.getLevel())),false,random,0));combat=nextFight();
                     say("Wave "+wave+" of 3: "+enemy.getName()+" climbs the barricade.");return;
                 }
                 if(hz==RouteHazard.LAMPS&&!enemy.isBoss()&&RouteHazard.value(claimed,"lamp",6)>0){int miners=RouteHazard.value(claimed,"miners",0)+1;RouteHazard.set(claimed,"miners",miners);say("A trapped miner follows your lamp out. Miners rescued: "+miners+".");}
@@ -586,6 +586,9 @@ public final class GameSession {
     private String yardTally(){long s=Math.max(1,clock.getAsLong()/1000-rivalValue("began"));int d=enemy.getMaxHealth()-enemy.getHealth();return "You did "+d+" damage in "+s+" seconds, "+d/s+" a second. You leave the yard as fresh as you came.";}
     private void practiceFight(int id){claimed.add("rival:active:"+id);claimed.add("rival:hp:"+player.getHealth());claimed.add("rival:resource:"+player.getResource());claimed.add("rival:potions:"+player.getPotions());}
     /** A new fight starts with no leftover real-time state (shield, Flow, ultimate) from the last one. */
+    /** The next foe of the same fight: what you had built up stays with you. */
+    private CombatEngine nextFight(){CombatEngine c=newFight();RealTime.addFlow(claimed,Math.max(0,builtUp-RealTime.flow(claimed)));return c;}
+    private int builtUp; // the Flow left as the last foe fell
     private CombatEngine newFight(){RealTime.clear(claimed);if(Relics.wearing(claimed,Relics.Relic.NAIL))BreakSystem.add(claimed,enemy,Relics.NAIL);RealTime.addFlow(claimed,RealTime.OPENING_FLOW);return new CombatEngine(player,enemy,random);}
     /** Fights that start in town (the first lesson, the ladder, trials) take place in the homeland's first region: its backdrop and its dodge rule. */
     private Area homeArea(){return Kingdoms.origin(claimed).home();}

@@ -35,10 +35,10 @@ const Handheld={
       // on an upright phone the writing pinned to the top of the canvas is a few pixels tall: the status card says it instead
       if(this.covering())for(const s of game.scene.getScenes(true)){if(!this.SCENES.includes(s.sys.settings.key))continue;
         for(const o of s.children.list)if(o.visible&&o.scrollFactorX===0&&(o.type==='Text'||o.type==='Rectangle')&&o.depth>=50&&o.depth<200&&(o.y<230||o.y>H-130)){o.visible=false;unseen.push(o);}}
-      const map=game.scene.getScene('map');if(!map||!map.sys.isVisible())return;
-      const c=map.cameras.main,z=c.zoom;if(z===1)return;const cx=c.width/2,cy=c.height/2;
-      for(const o of map.children.list)if(o.scrollFactorX===0&&o.visible&&o.setScale){
-        moved.push([o,o.x,o.y,o.scaleX,o.scaleY]);o.x=cx+(o.x-cx)/z;o.y=cy+(o.y-cy)/z;o.scaleX/=z;o.scaleY/=z;}
+      for(const s of game.scene.getScenes(true)){if(!['map','route'].includes(s.sys.settings.key)||!s.sys.isVisible())continue;
+        const c=s.cameras.main,z=c.zoom;if(z===1)continue;const cx=c.width/2,cy=c.height/2;
+        for(const o of s.children.list)if(o.scrollFactorX===0&&o.visible&&o.setScale){
+          moved.push([o,o.x,o.y,o.scaleX,o.scaleY]);o.x=cx+(o.x-cx)/z;o.y=cy+(o.y-cy)/z;o.scaleX/=z;o.scaleY/=z;}}
     });
     game.events.on('postrender',()=>{for(const o of unseen)o.visible=true;unseen.length=0;for(const [o,x,y,sx,sy] of moved){o.x=x;o.y=y;o.scaleX=sx;o.scaleY=sy;}moved.length=0;});
   },
@@ -99,6 +99,8 @@ const Handheld={
   },
   tick(){
     if(!this.hooked&&window.__wf)this.hook(window.__wf);
+    // between two scenes there is nothing to ask: keep the buttons as they are, or the picture grows, drops and jumps back
+    if(window.__wf?.scene&&!window.__wf.scene.getScenes(true).some(s=>s.sys.settings.key!=='ui'))return;
     const on=this.on(),d=this.deck,root=document.documentElement,was=root.classList.contains('handheld');
     // any full-screen overlay drawn by the game (help) needs the whole canvas
     const u=this.ui(),covered=!!(u&&(u.help||u.atlas));

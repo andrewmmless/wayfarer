@@ -83,3 +83,25 @@ Same buttons, no big move lists. Three things differ:
 - **Areas** (built 2026-12-26): foes fight like their family (`Enemy.move`), so each region leans on the tells of the foes
   that live there, on top of its dodge rule. A new foe name must fit a family; `FamiliesTest` checks.
 
+## Is it fun? Review and plan (Andrew asked, 2026-12-27)
+
+How it was checked: every frame of real fights recorded (computer and phone emulation, all four classes), pictures of each
+moment, and four kinds of bot player on ordinary foes and guardians at levels 6, 20, 35 and 50. No real phone, and no real
+player except Andrew: a bot can say what pays, not what feels good.
+
+**Already fun:** playing well pays (a good player is about twice as quick as a button masher and barely hurt); presses are
+answered at once and early presses are remembered; classes strike to their own beat; ordinary fights take about 4 to 7 s.
+
+**Not fun, and what was done:**
+
+| Problem | Compared with | Fix | State |
+|---|---|---|---|
+| Foes snapped 35 to 190 px in one frame, in nearly every fight | Any good action game: nothing moves without a movement | One motion model for the foe | done |
+| Phone picture dropped and jumped back at each scene change | | The buttons stay put between scenes | done |
+| Fighters tiny under a busy backdrop | Hades, Street Fighter: fighters fill the picture | Fights are seen 1.5 to 1.7 times closer, both fighters framed | done |
+| Frozen for up to 22% of a fight | Hades: a few short stops on big hits | One freeze at a time | done |
+| Words printed on each other, same help text twice every fight | Sekiro: one clear sign | Words stack; help goes once you do it yourself | done |
+| Guardians dead in 5 to 16 s, before a pattern shows | Punch-Out!!, Hollow Knight: a boss is learned | 25 to 60% more health, 13 to 23 s for a good player from level 20 | done |
+| Every fight is one against one, and a second foe means a screen reload | Murim stories: one against many | The next foe walks in at once; Flow carries over (wagons, shrines, sieges) | done |
+| Nothing carries from one fight to the next | Hades, Vampire Survivors: a run builds up | Try a kill streak with a small, visible reward, no menu | later |
+| Ordinary foes show only two or three blows | Hollow Knight: each small foe has one trick | One trick for each foe family, seen in its first five seconds | later |

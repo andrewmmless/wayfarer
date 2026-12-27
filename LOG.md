@@ -2,6 +2,17 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-27 · Combat review: teleporting gone, fights closer, guardians worth learning
+- **By:** Claude Code, asked by Andrew ("look for any weird gui teleporting ... why it might be fun or not fun ... use that plan to make it fun").
+  The findings, comparisons and plan are at the end of `docs/COMBAT.md`. On `main`, **not live yet**.
+- **Teleporting:** foes snapped 35 to 190 px in nearly every recorded fight, because two movements fought over them; they now have one motion model. The
+  phone picture dropped about 127 px and jumped back at scene changes, because the buttons vanished for a moment; they now stay.
+- **Seeing the fight:** the camera is 1.5 to 1.7 times closer and frames both fighters; words stack; the map stays in view until the fight is ready;
+  freezes take 10% of a fight, was up to 22%.
+- **Guardians** have 25 to 60% more health in real time: 13 to 23 s for a good player from level 20.
+- **One against many:** the next foe walks in without a reload and Flow carries over (scenes, shrines, sieges).
+- **Checked:** `StylePaysTest` (four ways to play, both homelands, levels 6 to 50), 60-a-second recordings, computer and phone emulation. Not checked: a real phone.
+
 ## 2026-12-27 · Early road foes strike back
 - **By:** Claude Code. On `main` after the next full suite, **not live yet**.
 - On the first roads an ordinary foe fell in 1 to 3 seconds, and 72 to 97% never struck once. They now have up to 1.9 times the health (2.2 in the Nine Peaks),

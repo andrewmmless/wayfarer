@@ -73,7 +73,8 @@ async function wildFight(scene,value,line){
   if(!scene.sys.isActive())return;
   if(line)flash(line);
   scene.sleptAt=CW+'x'+H;scene.registry.set('prevRoom',undefined);
-  scene.scene.launch('route');scene.scene.sleep();
+  scene.scene.get('route').events.once('create',()=>scene.scene.sleep()); // the map stays in view until the fight is ready to be seen
+  scene.scene.launch('route');
 }
 /** A scene asks first: read it, then step in or walk on. */
 function roamScene(scene,f){
@@ -95,7 +96,7 @@ function wakeMap(scene){
   map.time.delayedCall(30,()=>{ // the fight scene clears the shared hints and flags as it closes: set the map's own again
     map.leaving=false;map.open=false;map.near=undefined;map.offer=false;map.registry.set('menuOK',true);map.registry.set('noNav',false);map.registry.set('closable',false);
     map.graceTill=map.time.now+ROAM.GRACE;for(const f of map.foes)f.chase=0;if(map.fought){roamDrop(map,map.fought);map.fought=null;}
-    refreshPractice(map);map.cameras.main.fadeIn(180,10,8,6);map.input.keyboard.resetKeys();map.refreshHint&&map.refreshHint();map.refreshHud&&map.refreshHud();
+    refreshPractice(map);map.input.keyboard.resetKeys();map.refreshHint&&map.refreshHint();map.refreshHud&&map.refreshHud();
     const last=(game.log||[]).slice(-1)[0];if(last)flash(last);
   });
   return true;
