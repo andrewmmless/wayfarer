@@ -2,14 +2,23 @@
 
 Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 
+## New requests (Andrew, 2026-12-27; none started)
+- **"fix world map when map is open then world map you can click m again to open map"**: with the map open and then the world map,
+  pressing M opens the map again. Not reproduced yet. The key is "map" in `keys.js`; the map screens are in `world.js`.
+- **"pvp is terrible and the moves on my magic profile show a black box around them does not look or feel refined etc"**: two parts.
+  (1) The black box around move pictures: find which screen and which pictures first (ask Andrew for a screenshot if it can't be
+  reproduced). (2) Rework how duels feel; ask what feels worst before building.
+- **"menu rework not just main menu but every menu in this game how they look function whats available etc make it more like a polished
+  game"**: list every menu first, then one shared look and layout, then menu by menu, keyboard and phone. Mostly `menus.js`.
+
 ## In progress
-- **finish everything for tyhe wilds** (Codex, art/outlined-pixel-hero-test). D1 in progress, followed by D2 D7 D8 D6 D9 D10. Keep Wilds hidden.
+- **finish everything for tyhe wilds** (Codex, art/outlined-pixel-hero-test). D1 to D5 are saved here; the last D1 and D2 checks are listed under "The Wilds is built" below. Then D7 D8 D6 D9 D10. Keep Wilds hidden.
 - **Wilds art** (Andrew). Follow the order in docs/art-packs/ORDER.md.
 - **can you finish the rest of p12** (Codex, art/outlined-pixel-hero-test). Paused after terrain exports. Map integration and full map check open. Andrew: finish it in full and write me all the parts we need to finish (Codex, art/outlined-pixel-hero-test). F and A3, B icons, G3-4, I5-6 and H UI exported. Open A1-2, B effects, C, D, E, G1-2, H effects, I1-4. Integration and browser check pending. Finish remaining sections. Keep scenes calm and readable, light martial arts influence, fewer pagodas, lanterns, red and gold accents or ornaments.
 - **"start continuous building while chatgpt does art"** (Andrew, 2026-12-26; Claude, `claude/continuous-build-1226`). Work that
   needs no art or decision. Done, sent live on 2026-12-27: Ten Bells, seasons, comfort settings, tests on every push, friendly duels,
-  own keys, colour-blind cues, music and place sounds, six more hidden places, road summary, three Nine Peaks co-op dungeons, a faster first visit, road events for each homeland, the creature journal for every homeland, guests at the middle stop of each road, lines for foes who can talk, errands for followers, players no longer queueing behind each other, secret realms. Three pushes to `rework` were already used on 2026-12-26, so deploy on 2026-12-27 or later. Every
-  win screen has now been seen. Next: more numbered tasks in `docs/NEW_AREAS.md` that need no art.
+  own keys, colour-blind cues, music and place sounds, six more hidden places, road summary, three Nine Peaks co-op dungeons, a faster first visit, road events for each homeland, the creature journal for every homeland, guests at the middle stop of each road, lines for foes who can talk, errands for followers, players no longer queueing behind each other, secret realms. Every
+  win screen has now been seen. The chat is closed (2026-12-27); non-stop building ended with it. Next: more numbered tasks in `docs/NEW_AREAS.md` that need no art.
 - **"Build and plan for game development"** (Andrew, 2026-12-26; Claude, `claude/tender-dirac-ym8amr`). Everything that needs no
   art, real phone or decision is built and live since 2026-12-26 15:19 UTC (bc18d24). The chat is closed. Next: Andrew's answers
   ("Waiting on Andrew"), then art in the order of `docs/art-packs/ORDER.md` (its first prompt is there). Andrew: "when you get there you can build the wilds".
@@ -18,7 +27,11 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
   - **Works:** kingdoms mostly as data; the bigger continent (1292 x 399); the Wilds hidden behind `/play/?wilds`: four
     regions, twelve roads, four great beasts, companion, Great Hunt, Elderlodge. `WildsTest` covers all four classes.
   - **The Wilds is built, waiting on art** (`docs/art-packs/PART-12.md` section D; point the stand-ins in `art.js`,
-    route.js and wilds.js at it). Resume from the art branch queue. For new ground sheets: no shading at cell edges. Unhide only when it looks right.
+    `route.js`, `wilds.js` at it). All of it is on branch `art/outlined-pixel-hero-test`, not on `main`: D4, D3, D5, D1 and D2
+    are drawn and connected (latest `main` merged in, all tests pass, 2026-12-27). **Left on D1 and D2:** hero playback on an upright
+    phone, companion behaviour in the game, and stray pixels to clean: beastmaster heavy4 (frames 1, 2), hurt-death4 (3), ult6 (5);
+    warden ult6 (3); shaman hurt-death4 (3); hawk-4 (3). `python scripts/find_specks.py` on that branch lists them (the hunter's hits
+    look like the bow and arrow, not strays). Then ChatGPT draws D7, D8, D6, D9, D10, in that order. For new ground sheets: no shading at cell edges. Unhide only when it looks right.
   - (3) townsfolk, life and crafts, (4) combat, classes and balance, (5) map, Academy and small items: built.
   - Town paving and outskirts (`world-art.js` `paveTown`, `OUTSKIRT_*`) only know two kingdom styles; add the Wilds with its art.
 - **A bigger continent** (Andrew, 2026-12-26). Ground, wayside spots and quick travel (map and waystones) are in. Left: a few
@@ -148,6 +161,8 @@ The Rootbound Warden needs its own picture (a stone golem stands in). Academy st
 open: the city outside the hall (art), and a market between players (rules against abuse first).
 
 ## Waiting on Andrew
+- **Check your hero after the 2026-12-27 update:** sign in, check level, coins and gear, win one fight. The backup from just before is in
+  `wayfarer-backups` in your user folder.
 - **First find out where the live database is** (2026-12-27). It was called "in Ohio" by mistake: the Supabase project the AI can see is
   another project's and holds no game tables. Ask Andrew for the region in the host part of `DATABASE_URL` (such as `us-east-2`; nothing
   else from it). Ohio (`us-east-2`): connect the server below. Oregon (`us-west-2`): the old server is already right, so ask to delete
