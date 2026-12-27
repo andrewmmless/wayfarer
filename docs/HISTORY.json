@@ -10,27 +10,17 @@
   ],
   "generated": "2026-12-27",
   "stats": {
-    "commits": 669,
+    "commits": 670,
     "activeDays": 15,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-27",
-    "linesOfCode": 18178,
-    "testLines": 5429,
+    "linesOfCode": 18177,
+    "testLines": 5430,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
-    {
-      "title": "Packs, duellists and quarrels",
-      "commit": "HEAD",
-      "tags": [
-        "combat",
-        "world",
-        "new"
-      ],
-      "text": "Wolves, goblins and bandits now come at you two or three at once; a charged strike hits them all. Martial artists wait on the road for a real duel, with guards to break. And when two of them are already fighting, you choose whose side to take."
-    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -1668,6 +1658,17 @@
       ],
       "text": "Roads are painted as soft worn paths, towns are paved in new cobble and flagstone, and the ground scatter is quieter.",
       "date": "2026-12-26"
+    },
+    {
+      "title": "Packs, duellists and quarrels",
+      "commit": "af88707",
+      "tags": [
+        "combat",
+        "world",
+        "new"
+      ],
+      "text": "Wolves, goblins and bandits now come at you two or three at once; a charged strike hits them all. Martial artists wait on the road for a real duel, with guards to break. And when two of them are already fighting, you choose whose side to take.",
+      "date": "2026-12-27"
     },
     {
       "title": "Closer fights, Flow you can feel, and a proper handheld",
@@ -5096,6 +5097,11 @@
       "hash": "6c90ee3",
       "date": "2026-12-27",
       "subject": "Group fights: monsters come in packs that take turns, and sweeping blows hit them all"
+    },
+    {
+      "hash": "af88707",
+      "date": "2026-12-27",
+      "subject": "Duellists on the road, and quarrels where you pick a side"
     }
   ]
 }
