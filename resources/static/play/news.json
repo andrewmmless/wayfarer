@@ -1,5 +1,10 @@
 [
  {
+  "title": "Duels worth winning",
+  "text": "The other hero now fights like their class and raises a guard that turns plain strikes aside. Break it with a charged strike or a technique, dodge the heavy blows, and earn Flow by fighting well. Every fight also starts with enough Flow to use a first technique at once.",
+  "date": "2026-12-27"
+ },
+ {
   "title": "Secret realms",
   "text": "Six short trials hide behind the roads you have cleared: beat a burning candle, survive a house of glass, or choose which of three keepers to face first. Nothing is lost if you fall. Look under Menu, Adventure tools.",
   "date": "2026-12-27"
@@ -52,11 +57,6 @@
  {
   "title": "Music for every place",
   "text": "Each homeland now has its own instrument and tunes for towns, roads, fights and bosses, with wind, birds and dripping caves around you.",
-  "date": "2026-12-26"
- },
- {
-  "title": "Six more hidden places",
-  "text": "Weigh out an exact toll, slide across frozen pools and turn mirrors onto crystals. Look for the glint off the roads in both homelands.",
   "date": "2026-12-26"
  }
 ]

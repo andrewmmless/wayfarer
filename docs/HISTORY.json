@@ -10,12 +10,12 @@
   ],
   "generated": "2026-12-27",
   "stats": {
-    "commits": 639,
+    "commits": 645,
     "activeDays": 15,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-27",
-    "linesOfCode": 16921,
-    "testLines": 4947,
+    "linesOfCode": 16983,
+    "testLines": 4997,
     "regions": 4,
     "routes": 12,
     "classes": 4
@@ -1658,6 +1658,16 @@
       ],
       "text": "Roads are painted as soft worn paths, towns are paved in new cobble and flagstone, and the ground scatter is quieter.",
       "date": "2026-12-26"
+    },
+    {
+      "title": "Duels worth winning",
+      "commit": "b469e01",
+      "tags": [
+        "combat",
+        "social"
+      ],
+      "text": "The other hero now fights like their class and raises a guard that turns plain strikes aside. Break it with a charged strike or a technique, dodge the heavy blows, and earn Flow by fighting well. Every fight also starts with enough Flow to use a first technique at once.",
+      "date": "2026-12-27"
     },
     {
       "title": "Secret realms",
@@ -4874,6 +4884,36 @@
       "hash": "2ec5470",
       "date": "2026-12-27",
       "subject": "Secret realms: six short trials with one rule each; town fights no longer show the last road"
+    },
+    {
+      "hash": "df26dd1",
+      "date": "2026-12-27",
+      "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "8775285",
+      "date": "2026-12-27",
+      "subject": "Correct where the database is: unknown, not Ohio; first save backup [skip render]"
+    },
+    {
+      "hash": "c00ceb6",
+      "date": "2026-12-27",
+      "subject": "Go live: secret realms, creature journal, road guests, errands, duels, music and shared saves lock"
+    },
+    {
+      "hash": "c81b933",
+      "date": "2026-12-27",
+      "subject": "Queue four new requests, log the deploy, close the build chat [skip render]"
+    },
+    {
+      "hash": "d459980",
+      "date": "2026-12-27",
+      "subject": "Queue: note two old local commits [skip render]"
+    },
+    {
+      "hash": "b469e01",
+      "date": "2026-12-27",
+      "subject": "Duels reward skill: guards, class styles, earned Flow; ready first moves; no box over moves; M closes the World map"
     }
   ]
 }

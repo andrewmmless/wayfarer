@@ -6,12 +6,12 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 639
+- commits: 645
 - activeDays: 15
 - firstCommit: 2026-08-24
 - lastCommit: 2026-12-27
-- linesOfCode: 16921
-- testLines: 4947
+- linesOfCode: 16983
+- testLines: 4997
 - regions: 4
 - routes: 12
 - classes: 4
@@ -193,6 +193,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 - **2026-12-26**: Equipment works on phones. The equipment page has readable details and real buttons for every piece, on a phone held either way.
 - **2026-12-26**: Menu fixes on phones. Back returns to the list you came from, a closed welcome panel stays closed, and Nine Peaks heroes are no longer offered duels with a Cindergard rival.
 - **2026-12-26**: Softer roads and stone streets. Roads are painted as soft worn paths, towns are paved in new cobble and flagstone, and the ground scatter is quieter.
+- **2026-12-27**: Duels worth winning. The other hero now fights like their class and raises a guard that turns plain strikes aside. Break it with a charged strike or a technique, dodge the heavy blows, and earn Flow by fighting well. Every fight also starts with enough Flow to use a first technique at once.
 - **2026-12-27**: Secret realms. Six short trials hide behind the roads you have cleared: beat a burning candle, survive a house of glass, or choose which of three keepers to face first. Nothing is lost if you fall. Look under Menu, Adventure tools.
 
 ## Up next
@@ -207,6 +208,12 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `b469e01` 2026-12-27 Duels reward skill: guards, class styles, earned Flow; ready first moves; no box over moves; M closes the World map
+- `d459980` 2026-12-27 Queue: note two old local commits [skip render]
+- `c81b933` 2026-12-27 Queue four new requests, log the deploy, close the build chat [skip render]
+- `c00ceb6` 2026-12-27 Go live: secret realms, creature journal, road guests, errands, duels, music and shared saves lock
+- `8775285` 2026-12-27 Correct where the database is: unknown, not Ohio; first save backup [skip render]
+- `df26dd1` 2026-12-27 History: hash [skip render]
 - `2ec5470` 2026-12-27 Secret realms: six short trials with one rule each; town fights no longer show the last road
 - `bc577e7` 2026-12-26 Ohio server created; what is left to connect it [skip render]
 - `3daaaab` 2026-12-26 History: hash [skip render]
