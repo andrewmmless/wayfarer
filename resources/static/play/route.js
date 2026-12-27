@@ -121,7 +121,7 @@ class RouteScene extends Phaser.Scene{
     return true;
   }
   create(){
-    const route=game.route||{},room=Math.min(game.room||0,4),live=game.mode==='COMBAT'&&!!game.action,area=live&&!game.route?.name&&inPeaks()?'CLOUDFOOT_VALLEY':game.area||(inPeaks()?'CLOUDFOOT_VALLEY':'WHISPERING_WOODS'),shrine=['SHRINE','OBJECTIVE','COMPLETE','DEFEAT'].includes(game.mode),mo=game.missionObjective;
+    const route=game.route||{},room=Math.min(game.room||0,4),live=game.mode==='COMBAT'&&!!game.action,area=live&&!game.route?.name&&inPeaks()&&!game.realm?.on?'CLOUDFOOT_VALLEY':game.area||(inPeaks()?'CLOUDFOOT_VALLEY':'WHISPERING_WOODS'),shrine=['SHRINE','OBJECTIVE','COMPLETE','DEFEAT'].includes(game.mode),mo=game.missionObjective;
     const S=48,COLS=90,WW=COLS*S,WH=H,xs=[820,1580,2340,3100,3880],ROAD0=8,ROAD1=10;
     this.WW=WW;this.xs=xs;this.room=room;this.shrine=shrine;this.trig=false;this.puff=0;
     this.walk = new WalkSpace(60, ROAD0*S+30, xs[room]-70, (ROAD1+1)*S+50);
@@ -207,7 +207,7 @@ class RouteScene extends Phaser.Scene{
     this.input.on('pointerdown',p=>{if(this.open||this.shrine||this.trig||this.live||p.y>H)return;this.target={x:Phaser.Math.Clamp(p.worldX,60,this.walk.bounds.right),y:Phaser.Math.Clamp(p.worldY,ROAD0*S+30,(ROAD1+1)*S+50)};});
     // HUD
     const hudW=Math.max(320,Math.min(460,(CW-560)/2+40)),hudBg=this.add.rectangle(6,120,hudW,56,0x0c0806,.62).setOrigin(0,0).setStrokeStyle(1,0xc8a050,.35).setScrollFactor(0).setDepth(59);
-    const hud=this.add.text(14,128,live&&!route.name?(game.ascension?.inTrial?'Your '+(game.ascension.trial||'trial')+' · inner duel':game.tutorial?'Training at the gate':game.enemy.name):(route.name||'Expedition')+'  ·  Stop '+(room+1)+' of 5: '+names[room],{fontFamily:UFONT,fontSize:'18px',color:'#ffe08a',stroke:'#000',strokeThickness:5}).setScrollFactor(0).setDepth(60);
+    const hud=this.add.text(14,128,live&&!route.name?(game.ascension?.inTrial?'Your '+(game.ascension.trial||'trial')+' · inner duel':game.tutorial?'Training at the gate':game.realm?.on?game.realm.name:game.enemy.name):(route.name||'Expedition')+'  ·  Stop '+(room+1)+' of 5: '+names[room],{fontFamily:UFONT,fontSize:'18px',color:'#ffe08a',stroke:'#000',strokeThickness:5}).setScrollFactor(0).setDepth(60);
     this.add.text(14,152,live?(TouchPad.supported()?'⚔ strike · DODGE as the ring closes · pad to move':KEYS.name('strike')+' strike · '+KEYS.name('dodge')+' dodge as the ring closes · '+['up','left','down','right'].map(KEYS.name).join('')+' move · number keys for techniques'):room===4?(route.guardianScene||'The guardian waits beyond the gate. Watch for heavy strikes.'):room===2?'Reach the waystation to rest and choose supplies.':'Walk east to meet what is ahead. Esc for the menu.',{fontFamily:UFONT,fontSize:'14px',color:'#f3e6d3',stroke:'#000',strokeThickness:4}).setScrollFactor(0).setDepth(60);
     if(game.routeHazard&&!inPeaks())this.add.text(14,174,'⚑ '+game.routeHazard.title+': '+game.routeHazard.rule,{fontFamily:UFONT,fontSize:'14px',color:'#ffd24a',stroke:'#000',strokeThickness:4,wordWrap:{width:hudW-20}}).setScrollFactor(0).setDepth(60);
     {const kids=this.children.list.filter(o=>o.depth===60&&o.scrollFactorX===0&&o.type==='Text');const bottom=Math.max(...kids.map(o=>o.y+o.height),40);const right=Math.max(...kids.map(o=>o.x+o.width),hudW);hudBg.setSize(Math.min(right+12,CW-20),bottom+8-120);}

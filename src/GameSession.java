@@ -45,6 +45,8 @@ public final class GameSession {
     private boolean rivalActive(){return claimed.stream().anyMatch(f->f.startsWith("rival:active:"));}
     /** Practice fights from here on are the training yard: the wooden post, then the sparring partner. */
     private static final int YARD=300;
+    /** Trials, duels, realms and lessons start from town: the last road walked is still remembered, but this fight is not on it. */
+    private boolean offRoad(){return mode==Mode.COMBAT&&(rivalActive()||SectLife.ladderActive(claimed)||claimed.contains("asc:duel")||claimed.contains("tutorial:active"));}
     private boolean yard(){return rivalActive()&&rivalValue("active")>=YARD;}
     private int rivalValue(String key){String prefix="rival:"+key+":";return claimed.stream().filter(f->f.startsWith(prefix)).mapToInt(f->Integer.parseInt(f.substring(prefix.length()))).findFirst().orElseThrow();}
     private boolean missionActive(){return !rivalActive()&&route()!=null&&claimed.contains("mission:enabled");}
@@ -190,6 +192,12 @@ public final class GameSession {
                 practiceFight(TenBells.ID);claimed.add("rival:began:"+clock.getAsLong()/1000);
                 enemy=TenBells.start(player,claimed,clock.getAsLong());towerFloor=0;room=0;area=homeArea();combat=newFight();mode=Mode.COMBAT;
                 say("The first bell rings. "+enemy.getName()+" walks out. Two draughts, and only a breath between foes. What you brought is given back afterward.");
+            }
+            case "realm" -> {
+                inTown();require(!player.isDead(),"Rest first.");SecretRealms.Realm realm=SecretRealms.choose(value,claimed,cleared);
+                practiceFight(SecretRealms.ID);enemy=SecretRealms.start(realm,value,player,claimed,clock.getAsLong());
+                towerFloor=0;room=0;area=SubArea.get(realm.route()).area();combat=newFight();mode=Mode.COMBAT;
+                say(realm.intro());say(realm.rule()+" What you brought is given back afterward.");
             }
             case "vigil" -> {
                 inTown();require(Ranks.active(claimed),"Your homeland keeps no vigil.");require(player.getLevel()>=Ranks.AT[3],"The Vigil is held for Champions (level "+Ranks.AT[3]+").");require(!claimed.contains("vigil:done"),"You have kept your Vigil.");
@@ -492,11 +500,16 @@ public final class GameSession {
                     Enemy next=TenBells.next(player,claimed);
                     if(next!=null){claimed.remove("rival:active:"+index);claimed.add("rival:active:"+(index+1));enemy=next;combat=newFight();say("Bell "+(index+2-TenBells.ID)+" of "+TenBells.ROUNDS+": "+enemy.getName()+".");return;}
                 }
+                if(index==SecretRealms.ID&&result.outcome()==CombatResult.Outcome.VICTORY){
+                    Enemy next=SecretRealms.next(player,claimed);
+                    if(next!=null){enemy=next;combat=newFight();say(SecretRealms.line(claimed,enemy.getName()));return;}
+                }
                 String bells=TenBells.is(index)?TenBells.finish(player,claimed,Math.max(1,clock.getAsLong()/1000-rivalValue("began"))).get(0):null;
                 String tally=index>=YARD?yardTally():"";int hp=rivalValue("hp"),resource=rivalValue("resource"),potions=rivalValue("potions");boolean won=result.outcome()==CombatResult.Outcome.VICTORY;
                 claimed.removeIf(f->f.startsWith("rival:active:")||f.startsWith("rival:hp:")||f.startsWith("rival:resource:")||f.startsWith("rival:potions:")||f.startsWith("rival:began:"));player.setHealth(hp);player.setResource(resource);player.setPotions(potions);mode=Mode.TOWN;enemy=null;combat=null;
                 if(index==FriendlyDuel.ID){player.clearStatuses();say(FriendlyDuel.finish(claimed,won));}
                 else if(bells!=null){player.clearStatuses();say(bells);}
+                else if(index==SecretRealms.ID){player.clearStatuses();say(SecretRealms.finish(player,claimed,won,clock.getAsLong()));}
                 else if(index>=YARD)say(tally);
                 else if(index==200){if(won){claimed.add("vigil:done");Ranks.addFaith(claimed,10);player.addCoins(300);say("The doubt kneels and fades. Faith +10, 300 coins. Your Rite of Mending now also clears every ailment.");}else say("The candles relight. Rest, and kneel again when you are ready. Nothing was lost.");}
                 else if(index>=100){Caves.Cave cv=Caves.get(index-100);
@@ -560,6 +573,7 @@ public final class GameSession {
         require(actionFight(),"There is no real-time fight here.");
         value=Objects.requireNonNull(value);
         long now=clock.getAsLong(),strike=RealTime.get(claimed,"strike");
+        if(SecretRealms.burnt(claimed,now))value="flee"; // the candle is out: whatever was pressed, the realm is over
         if(strike==0||strike<now-RealTime.STALE){RealTime.restartClock(claimed);RealTime.set(claimed,"strike",now+RealTime.FIRST);}
         if(value.equals("dodge")){long d=RealTime.get(claimed,"dodge");require(d==0||now>=d+RealTime.DODGE_COOLDOWN,"Still recovering from the last dodge.");RealTime.set(claimed,"dodge",now);}
         if(value.equals("out"))RealTime.set(claimed,"out",now);
@@ -643,7 +657,7 @@ public final class GameSession {
             if(StoryConsequences.objective(route().index(),claimed)==MissionObjective.SEAL)player.applyStatus(new StatusEffect("ward_cover",StatusEffect.Kind.GUARD,0,2));
             return;
         }else if(value.equals("calm")){WildHunt.begin(claimed,enemy);say("You lower your weapon and hold out a hand. Let its blows miss.");return;
-        }else if(value.equals("flee"))r=yard()||TenBells.running(claimed)||FriendlyDuel.on(claimed)?combat.leave():combat.playerMove(CombatAction.FLEE,null,1);
+        }else if(value.equals("flee"))r=yard()||TenBells.running(claimed)||SecretRealms.running(claimed)||FriendlyDuel.on(claimed)?combat.leave():combat.playerMove(CombatAction.FLEE,null,1);
         else require(value.equals("tick")||value.equals("dodge")||value.equals("out"),"Unknown action.");
         if(r==null)return;
         if(enemy.getHealth()<before&&!enemy.isDead()&&WildHunt.stop(claimed))say("It flinches from the blow. The calm is broken.");
@@ -945,7 +959,7 @@ public final class GameSession {
         view.put("recipes",Crafting.view(player,claimed,cleared));view.put("maker",Crafting.makerView(claimed));
         view.put("cooking",Cooking.view(player,claimed));
         claimed.stream().filter(f->f.startsWith("gx:")||f.startsWith("wk:")).findFirst().ifPresent(f->view.put("castBite",Math.max(0,Long.parseLong(f.substring(f.lastIndexOf(':')+1))-clock.getAsLong()))); // a cast in progress: ms until the bite
-        view.put("duel",FriendlyDuel.view(claimed));view.put("season",Seasons.view(clock.getAsLong(),Kingdoms.current(claimed).id()));view.put("festival",Festivals.view(claimed,clock.getAsLong()));view.put("bells",TenBells.view(player,claimed,clock.getAsLong()));
+        view.put("duel",FriendlyDuel.view(claimed));view.put("season",Seasons.view(clock.getAsLong(),Kingdoms.current(claimed).id()));view.put("festival",Festivals.view(claimed,clock.getAsLong()));view.put("bells",TenBells.view(player,claimed,clock.getAsLong()));view.put("realms",SecretRealms.view(claimed,cleared));view.put("realm",SecretRealms.now(claimed,clock.getAsLong()));
         view.put("races",Races.view(claimed));
         view.put("gathering",Arrays.stream(Gathering.values()).map(g->g.view(claimed,cleared)).toList());
         if(missionActive()){RouteHazard hz=hazard();view.put("routeHazard",Map.of("title",hzText("title",hz.title),"rule",hzText("rule",hz.rule),"action",hzText("action",hz.action)));
@@ -955,7 +969,7 @@ public final class GameSession {
         view.put("companion",WildArts.view(claimed));view.put("tracking",WildHunt.view(claimed,cleared));view.put("ridingHorsePrice",RIDING_HORSE_PRICE);view.put("heroOrigin",Objects.toString(Ranks.origin(claimed),"")); /* "origin" is the homeland */view.put("ranks",Ranks.view(player,claimed));view.put("postGame",PostGame.view(player,claimed,cleared));view.put("kingdom",Kingdoms.current(claimed).id());view.put("origin",Kingdoms.origin(claimed).id());view.put("ascension",Ascension.view(player,claimed));view.put("cultivation",Cultivation.view(player,claimed,cleared));view.put("kingdoms",Kingdoms.view(claimed,cleared));view.put("promotions",WorldNames.promotionView(player.getPlayerClass(),cleared));view.put("gearAdvice",gearAdvice());view.put("tutorial",claimed.contains("tutorial:active"));
         view.put("relics",Relics.view(claimed));view.put("circuit",Circuit.view(claimed,cleared));view.put("routes",SubArea.ALL.stream().filter(r->!Kingdoms.hiddenFrom(r.area().getKingdom(),claimed)).map(r->Map.of("kingdom",r.area().getKingdom(),"index",r.index(),"area",r.area(),"name",r.name(),"minLevel",r.minLevel(),"maxLevel",r.maxLevel(),"mission",r.mission(),"unlocked",r.unlocked(claimed,cleared),"complete",r.complete(claimed,cleared))).toList());
         if(route()!=null&&mode==Mode.SHRINE)view.put("guest",Waystop.view(claimed,route()));
-        if(route()!=null){Chapters.Beat beat=Chapters.beat(route().index());view.put("route",Map.of("name",route().name(),"mission",route().mission(),"opening",route().opening(),"ending",StoryConsequences.ending(route().index(),route().ending(),claimed),"guardian",route().guardian(),"waystation",beat==null?"":beat.waystation(),"guardianScene",beat==null?"":beat.guardian()));}
+        if(route()!=null&&!offRoad()){Chapters.Beat beat=Chapters.beat(route().index());view.put("route",Map.of("name",route().name(),"mission",route().mission(),"opening",route().opening(),"ending",StoryConsequences.ending(route().index(),route().ending(),claimed),"guardian",route().guardian(),"waystation",beat==null?"":beat.waystation(),"guardianScene",beat==null?"":beat.guardian()));}
         List<Map<String,Object>> archive=new ArrayList<>(SubArea.ALL.stream().filter(r->r.complete(claimed,cleared)).map(r->Map.<String,Object>of("name",r.name(),"text",StoryConsequences.ending(r.index(),r.ending(),claimed))).toList());archive.addAll(Chapters.archive(claimed));view.put("storyArchive",archive);
         view.put("mode",mode);view.put("area",area);view.put("room",room);view.put("towerFloor",towerFloor);view.put("towerBest",towerBest);view.put("tower",Circuit.tower(towerOpen(),towerBest+1));
         view.put("kills",kills);view.put("deaths",deaths);view.put("stats",stats());view.put("log",List.copyOf(log));view.put("cleared",Set.copyOf(cleared));view.put("claimed",Set.copyOf(claimed));

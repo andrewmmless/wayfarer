@@ -2,6 +2,19 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-27 · Secret realms (not deployed yet)
+- **By:** Claude Code
+- Task 57. Six short trials (three per homeland), found by clearing a road: Menu, Adventure tools, Secret realms. Three foes in a row under
+  one rule: a candle (or incense stick) that burns down, a place where you start on less than half health with no draughts, or three keepers you face in the order you
+  choose, each helping with the rest. Optional; a loss costs nothing; coins once; a deed and a line in Stats. Existing art only.
+- Rules in `src/SecretRealms.java`, command `realm`. No table or save format changed.
+- **Fixed on the way:** fights that start in town (Ten Bells, duels, caves, the yard, trials) showed the last road walked, "Stop 1 of 5"
+  and "Back to camp".
+- **Checked:** `SecretRealmsTest`: 24 runs per class and skill in every realm; blind attacking never beat more than a quarter, careful
+  play won at least half, sharp play at least three quarters. In the browser: Lamplighter's Stair on desktop (one loss to blows, one to the
+  candle), Incense Hall won on an upright phone. The candle is 100 s, not the 75 s the bots needed, because people also walk. Glass
+  and Thrones were fought only by bots. Not tried on a real phone.
+
 ## 2026-12-26 · Second server created in Ohio (not connected yet)
 - **By:** Claude Code
 - Free Render service `wayfarer-ohio`, in the same region as the database, built from `rework`. The old server is unchanged and still live.

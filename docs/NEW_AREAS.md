@@ -182,7 +182,7 @@ Aim (a guess to check against the Stats screen): 10 to 15 hours now, 40 to 80 wi
 **Then new things to chase**
 55. (M) A home to furnish with trophies from 53 and 54.
 56. (M) Companions and pets (the Wilds builds the first).
-57. (L) Secret realms: short hand-made dungeons with one puzzle or gimmick each, one added at a time.
+57. (L) Secret realms: short hand-made dungeons with one puzzle or gimmick each, one added at a time. *First six fighting ones built 2026-12-27; twelve hidden places are the puzzle ones.*
 58. (M) Weekly challenge: the same seeded climb for everyone, with a best score. Optional, nothing lost by skipping.
 
 **With another player**

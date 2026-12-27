@@ -92,7 +92,7 @@ const Handheld={
     if(a&&a.atWall)bar('xp',a.insight,a.need,'Insight '+a.insight+' / '+a.need);else bar('xp',p.xp,p.nextXp,'XP '+p.xp+' / '+p.nextXp);
     const e=game.mode==='COMBAT'&&game.enemy;bar('foe',e?e.health:0,e?e.maxHealth:0,e?e.name+' · Lv '+e.level+' · '+e.health+' / '+e.maxHealth:'');
     let goal='';
-    if(e){const hz=game.hazard,log=game.log||[];goal=hz&&hz.active&&hz.status?hz.status:log[log.length-1]||'';}
+    if(e){const hz=game.hazard,log=game.log||[];fuse=this.world()?.live?.fuse?.();goal=fuse?fuse+' · foe '+game.realm.step+' of '+game.realm.rounds:hz&&hz.active&&hz.status?hz.status:log[log.length-1]||'';}
     else try{const q=nextQuest();goal=q&&q.label?'◆ '+q.label:'';}catch(x){}
     set('.goal',String(goal));
   },

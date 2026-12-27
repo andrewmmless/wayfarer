@@ -80,7 +80,7 @@ class LiveFight{
     this.send('tick');
   }
   /** Turn the server's "ms until ready" timers into local clock times. */
-  sync(t){const a=game.action||{};this.strikeAt=t+(a.strikeIn||0);this.swingAt=t+(a.swingIn||0);this.dodgeAt=t+(a.dodgeIn||0);this.potionAt=t+(a.potionIn||0);
+  sync(t){const a=game.action||{},rm=game.realm;this.candleAt=rm?.on&&rm.left>=0?t+rm.left:0;this.strikeAt=t+(a.strikeIn||0);this.swingAt=t+(a.swingIn||0);this.dodgeAt=t+(a.dodgeIn||0);this.potionAt=t+(a.potionIn||0);
     this.cd={};for(const[k,v]of Object.entries(a.cooldowns||{}))this.cd[k]=t+v;this.next=a.next;this.danger=!!a.dangerous;this.counter=!!a.counter;this.tickAt=this.strikeAt+RT_GRACE+60;}
   async send(v){
     if(this.over)return;
@@ -96,7 +96,7 @@ class LiveFight{
     if(this.over||previous!==game)return;
     game=result;
     if(game.kills>previous.kills)beastNote(previous.enemy,true);
-    if((previous.yard||previous.bells?.on||previous.duel?.on)&&game.mode==='TOWN'){this.over=true;const tally=(game.log||[]).slice(-1)[0];setTimeout(()=>flash(tally),1600);FX.sfx('step');go(this.s);return;} // the yard and Ten Bells: no win, no loss, only the tally
+    if((previous.yard||previous.bells?.on||previous.duel?.on||previous.realm?.on)&&game.mode==='TOWN'){this.over=true;const tally=(game.log||[]).slice(-1)[0];setTimeout(()=>flash(tally),1600);FX.sfx('step');go(this.s);return;} // the yard, Ten Bells and secret realms: no win, no loss, only the tally
     if(v==='flee'&&game.mode==='TOWN'&&game.kills===previous.kills){this.over=true;go(this.s);return;}
     this.sync((t0+performance.now())/2);
     this.react(before);
@@ -278,12 +278,14 @@ class LiveFight{
     const kb=$('lf-k');if(kb)kb.onclick=()=>{FX.sfx('click');this.send('calm');};
     this.refreshPanel();
   }
+  /** "Candle: 42 s" in a realm where something burns down, else nothing. */
+  fuse(now=performance.now()){const f=game.realm?.fuse;return this.candleAt&&f?f[0].toUpperCase()+f.slice(1)+': '+Math.max(0,Math.ceil((this.candleAt-now)/1000))+' s':'';}
   refreshPanel(){
     if(this.over)return;const now=performance.now();
     this.abil.forEach((a,i)=>{const el=$('lf-'+i);if(!el)return;const left=Math.max(0,(this.cd[a.id]||0)-now);
       const fl=game.action?.flow||0,pips='◆'.repeat(a.flowCost||0),label=a.name+(left>0?' · '+(left/1000).toFixed(1)+'s':' · '+a.cost+' '+pips);if(el.textContent!==label)el.textContent=label;
       const dis=left>0||game.player.resource<a.cost||fl<(a.flowCost||0)||(a.role==='ultimate'&&!!game.action?.ultUsed);if(el.disabled!==dis)el.disabled=dis;});
-    const hz=game.hazard,t=hz&&hz.active&&hz.status?(game.routeHazard?.title||hz.title)+'\n'+hz.status+(game.missionObjective?'\nE: '+game.missionObjective.action+(game.action?.working?' (working…)':''):''):'';const rl=game.action?.rule;const t2=game.action?.calming?'Calming it: do not strike. Let its blows miss.':t||(rl?rl:'');if(this.hz.text!==t2)this.hz.setText(t2).setVisible(!!t2);
+    const hz=game.hazard,t=hz&&hz.active&&hz.status?(game.routeHazard?.title||hz.title)+'\n'+hz.status+(game.missionObjective?'\nE: '+game.missionObjective.action+(game.action?.working?' (working…)':''):''):'';const rm=game.realm,rl=rm?.on?rm.name+' · '+rm.step+' of '+rm.rounds+(this.candleAt?'\n'+this.fuse(now):''):game.action?.rule;if(this.candleAt&&now>this.candleAt+60&&!this.busy&&now-this.lastSend>400)this.send('tick');const t2=game.action?.calming?'Calming it: do not strike. Let its blows miss.':t||(rl?rl:'');if(this.hz.text!==t2)this.hz.setText(t2).setVisible(!!t2);
     const kb=$('lf-k');if(kb){const dis=!game.action?.canCalm;if(kb.disabled!==dis)kb.disabled=dis;}
     const ob=$('lf-o');if(ob){const dis=!!game.action?.working||now<this.swingAt-40;if(ob.disabled!==dis)ob.disabled=dis;}
     const pb=$('lf-p');if(pb){const label='Potion ('+game.player.potions+')';if(pb.textContent!==label)pb.textContent=label;const dis=!game.player.potions||game.player.health>=game.player.maxHealth;if(pb.disabled!==dis)pb.disabled=dis;}
