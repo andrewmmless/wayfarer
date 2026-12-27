@@ -4,7 +4,7 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 
 ## In progress
 - **"start continuous building while chatgpt does art"** (Andrew, 2026-12-26; Claude, `claude/continuous-build-1226`). Work that
-  needs no art or decision. Done, on `main`, waiting for the next push to `rework`: Ten Bells, seasons, comfort settings, tests on every push, friendly duels,
+  needs no art or decision. Done, sent live on 2026-12-27: Ten Bells, seasons, comfort settings, tests on every push, friendly duels,
   own keys, colour-blind cues, music and place sounds, six more hidden places, road summary, three Nine Peaks co-op dungeons, a faster first visit, road events for each homeland, the creature journal for every homeland, guests at the middle stop of each road, lines for foes who can talk, errands for followers, players no longer queueing behind each other, secret realms. Three pushes to `rework` were already used on 2026-12-26, so deploy on 2026-12-27 or later. Every
   win screen has now been seen. Next: more numbered tasks in `docs/NEW_AREAS.md` that need no art.
 - **"Build and plan for game development"** (Andrew, 2026-12-26; Claude, `claude/tender-dirac-ym8amr`). Everything that needs no
@@ -85,7 +85,7 @@ the designs until the night of 2026-12-26, so everything that needs no new art c
    `docs/art-packs/ORDER.md`.
 9. **People, places, small life things:** routines, stories without errands, property, storage, bags, decorating.
 10. **Replayable fights and more to own:** Second Circuit, Tower twists (boon choice done), named treasures, secret realms, pets, sect,
-    festivals, board game (done: Watchfires), seasons. (Also done: pets with stand-in art, six hidden places as the first secret realms, squires and disciples, the Academy's Teachers' Court and Party Board; these last two wait for the next push to `rework`.)
+    festivals, board game (done: Watchfires), seasons. (Also done: pets with stand-in art, six hidden places as the first secret realms, squires and disciples, the Academy's Teachers' Court and Party Board.)
 11. **Bigger steps:** deeper kingdoms (tasks 11 to 18), the Academy, data-driven kingdoms, the Wilds, the Gate Lands.
 - Gaps in the new work: rebuilt villages look no different (needs art).
 
