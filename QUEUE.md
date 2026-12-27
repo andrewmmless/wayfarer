@@ -3,9 +3,11 @@
 Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 
 ## New requests (Andrew, 2026-12-27)
-- **"start continuously build"** (Andrew, 2026-12-27; Claude, same branch): non-stop building is on in this chat only.
-  **Next deploy (2026-12-28 or later; all three for 2026-12-27 are used):** pausing solo fights, on this branch only, full test run passed. Merge to `main`
-  and `rework` with the next batch. Then: numbered tasks in `docs/NEW_AREAS.md` that need no art.
+- **Next deploy** (2026-12-28 or later; all three for 2026-12-27 are used): pausing solo fights is finished on branch `claude/focused-faraday-xpybyv`,
+  not on `main` or `rework`; full test run passed. Send it with the next batch.
+- **"start continuously build"** (Andrew, 2026-12-27): that chat is closed, so non-stop building is off. Next work: numbered tasks in
+  `docs/NEW_AREAS.md` that need no art.
+- **Menu testing, not covered yet:** co-op fights; making, switching or deleting heroes; a real phone.
 
 ## In progress
 - **"start continuous building while chatgpt does art"** (Andrew, 2026-12-26; Claude, `claude/continuous-build-1226`). Work that
