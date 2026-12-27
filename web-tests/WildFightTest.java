@@ -37,6 +37,14 @@ class WildFightTest {
             if(g.snapshot().mode().equals("COMBAT")&&!((Map<?,?>)g.view().get("wild")).get("step").toString().equals(first)){assertTrue(RealTime.flow(flags(g))>=Math.max(RealTime.OPENING_FLOW,flow));assertTrue(flow>RealTime.OPENING_FLOW);seen=true;break;}}
         assertTrue(seen,"the second foe came");
     }
+    @Test void flowIsKeptForTheNextFightIfYouKeepMoving(){
+        for(long wait:new long[]{5_000,31_000}){
+            RealTimeFightTest bot=new RealTimeFightTest();GameSession g=hero(PlayerClass.WARRIOR,false,8,bot,3);g.command("wild","foe:forest:0");
+            int flow=0;for(int i=0;i<4000&&g.snapshot().mode().equals("COMBAT");i++){flow=RealTime.flow(flags(g));RealTimeFightTest.tryAct(g,"swing");bot.now+=50;}
+            assertTrue(flow>=2,"flow "+flow);bot.now+=wait;g.command("wild","foe:forest:0");
+            int now=RealTime.flow(flags(g));assertTrue(wait<RealTime.MOMENTUM?now>=flow:now==RealTime.OPENING_FLOW,wait+": "+now);
+        }
+    }
     @Test void aSceneIsFoughtThroughGivesALittleAndThenTheRoadIsQuiet(){
         for(KingdomData.Kingdom k:KingdomData.ALL)if(k.scenes()!=null)for(KingdomData.Scene s:k.scenes())for(String at:s.where())for(PlayerClass t:PlayerClass.values()){
             KingdomData.Habitat h=WildFight.habitats().stream().filter(x->x.id().equals(at)).findFirst().orElseThrow();boolean peaks=k.id().equals("ninepeaks");

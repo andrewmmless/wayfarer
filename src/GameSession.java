@@ -156,7 +156,7 @@ public final class GameSession {
             case "wild" -> {
                 inTown();WildFight.Start w=WildFight.start(value,player,claimed);
                 claimed.removeIf(f->f.startsWith("route:active:")||f.startsWith("mission:"));claimed.remove("elite:active");claimed.remove(Circuit.FOE);
-                enemy=w.foe();applyDifficulty(enemy);towerFloor=0;room=0;area=w.area();combat=newFight();mode=Mode.COMBAT;say(w.line());
+                enemy=w.foe();applyDifficulty(enemy);towerFloor=0;room=0;area=w.area();combat=movingFight();mode=Mode.COMBAT;say(w.line());
             }
             case "sect" -> {inTown();say(Cultivation.joinSect(value,player,claimed));}
             case "sect_task" -> {inTown();say(SectLife.accept(value,claimed,cleared));}
@@ -298,7 +298,7 @@ public final class GameSession {
                     if(towerFloor>1)Circuit.shape(enemy,towerFloor,room,claimed);
                     if(towerFloor>0)Circuit.boon(enemy,claimed);
                     RouteHazard hz=hazard();if(hz!=null){hz.startFight(claimed);if(hz==RouteHazard.SIEGE&&!enemy.isBoss()){enemy=siegeFoe(enemy);RouteHazard.set(claimed,"wave",1);}if(hz.active(enemy.isBoss()))say(hzText("title",hz.title)+": "+hzText("rule",hz.rule));}
-                    combat=newFight();if(claimed.contains("mission:scout"))player.applyStatus(new StatusEffect("scouted",StatusEffect.Kind.GUARD,0,2));mode=Mode.COMBAT;if(missionActive())setMissionValue("work",0);
+                    combat=movingFight();if(claimed.contains("mission:scout"))player.applyStatus(new StatusEffect("scouted",StatusEffect.Kind.GUARD,0,2));mode=Mode.COMBAT;if(missionActive())setMissionValue("work",0);
                     say("Encountered "+(enemy.isElite()?"an ELITE ":"")+enemy.getName()+" (level "+enemy.getLevel()+").");
                 }
             }
@@ -490,7 +490,7 @@ public final class GameSession {
         String oath=result.outcome()==CombatResult.Outcome.VICTORY&&!claimed.contains("asc:duel")?CinderArts.victory(claimed,player):null; // read before the fight's memory is cleared
         if(oath!=null)say(oath);
         if(action==CombatAction.POTION)Relics.potion(claimed,player);
-        if(result.outcome()!=CombatResult.Outcome.ACTIVE){builtUp=RealTime.flow(claimed);RealTime.clear(claimed);}
+        if(result.outcome()!=CombatResult.Outcome.ACTIVE){builtUp=RealTime.flow(claimed);if(result.outcome()==CombatResult.Outcome.VICTORY)RealTime.keepMomentum(claimed,clock.getAsLong());RealTime.clear(claimed);}
         if(claimed.contains("asc:duel")&&result.outcome()!=CombatResult.Outcome.ACTIVE){
             mode=Mode.TOWN;enemy=null;combat=null;player.clearStatuses();
             Ascension.endTrial(player,claimed,result.outcome()==CombatResult.Outcome.VICTORY).forEach(this::say);
@@ -588,6 +588,8 @@ public final class GameSession {
     /** A new fight starts with no leftover real-time state (shield, Flow, ultimate) from the last one. */
     /** The next foe of the same fight: what you had built up stays with you. */
     private CombatEngine nextFight(){CombatEngine c=newFight();RealTime.addFlow(claimed,Math.max(0,builtUp-RealTime.flow(claimed)));return c;}
+    /** A fight soon after the last one: a hero who keeps moving starts warm (RealTime.momentum). */
+    private CombatEngine movingFight(){builtUp=RealTime.momentum(claimed,clock.getAsLong());return nextFight();}
     private int builtUp; // the Flow left as the last foe fell
     private CombatEngine newFight(){RealTime.clear(claimed);if(Relics.wearing(claimed,Relics.Relic.NAIL))BreakSystem.add(claimed,enemy,Relics.NAIL);RealTime.addFlow(claimed,RealTime.OPENING_FLOW);return new CombatEngine(player,enemy,random);}
     /** Fights that start in town (the first lesson, the ladder, trials) take place in the homeland's first region: its backdrop and its dodge rule. */

@@ -11,6 +11,7 @@ What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md
   freezes take 10% of a fight, was up to 22%.
 - **Guardians** have 25 to 60% more health in real time: 13 to 23 s for a good player from level 20.
 - **One against many:** the next foe walks in without a reload and Flow carries over (scenes, shrines, sieges).
+- **Momentum:** the Flow you win with carries into the next fight within 30 s. Swift foes from level 8 use their two-hit combo on the second blow, not the third.
 - **Checked:** `StylePaysTest` (four ways to play, both homelands, levels 6 to 50), 60-a-second recordings, computer and phone emulation. Not checked: a real phone.
 
 ## 2026-12-27 · Early road foes strike back

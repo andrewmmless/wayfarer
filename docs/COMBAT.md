@@ -103,5 +103,5 @@ answered at once and early presses are remembered; classes strike to their own b
 | Words printed on each other, same help text twice every fight | Sekiro: one clear sign | Words stack; help goes once you do it yourself | done |
 | Guardians dead in 5 to 16 s, before a pattern shows | Punch-Out!!, Hollow Knight: a boss is learned | 25 to 60% more health, 13 to 23 s for a good player from level 20 | done |
 | Every fight is one against one, and a second foe means a screen reload | Murim stories: one against many | The next foe walks in at once; Flow carries over (wagons, shrines, sieges) | done |
-| Nothing carries from one fight to the next | Hades, Vampire Survivors: a run builds up | Try a kill streak with a small, visible reward, no menu | later |
-| Ordinary foes show only two or three blows | Hollow Knight: each small foe has one trick | One trick for each foe family, seen in its first five seconds | later |
+| Nothing carries from one fight to the next | Hades, Vampire Survivors: a run builds up | Momentum: the Flow you win with is still yours if the next fight comes within 30 s | done |
+| Ordinary foes show only two or three blows | Hollow Knight: each small foe has one trick | Swift foes, the most common, now show their two-hit combo on the second blow; it was the third, after most fights had ended. Foes under level 6 stay simple | done |

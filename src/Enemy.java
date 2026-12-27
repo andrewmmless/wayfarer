@@ -55,7 +55,7 @@ public class Enemy extends Character {
             default -> level<6?Move.ATTACK:switch(Families.of(name)){
                 case "armoured" -> round%4==0?Move.CHARGE:round%4==1?Move.HEAVY:Move.ATTACK; // gathers, then one big blow
                 case "caster" -> round%5==0?Move.CHARGE:round%5==1?Move.HEAVY:round%5==3?Move.DRAIN:Move.ATTACK; // interrupt it, or it feeds on you
-                default -> level>=8&&round%4==2?Move.FRENZY:Move.ATTACK; // a two-hit combo (in real time each hit is dodged on its own)
+                default -> level>=8&&round%4==1?Move.FRENZY:Move.ATTACK; // a two-hit combo (in real time each hit is dodged on its own)
             };
         };
     }

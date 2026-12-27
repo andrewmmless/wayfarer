@@ -53,7 +53,7 @@ class RealTimeFightTest {
     }
     @Test void aTwoHitComboNeedsTwoDodges(){
         Enemy e=new Enemy("Test Raider",10,400,12,2,1,2,10,10);
-        assertEquals(Enemy.Move.FRENZY,e.move(2),"plain foes past the first region mix in a combo");assertEquals(Enemy.Move.ATTACK,e.move(1));
+        assertEquals(Enemy.Move.FRENZY,e.move(1),"plain foes past the first region mix in a combo");assertEquals(Enemy.Move.ATTACK,e.move(2));
         Player p=new Warrior("Combo Tester");CombatEngine c=new CombatEngine(p,e,new Random(4));
         c.enemyBeat(false,false,0);c.enemyBeat(false,false,0); // rounds 0 and 1: plain attacks
         int hp=p.getHealth();CombatResult first=c.enemyFirstSwing(true);

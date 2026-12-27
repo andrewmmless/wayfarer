@@ -66,6 +66,13 @@ final class RealTime {
     static int shield(Set<String> flags){return (int)get(flags,"shield");}
     static int flow(Set<String> flags){return (int)get(flags,"flow");}
     static void addFlow(Set<String> flags,int n){set(flags,"flow",Math.max(0,Math.min(FLOW_MAX,flow(flags)+n)));}
+    /** Momentum: the Flow you win with is still yours in the next fight on the road or in the open, if it comes within this long. */
+    static final long MOMENTUM=30_000;
+    static void keepMomentum(Set<String> flags,long now){flags.removeIf(f->f.startsWith("flow:kept:"));if(flow(flags)>OPENING_FLOW)flags.add("flow:kept:"+flow(flags)+":"+now);}
+    static int momentum(Set<String> flags,long now){
+        int n=0;for(String f:flags)if(f.startsWith("flow:kept:")){String[] w=f.split(":");if(now-Long.parseLong(w[3])<=MOMENTUM)n=Integer.parseInt(w[2]);}
+        flags.removeIf(f->f.startsWith("flow:kept:"));return n;
+    }
     static long beat(Enemy e){return e.isBoss()?BOSS_BEAT:BEAT;}
     /** Enemy attacks have their own rhythm: a quick jab comes sooner with a short wind-up, a heavy blow or a charge
      *  takes longer to come and is telegraphed for longer. Moves that deal no damage keep the plain beat. */
