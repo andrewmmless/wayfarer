@@ -59,7 +59,7 @@ public class GameRepository {
         Map<String,Object> result=new LinkedHashMap<>(game.view());result.put("coopActive",account.coop());result.put("version",version);result.put("generation",account.generation());return result;
     }
     public Map<String,Object> load(String user) {
-        return transactions.execute(status->{SocialStore.lock(jdbc);Account a=account(user);return a.row()==null?Map.of("needsCharacter",true,"generation",a.generation()):response(a,decode(a.row().payload()),a.row().version());});
+        return transactions.execute(status->{SocialStore.share(jdbc);Account a=account(user);return a.row()==null?Map.of("needsCharacter",true,"generation",a.generation()):response(a,decode(a.row().payload()),a.row().version());});
     }
     /** The creature journal, read only when someone opens it: too long to send with every command. */
     public List<Map<String,Object>> journal(String user) {Row r=row(user);return r==null?List.of():decode(r.payload()).journal();}
@@ -91,7 +91,7 @@ public class GameRepository {
     }
     private Map<String,Object> change(String user,long expectedVersion,long generation,java.util.function.Consumer<GameSession> step) {
         return transactions.execute(status -> {
-            SocialStore.lock(jdbc);Account account=account(user);
+            SocialStore.share(jdbc);Account account=account(user);
             if(account.generation()!=generation)throw new StaleGameException();
             if(account.coop())throw new IllegalArgumentException("Leave or finish your co-op party before playing solo.");
             Row row=account.row();
@@ -107,7 +107,7 @@ public class GameRepository {
     /** Adds time played. The save version is left alone, so a heartbeat never makes an open tab stale. */
     public Map<String,Object> beat(String user,long generation) {
         return transactions.execute(status -> {
-            SocialStore.lock(jdbc);Account account=account(user);Row row=account.row();
+            SocialStore.share(jdbc);Account account=account(user);Row row=account.row();
             if(account.generation()!=generation)throw new StaleGameException();
             if(row==null)return Map.of();
             GameSession game=decode(row.payload());game.beat();

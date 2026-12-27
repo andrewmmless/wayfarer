@@ -187,7 +187,6 @@ open: the city outside the hall (art), and a market between players (rules again
   never lose progress). The current rule stands until Andrew decides.
 
 ## Ideas, not started
-- **Larger text on the Path screen and help on upright phones** (they are drawn in the game picture; found 2026-12-25).
 - **A 3DS version (CIA file)** (Andrew asked how long, 2026-12-25). A rebuild, not a conversion: offline, C++ with devkitPro,
   shrunk art, needs a modded 3DS and Andrew to test. Guess: hours for a one-town demo, days or more for the whole game.
 - **Desktop program with no online server** (Andrew asked 2026-12-21; only an answer, nothing built). Bundle the Java server

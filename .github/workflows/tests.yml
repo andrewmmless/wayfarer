@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17', cache: maven}
       - run: bash ./mvnw -q test -DforkCount=3 -DreuseForks=true
-  backup: # the save backup, on the same kind of database the live game uses
+  backup: # the save backup and save locking, on the same kind of database the live game uses
     runs-on: ubuntu-latest
     timeout-minutes: 10
     services:
@@ -32,8 +32,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17', cache: maven}
-      - run: bash ./mvnw -q test -Dtest=SaveBackupTest
+      - run: bash ./mvnw -q test -Dtest='SaveBackupTest,SaveLockTest'
         env: {BACKUP_TEST_POSTGRES: 'jdbc:postgresql://localhost:5432/'}
+      - run: grep -q 'skipped="0"' target/surefire-reports/TEST-SaveLockTest.xml
       - run: grep -q 'skipped="0"' target/surefire-reports/TEST-SaveBackupTest.xml
   client:
     runs-on: ubuntu-latest
