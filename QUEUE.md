@@ -146,15 +146,17 @@ The Rootbound Warden needs its own picture (a stone golem stands in). Academy st
 open: the city outside the hall (art), and a market between players (rules against abuse first).
 
 ## Waiting on Andrew
-- **Connect the Ohio server** (Andrew said yes, 2026-12-26). `wayfarer-ohio` exists on Render: free, next to the database, same `rework`
+- **First find out where the live database is** (2026-12-27). It was called "in Ohio" by mistake: the Supabase project the AI can see is
+  another project's and holds no game tables. Ask Andrew for the region in the host part of `DATABASE_URL` (such as `us-east-2`; nothing
+  else from it). Ohio (`us-east-2`): connect the server below. Oregon (`us-west-2`): the old server is already right, so ask to delete
+  the new one. Elsewhere: work out which Render region is nearest.
+- **Connect the Ohio server, only if the database is there** (Andrew said yes, 2026-12-26). `wayfarer-ohio` exists on Render: free, same `rework`
   version, https://wayfarer-ohio.onrender.com. It cannot start until Andrew copies `DATABASE_URL`, `DATABASE_USERNAME` and
   `DATABASE_PASSWORD` from the old service (`wayfarer`) in the Render dashboard. An AI must not enter these.
   Then: check sign-in, saves and speed against the old server. Keep the old one until Andrew says it is proven.
   - Automatic builds are off there, so a push to `rework` updates only the old server: deploy the new one by hand, and count its builds.
   - It is allowed to sleep (`KEEPALIVE_URL` points at itself): the old server stays awake all month and uses about 744 of the 750 free
     hours they share. When switching, suspend the old one, then remove `KEEPALIVE_URL` and turn on automatic builds.
-- **Make the first backup of the live saves:** run `.\scripts\backup.ps1` on your PC and paste the three `DATABASE_` values from Render
-  when it asks. It only reads. Steps in `docs/DEPLOYMENT.md`, "Backups".
 - **Saber hero animation:** open `docs/art-packs/references/saber-preview.html` and decide whether it goes into the game. The
   walk has a high step, and it is untried on a real phone. The live hero is unchanged.
 - **Listen to the new music** (once live): too loud, too busy or dull anywhere? It was only measured, not heard.

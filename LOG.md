@@ -2,6 +2,13 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-27 · First save backup; the database's place is unknown
+- **By:** Claude Code (Andrew ran the backup)
+- `scripts/backup.ps1` saved to `wayfarer-backups` in Andrew's user folder. Its own check passes: 5 accounts, 4 saves. Not compared with the live
+  database, which the AI cannot see. Restoring it has only been tried on test databases.
+- **Correction:** the entries below say the database is in Ohio. That was read from another project's Supabase. The real region is unknown,
+  so the Ohio server may not help. It is still not connected.
+
 ## 2026-12-27 · Secret realms (not deployed yet)
 - **By:** Claude Code
 - Task 57. Six short trials (three per homeland), found by clearing a road: Menu, Adventure tools, Secret realms. Three foes in a row under
@@ -17,14 +24,14 @@ What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md
 
 ## 2026-12-26 · Second server created in Ohio (not connected yet)
 - **By:** Claude Code
-- Free Render service `wayfarer-ohio`, in the same region as the database, built from `rework`. The old server is unchanged and still live.
+- Free Render service `wayfarer-ohio`, built from `rework`. The old server is unchanged and still live.
 - It has no database values yet, so it refuses to start (`ProductionGuard`). Nothing about speed or saves has been checked on it. Next
   steps are in `QUEUE.md`, "Waiting on Andrew".
 
 ## 2026-12-26 · Players no longer queue behind each other (not deployed yet)
 - **By:** Claude Code
 - **Found by a load test:** every command from every player took one shared database lock, so the whole server did one command at a time.
-  The server is in Oregon and the database in Ohio, so each one also waits on several long trips.
+  Each one also waits on several trips to the database (its region is unknown; see the correction above).
 - **Now** solo commands share that lock (each changes only its own save, which its version number protects). Co-op, guild and hero
   switching still run alone, and get their turn in order (`SocialStore.share` and `lock`). No table or save changed.
 - **Measured** on this PC with a simulated 50 ms distance, ten players: 2.6 to 8.8 commands a second, usual wait 2.2 to 1.0 s, worst 12.9 to
