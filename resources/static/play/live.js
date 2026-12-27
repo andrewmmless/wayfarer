@@ -144,7 +144,7 @@ class LiveFight{
     this.drawBar();
   }
   /** A parry, break or interrupt: its own word, sound, spark, short freeze and shake. */
-  clash(word,color,sound,x,y){
+  clash(word,color,sound,x,y){this.talkTill=0;
     const s=this.s;this.pop(x,y-50,word,color,24);FX.sfx(sound);s.cameras.main.shake(120,.008);this.freeze(70);
     artPuff(s,sound==='break'?'fx-shield-break':'fx-hit-sparks',x,y,sound==='break'?170:110,46,55,{add:true});
   }
@@ -261,7 +261,8 @@ class LiveFight{
     for(const o of pk.others){const m=this.mates.get(o.slot);if(!m)continue;const p=m.sp;
       if(!m.side||(p.x-this.hero.x)*m.side<-40)m.side=p.x>=this.hero.x?1:-1; // it changes sides only when the hero really passes it
       const j=n[m.side]=(n[m.side]??-1)+1,far=(m.side===side?Math.abs(this.foe.x-this.hero.x)+(small?92:125):small?125:175)+j*(small?58:95),low=(j+(m.side===side?0:1))%2;
-      const tx=Phaser.Math.Clamp(this.hero.x+m.side*far,b.left+30,b.right+200)+Math.sin(now/900+o.slot*2)*14,ty=this.hero.y+(low?34:-44)+Math.cos(now/1100+o.slot)*6,dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy),k=d>3?Math.min(1,(d>60?210:60)*dt/1000/d):0;
+      const v=this.s.cameras.main.worldView,edge=this.hero.x+m.side*far,seen=small&&v.width?Phaser.Math.Clamp(edge,v.x+42,v.right-42):edge; // on a phone nobody waits outside the picture
+      const tx=Phaser.Math.Clamp(seen,b.left+30,b.right+200)+Math.sin(now/900+o.slot*2)*(small?6:14),ty=this.hero.y+(low?34:-44)+Math.cos(now/1100+o.slot)*6,dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy),k=d>3?Math.min(1,(d>60?210:60)*dt/1000/d):0;
       p.x+=dx*k;p.y+=dy*k;p.setFlipX(p.x<this.hero.x);if(p.pose&&!p.isTinted)p.pose(0);p.setDepth(low?8.2:7.6);
       const top=p.y-p.displayHeight*.5-8;m.shadow.setPosition(p.x,p.y+38);m.bg.setPosition(p.x,top);m.bar.setPosition(p.x-25,top);m.bar.width=50*Math.max(0,m.health)/Math.max(1,m.max);}
   }

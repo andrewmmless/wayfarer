@@ -10,17 +10,27 @@
   ],
   "generated": "2026-12-27",
   "stats": {
-    "commits": 670,
+    "commits": 676,
     "activeDays": 15,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-27",
-    "linesOfCode": 18177,
-    "testLines": 5430,
+    "linesOfCode": 18224,
+    "testLines": 5463,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
+    {
+      "title": "More monsters, and sieges against several",
+      "commit": "HEAD",
+      "tags": [
+        "combat",
+        "world",
+        "new"
+      ],
+      "text": "More kinds of foe roam the open country, and some packs bring one of another kind: bandits an archer, pirates a harpooner, cultists an assassin. Sieges and held lines are now fought against three at once."
+    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -5102,6 +5112,36 @@
       "hash": "af88707",
       "date": "2026-12-27",
       "subject": "Duellists on the road, and quarrels where you pick a side"
+    },
+    {
+      "hash": "34802de",
+      "date": "2026-12-27",
+      "subject": "History: link the packs entry"
+    },
+    {
+      "hash": "af2aff1",
+      "date": "2026-12-27",
+      "subject": "Packs on the named roads"
+    },
+    {
+      "hash": "7be586e",
+      "date": "2026-12-27",
+      "subject": "Ten more road scenes: gangs, duellists and quarrels; ground and duels load sooner"
+    },
+    {
+      "hash": "660f25a",
+      "date": "2026-12-27",
+      "subject": "Sieges and held lines are fought against several at once"
+    },
+    {
+      "hash": "75ffde6",
+      "date": "2026-12-27",
+      "subject": "Co-op: Flow rings are no longer hidden by the log, and the phone deck shows Flow"
+    },
+    {
+      "hash": "3d07553",
+      "date": "2026-12-27",
+      "subject": "The first fight in a country opens sooner: its pictures are fetched when a foe is in sight"
     }
   ]
 }

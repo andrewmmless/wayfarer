@@ -11,6 +11,12 @@ class PackTest {
         for(int[] c:new int[][]{{1,1},{3,2},{6,3},{40,3}}){GameSession g=hero(PlayerClass.WARRIOR,c[0],new RealTimeFightTest(),3);g.command("wild","foe:cloudfoot:0");assertEquals(c[1],Pack.size(flags(g)),"level "+c[0]);assertEquals(c[1]-1,Pack.waiting(flags(g)).size());}
         GameSession g=hero(PlayerClass.WARRIOR,12,new RealTimeFightTest(),3);g.command("wild","foe:cloudfoot:2");assertFalse(Pack.on(flags(g)),"a boar walks alone");
     }
+    @Test void someBringOneOfAnotherKind(){
+        GameSession g=hero(PlayerClass.WARRIOR,12,new RealTimeFightTest(),3);g.command("wild","foe:cloudfoot:1");assertEquals(List.of("Black Wind Bandit","Black Wind Archer"),Pack.waiting(flags(g)).stream().map(Pack.Member::name).toList());
+        for(KingdomData.Habitat h:WildFight.habitats()){
+            if(h.packs()!=null)h.packs().forEach((foe,n)->{assertTrue(h.foes().contains(foe),h.id()+" "+foe);assertTrue(n==2||n==3);});
+            if(h.with()!=null)h.with().keySet().forEach(foe->assertTrue(h.together(foe)>1,h.id()+" "+foe));}
+    }
     @Test void theyTakeTurnsAndKeepTheirWounds(){
         RealTimeFightTest bot=new RealTimeFightTest();GameSession g=hero(PlayerClass.WARRIOR,12,bot,3);g.command("wild","foe:cloudfoot:0");RealTimeFightTest.tryAct(g,"swing");
         int hurt=g.snapshot().battle().health();assertTrue(hurt<g.snapshot().battle().maxHealth());Set<Integer> fronts=new HashSet<>();

@@ -53,7 +53,7 @@ final class WildFight {
             KingdomData.Habitat h=habitats().stream().filter(x->x.id().equals(v[1])).findFirst().orElse(null);int n=Integer.parseInt(v[2]);
             CoopDungeon.require(h!=null&&n<h.foes().size()&&!Kingdoms.hiddenFrom(h.area().getKingdom(),flags),"Nothing of the kind lives here.");
             String name=h.foes().get(n);int level=clamp(p.getLevel(),h.min(),h.max()),size=Pack.most(h.together(name),p.getLevel());set(flags,"foe",h.id(),0);
-            if(size>1){List<Enemy> all=new ArrayList<>();for(int i=0;i<size;i++)all.add(packed(name,level,false,size));return new Start(Pack.begin(flags,all),h.area(),(size==2?"Two":"Three")+" at once: "+name+", level "+level+".");}
+            if(size>1){List<Enemy> all=new ArrayList<>();for(String one:h.company(name,size))all.add(packed(one,level,false,size));Enemy front=Pack.begin(flags,all);return new Start(front,h.area(),(size==2?"Two":"Three")+" at once: "+Pack.names(flags,front)+", level "+level+".");}
             Enemy e=foe(name,level,false);return new Start(e,h.area(),e.getName()+" (level "+e.getLevel()+") bars your way.");
         }
         if(v[0].equals("shrine")&&v.length==2){
@@ -121,7 +121,7 @@ final class WildFight {
         return "You come round by the wayside, sore but whole."+(coins>0?" "+coins+" coins are gone.":"");
     }
     static List<Map<String,Object>> view(Set<String> flags,int level){
-        return habitats().stream().filter(h->!Kingdoms.hiddenFrom(h.area().getKingdom(),flags)).map(h->Map.<String,Object>of("id",h.id(),"area",h.area().name(),"biome",h.biome(),"min",h.min(),"max",h.max(),"foes",h.foes(),"packs",h.foes().stream().map(n->Pack.most(h.together(n),level)).toList())).toList();
+        return habitats().stream().filter(h->!Kingdoms.hiddenFrom(h.area().getKingdom(),flags)).map(h->Map.<String,Object>of("id",h.id(),"area",h.area().name(),"biome",h.biome(),"min",h.min(),"max",h.max(),"foes",h.foes(),"with",h.with()==null?Map.of():h.with(),"packs",h.foes().stream().map(n->Pack.most(h.together(n),level)).toList())).toList();
     }
     /** The scenes of every open land, or none while the road is quiet. */
     static List<Map<String,Object>> scenes(Set<String> flags){

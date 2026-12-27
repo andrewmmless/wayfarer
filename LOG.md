@@ -2,6 +2,13 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-27 · More kinds of foe in the open, and packs of two kinds
+- **By:** Claude Code, for Andrew's "there aren't a lot of monsters".
+- Foes that only stood on named roads now also roam their country: cave spiders and rats on the coast, stone golems in the fens and heath, mountain bears and stone lions round Cloud Gate, lotus thralls in the sect peaks, and more.
+- Some packs bring one of another kind, who stands last: bandits an archer, pirates a harpooner, cultists an assassin.
+- On a phone the foe behind you is no longer cut off by the edge, and a foe stops talking when a fight word appears.
+- **Checked:** bots win every country with all four classes; three-foe fights in both homelands in a browser. Not checked: a real phone.
+
 ## 2026-12-27 · The first fight in a country opens sooner
 - **By:** Claude Code (non-stop building).
 - The map fetches a fight's backdrop, ground and markers as soon as a foe of that country is in sight. On a slowed phone-like connection the first fight opened in about 1.4 s instead of 4 s.

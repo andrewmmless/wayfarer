@@ -44,8 +44,9 @@ final class Pack {
     }
     /** The same road foe, but with company; alone if it is a loner or the hero is new. */
     static Enemy company(Set<String> flags,Enemy one,int heroLevel){
-        int n=most(WildFight.habitats().stream().mapToInt(h->h.together(one.getName())).max().orElse(1),heroLevel);if(n<2)return one;
-        List<Enemy> all=new ArrayList<>();for(int i=0;i<n;i++)all.add(road(one.getName(),one.getLevel(),Math.max(1,(int)(one.getMaxHealth()*(n==2?ROAD_PAIR:ROAD_TRIO))),(int)Math.round(one.getAttackPower()*BITE),n));
+        KingdomData.Habitat home=WildFight.habitats().stream().max(Comparator.comparingInt(h->h.together(one.getName()))).orElseThrow();
+        int n=most(home.together(one.getName()),heroLevel);if(n<2)return one;
+        List<Enemy> all=new ArrayList<>();for(String who:home.company(one.getName(),n))all.add(road(who,one.getLevel(),Math.max(1,(int)(one.getMaxHealth()*(n==2?ROAD_PAIR:ROAD_TRIO))),(int)Math.round(one.getAttackPower()*BITE),n));
         return begin(flags,all);
     }
     /** The three who storm a barricade together. Weaker than other road foes, and paid like any three. */

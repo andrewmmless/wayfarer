@@ -43,10 +43,10 @@ function roamDraw(scene,f){
     if(!scene.foes.includes(f))return;
     const sp=enemyImg(scene,f.sp.x,f.sp.y,kind,56,f.name).setDepth(8).setAlpha(0);scene.walk.place(sp);f.sp=sp;f.hx=sp.x;f.hy=sp.y;scene.tweens.add({targets:sp,alpha:1,duration:400});
     f.shadow=scene.add.ellipse(sp.x,sp.y+27,40,11,0x000000,.32).setDepth(7);
-    f.mates=[];for(let i=1;i<(f.size||1);i++){const who=f.scene?.names?.[i-1]||f.name,m=enemyImg(scene,sp.x-(i%2?46:34)*(f.scene?-1:1),sp.y+(i%2?-34:36),enemyKind(who),50,who).setFlipX(!!f.scene).setDepth(7.9).setAlpha(0);scene.tweens.add({targets:m,alpha:1,duration:400});f.mates.push({m,i,sh:scene.add.ellipse(m.x,m.y+24,34,9,0x000000,.28).setDepth(7)});}
+    f.mates=[];for(let i=1;i<(f.size||1);i++){const who=f.scene?f.scene.names?.[i-1]||f.name:i===f.size-1&&f.h.with?.[f.name]||f.name,m=enemyImg(scene,sp.x-(i%2?46:34)*(f.scene?-1:1),sp.y+(i%2?-34:36),enemyKind(who),50,who).setFlipX(!!f.scene).setDepth(7.9).setAlpha(0);scene.tweens.add({targets:m,alpha:1,duration:400});f.mates.push({m,i,sh:scene.add.ellipse(m.x,m.y+24,34,9,0x000000,.28).setDepth(7)});}
     if(f.scene){sp.setFlipX(true);f.said=scene.add.text(sp.x,sp.y-54,'…',{fontFamily:UFONT,fontSize:'24px',fontStyle:'bold',color:'#ffe0a0',stroke:'#1a1410',strokeThickness:5}).setOrigin(.5).setDepth(12);
       if(f.scene.art)artLoad(scene,[f.scene.art],()=>{if(scene.foes.includes(f))f.prop=artStand(scene,sp.x-74,sp.y+22,f.scene.art,/^landmark/.test(f.scene.art)?120:74)?.setDepth(7.5);});}};
-  if(an)artLoad(scene,[an,...(f.scene?.names||[]).map(n=>enemyArtName(n,enemyKind(n))).filter(Boolean)].flatMap(n=>[n,n+'-anim4']),make);else make();
+  if(an)artLoad(scene,[an,...(f.scene?.names||(f.size>1&&f.h.with?.[f.name]?[f.h.with[f.name]]:[])).map(n=>enemyArtName(n,enemyKind(n))).filter(Boolean)].flatMap(n=>[n,n+'-anim4']),make);else make();
 }
 /** Martial artists on the road wear a hero's looks: one waiting for you, or two already at it, trading blows until you step in. */
 function roamDuellists(scene,f){

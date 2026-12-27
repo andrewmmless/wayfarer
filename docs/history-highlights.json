@@ -9,6 +9,7 @@
     "Render"
   ],
   "highlights": [
+  {"title": "More monsters, and sieges against several", "commit": "HEAD", "tags": ["combat", "world", "new"], "text": "More kinds of foe roam the open country, and some packs bring one of another kind: bandits an archer, pirates a harpooner, cultists an assassin. Sieges and held lines are now fought against three at once."},
   {"title": "Packs, duellists and quarrels", "commit": "af88707", "tags": ["combat", "world", "new"], "text": "Wolves, goblins and bandits now come at you two or three at once; a charged strike hits them all. Martial artists wait on the road for a real duel, with guards to break. And when two of them are already fighting, you choose whose side to take."},
   {"title": "Closer fights, Flow you can feel, and a proper handheld", "commit": "c107c21", "tags": ["combat", "phone", "new"], "text": "Fights are seen from closer up, foes move without jumping about, and guardians last long enough to learn. Every strike now sends a spark into your Flow; fill it, then let it go. On phones the buttons look and press like a real handheld, and the direction pad walks the map again."},
   {"title": "Vows, meridians and trouble on the road", "commit": "63ce846", "tags": ["progression", "world", "new"], "text": "In Cindergard, swear a vow at a lit shrine and be knighted for keeping your word. In the Nine Peaks, open your meridians before you face your Heart Demon. And keep your eyes open out there: robbed wagons, quiet towers and folded hands are waiting along the way."},

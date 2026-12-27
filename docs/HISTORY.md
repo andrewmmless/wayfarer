@@ -6,18 +6,19 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 670
+- commits: 676
 - activeDays: 15
 - firstCommit: 2026-08-24
 - lastCommit: 2026-12-27
-- linesOfCode: 18177
-- testLines: 5430
+- linesOfCode: 18224
+- testLines: 5463
 - regions: 4
 - routes: 12
 - classes: 4
 
 ## Highlights
 
+- ****: More monsters, and sieges against several. More kinds of foe roam the open country, and some packs bring one of another kind: bandits an archer, pirates a harpooner, cultists an assassin. Sieges and held lines are now fought against three at once.
 - ****: Chapter I: The Eastern Road is complete. The Whispering Woods is now a finished chapter: three Hearthglen side stories (the lost patrol, wolves at the fold, the glowing feather) with markers on the villagers, companion scenes at each waystation and guardian, a chapter checklist in the journal, and a chapter reward and epilogue that remembers who you helped when you report to Captain Elin.
 - **2026-09-14**: Console game becomes a web RPG. Started as a Java console warrior game with shop and combat; became a Spring Boot service with accounts, saves and a combat engine.
 - **2026-09-15**: Classes, story, crafting, gathering, guilds. Four classes with abilities and builds, a 12-route campaign across four regions with bosses, crafting, gathering, rivals, NPC quests and private guild halls.
@@ -214,6 +215,12 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `3d07553` 2026-12-27 The first fight in a country opens sooner: its pictures are fetched when a foe is in sight
+- `75ffde6` 2026-12-27 Co-op: Flow rings are no longer hidden by the log, and the phone deck shows Flow
+- `660f25a` 2026-12-27 Sieges and held lines are fought against several at once
+- `7be586e` 2026-12-27 Ten more road scenes: gangs, duellists and quarrels; ground and duels load sooner
+- `af2aff1` 2026-12-27 Packs on the named roads
+- `34802de` 2026-12-27 History: link the packs entry
 - `af88707` 2026-12-27 Duellists on the road, and quarrels where you pick a side
 - `6c90ee3` 2026-12-27 Group fights: monsters come in packs that take turns, and sweeping blows hit them all
 - `b39e084` 2026-12-27 Merge the live walking fix
