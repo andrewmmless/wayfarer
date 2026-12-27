@@ -6,18 +6,20 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 610
+- commits: 614
 - activeDays: 14
 - firstCommit: 2026-08-24
 - lastCommit: 2026-12-26
-- linesOfCode: 16065
-- testLines: 4499
+- linesOfCode: 16235
+- testLines: 4508
 - regions: 4
 - routes: 12
 - classes: 4
 
 ## Highlights
 
+- ****: Music for every place. Each homeland now has its own instrument and tunes for towns, roads, fights and bosses, with wind, birds and dripping caves around you.
+- ****: Six more hidden places. Weigh out an exact toll, slide across frozen pools and turn mirrors onto crystals. Look for the glint off the roads in both homelands.
 - ****: Chapter I: The Eastern Road is complete. The Whispering Woods is now a finished chapter: three Hearthglen side stories (the lost patrol, wolves at the fold, the glowing feather) with markers on the villagers, companion scenes at each waystation and guardian, a chapter checklist in the journal, and a chapter reward and epilogue that remembers who you helped when you report to Captain Elin.
 - **2026-09-14**: Console game becomes a web RPG. Started as a Java console warrior game with shop and combat; became a Spring Boot service with accounts, saves and a combat engine.
 - **2026-09-15**: Classes, story, crafting, gathering, guilds. Four classes with abilities and builds, a 12-route campaign across four regions with bosses, crafting, gathering, rivals, NPC quests and private guild halls.
@@ -195,6 +197,10 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `281830e` 2026-12-26 Stamp scripts by the line endings git stores, so the tests agree everywhere [skip render]
+- `55cb244` 2026-12-26 Wilds: its own ground, scatter and scenery on the hidden map [skip render]
+- `75082f1` 2026-12-26 CLEAR sign in blue, area tip clear of the foe's name, notes [skip render]
+- `6fceabe` 2026-12-26 History: hash [skip render]
 - `2f9cf8b` 2026-12-26 Friendly duels, your own keys and clearer signs
 - `60a6eaa` 2026-12-26 History: hash [skip render]
 - `053273d` 2026-12-26 Seasons: a turning year with favoured trades and wanderers on cleared roads

@@ -1,5 +1,13 @@
 [
  {
+  "title": "Music for every place",
+  "text": "Each homeland now has its own instrument and tunes for towns, roads, fights and bosses, with wind, birds and dripping caves around you."
+ },
+ {
+  "title": "Six more hidden places",
+  "text": "Weigh out an exact toll, slide across frozen pools and turn mirrors onto crystals. Look for the glint off the roads in both homelands."
+ },
+ {
   "title": "Friendly duels",
   "text": "Meet another player on the map and fight their hero, played by the game. Levels are evened out and nothing is lost.",
   "date": "2026-12-26"
@@ -47,16 +55,6 @@
  {
   "title": "A training yard",
   "text": "Try your moves on a wooden post or a sparring partner of your level. Nothing is won or lost, and it tells you your damage a second.",
-  "date": "2026-12-26"
- },
- {
-  "title": "Weekend festivals",
-  "text": "Every Friday to Sunday one of four festivals is on. Join in, do three small things and take home a keepsake.",
-  "date": "2026-12-26"
- },
- {
-  "title": "Visiting",
-  "text": "Open your door to visitors, and look in on players you meet on the map.",
   "date": "2026-12-26"
  }
 ]

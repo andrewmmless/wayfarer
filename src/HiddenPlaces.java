@@ -2,7 +2,8 @@ import java.util.*;
 
 /**
  * Hidden places found by exploring, one short puzzle each: bells rung in the order their clues give, lamps that flip
- * their neighbours, and stepping stones crossed without treading one twice. Solved once for coins; never required.
+ * their neighbours, stepping stones crossed without treading one twice, weights that must make an exact sum, ice you
+ * slide over until something stops you, and mirrors that turn a beam onto two crystals. Solved once for coins; never required.
  */
 final class HiddenPlaces {
     private HiddenPlaces(){}
@@ -26,7 +27,20 @@ final class HiddenPlaces {
         new Place("lanterns","The Lantern Terrace","lamps","Nine stone lanterns. Touch one and its neighbours stir.",
             "With every lantern lit, an elder’s forgotten offering shows itself.",List.of(),List.of(),".x.x.x.x."),
         new Place("lotus","The Lotus Steps","stones","Lotus pads over a still pool. Each one folds under after you.",
-            "A jade-inlaid box rests where the last pad meets the rock.",List.of(),List.of(),".....|..#..|S...#|.....") );
+            "A jade-inlaid box rests where the last pad meets the rock.",List.of(),List.of(),".....|..#..|S...#|....."),
+        // scales: bells are the weights, board is the sum. ice: S start, G goal, # rock. mirrors: > light, C crystal, / and \\ mirrors, # wall.
+        new Place("toll","The Toll Cellar","scales","A brass scale hangs over an iron chest. The plate reads: the toll is 38, no more and no less.",
+            "The chest drops open. Nobody has paid here in sixty years, and nobody has emptied it.",List.of("3","6","8","9","10","15"),List.of(),"38"),
+        new Place("millpond","The Frozen Millpond","ice","Black ice, clear as glass. Once you move, you do not stop until something stops you.",
+            "The mill door gives. The miller’s savings are still in the flour bin.",List.of(),List.of(),"......|.S.#..|..#..#|...#..|...#..|.#..#G"),
+        new Place("crypt","The Mirror Crypt","mirrors","A thread of daylight comes through the wall. Old mirrors stand about on iron pins.",
+            "Both crystals burn white, and a slab slides back.",List.of(),List.of(),">.\\..|.#.//|\\C..\\|.....|/.\\C."),
+        new Place("apothecary","The Apothecary’s Cave","scales","A dead apothecary’s scale, still level. The last prescription calls for 34 grains.",
+            "The scale settles, and a drawer of silver slides out below it.",List.of("4","5","9","10","11","12"),List.of(),"34"),
+        new Place("heron","The Frozen Heron Pool","ice","The pool froze in one night, long ago, and never thawed. A stone heron stands on the far side.",
+            "Under the heron’s foot, a purse wrapped in waxed silk.",List.of(),List.of(),"#..##.|.#....|..#G..|.....#|.S....|...#.."),
+        new Place("grotto","The Moonstone Grotto","mirrors","Light falls through a crack in the roof. Polished bronze discs turn at a touch.",
+            "The moonstones glow, and the wall behind them turns out to be a door.",List.of(),List.of(),".C...|>...\\|.//..|\\..C/|/.\\..") );
 
     static Place of(String id){return ALL.stream().filter(p->p.id().equals(id)).findFirst().orElse(null);}
     static boolean solved(Set<String> flags,String id){return flags.contains("place:"+id);}
@@ -60,7 +74,36 @@ final class HiddenPlaces {
         return true;
     }
 
-    /** value is "id:1,2,3": the bells, taps or stones in order. */
+    /** Each weight goes on once, and together they make the sum exactly. */
+    static boolean balanced(Place p,int[] picks){
+        int sum=0;Set<Integer> used=new HashSet<>();
+        for(int i:picks){if(i<0||i>=p.bells().size()||!used.add(i))return false;sum+=Integer.parseInt(p.bells().get(i));}
+        return sum==Integer.parseInt(p.board());
+    }
+    private static final int[][] WAYS={{-1,0},{0,1},{1,0},{0,-1}}; // up, right, down, left
+    /** Slides from S until a rock, the edge or the goal stops each move; the last move must end on G. */
+    static boolean slid(String board,int[] ways){
+        String[] b=board.split("\\|");int r=0,c=0;
+        for(int y=0;y<b.length;y++)if(b[y].indexOf('S')>=0){r=y;c=b[y].indexOf('S');}
+        for(int i=0;i<ways.length;i++){if(ways[i]<0||ways[i]>3||b[r].charAt(c)=='G')return false;
+            int dy=WAYS[ways[i]][0],dx=WAYS[ways[i]][1];
+            while(b[r].charAt(c)!='G'&&r+dy>=0&&r+dy<b.length&&c+dx>=0&&c+dx<b[0].length()&&b[r+dy].charAt(c+dx)!='#'){r+=dy;c+=dx;}}
+        return b[r].charAt(c)=='G';
+    }
+    /** Each tap turns the mirror in that cell; the beam must then pass through every crystal. */
+    static boolean lit(String board,int[] taps){
+        String[] b=board.split("\\|");int w=b[0].length(),r=0,c=0,way=1,crystals=0;boolean[] turned=new boolean[w*b.length];
+        for(int t:taps){if(t<0||t>=turned.length||"/\\".indexOf(b[t/w].charAt(t%w))<0)return false;turned[t]^=true;}
+        for(int y=0;y<b.length;y++)for(int x=0;x<w;x++){if(b[y].charAt(x)=='>'){r=y;c=x;}if(b[y].charAt(x)=='C')crystals++;}
+        Set<Integer> hit=new HashSet<>();
+        for(int step=0;step<200;step++){r+=WAYS[way][0];c+=WAYS[way][1];
+            if(r<0||c<0||r>=b.length||c>=w)break;char at=b[r].charAt(c);if(at=='#'||at=='>')break;
+            if(at=='C')hit.add(r*w+c);
+            if(at=='/'||at=='\\')way=(at=='/')!=turned[r*w+c]?way^1:3-way;}
+        return hit.size()==crystals;
+    }
+
+    /** value is "id:1,2,3": the bells, taps, stones, weights or slides in order. */
     static String solve(String value,Player player,Set<String> flags){
         String[] parts=value.split(":",2);Place p=parts.length==2?of(parts[0]):null;
         CoopDungeon.require(p!=null,"There is nothing like that here.");
@@ -68,7 +111,8 @@ final class HiddenPlaces {
         String[] bits=parts[1].split(",");CoopDungeon.require(bits.length<=40,"That is too many moves.");
         int[] moves=new int[bits.length];
         try{for(int i=0;i<bits.length;i++)moves[i]=Integer.parseInt(bits[i].trim());}catch(NumberFormatException e){throw new IllegalArgumentException("Nothing happens.");}
-        boolean ok=switch(p.kind()){case "bells"->moves.length==p.bells().size()&&satisfies(p,moves);case "lamps"->allLit(p.board(),moves);default->crossed(p.board(),moves);};
+        boolean ok=switch(p.kind()){case "bells"->moves.length==p.bells().size()&&satisfies(p,moves);case "lamps"->allLit(p.board(),moves);
+            case "scales"->balanced(p,moves);case "ice"->slid(p.board(),moves);case "mirrors"->lit(p.board(),moves);default->crossed(p.board(),moves);};
         CoopDungeon.require(ok,"Nothing happens. Try again.");
         flags.add("place:"+p.id());player.addCoins(PRIZE);
         return p.reward()+" (+"+PRIZE+" coins)";

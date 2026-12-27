@@ -2,6 +2,18 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-26 · Music for every place, six more hidden places (not deployed yet)
+- **By:** Claude Code
+- **Music** (task 39; `play/music.js`): roads and villages were silent, because they asked for tunes that did not exist, and the rest was
+  random notes. Now each homeland has its own instrument and scale, with a tune for the map, towns, villages, roads, the pack, fights and
+  bosses. Also wind, birds (not in winter) and dripping caves. All made in code; nothing to download. The volume settings cover both.
+- **Hidden places** (task 57): six more, three in each homeland, with three new puzzles: weights that make an exact sum, ice you slide
+  over, and mirrors that turn a beam. 80 coins each, once.
+- **Test fix:** GitHub's tests failed after the Wilds commit because two files had Windows line endings when stamped. The stamping
+  script now fixes line endings itself; GitHub's run passed again.
+- **Checked:** full tests (each puzzle solvable, none trivial); all six solved by clicking and reachable on foot; both phone shapes
+  emulated; all 21 tunes measured for clipping, clicks and gaps; tunes switch, mute and turn off. Nobody has listened to them yet.
+
 ## 2026-12-26 · Wilds ground and scenery (D4) in the hidden Wilds
 - **By:** Claude Code; pictures by ChatGPT (art branch, 3bed205)
 - The four Wilds regions now use their own ground, scatter and scenery instead of borrowed ones. Still hidden behind `/play/?wilds`.

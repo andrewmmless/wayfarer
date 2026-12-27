@@ -138,7 +138,24 @@ function openWatchfires(){
 }
 /** Where each hidden place lies: a column of the hint list and a spot on the map (world.js snaps it to open ground). */
 const HIDDEN_SPOTS={chapel:[3300,4300,'east of the Whispering Woods'],watchtower:[12200,2400,'north-east of Stonefang village'],ford:[7200,8900,'east of Saltreach'],
-  shrine:[24400,5800,'east of Cloud Gate'],lanterns:[29600,4700,'east of Reedwater'],lotus:[30600,9800,'south-west of Bellrest']};
+  shrine:[24400,5800,'east of Cloud Gate'],lanterns:[29600,4700,'east of Reedwater'],lotus:[30600,9800,'south-west of Bellrest'],
+  toll:[5900,7700,'north of Saltreach'],millpond:[5700,2400,'west of the Stonefang Caves'],crypt:[13300,5700,'south of the Forgotten Ruins'],
+  apothecary:[26000,8400,'south-east of Cloud Gate'],heron:[32600,4300,'west of Skyrest'],grotto:[34600,7600,'south of Skyrest']};
+const SLIDES=[[-1,0],[0,1],[1,0],[0,-1]]; // up, right, down, left, as in HiddenPlaces.java
+/** The ice: slide(cell, way) is the cell where that move stops. */
+function iceBoard(board){
+  const rows=board.split('|'),w=rows[0].length,flat=rows.join('');
+  return {flat,start:flat.indexOf('S'),slide(cell,way){let r=Math.floor(cell/w),c=cell%w;const [dy,dx]=SLIDES[way];
+    while(rows[r][c]!=='G'&&rows[r+dy]&&rows[r+dy][c+dx]&&rows[r+dy][c+dx]!=='#'){r+=dy;c+=dx;}return r*w+c;}};
+}
+/** The beam after these mirrors were turned: the cells it lights, and whether both crystals are among them. */
+function mirrorBeam(board,turned){
+  const rows=board.split('|'),w=rows[0].length,flat=rows.join(''),at=i=>turned.includes(i)?(flat[i]==='/'?'\\':'/'):flat[i],path=new Set();
+  let i=flat.indexOf('>'),r=Math.floor(i/w),c=i%w,way=1;path.add(i);
+  for(let n=0;n<200;n++){r+=SLIDES[way][0];c+=SLIDES[way][1];if(!rows[r]||!rows[r][c]||'#>'.includes(rows[r][c]))break;
+    i=r*w+c;path.add(i);const m=at(i);if(m==='/')way^=1;else if(m==='\\')way=3-way;}
+  return {flat,path,at,done:[...flat].every((ch,k)=>ch!=='C'||path.has(k))};
+}
 /** A hidden place's puzzle, in the same layer as the board game. The moves are made here; the server checks them. */
 function openPlace(id){
   let box=document.getElementById('hidden');
@@ -157,6 +174,16 @@ function openPlace(id){
       else if(p.kind==='lamps'){const lit=[...p.board].map(c=>c==='x');
         for(const t of moves)for(const [dr,dc] of [[0,0],[1,0],[-1,0],[0,1],[0,-1]]){const r=Math.floor(t/3)+dr,c=t%3+dc;if(r>=0&&r<3&&c>=0&&c<3)lit[r*3+c]=!lit[r*3+c];}
         h+='<p><small>Light all nine.</small></p><div class="grid three">'+lit.map((on,i)=>'<button data-lamp="'+i+'" class="'+(on?'mine':'')+'" aria-label="lamp '+(i+1)+(on?', lit':', dark')+'"></button>').join('')+'</div>';}
+      else if(p.kind==='scales'){const sum=moves.reduce((a,i)=>a+ +p.bells[i],0);
+        h+='<p><small>Put weights on the scale to make exactly '+p.board+'. Tap again to take one off.</small></p><p aria-live="polite"><b class="'+(sum>+p.board?'over':'mine')+'">'+sum+'</b> of '+p.board+'</p><div class="grid three">'+
+          p.bells.map((n,i)=>'<button data-weight="'+i+'" class="weight'+(moves.includes(i)?' on':'')+'" aria-pressed="'+moves.includes(i)+'">'+esc(n)+'</button>').join('')+'</div>';}
+      else if(p.kind==='ice'){const b=iceBoard(p.board),at=moves.reduce((c,d)=>b.slide(c,d),b.start),stops=new Map([0,1,2,3].map(d=>[b.slide(at,d),d]));stops.delete(at);
+        h+='<p><small>Reach the star. Tap where you will slide to.</small></p><div class="grid six">'+[...b.flat].map((c,i)=>c==='#'?'<span class="rock"></span>':
+          '<button data-slide="'+(stops.get(i)??'')+'" class="'+(i===at?'mine':stops.has(i)?'theirs':'ice')+'"'+(stops.has(i)?'':' disabled')+' aria-label="'+(i===at?'you are here':stops.has(i)?'slide '+['up','right','down','left'][stops.get(i)]:'ice')+(c==='G'?', the goal':'')+'">'+(c==='G'?'★':'')+'</button>').join('')+'</div>';}
+      else if(p.kind==='mirrors'){const b=mirrorBeam(p.board,moves);
+        h+='<p><small>Turn the mirrors so the light passes through both crystals.</small></p><div class="grid">'+[...b.flat].map((c,i)=>{const on=b.path.has(i)?' beam':'',mir=c==='/'||c==='\\';
+          return c==='#'?'<span class="rock"></span>':mir?'<button data-mirror="'+i+'" class="mirror'+on+'" aria-label="mirror '+(i+1)+', leaning '+(b.at(i)==='/'?'right':'left')+(on?', lit':'')+'"><i style="transform:rotate('+(b.at(i)==='/'?-45:45)+'deg)"></i></button>':
+            '<span class="cell'+on+'">'+(c==='C'?'◆':c==='>'?'▶':'')+'</span>';}).join('')+'</div>';}
       else{const rows=p.board.split('|'),w=rows[0].length,flat=rows.join(''),at=moves[moves.length-1];
         const next=i=>Math.abs(Math.floor(i/w)-Math.floor(at/w))+Math.abs(i%w-at%w)===1&&!moves.includes(i)&&flat[i]!=='#';
         h+='<p><small>Start on the marked stone. Step on every stone once.</small></p><div class="grid">'+[...flat].map((c,i)=>c==='#'?'<span></span>':
@@ -168,10 +195,16 @@ function openPlace(id){
       if(box.querySelectorAll('[data-lamp].mine').length===9)send();});
     box.querySelectorAll('[data-stone]').forEach(e=>e.onclick=()=>{moves.push(+e.dataset.stone);FX.sfx('step');wrong='';draw();
       if(moves.length===p.board.replace(/[|#]/g,'').length)send();});
+    box.querySelectorAll('[data-weight]').forEach(e=>e.onclick=()=>{const i=+e.dataset.weight;moves=moves.includes(i)?moves.filter(x=>x!==i):[...moves,i];FX.sfx('clink');wrong='';draw();
+      if(moves.reduce((a,x)=>a+ +p.bells[x],0)===+p.board)send();});
+    box.querySelectorAll('[data-slide]').forEach(e=>e.onclick=()=>{if(moves.length>=40)start();const b=iceBoard(p.board);moves.push(+e.dataset.slide);FX.sfx('step');wrong='';draw();
+      if(b.flat[moves.reduce((c,d)=>b.slide(c,d),b.start)]==='G')send();});
+    box.querySelectorAll('[data-mirror]').forEach(e=>e.onclick=()=>{const i=+e.dataset.mirror;moves=moves.includes(i)?moves.filter(x=>x!==i):[...moves,i];FX.sfx('clink');wrong='';draw();
+      if(mirrorBeam(p.board,moves).done)send();});
     const r=box.querySelector('[data-reset]');if(r)r.onclick=()=>{moves=[];wrong='';start();draw();};
     box.querySelector('[data-close]').onclick=()=>box.remove();
   };
-  const start=()=>{const p=find();if(p&&p.kind==='stones')moves=[p.board.replace(/\|/g,'').indexOf('S')];};
+  const start=()=>{const p=find();moves=p&&p.kind==='stones'?[p.board.replace(/\|/g,'').indexOf('S')]:[];};
   start();draw();
 }
 const BTN=(id,label,o={})=>`<button id="${id}" ${o.dis?'disabled':''} data-desc="${esc(o.desc||'')}">${esc(label)}</button>`;
@@ -643,7 +676,7 @@ const SCREENS={
   /** Which hidden places you have solved, and roughly where the rest are. */
   places(){
     const list=game.places||[];
-    const h='<h2>Hidden places</h2><p>Six spots off the roads, each with a puzzle and 80 coins. Look for the glint.\n\n'+
+    const h='<h2>Hidden places</h2><p>'+list.length+' spots off the roads, each with a puzzle and 80 coins. Look for the glint.\n\n'+
       esc(list.map(x=>x.solved?'✓ '+x.name:'· Somewhere '+(HIDDEN_SPOTS[x.id]||[0,0,'off the roads'])[2]).join('\n'))+'</p>';
     return {html:h+BTN('s-back','‹ Back'),binds:[]};
   },

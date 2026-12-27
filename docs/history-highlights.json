@@ -9,6 +9,8 @@
     "Render"
   ],
   "highlights": [
+  {"title": "Music for every place", "commit": "HEAD", "tags": ["interface"], "text": "Each homeland now has its own instrument and tunes for towns, roads, fights and bosses, with wind, birds and dripping caves around you."},
+  {"title": "Six more hidden places", "commit": "HEAD", "tags": ["world"], "text": "Weigh out an exact toll, slide across frozen pools and turn mirrors onto crystals. Look for the glint off the roads in both homelands."},
   {"title": "Friendly duels", "commit": "2f9cf8b", "tags": ["social", "combat"], "text": "Meet another player on the map and fight their hero, played by the game. Levels are evened out and nothing is lost."},
   {"title": "Your own keys", "commit": "2f9cf8b", "tags": ["interface"], "text": "Choose your own keyboard keys under Settings. Rare gear and safe ground are now marked by shape as well as colour."},
   {"title": "Ten Bells", "commit": "053273d", "tags": ["combat"], "text": "A new climb every week: ten foes in a row, the same for everyone. See how many bells you can ring. Nothing is lost if you fall."},

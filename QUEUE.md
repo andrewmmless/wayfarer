@@ -5,7 +5,7 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 ## In progress
 - **"start continuous building while chatgpt does art"** (Andrew, 2026-12-26; Claude, `claude/continuous-build-1226`). Work that
   needs no art or decision. Done, on `main`, waiting for the next push to `rework`: Ten Bells, seasons, comfort settings, tests on every push, friendly duels,
-  own keys, colour-blind cues. Three pushes to `rework` were already used on 2026-12-26, so deploy on 2026-12-27 or later. Next: bug
+  own keys, colour-blind cues, music and place sounds, six more hidden places. Three pushes to `rework` were already used on 2026-12-26, so deploy on 2026-12-27 or later. Next: bug
   checks of every screen (not yet seen: Great Hunt win, Lantern Crypt win).
 - **"Build and plan for game development"** (Andrew, 2026-12-26; Claude, `claude/tender-dirac-ym8amr`). Everything that needs no
   art, real phone or decision is built and live since 2026-12-26 15:19 UTC (bc18d24). The chat is closed. Next: Andrew's answers
@@ -149,6 +149,7 @@ open: the city outside the hall (art), and a market between players (rules again
 ## Waiting on Andrew
 - **Saber hero animation:** open `docs/art-packs/references/saber-preview.html` and decide whether it goes into the game. The
   walk has a high step, and it is untried on a real phone. The live hero is unchanged.
+- **Listen to the new music** (once live): too loud, too busy or dull anywhere? It was only measured, not heard.
 - **Try the phone fixes on a real phone** (live 2026-12-26): sign-in, menus, turning the phone, equipment, co-op. Also not
   played by hand: the other 2026-12-25 and 26 additions (forging, digging, oath and fitting are tested only through the server).
 - **New combat system** (Andrew, 2026-12-25: fights feel "kinda meh"; the game must stay fun for tens of hours). Proposal

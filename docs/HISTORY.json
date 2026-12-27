@@ -10,17 +10,33 @@
   ],
   "generated": "2026-12-26",
   "stats": {
-    "commits": 610,
+    "commits": 614,
     "activeDays": 14,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-26",
-    "linesOfCode": 16065,
-    "testLines": 4499,
+    "linesOfCode": 16235,
+    "testLines": 4508,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
+    {
+      "title": "Music for every place",
+      "commit": "HEAD",
+      "tags": [
+        "interface"
+      ],
+      "text": "Each homeland now has its own instrument and tunes for towns, roads, fights and bosses, with wind, birds and dripping caves around you."
+    },
+    {
+      "title": "Six more hidden places",
+      "commit": "HEAD",
+      "tags": [
+        "world"
+      ],
+      "text": "Weigh out an exact toll, slide across frozen pools and turn mirrors onto crystals. Look for the glint off the roads in both homelands."
+    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -4613,6 +4629,26 @@
       "hash": "2f9cf8b",
       "date": "2026-12-26",
       "subject": "Friendly duels, your own keys and clearer signs"
+    },
+    {
+      "hash": "6fceabe",
+      "date": "2026-12-26",
+      "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "75082f1",
+      "date": "2026-12-26",
+      "subject": "CLEAR sign in blue, area tip clear of the foe's name, notes [skip render]"
+    },
+    {
+      "hash": "55cb244",
+      "date": "2026-12-26",
+      "subject": "Wilds: its own ground, scatter and scenery on the hidden map [skip render]"
+    },
+    {
+      "hash": "281830e",
+      "date": "2026-12-26",
+      "subject": "Stamp scripts by the line endings git stores, so the tests agree everywhere [skip render]"
     }
   ]
 }
