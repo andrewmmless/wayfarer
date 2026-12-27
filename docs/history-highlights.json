@@ -9,6 +9,7 @@
     "Render"
   ],
   "highlights": [
+  {"title": "Duels worth winning", "commit": "HEAD", "tags": ["combat", "social"], "text": "The other hero now fights like their class and raises a guard that turns plain strikes aside. Break it with a charged strike or a technique, dodge the heavy blows, and earn Flow by fighting well. Every fight also starts with enough Flow to use a first technique at once."},
   {"title": "Secret realms", "commit": "2ec5470", "tags": ["combat", "new"], "text": "Six short trials hide behind the roads you have cleared: beat a burning candle, survive a house of glass, or choose which of three keepers to face first. Nothing is lost if you fall. Look under Menu, Adventure tools."},
   {"title": "Quicker when friends are on", "commit": "48487b1", "tags": ["speed", "online"], "text": "When several people play at once, your strikes and choices no longer wait for everyone else's to finish first."},
   {"title": "Send someone", "commit": "2df2b9e", "tags": ["life", "followers"], "text": "Your squires, disciples and trackers can now go on errands: scout an old road, sell at the market, or lend a hand in a village. They come back with a story and a little something, and slowly become who you ask them to be."},

@@ -25,6 +25,8 @@ class FlowTest {
     @SuppressWarnings("unchecked") static Map<String,Object> act(GameSession g){return (Map<String,Object>)g.view().get("action");}
     @Test void aChargedStrikeCostsOnePipAndHitsHarderThanASwing(){
         GameSession g=NinePeaksTest.disciple(PlayerClass.WARRIOR,3);g.useClock(()->now);g.command("tutorial","");g.command("act","tick");
+        assertEquals(RealTime.OPENING_FLOW,((Number)act(g).get("flow")).intValue(),"a fight opens with enough for a first move");
+        g.command("act","charge");now+=RealTime.CHARGE_LOCK;assertEquals(0,((Number)act(g).get("flow")).intValue());
         assertThrows(IllegalArgumentException.class,()->g.command("act","charge"),"no Flow, no charge");
         int hp=g.snapshot().battle().health();g.command("act","swing");int swing=hp-g.snapshot().battle().health();
         now+=RealTime.SWING;assertEquals(1,((Number)act(g).get("flow")).intValue());

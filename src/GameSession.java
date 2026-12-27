@@ -97,7 +97,7 @@ public final class GameSession {
         inTown();require(!player.isDead(),"Rest first.");practiceFight(FriendlyDuel.ID);
         enemy=FriendlyDuel.start(player,other.player,Kingdoms.origin(other.claimed).id(),claimed);
         player.clearStatuses();player.setHealth(player.getMaxHealth());player.setResource(player.getMaxResource());player.setPotions(Math.min(2,player.getPotions()));
-        towerFloor=0;room=0;area=homeArea();combat=newFight();mode=Mode.COMBAT;
+        towerFloor=0;room=0;area=homeArea();combat=newFight();mode=Mode.COMBAT;RealTime.set(claimed,"flow",FriendlyDuel.OPENING_FLOW);
         say(FriendlyDuel.FOE+" bows and draws. A friendly duel: nothing is lost, and you leave as you came.");
     }
     /** Counts a command that was accepted, for the hero's stats. */
@@ -565,7 +565,7 @@ public final class GameSession {
     private String yardTally(){long s=Math.max(1,clock.getAsLong()/1000-rivalValue("began"));int d=enemy.getMaxHealth()-enemy.getHealth();return "You did "+d+" damage in "+s+" seconds, "+d/s+" a second. You leave the yard as fresh as you came.";}
     private void practiceFight(int id){claimed.add("rival:active:"+id);claimed.add("rival:hp:"+player.getHealth());claimed.add("rival:resource:"+player.getResource());claimed.add("rival:potions:"+player.getPotions());}
     /** A new fight starts with no leftover real-time state (shield, Flow, ultimate) from the last one. */
-    private CombatEngine newFight(){RealTime.clear(claimed);if(Relics.wearing(claimed,Relics.Relic.NAIL))BreakSystem.add(claimed,enemy,Relics.NAIL);return new CombatEngine(player,enemy,random);}
+    private CombatEngine newFight(){RealTime.clear(claimed);if(Relics.wearing(claimed,Relics.Relic.NAIL))BreakSystem.add(claimed,enemy,Relics.NAIL);RealTime.addFlow(claimed,RealTime.OPENING_FLOW);return new CombatEngine(player,enemy,random);}
     /** Fights that start in town (the first lesson, the ladder, trials) take place in the homeland's first region: its backdrop and its dodge rule. */
     private Area homeArea(){return Kingdoms.origin(claimed).home();}
     private boolean actionFight(){return mode==Mode.COMBAT&&combat!=null&&enemy!=null&&!claimed.contains("style:classic");}
@@ -583,6 +583,7 @@ public final class GameSession {
         CombatResult r=null;int before=enemy.getHealth();
         if(value.equals("swing")){
             require(now+RealTime.SLACK>=RealTime.get(claimed,"swing"),"Too fast.");
+            if(FriendlyDuel.guarding(claimed,enemy,combat.getRound(),now)){turnedAside(now);return;}
             boolean counter=claimed.remove("rt:open");
             double cls=RealTime.classStrike(claimed,player.getPlayerClass());
             double[] beat=RealTime.rhythm(player.getPlayerClass());int place=RealTime.chain(claimed,now,beat.length);BreakSystem.swung(claimed,now);
@@ -595,7 +596,7 @@ public final class GameSession {
             if(finisher==0&&enemy.getHealth()<before)fillBreak(fitted(counter?BreakSystem.COUNTER:BreakSystem.fromSwing(enemy)));
             if(enemy.getHealth()<before)RealTime.afterClassStrike(claimed,player.getPlayerClass(),cls).ifPresent(this::say);
             RealTime.set(claimed,"swing",now+RealTime.SWING);
-            if(enemy.getHealth()<before)RealTime.addFlow(claimed,counter?2:1);
+            if(enemy.getHealth()<before)RealTime.addFlow(claimed,FriendlyDuel.flowFor(enemy,place,beat.length,counter));
             if(enemy.getHealth()<before&&enemy.getHealth()>0&&RealTime.landHit(claimed,enemy)){say("Staggered! "+enemy.getName()+" reels back.");HeroStats.add(claimed,"staggers",1);}
             follow(false,before-enemy.getHealth());
             if(enemy.getHealth()<before){strikeSeals();companion();}
@@ -612,7 +613,7 @@ public final class GameSession {
             if(counter)HeroStats.add(claimed,"counters",1);
             RealTime.addFlow(claimed,-1);RealTime.set(claimed,"swing",now+RealTime.CHARGE_LOCK);BreakSystem.acted(claimed,now);
             say(finisher>0?"Finisher!":"Charged strike!");
-            if(finisher==0&&enemy.getHealth()<before){interrupt();fillBreak(fitted(BreakSystem.CHARGED));}
+            if(finisher==0&&enemy.getHealth()<before){openGuard(now);interrupt();fillBreak(fitted(BreakSystem.CHARGED));}
             follow(false,before-enemy.getHealth());
             if(enemy.getHealth()<before){strikeSeals();companion();}
             if(enemy.getHealth()>0&&RealTime.landHit(claimed,enemy)){say("Staggered! "+enemy.getName()+" reels back.");HeroStats.add(claimed,"staggers",1);}
@@ -638,7 +639,7 @@ public final class GameSession {
             if(struckFor>0)CinderArts.struck(claimed);
             cinder(CinderArts.technique(claimed,player.getPlayerClass(),Moves.of(id),struckFor));
             WildArts.technique(claimed,player,struckFor).ifPresent(this::wild);
-            if(struckFor>0){interrupt();fillBreak(BreakSystem.fromTechnique(enemy));}
+            if(struckFor>0){openGuard(now);interrupt();fillBreak(BreakSystem.fromTechnique(enemy));}
             String star=Cultivation.onUse(id,claimed);if(star!=null)say(star);
         }else if(value.equals("potion")){
             require(!claimed.contains("asc:duel"),"No potions against your "+(Ascension.of(claimed)==null?"trial":Ascension.of(claimed).trial())+". This is your own strength.");
@@ -691,6 +692,18 @@ public final class GameSession {
     /** Read, Break, Finish: a foe whose bar fills drops, and its next blow comes late. */
     private void fillBreak(int amount){
         if(BreakSystem.add(claimed,enemy,amount)){say("Broken! "+enemy.getName()+" drops. Strike now!");RealTime.set(claimed,"strike",RealTime.get(claimed,"strike")+BreakSystem.DOWN);}
+    }
+    /** A plain strike into a duellist's raised guard: a scratch at most, nothing gained, and it answers. The answer never ends the duel. */
+    private void turnedAside(long now){
+        BreakSystem.acted(claimed,now);RealTime.set(claimed,"swing",now+RealTime.ABILITY_LOCK);RealTime.set(claimed,"combo",0);
+        int hp=player.getHealth(),hit=Math.min(hp-1,player.receiveDamage((int)Math.round(enemy.getAttackPower()*FriendlyDuel.RIPOSTE),DamageType.PHYSICAL));
+        player.setHealth(Math.max(1,hp-hit));RealTime.addFlow(claimed,-1);
+        say("Turned aside! "+enemy.getName()+" answers for "+hit+".");
+    }
+    /** A charged strike or technique goes through a raised guard and leaves the duellist open. */
+    private void openGuard(long now){
+        if(!FriendlyDuel.guarding(claimed,enemy,combat.getRound(),now)||enemy.isDead())return;
+        claimed.add("rt:grd");say("Guard broken!");RealTime.addFlow(claimed,1);fillBreak(FriendlyDuel.GUARD_BREAK);
     }
     /** A heavy hit on a foe gathering power stops it. */
     private void interrupt(){
@@ -798,7 +811,7 @@ public final class GameSession {
             }
             if(evaded&&CombatEngine.damaging(planned)&&d>=strike-RealTime.PERFECT&&last.outcome()==CombatResult.Outcome.ACTIVE){claimed.add("rt:open");RealTime.addFlow(claimed,1);CinderArts.light(claimed,player.getPlayerClass());say("Perfect dodge! Your next strike is a counter.");}
             if(CombatEngine.damaging(planned)&&last.outcome()==CombatResult.Outcome.ACTIVE)RealTime.afterEnemyBlow(claimed,player.getPlayerClass(),evaded||blocked,evaded&&d>=strike-RealTime.PERFECT).ifPresent(this::say);
-            RealTime.newExchange(claimed);
+            RealTime.newExchange(claimed);claimed.remove("rt:grd");
             if(marked&&evaded){say("It hits empty ground. An opening!");strike+=BreakSystem.STUCK;
                 if(BreakSystem.add(claimed,enemy,BreakSystem.MARKED)){say("Broken! "+enemy.getName()+" drops. Strike now!");strike+=BreakSystem.DOWN;}}
             strike+=RealTime.gapBefore(enemy,enemy.move(combat.getRound()));

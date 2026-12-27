@@ -220,6 +220,7 @@ class UIScene extends Phaser.Scene{
   onKey(ev){
     const k=ev.key;
     if(this.help){this.showHelp();return;}
+    if(this.atlas){if(!ev.repeat&&/^[mM]$/.test(k))closeAtlas(this);return;} // the World map covers everything: M puts it away (Esc is its own), nothing reaches the map below
     const fe=this.entries[this.cursor];
     // a held key must not keep firing actions (it made fights auto-swing); only text fields and menu navigation may repeat
     if(ev.repeat&&!(fe&&fe.type==='field')&&!/^(Arrow|[wasdWASD]$)/.test(k))return;

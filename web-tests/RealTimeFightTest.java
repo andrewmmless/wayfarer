@@ -83,7 +83,8 @@ class RealTimeFightTest {
     @Test void abilitiesUseSecondsAndClassicCommandsStillWork(){
         GameSession g=disciple(PlayerClass.MAGE,2);g.command("tutorial","");g.command("act","tick");
         Ability a=g.player().getAvailableAbilities().get(0);
-        assertThrows(IllegalArgumentException.class,()->g.command("act","ability:"+a.id()),"a technique needs Flow first");
+        g.command("act","charge");now+=RealTime.CHARGE_LOCK;
+        assertThrows(IllegalArgumentException.class,()->g.command("act","ability:"+a.id()),"a technique needs Flow, and the opening one is spent");
         g.command("act","swing");now+=RealTime.SWING;assertEquals(1,((Number)act(g).get("flow")).intValue(),"a landed swing builds one Flow");
         g.command("act","ability:"+a.id());assertEquals(0,((Number)act(g).get("flow")).intValue(),"the technique spent it");
         assertTrue(ms(act(g),"swingIn")>0);

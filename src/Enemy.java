@@ -35,6 +35,7 @@ public class Enemy extends Character {
     }
     public String phase(){return !boss?"":health*2<=maxHealth?"Desperate phase":"Opening phase";}
     public Move move(int round) {
+        if(FriendlyDuel.echo(this))return FriendlyDuel.move(name,round);
         if(name.equals("Stray Wolf"))return switch(round%3){case 0->Move.ATTACK;case 1->Move.CHARGE;default->Move.HEAVY;};
         if(name.startsWith("Cedric Ashford"))return switch(round%4){case 0->Move.ATTACK;case 1->Move.GUARD;case 2->Move.CHARGE;default->Move.HEAVY;};
         if(boss && BossPattern.regional(name))return BossPattern.move(signature?name:BossPattern.shared(name),round,health*2<=maxHealth);
@@ -100,6 +101,7 @@ public class Enemy extends Character {
         if(next==Move.DIVE){removeStatus("airborne");boolean guarded=target.hasStatus(StatusEffect.Kind.GUARD);int dealt=target.receiveDamage((int)Math.round(rollDamage(random,-1,1)*damageScale*hazardScale*2.2),DamageType.PHYSICAL);events.add(name+" dives from the sky for "+dealt+" damage.");
             if(!guarded&&!target.isDead()){target.applyStatus(new StatusEffect("burn",StatusEffect.Kind.DAMAGE_OVER_TIME,Math.max(3,level/3),2));events.add("Dragonfire burns you for two turns.");}return;}
         if(next==Move.CHARGE) {events.add(name+" gathers strength.");return;}
+        if(next==Move.GUARD&&FriendlyDuel.echo(this)){events.add(name+" lowers its guard.");return;} // its guard is up before the beat, not after
         if(next==Move.GUARD) {
             applyStatus(new StatusEffect("guard",StatusEffect.Kind.GUARD,0,2));
             events.add(name+" guards. Use this opening to recover or prepare.");return;

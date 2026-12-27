@@ -2,14 +2,11 @@
 
 Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 
-## New requests (Andrew, 2026-12-27; none started)
-- **"fix world map when map is open then world map you can click m again to open map"**: with the map open and then the world map,
-  pressing M opens the map again. Not reproduced yet. The key is "map" in `keys.js`; the map screens are in `world.js`.
-- **"pvp is terrible and the moves on my magic profile show a black box around them does not look or feel refined etc"**: two parts.
-  (1) The black box around move pictures: find which screen and which pictures first (ask Andrew for a screenshot if it can't be
-  reproduced). (2) Rework how duels feel; ask what feels worst before building.
+## New requests (Andrew, 2026-12-27)
 - **"menu rework not just main menu but every menu in this game how they look function whats available etc make it more like a polished
-  game"**: list every menu first, then one shared look and layout, then menu by menu, keyboard and phone. Mostly `menus.js`.
+  game"** (In progress: Claude, `claude/focused-faraday-xpybyv`): one shared window for every menu on a computer, then menu by menu;
+  phones keep their own sheet.
+- **"start continuously build"** (Andrew, 2026-12-27; Claude, same branch): non-stop building is on in this chat only.
 
 ## In progress
 - **"start continuous building while chatgpt does art"** (Andrew, 2026-12-26; Claude, `claude/continuous-build-1226`). Work that
@@ -158,6 +155,7 @@ The Rootbound Warden needs its own picture (a stone golem stands in). Academy st
 open: the city outside the hall (art), and a market between players (rules against abuse first).
 
 ## Waiting on Andrew
+- **Try the new duels** (built 2026-12-27): is losing to a raised guard clear, and is it too hard or still too easy? Bots only so far.
 - **Check your hero after the 2026-12-27 update:** sign in, check level, coins and gear, win one fight. The backup from just before is in
   `wayfarer-backups` in your user folder.
 - **First find out where the live database is** (2026-12-27). It was called "in Ohio" by mistake: the Supabase project the AI can see is

@@ -116,7 +116,7 @@ class LiveFight{
     const old=b.log,log=game.log||[];let k=0;for(let n=Math.min(old.length,log.length);n>0;n--){if(old.slice(-n).join('\u0001')===log.slice(0,n).join('\u0001')){k=n;break;}}
     const fresh=log.slice(old.length?k:Math.max(0,log.length-2)).filter(l=>!/^Hit for \d+\.$/.test(l));
     for(const l of fresh){
-      {const k=/^Parry!/.test(l)?'parry':/slip past|Perfect dodge/.test(l)?'dodge':/^Interrupted!/.test(l)?'interrupt':/^Finisher!/.test(l)?'finish':/^It hits empty ground/.test(l)?'mark':'';if(k)learn.did(k);}
+      {const k=/^Parry!/.test(l)?'parry':/slip past|Perfect dodge/.test(l)?'dodge':/^Interrupted!/.test(l)?'interrupt':/^Finisher!/.test(l)?'finish':/^It hits empty ground/.test(l)?'mark':/^Guard broken!/.test(l)?'guard':'';if(k)learn.did(k);}
       if(/Perfect dodge/.test(l)){{const ts=s.tweens.timeScale;s.tweens.timeScale=.35;setTimeout(()=>{if(s.sys&&s.tweens)s.tweens.timeScale=ts;},160);}this.pop(this.hero.x,this.hero.y-70,'PERFECT DODGE','#9ad8ff',22);FX.sfx('crit');artPuff(s,'fx-perfect-dodge',this.hero.x,this.hero.y,120,44,55,{add:true});}
       else if(/^Counter!/.test(l)){this.pop(this.foe.x,this.foe.y-90,'COUNTER!','#ffd24a',24);s.cameras.main.shake(120,.008);artPuff(s,'fx-counter',this.foe.x,this.foe.y-20,150,44,55,{add:true});artPuff(s,'fx-hit-crit',this.foe.x,this.foe.y-30,120,45,50,{add:true});}
       else if(/Spirit shield broken/.test(l)){artPuff(s,'fx-shield-break',this.foe.x,this.foe.y-30,170,46,60,{add:true});s.cameras.main.shake(180,.01);}
@@ -131,6 +131,8 @@ class LiveFight{
       else if(/^Parry!/.test(l))this.clash('PARRY','#fff2a0','parry',this.hero.x+(this.foe.x>this.hero.x?34:-34),this.hero.y-30);
       else if(/^Broken!/.test(l))this.clash('BROKEN','#e8e2d0','break',this.foe.x,this.foe.y-30);
       else if(/^Finisher!/.test(l))this.pop(this.foe.x,this.foe.y-100,'FINISHER','#ffd24a',30);
+      else if(/^Turned aside!/.test(l))this.clash('TURNED ASIDE','#b9c7d6','clink',this.foe.x,this.foe.y-30);
+      else if(/^Guard broken!/.test(l))this.clash('GUARD BROKEN','#ffe08a','break',this.foe.x,this.foe.y-30);
       else if(/^Interrupted!/.test(l))this.clash('INTERRUPTED','#9ad8ff','parry',this.foe.x,this.foe.y-50);
       else if(/^It hits empty ground/.test(l)){this.pop(this.foe.x,this.foe.y-95,'STUCK','#ffe08a',22);FX.sfx('break');s.cameras.main.shake(140,.009);artPuff(s,'fx-hit-sparks',this.foe.x,this.foe.y+20,130,45,50,{add:true});}
       else if(/slip past/.test(l))this.pop(this.hero.x,this.hero.y-60,'dodged','#cfe8ff',16);
@@ -172,6 +174,8 @@ class LiveFight{
     this.s.tweens.add({targets:ring,scale:.2,alpha:.9,duration:420,onComplete:()=>{ring.destroy();this.charging=false;if(this.over)return;
       moveFx(this.s,this.hero,this.foe,'slash','finisher','');FX.sfx('hit');if(game.action?.down){this.finisher(this.foe.x>this.hero.x?1:-1);game.action.down=false;}this.lastAct=this.swingAt=performance.now();this.swingAt+=900;this.send('charge');}});
   }
+  /** A duellist's guard is up: a plain strike would bounce off it. */
+  guardUp(now=performance.now()){const left=this.strikeAt-now;return !!game.action?.guard&&left>0&&left<=(game.action.guardUp||0);}
   outOfMark(){return !!this.mark&&((this.hero.x-this.mark.x)/MARK_R)**2+((this.hero.y+26-this.mark.y)/(MARK_R*.5))**2>1;}
   /** A press a little early is remembered and fires the moment the swing is ready, instead of being dropped. */
   buffer(fn){const wait=this.swingAt-40-performance.now();if(wait>380||this.buffered)return;this.buffered=true;this.s.time.delayedCall(Math.max(0,wait)+5,()=>{this.buffered=false;if(!this.over)fn();});}
@@ -192,7 +196,7 @@ class LiveFight{
     this.s.tweens.add({targets:g,alpha:0,duration:180,onComplete:()=>g.destroy()});
     if(game.action?.down){this.finisher(dir);game.action.down=false;}
     else if(game.action?.brkMax&&this.danger&&!game.action.heavy&&this.next!=='CHARGE'&&this.strikeAt-now<=450&&this.strikeAt-now>=0&&now-(this.lastAct||0)>=1200){FX.sfx('clink');artPuff(this.s,'fx-hit-sparks',this.hero.x+dir*30,this.hero.y-30,70,46,40,{add:true});}
-    this.lastAct=now;FX.sfx('hit');this.swingAt=now+450;this.impact(dir,fin);this.send('swing');
+    this.lastAct=now;FX.sfx('hit');this.swingAt=now+450;if(this.guardUp(now)){this.swingAt=now+700;this.combo=0;}else this.impact(dir,fin);this.send('swing');
   }
   /** The blow lands on screen at once (flash, a small knock, sparks); the server's reply brings the number. Waiting a round trip made hits feel late. */
   impact(dir,fin){
@@ -342,7 +346,7 @@ class LiveFight{
       if(!this.foe.animated||heavyHit)this.foe.setTint(heavyHit?0xff8080:0xffc090);}
     else if(!game.action?.down&&(!this.foe.isTinted||this.foe.tintTopLeft!==0xffffff))this.foe.clearTint();
     this.heavy.setText(tellOn?(marked?(this.outOfMark()?'✓ CLEAR':'▼ MOVE ▼'):heavyHit?'! HEAVY !':game.action?.twoHit?'!! TWO HITS':'!'):'').setColor(marked&&this.outOfMark()?'#9fd8ff':heavyHit?'#ff5a3a':'#ffb04a').setPosition(this.foe.x,this.foe.y-(game.enemy.boss?120:80));
-    this.tell.setText(!this.danger&&until>0&&until<1400?(MOVE_TELL[this.next]||'')+(this.next==='CHARGE'&&game.action?.brkMax?' Interrupt it!':''):'').setPosition(this.foe.x,this.foe.y+56);
+    this.tell.setText(!this.danger&&until>0&&until<1400?(MOVE_TELL[this.next]||'')+(this.next==='CHARGE'&&game.action?.brkMax?' Interrupt it!':this.next==='GUARD'&&game.action?.guard?': break it':''):'').setPosition(this.foe.x,this.foe.y+56);
     this.ready.setText(this.counter?'COUNTER READY':'').setPosition(this.hero.x,this.hero.y-56);
     {const sh=game.action?.shield||0,sm=game.action?.shieldMax||0,t=sm&&sh>0?'◈ SPIRIT SHIELD '+Math.ceil(100*sh/sm)+'%':'';if(this.shTxt.text!==t)this.shTxt.setText(t);this.shTxt.setPosition(this.foe.x,this.foe.y-this.foe.displayHeight-20);}
     {const f=game.action?.flow||0,mx=game.action?.flowMax||3,t='◆'.repeat(f)+'◇'.repeat(mx-f);if(this.flowTxt.text!==t){this.flowTxt.setText(t);if(f>(this.lastFlow||0))this.s.tweens.add({targets:this.flowTxt,scale:{from:1.5,to:1},duration:160});this.lastFlow=f;}this.flowTxt.setPosition(this.hero.x,this.hero.y+44).setColor(f>=mx?'#fff2a0':'#ffd24a');}
@@ -360,6 +364,8 @@ class LiveFight{
       this.finTxt.setText(down?'▼ STRIKE ▼':'').setPosition(this.foe.x,top-34+Math.sin(now/110)*3);
       if(down!==!!this.wasDown){this.wasDown=down;this.foe.setAngle(down?(this.foe.flipX?-14:14):0);}
       if(down)this.foe.setTint(0x9fb0d0);}
+    // a duellist's raised guard: strikes bounce off it, so it has its own shape (a steel shield) and word
+    const guard=this.guardUp(now);
     { // teach at the moment: what answers what the foe is doing right now
       const a=game.action||{},full=!!a.brkMax,touch=TouchPad.supported();
       let t='';
@@ -368,7 +374,8 @@ class LiveFight{
         if(marked)t=learn.knows('mark')?'':'Get out of the marked ground!';
         else if(a.heavy||!full)t=learn.knows('dodge')?'':(touch?'Tap DODGE!':'Dodge: press '+KEYS.name('dodge')+'!');
         else if(until<550&&!learn.knows('parry'))t=touch?'Tap ⚔ now to parry!':'Press '+KEYS.name('strike')+' now to parry!';
-      }else if(full&&this.next==='CHARGE'&&until>0&&until<1400&&!learn.knows('interrupt'))t=a.flow>0?(touch?'Hit it with CHARGE or a technique!':'Press '+KEYS.name('charge')+' or a technique to stop it!'):'';
+      }else if(guard&&!learn.knows('guard'))t=a.flow>0?(touch?'Guard up! Break it with CHARGE or a technique.':'Guard up! '+KEYS.name('charge')+' or a technique breaks it.'):'Guard up! Hold your strikes.';
+      else if(full&&this.next==='CHARGE'&&until>0&&until<1400&&!learn.knows('interrupt'))t=a.flow>0?(touch?'Hit it with CHARGE or a technique!':'Press '+KEYS.name('charge')+' or a technique to stop it!'):'';
       if(this.teach.text!==t)this.teach.setText(t);this.teach.setPosition(this.hero.x,this.hero.y-86);}
     // shapes: a quick blow is the closing circle alone (strike or dodge), a heavy one adds a diamond (dodge), gathering power a blue hexagon (interrupt)
     {const mg=this.markG.clear(),g=this.tellG.clear(),reading=!!game.action?.brkMax&&!game.action?.down&&until>0;
@@ -376,6 +383,9 @@ class LiveFight{
         mg.fillStyle(col,.16).fillEllipse(m.x,m.y,MARK_R*2,MARK_R).fillStyle(col,.34).fillEllipse(m.x,m.y,MARK_R*2*f,MARK_R*f).lineStyle(5,col,.95).strokeEllipse(m.x,m.y,MARK_R*2,MARK_R);
         for(let i=0;i<8;i++){const t=i*Math.PI/4,c=Math.cos(t),q=Math.sin(t)*.5;mg.lineStyle(4,col,.95).lineBetween(m.x+c*MARK_R*.86,m.y+q*MARK_R*.86,m.x+c*MARK_R*1.12,m.y+q*MARK_R*1.12);}}
       else if(reading&&tellOn&&heavyHit){const r=38+70*until/tellTime;g.lineStyle(4,0xff3a2a,.9).strokePoints([{x:this.hero.x,y:this.hero.y-r},{x:this.hero.x+r,y:this.hero.y},{x:this.hero.x,y:this.hero.y+r},{x:this.hero.x-r,y:this.hero.y}],true,true);}
+      else if(guard){const x=this.foe.x-side*this.foe.displayWidth*.42,y=this.foe.y-this.foe.displayHeight*.2,w=26,h=36;
+        const pts=[[-w,-h],[0,-h-8],[w,-h],[w,4],[0,h],[-w,4]].map(([a,b])=>({x:x+a*.8,y:y+b}));
+        g.fillStyle(0x9fb4c8,.32).fillPoints(pts,true).lineStyle(4,0xdfe9f2,.95).strokePoints(pts,true,true).lineStyle(2,0xdfe9f2,.7).lineBetween(x,y-h,x,y+h-6);}
       else if(reading&&this.next==='CHARGE'&&until<1400){const r=Math.max(48,this.foe.displayHeight*.55)+Math.sin(now/90)*5,cy=this.foe.y-this.foe.displayHeight*.25,pts=[0,1,2,3,4,5].map(i=>({x:this.foe.x+Math.cos(i*Math.PI/3)*r,y:cy+Math.sin(i*Math.PI/3)*r}));
         g.fillStyle(0x4aa8ff,.16).fillPoints(pts,true).lineStyle(5,0x6fc0ff,.95).strokePoints(pts,true,true);}}
     // a boss turning desperate gets its own moment; low health tints the screen edge

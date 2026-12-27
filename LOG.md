@@ -2,6 +2,18 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-27 · Duels you have to think about, no black boxes, M on the World map
+- **By:** Claude Code
+- **Duels** (Andrew: "just spam attacks no difficulty at all"): the other hero now fights by class with its own six moves, and raises a guard.
+  A plain strike into a raised guard is turned aside, costs Flow and is answered; a charged strike or a technique breaks it. Your own
+  gear is weighed too, so strong gear no longer makes it a walkover. Flow comes from finishing a chain, countering, perfect dodges and
+  breaking guards, not from single strikes (`src/FriendlyDuel.java`).
+- **Moves at once:** every solo fight opens with 1 Flow (duels 2), so a first technique needs no strike before it.
+- **Black boxes:** a technique that is not ready darkens its own picture instead of getting a box over it (`hud.js`).
+- **World map:** M closes it; it no longer opens the area map underneath.
+- **Checked:** full suite, two tests changed for the opening Flow and run again; `FriendlyDuelTest` with five kinds of bot: strikes only 0 wins
+  and pressing everything 0 wins in every class, homeland and level, good play 9 to 12 of 12, sharp play 12 of 12. Guard seen on desktop and an emulated sideways phone. Not tried by a person or on a real phone.
+
 ## 2026-12-27 · Big update live; Wilds heroes and companions saved; chat closed
 - **By:** Claude Code (art by Codex)
 - **Live** 2026-12-27 07:03 UTC (`c00ceb6`), first deploy of the day: secret realms, creature journal, road guests, errands, duels, music and the

@@ -57,6 +57,8 @@ final class RealTime {
     }
     /** Flow: strikes build up to FLOW_MAX pips; techniques spend them. A perfect dodge and a counter give extra. An ultimate takes a full bar and can be used once per fight. */
     static final int FLOW_MAX=3;
+    /** Every fight opens with this much, so a first technique is ready at once; the bigger ones are built up to. */
+    static final int OPENING_FLOW=1;
     /** A charged strike: costs 1 Flow, hits three times as hard as a swing, and locks you a little longer. */
     static final double CHARGE_SCALE=.2*3;static final long CHARGE_LOCK=900;
     /** Boss spiritual shield: this share of max health must be broken first; finishers and ultimates break it twice as fast; it never regenerates. */
@@ -164,6 +166,7 @@ final class RealTime {
         for(Ability a:abilities)cd.put(a.id(),left(flags,"cd:"+a.id(),0,now));
         v.put("cooldowns",cd);
         v.put("counter",flags.contains("rt:open"));
+        if(FriendlyDuel.echo(enemy)){v.put("guardUp",FriendlyDuel.GUARD_UP);v.put("guard",next==Enemy.Move.GUARD&&!flags.contains("rt:grd")&&!BreakSystem.down(flags));}
         v.put("window",rule(area).window());v.put("rule",rule(area).text());
         v.put("working",flags.contains("rt:work"));
         v.put("wave",RouteHazard.value(flags,"wave",0));
