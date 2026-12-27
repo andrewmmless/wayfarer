@@ -14,12 +14,16 @@ public final class Kingdoms {
             .filter(id->KingdomData.ALL.stream().anyMatch(k->k.id().equals(id))).findFirst()
             .map(KingdomData::kingdom).orElse(null);
     }
+    /** A hidden kingdom does not exist for anyone who was not born in it: no roads, regions or map entry. */
+    static boolean hiddenFrom(String id,Set<String> flags){return KingdomData.kingdom(id).hidden()&&!id.equals(origin(flags).id());}
     public static KingdomData.Kingdom origin(Set<String> flags){
         KingdomData.Kingdom k=fromFlag(flags,ORIGIN);return k==null?KingdomData.ALL.get(0):k;
     }
     public static KingdomData.Kingdom current(Set<String> flags){
         KingdomData.Kingdom k=fromFlag(flags,PREFIX);return k==null?origin(flags):k;
     }
+    /** Your homeland's own words for followers, charms, townsfolk and the like. */
+    public static KingdomData.Words words(Set<String> flags){return origin(flags).words();}
     public static boolean from(Set<String> flags,String id){return origin(flags).id().equals(id);}
 
     /** Sets the homeland of a new character and places them there. */
@@ -38,6 +42,7 @@ public final class Kingdoms {
     public static String travel(String id,Set<String> flags,Set<String> cleared){
         KingdomData.Kingdom target=KingdomData.kingdom(id);
         CoopDungeon.require(!target.id().equals(current(flags).id()),"You are already in "+target.name()+".");
+        CoopDungeon.require(!target.hidden()||target.id().equals(origin(flags).id()),"That road is not open yet.");
         CoopDungeon.require(unlocked(target,flags,cleared),lockedText(flags));
         flags.removeIf(f->f.startsWith(PREFIX));flags.add(PREFIX+target.id());
         return "You set out for "+target.name()+".";
@@ -50,6 +55,7 @@ public final class Kingdoms {
     public static List<Map<String,Object>> view(Set<String> flags,Set<String> cleared){
         String here=current(flags).id();List<Map<String,Object>> out=new ArrayList<>();
         for(KingdomData.Kingdom k:KingdomData.ALL){
+            if(hiddenFrom(k.id(),flags))continue;
             boolean open=unlocked(k,flags,cleared);
             Map<String,Object> m=new LinkedHashMap<>();
             m.put("id",k.id());m.put("name",k.name());m.put("current",k.id().equals(here));m.put("home",k.id().equals(origin(flags).id()));

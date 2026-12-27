@@ -10,12 +10,12 @@
   ],
   "generated": "2026-12-26",
   "stats": {
-    "commits": 529,
+    "commits": 636,
     "activeDays": 14,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-26",
-    "linesOfCode": 14376,
-    "testLines": 3830,
+    "linesOfCode": 16766,
+    "testLines": 4893,
     "regions": 4,
     "routes": 12,
     "classes": 4
@@ -1178,6 +1178,307 @@
       "date": "2026-12-25"
     },
     {
+      "title": "Quicker when friends are on",
+      "commit": "48487b1",
+      "tags": [
+        "speed",
+        "online"
+      ],
+      "text": "When several people play at once, your strikes and choices no longer wait for everyone else's to finish first.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Send someone",
+      "commit": "2df2b9e",
+      "tags": [
+        "life",
+        "followers"
+      ],
+      "text": "Your squires, disciples and trackers can now go on errands: scout an old road, sell at the market, or lend a hand in a village. They come back with a story and a little something, and slowly become who you ask them to be.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Words between blows",
+      "commit": "f36dc87",
+      "tags": [
+        "combat",
+        "world"
+      ],
+      "text": "Bandits, pirates, cultists, raiders and the great villains now have something to say when a fight starts and when it turns against them. Beasts still let their teeth do the talking.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Someone at the fire",
+      "commit": "8a7bda6",
+      "tags": [
+        "roads",
+        "world"
+      ],
+      "text": "The middle stop of a road is no longer the same every time. A healer, a smith, a cook, an old soldier, a storyteller or a forager may be resting there, different people in every kingdom, each with something to offer in place of the spring or the supplies.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "A journal for every land",
+      "commit": "9ee2cf7",
+      "tags": [
+        "journal",
+        "world"
+      ],
+      "text": "The creature journal now covers every region of every kingdom you know: what each foe fears, which weapon fitting bites it, how its boss fights, and how often you have beaten it. It is saved with your hero, so it follows you to any device.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "New faces on the road",
+      "commit": "6825519",
+      "tags": [
+        "world",
+        "events"
+      ],
+      "text": "Fifteen new meetings on the open road. Pump the bellows for a stranded smith in Cindergard, race a porter up the stair in the Nine Peaks, or sit with the monk who sweeps the mountain.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Into the world sooner",
+      "commit": "2f597b2",
+      "tags": [
+        "performance"
+      ],
+      "text": "A first visit opens about a second and a half sooner on a slower connection. Far-off towns and landmarks now arrive after you are already walking.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Three dungeons for the Nine Peaks",
+      "commit": "dbfc164",
+      "tags": [
+        "co-op",
+        "nine peaks"
+      ],
+      "text": "The Nine Peaks now has its own two-player dungeons: the Fox Shrine for new heroes, the Boiling Grotto under the falls, and the Buried Bell Court, where a stone monk strikes like a falling bell.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "What the road gave you",
+      "commit": "19e3bfc",
+      "tags": [
+        "interface"
+      ],
+      "text": "Finishing a road now lists the XP, coins, gear and trophies you earned, and points out gear stronger than yours.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Music for every place",
+      "commit": "739ed27",
+      "tags": [
+        "interface"
+      ],
+      "text": "Each homeland now has its own instrument and tunes for towns, roads, fights and bosses, with wind, birds and dripping caves around you.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Six more hidden places",
+      "commit": "739ed27",
+      "tags": [
+        "world"
+      ],
+      "text": "Weigh out an exact toll, slide across frozen pools and turn mirrors onto crystals. Look for the glint off the roads in both homelands.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Friendly duels",
+      "commit": "2f9cf8b",
+      "tags": [
+        "social",
+        "combat"
+      ],
+      "text": "Meet another player on the map and fight their hero, played by the game. Levels are evened out and nothing is lost.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Your own keys",
+      "commit": "2f9cf8b",
+      "tags": [
+        "interface"
+      ],
+      "text": "Choose your own keyboard keys under Settings. Rare gear and safe ground are now marked by shape as well as colour.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Ten Bells",
+      "commit": "053273d",
+      "tags": [
+        "combat"
+      ],
+      "text": "A new climb every week: ten foes in a row, the same for everyone. See how many bells you can ring. Nothing is lost if you fall.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Seasons",
+      "commit": "053273d",
+      "tags": [
+        "world"
+      ],
+      "text": "The world turns through four seasons, four weeks each. Each one helps a different trade, changes the land, and sends a wanderer down roads you have already cleared.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Comfort settings",
+      "commit": "053273d",
+      "tags": [
+        "comfort"
+      ],
+      "text": "Set music and effects separately, turn off screen shake, and make panel text larger on a phone. This list of news is new too.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Road stops on a sideways phone",
+      "commit": "49cb3b4",
+      "tags": [
+        "mobile"
+      ],
+      "text": "The waystation, task, victory and defeat screens on the roads show their choices again when you hold your phone sideways.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Dungeons you can read on a phone",
+      "commit": "0eff75c",
+      "tags": [
+        "mobile",
+        "co-op"
+      ],
+      "text": "Two-player dungeons tell you what to do in readable words, put the room's own button first and list the rewards at the end.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "A stall of your own",
+      "commit": "3e415bc",
+      "tags": [
+        "world"
+      ],
+      "text": "Leave spare gear on the stall at home and it sells for half as much again while you are out winning fights.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "The Academy's hall",
+      "commit": "132e39d",
+      "tags": [
+        "world"
+      ],
+      "text": "Once your home region is cleared you can walk into the Academy: visiting masters, the Party Board, the Great Library and the way to the training yard.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "A training yard",
+      "commit": "ffd1455",
+      "tags": [
+        "combat"
+      ],
+      "text": "Try your moves on a wooden post or a sparring partner of your level. Nothing is won or lost, and it tells you your damage a second.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Weekend festivals",
+      "commit": "759af7c",
+      "tags": [
+        "life"
+      ],
+      "text": "Every Friday to Sunday one of four festivals is on. Join in, do three small things and take home a keepsake.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Visiting",
+      "commit": "40fbe0c",
+      "tags": [
+        "co-op",
+        "life"
+      ],
+      "text": "Open your door to visitors, and look in on players you meet on the map.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Road races",
+      "commit": "f31fce4",
+      "tags": [
+        "life",
+        "world"
+      ],
+      "text": "Six timed races between towns, from the noticeboard outside each start. Three medals each; gold wants a horse.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Letters",
+      "commit": "5a3035f",
+      "tags": [
+        "life"
+      ],
+      "text": "People who know you write to your home about what you have done, and some enclose a little something.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Fish, forage and mine by the road",
+      "commit": "f901599",
+      "tags": [
+        "life",
+        "world"
+      ],
+      "text": "Ninety fishing banks, herb patches and ore outcrops lie along the roads. Walk up and work one.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "A home of your own",
+      "commit": "7163565",
+      "tags": [
+        "life"
+      ],
+      "text": "Any empty house in a town is for sale. Furnish it, store spare gear in the chest and grow a small garden.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Foes fight like their kind",
+      "commit": "bcd9644",
+      "tags": [
+        "combat"
+      ],
+      "text": "Beasts, undead, bandits and the rest each fight their own way, so every region asks for different answers.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Finish it together",
+      "commit": "e3c4f1a",
+      "tags": [
+        "co-op",
+        "combat"
+      ],
+      "text": "In a dungeon, two partners can now break a foe's guard and finish it together. The danger rings that had gone missing in co-op are back.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Marked ground",
+      "commit": "d20a49d",
+      "tags": [
+        "combat"
+      ],
+      "text": "Captains and bosses mark the ground under you. Walk out of it and their blow leaves them open.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "A bigger continent",
+      "commit": "9534051",
+      "tags": [
+        "world"
+      ],
+      "text": "The land between towns is more than twice as large, so journeys feel like journeys. Towns are unchanged, explored ground is kept, and Fast travel still reaches places you have walked to.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "No more freeze on the way back to the map",
+      "commit": "126c17f",
+      "tags": [
+        "fix"
+      ],
+      "text": "Heroes past their first rank or realm could freeze the whole game when they left a fight or a road and came back to the map. That is fixed.",
+      "date": "2026-12-26"
+    },
+    {
       "title": "Ultimates wind up",
       "commit": "1f49ee6",
       "tags": [
@@ -1336,6 +1637,26 @@
         "fix"
       ],
       "text": "The equipment page has readable details and real buttons for every piece, on a phone held either way.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Menu fixes on phones",
+      "commit": "4af69e2",
+      "tags": [
+        "mobile",
+        "fix"
+      ],
+      "text": "Back returns to the list you came from, a closed welcome panel stays closed, and Nine Peaks heroes are no longer offered duels with a Cindergard rival.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Softer roads and stone streets",
+      "commit": "4dabb5f",
+      "tags": [
+        "world",
+        "art"
+      ],
+      "text": "Roads are painted as soft worn paths, towns are paved in new cobble and flagstone, and the ground scatter is quieter.",
       "date": "2026-12-26"
     }
   ],
@@ -3993,6 +4314,541 @@
       "hash": "3b514cc",
       "date": "2026-12-26",
       "subject": "Equipment and guild room work on phones; art direction recorded"
+    },
+    {
+      "hash": "a73a032",
+      "date": "2026-12-26",
+      "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "297e9ee",
+      "date": "2026-12-26",
+      "subject": "Queue: phone co-op and equipment fixes go to the live game"
+    },
+    {
+      "hash": "af5d797",
+      "date": "2026-12-26",
+      "subject": "Set outlined pixel art direction and gate hero animation testing"
+    },
+    {
+      "hash": "f55d56b",
+      "date": "2026-12-26",
+      "subject": "Save hero animation test prompt and next steps"
+    },
+    {
+      "hash": "6ed0c09",
+      "date": "2026-12-26",
+      "subject": "Make Wayfarer art resumable from a single command"
+    },
+    {
+      "hash": "0655fd5",
+      "date": "2026-12-26",
+      "subject": "Save official swordsman reference and opt-in game preview"
+    },
+    {
+      "hash": "6b5d695",
+      "date": "2026-12-26",
+      "subject": "Art lists: chosen pixel style, Part 14 [skip render]"
+    },
+    {
+      "hash": "76c8981",
+      "date": "2026-12-26",
+      "subject": "Art: leave the style rules to ChatGPT's update [skip render]"
+    },
+    {
+      "hash": "867eae8",
+      "date": "2026-12-26",
+      "subject": "Art: one order for all the parts [skip render]"
+    },
+    {
+      "hash": "5d5dc85",
+      "date": "2026-12-26",
+      "subject": "Handoff: open items after the long build [skip render]"
+    },
+    {
+      "hash": "71dee17",
+      "date": "2026-12-26",
+      "subject": "Queue: what the test chat left open [skip render]"
+    },
+    {
+      "hash": "cf37c68",
+      "date": "2026-12-26",
+      "subject": "Save first saber walk draft for animation review"
+    },
+    {
+      "hash": "140ced1",
+      "date": "2026-12-26",
+      "subject": "Complete isolated saber walk and attack phone preview"
+    },
+    {
+      "hash": "fc7d6ef",
+      "date": "2026-12-26",
+      "subject": "Merge the art branch, tidy the queue, keep scripts LF [skip render]"
+    },
+    {
+      "hash": "7cb0d31",
+      "date": "2026-12-26",
+      "subject": "Record the test chat's queue note as merged [skip render]"
+    },
+    {
+      "hash": "1221df0",
+      "date": "2026-12-26",
+      "subject": "Bring in the saber walk and attack preview [skip render]"
+    },
+    {
+      "hash": "cefb9cf",
+      "date": "2026-12-26",
+      "subject": "Queue remaining Part 12 artwork"
+    },
+    {
+      "hash": "a3d200c",
+      "date": "2026-12-26",
+      "subject": "Save Part 12 terrain artwork and preview results"
+    },
+    {
+      "hash": "4af69e2",
+      "date": "2026-12-26",
+      "subject": "Fix phone menu Back, welcome panel and Nine Peaks duel button; hand off to a cloud chat [skip render]"
+    },
+    {
+      "hash": "6d03521",
+      "date": "2026-12-26",
+      "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "4dabb5f",
+      "date": "2026-12-26",
+      "subject": "Merge the Part 12 terrain art and use it on the map"
+    },
+    {
+      "hash": "0f842fd",
+      "date": "2026-12-26",
+      "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "89d3f44",
+      "date": "2026-12-26",
+      "subject": "History rebuilt; drop committed Python cache [skip render]"
+    },
+    {
+      "hash": "7d68358",
+      "date": "2026-12-26",
+      "subject": "Queue: the plan from here [skip render]"
+    },
+    {
+      "hash": "ca7592d",
+      "date": "2026-12-26",
+      "subject": "Queue: handoff for a new chat [skip render]"
+    },
+    {
+      "hash": "5629257",
+      "date": "2026-12-26",
+      "subject": "Queue: what is not deployed yet [skip render]"
+    },
+    {
+      "hash": "9223f51",
+      "date": "2026-12-26",
+      "subject": "Queue: Andrew wants continuous work in the next chat [skip render]"
+    },
+    {
+      "hash": "fba905c",
+      "date": "2026-12-26",
+      "subject": "Queue: non-stop build started, Wilds approved, terrain checked on a phone [skip render]"
+    },
+    {
+      "hash": "e33b0b7",
+      "date": "2026-12-26",
+      "subject": "Kingdom words and names come from each kingdom's data file [skip render]"
+    },
+    {
+      "hash": "8b005a5",
+      "date": "2026-12-26",
+      "subject": "Plan a bigger continent [skip render]"
+    },
+    {
+      "hash": "1a61806",
+      "date": "2026-12-26",
+      "subject": "Screens read each kingdom from one table; any number of homelands"
+    },
+    {
+      "hash": "8e20956",
+      "date": "2026-12-26",
+      "subject": "Paint the world's ground in pieces so the continent can grow"
+    },
+    {
+      "hash": "7f66d60",
+      "date": "2026-12-26",
+      "subject": "Add the Wilds' server side: Mossfall Wood, companion and class mechanics, hidden from players"
+    },
+    {
+      "hash": "9534051",
+      "date": "2026-12-26",
+      "subject": "Spread the world over a continent about 2.4 times bigger"
+    },
+    {
+      "hash": "0571a3d",
+      "date": "2026-12-26",
+      "subject": "History: hash"
+    },
+    {
+      "hash": "b9d6d61",
+      "date": "2026-12-26",
+      "subject": "History: rebuild"
+    },
+    {
+      "hash": "cf74230",
+      "date": "2026-12-26",
+      "subject": "Keep the hidden kingdom's roads and regions out of everyone else's game"
+    },
+    {
+      "hash": "4eebc87",
+      "date": "2026-12-26",
+      "subject": "Add the Wilds' first screens with stand-in art: Elderlodge, Mossfall Wood and the companion, hidden behind ?wilds"
+    },
+    {
+      "hash": "b6e672d",
+      "date": "2026-12-26",
+      "subject": "The Wilds' inn and lodge house, and each homeland's own words for its power ladder"
+    },
+    {
+      "hash": "6e63109",
+      "date": "2026-12-26",
+      "subject": "Show the companion on Wilds roads and fix the client regression test's stubs"
+    },
+    {
+      "hash": "14ea223",
+      "date": "2026-12-26",
+      "subject": "Add the Wilds' plains, taiga and Heartwood with their three great beasts"
+    },
+    {
+      "hash": "d86317b",
+      "date": "2026-12-26",
+      "subject": "Hand off: queue what is left on the Wilds [skip render]"
+    },
+    {
+      "hash": "5268548",
+      "date": "2026-12-26",
+      "subject": "Add tracking and calming to the Wilds, fix what the bug check found, and make the tests fast"
+    },
+    {
+      "hash": "aae0b7e",
+      "date": "2026-12-26",
+      "subject": "Fix the freeze on returning to the map; companion orders and a shorter fight bar"
+    },
+    {
+      "hash": "126c17f",
+      "date": "2026-12-26",
+      "subject": "Fix the freeze on returning to the map"
+    },
+    {
+      "hash": "5bcc153",
+      "date": "2026-12-26",
+      "subject": "History: hash"
+    },
+    {
+      "hash": "22f567c",
+      "date": "2026-12-26",
+      "subject": "Companions and Wilds class mechanics work in co-op"
+    },
+    {
+      "hash": "beb1372",
+      "date": "2026-12-26",
+      "subject": "Merge the live freeze fix"
+    },
+    {
+      "hash": "b2c3f38",
+      "date": "2026-12-26",
+      "subject": "Give the Wilds walkable regions, camps and sights"
+    },
+    {
+      "hash": "d20a49d",
+      "date": "2026-12-26",
+      "subject": "Add marked ground to elite and boss fights; keep class and sect arts on the fight bar"
+    },
+    {
+      "hash": "e3c4f1a",
+      "date": "2026-12-26",
+      "subject": "Let co-op partners break a foe and finish it together; bring back co-op danger rings"
+    },
+    {
+      "hash": "bcd9644",
+      "date": "2026-12-26",
+      "subject": "Make foes fight like their family, so each region asks for its own answers"
+    },
+    {
+      "hash": "7163565",
+      "date": "2026-12-26",
+      "subject": "Add a home of your own: buy a house, furnish it, store gear, grow a garden"
+    },
+    {
+      "hash": "f901599",
+      "date": "2026-12-26",
+      "subject": "Put fishing, foraging and mining spots along the roads of the open map"
+    },
+    {
+      "hash": "c98a09a",
+      "date": "2026-12-26",
+      "subject": "List area map places on phones; fix co-op cover parry, chest limits and old trophies"
+    },
+    {
+      "hash": "c679815",
+      "date": "2026-12-26",
+      "subject": "Let a hero choose which manual art is ready in fights"
+    },
+    {
+      "hash": "5a3035f",
+      "date": "2026-12-26",
+      "subject": "Bring letters from people you know to your home"
+    },
+    {
+      "hash": "f31fce4",
+      "date": "2026-12-26",
+      "subject": "Add six timed road races between towns"
+    },
+    {
+      "hash": "40fbe0c",
+      "date": "2026-12-26",
+      "subject": "Visit other players' homes; fix gathering, race and old-save gaps"
+    },
+    {
+      "hash": "7eff10a",
+      "date": "2026-12-26",
+      "subject": "Never leave gathering blocked after leaving mid-work"
+    },
+    {
+      "hash": "759af7c",
+      "date": "2026-12-26",
+      "subject": "Add weekend festivals with a keepsake for the home"
+    },
+    {
+      "hash": "ffd1455",
+      "date": "2026-12-26",
+      "subject": "Add a training yard where nothing is won or lost"
+    },
+    {
+      "hash": "132e39d",
+      "date": "2026-12-26",
+      "subject": "Open the Academy's hall and library"
+    },
+    {
+      "hash": "0945f7c",
+      "date": "2026-12-26",
+      "subject": "Write the history entries for the next release [skip render]"
+    },
+    {
+      "hash": "44ba307",
+      "date": "2026-12-26",
+      "subject": "Add the release's history entries and the deploy note [skip render]"
+    },
+    {
+      "hash": "31b16eb",
+      "date": "2026-12-26",
+      "subject": "Give Nine Peaks class arts their higher-tier helpers in co-op"
+    },
+    {
+      "hash": "d82185f",
+      "date": "2026-12-26",
+      "subject": "Return from the training yard to where you stood; partner keeps pace; festival messages"
+    },
+    {
+      "hash": "3e415bc",
+      "date": "2026-12-26",
+      "subject": "Add a stall at home; let close furniture win over the signs behind it"
+    },
+    {
+      "hash": "0c26a72",
+      "date": "2026-12-26",
+      "subject": "Fix the browser check helper's sign-up race; log measured race times"
+    },
+    {
+      "hash": "b8bb656",
+      "date": "2026-12-26",
+      "subject": "Start Nine Peaks heroes at Cloud Gate again; load the map's art during the opening and build the map once"
+    },
+    {
+      "hash": "20556b2",
+      "date": "2026-12-26",
+      "subject": "Point the resize test at the function's new home"
+    },
+    {
+      "hash": "0eff75c",
+      "date": "2026-12-26",
+      "subject": "Make every co-op dungeon room readable on a phone; painted stand-ins for the Warden and Mistbinder"
+    },
+    {
+      "hash": "49cb3b4",
+      "date": "2026-12-26",
+      "subject": "Show the choices at road stops on a sideways phone"
+    },
+    {
+      "hash": "bc18d24",
+      "date": "2026-12-26",
+      "subject": "History: hash"
+    },
+    {
+      "hash": "66d6a26",
+      "date": "2026-12-26",
+      "subject": "Queue: the build is live; what is left waits for Andrew or art [skip render]"
+    },
+    {
+      "hash": "92b3c19",
+      "date": "2026-12-26",
+      "subject": "Update the art order and close the build chat [skip render]"
+    },
+    {
+      "hash": "2005caf",
+      "date": "2026-12-26",
+      "subject": "Ten Bells: a weekly climb of ten foes"
+    },
+    {
+      "hash": "3a118c1",
+      "date": "2026-12-26",
+      "subject": "Comfort settings, what's new, and tests on every push"
+    },
+    {
+      "hash": "053273d",
+      "date": "2026-12-26",
+      "subject": "Seasons: a turning year with favoured trades and wanderers on cleared roads"
+    },
+    {
+      "hash": "60a6eaa",
+      "date": "2026-12-26",
+      "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "2f9cf8b",
+      "date": "2026-12-26",
+      "subject": "Friendly duels, your own keys and clearer signs"
+    },
+    {
+      "hash": "6fceabe",
+      "date": "2026-12-26",
+      "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "75082f1",
+      "date": "2026-12-26",
+      "subject": "CLEAR sign in blue, area tip clear of the foe's name, notes [skip render]"
+    },
+    {
+      "hash": "55cb244",
+      "date": "2026-12-26",
+      "subject": "Wilds: its own ground, scatter and scenery on the hidden map [skip render]"
+    },
+    {
+      "hash": "281830e",
+      "date": "2026-12-26",
+      "subject": "Stamp scripts by the line endings git stores, so the tests agree everywhere [skip render]"
+    },
+    {
+      "hash": "739ed27",
+      "date": "2026-12-26",
+      "subject": "Music and place sounds for every homeland, six more hidden places"
+    },
+    {
+      "hash": "3b44df8",
+      "date": "2026-12-26",
+      "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "19e3bfc",
+      "date": "2026-12-26",
+      "subject": "Road summary, the tally counts real-time fights, wider text in short menus"
+    },
+    {
+      "hash": "d60171f",
+      "date": "2026-12-26",
+      "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "dbfc164",
+      "date": "2026-12-26",
+      "subject": "Three Nine Peaks co-op dungeons, homeland dungeons listed first"
+    },
+    {
+      "hash": "4e6337e",
+      "date": "2026-12-26",
+      "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "2f597b2",
+      "date": "2026-12-26",
+      "subject": "First visit opens sooner: far pictures arrive after the map does"
+    },
+    {
+      "hash": "856c631",
+      "date": "2026-12-26",
+      "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "6825519",
+      "date": "2026-12-26",
+      "subject": "Road events for each homeland, with painted townsfolk"
+    },
+    {
+      "hash": "3bbb25d",
+      "date": "2026-12-26",
+      "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "9ee2cf7",
+      "date": "2026-12-26",
+      "subject": "Creature journal covers every homeland and is kept in the save"
+    },
+    {
+      "hash": "cb25f48",
+      "date": "2026-12-26",
+      "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "8a7bda6",
+      "date": "2026-12-26",
+      "subject": "Guests rest at the middle stop of each road"
+    },
+    {
+      "hash": "8bf4891",
+      "date": "2026-12-26",
+      "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "ec74642",
+      "date": "2026-12-26",
+      "subject": "Back up and restore every save, with a check that it works"
+    },
+    {
+      "hash": "f36dc87",
+      "date": "2026-12-26",
+      "subject": "Foes who can talk say a line or two in a fight"
+    },
+    {
+      "hash": "cdeca4c",
+      "date": "2026-12-26",
+      "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "2df2b9e",
+      "date": "2026-12-26",
+      "subject": "Send your followers on errands and see who they become"
+    },
+    {
+      "hash": "c51405b",
+      "date": "2026-12-26",
+      "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "4b5532d",
+      "date": "2026-12-26",
+      "subject": "Practice fights stay out of the journal and win streaks; random-button test"
+    },
+    {
+      "hash": "0d55d53",
+      "date": "2026-12-26",
+      "subject": "Players no longer wait for each other's commands to finish"
+    },
+    {
+      "hash": "48487b1",
+      "date": "2026-12-26",
+      "subject": "Log the shared lock and its load test"
     }
   ]
 }

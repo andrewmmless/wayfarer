@@ -19,7 +19,12 @@ public enum Area {
     CLOUDFOOT_VALLEY("ninepeaks", "Cloudfoot Valley", 1, 15),
     JADE_RIVER_GORGES("ninepeaks", "Jade River Gorges", 16, 30),
     SECT_PEAKS("ninepeaks", "The Sect Peaks", 31, 45),
-    HEAVENS_RIDGE("ninepeaks", "Heaven's Ridge", 46, 60);
+    HEAVENS_RIDGE("ninepeaks", "Heaven's Ridge", 46, 60),
+    // The Wilds: the lodge woods, the plains, the taiga and the old forest the Rot comes from.
+    MOSSFALL_WOOD("wilds", "Mossfall Wood", 1, 15),
+    WINDSEA_PLAINS("wilds", "Windsea Plains", 16, 30),
+    WHITEPINE_TAIGA("wilds", "Whitepine Taiga", 31, 45),
+    HEARTWOOD("wilds", "The Heartwood", 46, 60);
 
     private final String kingdom;
 

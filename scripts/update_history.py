@@ -40,4 +40,7 @@ md+=['','## Highlights','']
 for h in out['highlights']: md.append(f"- **{h.get('date','')}**: {h['title']}. {h['text']}")
 md+=['','## Up next','']+['- '+n for n in out['next']]+['','## Every commit','']+[f"- `{c['hash']}` {c['date']} {c['subject']}" for c in reversed(commits)]
 open('docs/HISTORY.md','w').write('\n'.join(md)+'\n')
+# what players see under Settings, What's new: the newest twelve entries
+news=[{k:h[k] for k in ('title','text','date') if h.get(k)} for h in hl['highlights'][:12]]
+json.dump(news,open('resources/static/play/news.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
 print('wrote docs/HISTORY.json and docs/HISTORY.md')

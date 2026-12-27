@@ -16,9 +16,434 @@ What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md
 
 ## F4 Whispering Woods · Codex
 - Saved the greener oak and fern revision at 1920x640 under docs/art-packs/F4/cindergard. Verified opaque PNG and lossless WebP dimensions.
+## 2026-12-26 · Second server created in Ohio (not connected yet)
+- **By:** Claude Code
+- Free Render service `wayfarer-ohio`, in the same region as the database, built from `rework`. The old server is unchanged and still live.
+- It has no database values yet, so it refuses to start (`ProductionGuard`). Nothing about speed or saves has been checked on it. Next
+  steps are in `QUEUE.md`, "Waiting on Andrew".
+
+## 2026-12-26 · Players no longer queue behind each other (not deployed yet)
+- **By:** Claude Code
+- **Found by a load test:** every command from every player took one shared database lock, so the whole server did one command at a time.
+  The server is in Oregon and the database in Ohio, so each one also waits on several long trips.
+- **Now** solo commands share that lock (each changes only its own save, which its version number protects). Co-op, guild and hero
+  switching still run alone, and get their turn in order (`SocialStore.share` and `lock`). No table or save changed.
+- **Measured** on this PC with a simulated 50 ms distance, ten players: 2.6 to 8.8 commands a second, usual wait 2.2 to 1.0 s, worst 12.9 to
+  1.3 s. The local driver makes extra trips, so live waits should be shorter; live speed was not measured.
+- **Checked:** `SaveLockTest` (three tabs per hero pressing at once: nothing lost or paid twice; co-op work stays alone and is not starved)
+  on the local database and on real PostgreSQL in GitHub Actions; full tests.
+
+## 2026-12-26 · Bug check of everything waiting to go live
+- **By:** Claude Code
+- **Fixed:** Ten Bells wins went into the creature journal, and Ten Bells and friendly duels counted toward wins and win streaks, so
+  losing a duel "for nothing" reset your streak. Neither counts now (found before it went live).
+- **New test, `RandomButtonsTest`:** bots press every command in random order with values the game shows, in all three homelands and at four
+  levels, and check for crashes, impossible amounts and saves that won't reload. A one-minute run was clean; 18 rarer commands were never
+  accepted in it (such as gifts, home decorating, puzzles and the tower), so they rest on their own tests. New commands join by themselves.
+- **Old saves:** 120 saves written by the live version's own code, some mid-fight, opened unchanged in the new one and played on.
+- Server, duel, key, sound and music changes were also read through; nothing else found. Not checked on a real phone.
+
+## 2026-12-26 · Errands for your squires and disciples (task 73, not deployed yet)
+- **By:** Claude Code
+- Followers only fetched materials. Now you can send each on an errand (scout, market, village). It lasts five won fights, never a clock,
+  and they fetch nothing meanwhile. Back in town they tell you how it went (18 short tales), bring a little, and grow braver, sharper or
+  kinder by what you ask of them (`src/Errands.java`; flags `errand:` and `grown:`, no database change).
+- **Rewards:** the first pay nearly doubled early coins when all three went to market; cut to under half a fight's coins per fight at level
+  5 and about a fifth later, and a test holds it there.
+- **Checked:** full tests (4 new, one through real fights); seen with a Nine Peaks hero on desktop and an upright phone, no page errors.
+
+## 2026-12-26 · Foes who can talk, talk (not deployed yet)
+- **By:** Claude Code
+- Bandits, pirates, cultists, raiders, goblins and the named bosses say a short line at the start of some fights and at half health
+  (`play/banter.js`). At most two a fight, hidden while a blow is coming, never the same line twice running. Beasts stay silent.
+- **Checked:** a boss fight on desktop (both lines, none over a tell); the look on both phone shapes; no page errors. Not in co-op.
+
+## 2026-12-26 · A tested backup for every save (task 40)
+- **By:** Claude Code
+- `scripts/backup.ps1` saves, checks and restores every account and save (`src/web/SaveBackup.java`; how-to in `docs/DEPLOYMENT.md`). Saving
+  only reads. Restoring refuses a database that has players, and a damaged file. It won't write inside a git folder, because the file
+  holds password hashes and this repo is public.
+- **Checked:** round trip on the local database and, in GitHub Actions, on real PostgreSQL 17 (new `backup` job); damaged files, occupied
+  databases and forgotten tables are tested. **Never run on the live database:** no backup of the live saves exists yet.
+
+## 2026-12-26 · Somebody new at the middle stop of each road (not deployed yet)
+- **By:** Claude Code
+- The middle stop of every road was the same spring-or-supplies choice. One of six guests now rests there too, different from walk to
+  walk and with their own people in Cindergard, the Nine Peaks and the Wilds: healer, smith, cook, trainer, storyteller, forager.
+- **A trade, not an extra:** taking the guest's offer uses up the stop. Settled when you set out, so reloading changes nothing; pay follows
+  the road's level (`src/Waystop.java`).
+- The stop's text ran off the panel on desktop. What each choice does now shows when you highlight it; the road's story line is in the
+  banner on arrival.
+- **Checked:** full tests (5 new). Bots of all four classes on four roads win 44-48 of 48 whichever choice they take. Seen with a hero of
+  each homeland, on desktop and both phone shapes (the last text change only on desktop and a sideways phone); no page errors. The Wilds
+  guests are tested but not seen in game.
+
+## 2026-12-26 · Creature journal for every homeland (not deployed yet)
+- **By:** Claude Code
+- The journal only listed Cindergard's 24 monsters, for everyone, and lived in the browser. Now it covers every region of the kingdoms you
+  know, your homeland first, with each foe's weakness, resistance, the fitting that bites it, boss advice and how often you beat it.
+- **Kept in the save** (`src/Journal.java`, flags `beast:<name>:<wins>`; no database change). Older heroes keep what their browser noted,
+  and guardians of roads they cleared count as beaten. It is fetched only when opened (`/api/journal`).
+- **Not counted:** practice fights, duels, co-op.
+- **Checked:** full tests (4 new); two real fights on a Nine Peaks road recorded; seen on desktop and at phone size, no page errors.
+
+## 2026-12-26 · Road events for each homeland (not deployed yet)
+- **By:** Claude Code
+- **People on the road** (task 63): 21 small meetings on the map instead of 6. Four can happen anywhere, seven belong to Cindergard, six to
+  the Nine Peaks and four to the Wilds; the place you stand in decides. None repeats until you have seen them all. They use the animated
+  townsfolk already in the game instead of old tiles. Outcomes are in `RoadEvents.java`, words in `core.js`.
+- **Balance:** no choice pays more on average than about one fight's XP, or more coins than the old best choice. The cap of 15 a day stays.
+- **Checked:** full tests (every choice does something, none kills, both sides offer the same choices); all seen on the map, one played
+  through at phone size.
+
+## 2026-12-26 · First visit opens about 1.5 seconds sooner (not deployed yet)
+- **By:** Claude Code
+- The map no longer waits for pictures the player can't see at the start (the other homeland's towns, landmarks, outer streets, riding
+  strips). See-through stand-ins hold their place and the pictures fade in (`artSoon` in `art.js`, list `mapArtFar` in `world.js`).
+- **Measured** on a slowed connection (about 10 Mbps, 60 ms), nothing cached: Cindergard on a desktop 5.6 s to 4.0 s, two runs each; Nine
+  Peaks at phone size 6.5 s to 5.0 s, one run. Return visits are cached and should not change much. The server's wake-up is separate.
+- **Checked:** every deferred picture ends up in place at its right size; leaving the map mid-download and coming back works (a bug there
+  was found and fixed); no page errors; full tests. Not on a real phone.
+
+## 2026-12-26 · Three co-op dungeons for the Nine Peaks (not deployed yet)
+- **By:** Claude Code
+- **New** (tasks 27 and 59): the Fox Shrine (levels 1-6, open from the start), the Boiling Grotto (16-25, after route 14) and the Buried
+  Bell Court (31-40, after route 17). All four older dungeons were in Cindergard. They use pictures already in the game.
+- **Bosses:** the Grotto Salamander opens with poison. The Bell Arhat guards, then strikes heavily every other beat.
+- **Menu:** your homeland's dungeons come first; the other homeland's locked ones stay hidden until you earn them.
+- **Checked:** co-op bots in real time, all six class pairs: skilled pairs won 6 of 6 in each. Never dodging won 6 of 6 in the Fox Shrine
+  (meant for new heroes), 3 of 6 in the Grotto and 0 of 6 in the Bell Court. All three boss rooms seen on desktop, the Bell Court also on
+  an emulated upright phone, the menu on both phone shapes. Not played start to finish by hand, and not on a real phone.
+
+## 2026-12-26 · Road summary; the last two unseen win screens (not deployed yet)
+- **By:** Claude Code
+- **Road summary** (task 26): finishing a road shows the XP, coins, gear, sold gear and trophy it gave, and which gear beats what you wear.
+- **Bug fixed:** since fights became real time, the server's tally for a road left out everything the fights paid. Only the tally was
+  wrong; heroes always got their rewards.
+- **Menus on a computer:** a menu with much text and three buttons or fewer now gives the text a wider column.
+- **Small fixes:** a boss's name showed twice above it in a fight and stayed floating afterwards; the region message read badly in the Wilds.
+- **Checked:** full tests (new one for the tally). Seen on desktop and both emulated phone shapes: the summary, a Great Hunt win (Old
+  Mossback), a Lantern Crypt win and the co-op rescue screen. Test heroes' saves were edited to reach them quickly.
+
+## 2026-12-26 · Music for every place, six more hidden places (not deployed yet)
+- **By:** Claude Code
+- **Music** (task 39; `play/music.js`): roads and villages were silent, because they asked for tunes that did not exist, and the rest was
+  random notes. Now each homeland has its own instrument and scale, with a tune for the map, towns, villages, roads, the pack, fights and
+  bosses. Also wind, birds (not in winter) and dripping caves. All made in code; nothing to download. The volume settings cover both.
+- **Hidden places** (task 57): six more, three in each homeland, with three new puzzles: weights that make an exact sum, ice you slide
+  over, and mirrors that turn a beam. 80 coins each, once.
+- **Test fix:** GitHub's tests failed after the Wilds commit because two files had Windows line endings when stamped. The stamping
+  script now fixes line endings itself; GitHub's run passed again.
+- **Checked:** full tests (each puzzle solvable, none trivial); all six solved by clicking and reachable on foot; both phone shapes
+  emulated; all 21 tunes measured for clipping, clicks and gaps; tunes switch, mute and turn off. Nobody has listened to them yet.
+
+## 2026-12-26 · Wilds ground and scenery (D4) in the hidden Wilds
+- **By:** Claude Code; pictures by ChatGPT (art branch, 3bed205)
+- The four Wilds regions now use their own ground, scatter and scenery instead of borrowed ones. Still hidden behind `/play/?wilds`.
+- **Changed for the game** (originals untouched on the art branch): the 16 cells of each ground had darker or lighter edges that drew a
+  grid, so the game's copies are evened out. The huts in the scenery strips are not scattered, and trees come up more often.
+- **Map fixes, Wilds only:** soft borders between grounds instead of square steps, and painted ground right up to Elderlodge.
+- Other kingdoms load none of this art. `town-icon-elderlodge` is in the game files but nothing shows it yet.
+- **Checked:** full tests; all four regions on desktop, Whitepine and Heartwood on phone sizes, a Cindergard map; no page errors. Not on
+  a real phone.
+
+## 2026-12-26 · Friendly duels, your own keys, clearer signs (not deployed yet)
+- **By:** Claude Code
+- **Friendly duels** (task 60): on the map, "Meet" another player, then Friendly duel. You fight a copy of their hero, played by the
+  game, so lag can't spoil it. They must be online to be challenged, and they are not told. Levels are evened out; part of what
+  their gear and training add is kept. Nothing is won or lost except a count of wins. Their save is only read. Bots, all classes in
+  both kingdoms at levels 5, 35 and 70: attack-only wins 0 to 4 of 12, 8 dodges in 10 wins 7 to 12, near-perfect wins all.
+- **Keys** (task 35; Settings, Keys; hidden on phones): `keys.js` turns a chosen key into the usual one, so scenes need no changes.
+- **Colour-blind cues** (task 37): fight tells already had shapes. Added: "CLEAR" and blue when you are off marked ground, and dots on
+  rare, epic and legendary gear in the pack.
+- **Fixed on the way:** other players stayed as the old blocky figure when their picture loaded late; the "adventurers online" line
+  sat behind the health bar; the area tip covered a boss's health bar.
+- **Checked:** full tests; duels on screen on desktop with a hero from each kingdom and on an upright phone size, no page errors; key
+  changes, gear dots and the CLEAR sign on desktop. Settings, What's new, Ten Bells and larger text also looked right on the upright phone; Ten Bells and the pack
+  sideways too. Not seen: a duel won on screen, a real phone.
+
+## 2026-12-26 · Ten Bells, seasons, comfort settings, tests on every push (not deployed yet)
+- **By:** Claude Code
+- **Ten Bells** (task 58; Menu, Adventure tools): ten foes in a row, the same for everyone that week, from level 10. Best score and
+  time are kept for the week, coins once a week at 3, 6 and 10 bells, nothing lost by falling. No board of other players' scores:
+  that needs a database change. Bots, all classes in both kingdoms at levels 12, 35 and 70: attack-only stops at bell 4 to 5, 8 dodges in 10
+  reaches 7 to 10, near-perfect reaches 10. Two to seven minutes.
+- **Seasons** (task 61): spring, summer, autumn, winter, four weeks each (winter now). One trade gathers one more, autumn pays more
+  for materials, a seasonal wanderer appears on roads already cleared, and the map's ground and air change. First walks never change.
+- **Settings:** music and effects loudness, screen shake off, larger panel text on phones, and What's new (`play/news.json`, written by
+  `scripts/update_history.py`).
+- **Tests on every push:** `.github/workflows/tests.yml` runs on GitHub, not Render.
+- **Checked:** full tests, also run as if in each other season (two tests would have failed next autumn; fixed). Played in the desktop
+  browser: Ten Bells start, change of bell and finish, settings, news, winter and autumn. Not checked: a phone, sound by ear.
+
+## 2026-12-26 · Art order updated, build chat closed
+- **By:** Claude Code
+- `docs/art-packs/ORDER.md` now has the order given to Andrew, with the Wilds moved up and the first ChatGPT prompt. Notes only;
+  nothing new to deploy.
+
+## 2026-12-26 · Broken on sideways phones: road stops had no buttons (deployed)
+- **By:** Claude Code
+- **Was live since the sideways-phone menus (59f5f18):** on a phone held sideways the waystation, task, route-complete and
+  defeat screens showed no choices, so the hero was stuck until the phone was turned upright. Now they open like other menus.
+- Went to the live game with the whole batch since 5bcc153. That is over the daily limit (Render lists six deploys earlier on
+  2026-12-26, counting all chats), under the broken-game exception, and replaces the deploy planned for 2026-12-27.
+- **Checked:** full tests; rescue, scout, spring, task, complete and defeat on an emulated sideways phone in both homelands;
+  rescue and scout also upright; selling five materials both ways.
+
+## 2026-12-26 · Every co-op dungeon room checked on a phone
+- **By:** Claude Code
+- What to do now (dodge, disarm, the boss's task) shows in the phone's own readable text line instead of tiny, overlapping
+  words in the picture. Each room's own button (Disarm, Sever the roots) comes first, not off the edge of the screen.
+- The end screen lists the rewards. On shorter upright phones the move pad no longer runs into the buttons below it.
+- The Rootbound Warden (stone golem) and the Mistbinder (dark cultist) use painted stand-ins instead of old drawings.
+- **Checked:** full tests; all four dungeons played by two scripted heroes, one phone upright and one sideways, with health
+  topped up and foes weakened. The Lantern Crypt run stopped at the rescue screen, so its victory was not seen. Not hand-played.
+
+## 2026-12-26 · New heroes reach the map sooner, and in the right town
+- **By:** Claude Code
+- **Bug fixed, never live:** since the Wilds groundwork (4eebc87), Nine Peaks heroes started at Cindergard's gate instead of
+  Cloud Gate. Now covered by a test.
+- The opening scene fetches the map's art while its lines are read: the wait for the map after it fell from about 3.6 to 1-2
+  seconds at 10 Mbps when the opening is watched for a few seconds. Skipping at once saves less.
+- On a sideways phone the map was built twice after the opening; now once.
+- **Checked:** full tests; both homelands, sideways and upright phone, and desktop in the browser. Known and harmless: on a
+  sideways phone the opening restarts once at the start, so the console may say "Texture key already in use".
+
+## 2026-12-26 · Race times measured, and the flaky browser checks explained
+- **By:** Claude Code
+- Measured the shortest walkable way round all six races from both homelands: a clean gallop beats gold by 18 to 29%, and
+  running on foot takes silver or bronze. No change needed. Nobody has ridden one by hand yet.
+- Browser checks right after a server start sometimes had no hero. The helper signed up while the page was still opening its
+  session; it now waits (`docs/BROWSER_CHECKS.md`). The game itself signs up fine on a fresh start. No game code changed.
+
+## 2026-12-26 · A stall at home
+- **By:** Claude Code
+- Spare gear can go on a stall in your home (one to three places, by house size). It sells for one and a half times the shop's
+  price once you have won eight fights; until then you wait, and you cannot take it back.
+- **Checked:** full tests, one of them that buying from the shop to sell here never pays; a piece put on it in an emulated phone.
+
+## 2026-12-26 · Four fixes from the third bug check
+- **By:** Claude Code (bug check by a separate agent; it found no way to gain or lose anything by cheating)
+- The training yard brings you back to where you stood, shows your tally when you leave, and its partner keeps up with you past
+  level 20. Joining or finishing a festival now says what you got. Race boards take less time to place when the map loads.
+- **Checked:** full tests; the return and the tally in the browser.
+
+## 2026-12-26 · Nine Peaks class arts at full strength in co-op
+- **By:** Claude Code
+- In dungeons a class art now leaves the same helpers it does alone: the floating sword or array strikes as the foe attacks, the
+  ring of blades, ward or bell takes a blow (also for the partner standing in front), smoke softens the next one, and the
+  Assassin's double repeats moves. The party view counts them. Only Heaven's Mark stays solo, since dungeons have no talismans.
+- **Checked:** co-op balance, boss and class tests still pass, plus a new test of the sword and its ring. Not seen on screen.
+
+## 2026-12-26 · The Academy's hall
+- **By:** Claude Code
+- Menu, Pastimes, The Academy now leads into a hall you walk about in (once your home region is cleared): the visiting masters,
+  the Party Board, the Great Library (creature journal, deeds, adventurers) and the way out to the training yard. It borrows the
+  library rooms. Left: the city outside (needs art) and a player market (needs its own rules against abuse first).
+- **Checked:** closed and open gates, all four corners and a trip to the yard, in an emulated phone for both homelands.
+
+## 2026-12-26 · Training yard
+- **By:** Claude Code
+- Menu, Adventure tools, Training yard, for every hero from level 1: a wooden post that swings but never hurts, or a sparring
+  partner of your own level who hits back. Leaving always works and tells you your damage a second. Nothing counts: health,
+  potions, meals, technique mastery, deeds and festival lists end as they began. Cedric's duels moved onto the same screen.
+- **Checked:** tests for all four classes that the save is the same before and after; played a few seconds in a desktop browser.
+
+## 2026-12-26 · Weekend festivals
+- **By:** Claude Code
+- One of four festivals is on every Friday to Sunday (UTC), named for each homeland: Harvest Fair, Riders' Day, Lantern Night,
+  Makers' Fair. Join under Menu, Pastimes: three small things you would do anyway, then a keepsake for your home and 60 coins,
+  once per weekend. Each comes back every four weeks, so nothing is lost for good. `src/Festivals.java`.
+- **Not done:** towns look the same during a festival; decorations wait for art.
+- **Checked:** full tests (dates, turns, one payment, real counters); joined and read in an emulated phone.
+
+## 2026-12-26 · Visit a friend's home; seven fixes from the bug check
+- **By:** Claude Code (bug check by a separate agent)
+- Walk up to another player on the map and look in at their home, if they have opened their door (home panel, off by default).
+  A visitor sees the room and its furniture only: no gear, coins or account name. `src/web/VisitController.java`.
+- Fixed: homeowners with old saves get their trophies and letters; the hero stands still while gathering by the road, and the
+  work counts even if you leave; a refused cast no longer uses up the spot; the chosen manual art shows in co-op too; tapping to
+  walk keeps the race arrow; towns passed in a race unlock fast travel.
+- **Checked:** full tests; in two browsers a closed door refused and an open one let a phone visitor in and out again.
+
+## 2026-12-26 · Road races
+- **By:** Claude Code
+- Six timed races between towns, from a noticeboard by the road outside each start. Follow the arrow from town to town; bronze,
+  silver and gold each pay once (20, 40, 80 coins, double on the Long Road). Gold wants a horse. No fee, nothing to lose, and
+  wandering foes leave a racer alone. Times come from the real map's shortest ways; the server keeps the clock. New deed.
+  `src/Races.java`, `play/races.js`.
+- Fixed: the riding badge showed both of its two pictures at once.
+- **Checked:** full tests; all six boards stand for both homelands; one race finished in the browser on desktop and an emulated
+  phone by placing the hero at each stop. Nobody has ridden one at full speed, so the medal times still need a real try.
+
+## 2026-12-26 · Letters at home
+- **By:** Claude Code
+- Twelve letters reach a hero who owns a home, from the innkeeper, the smith and the friend of their homeland. Each comes once,
+  because of something done (first road, first harvest, a pet, a hundred wins, the last boss), never on a timer. Each encloses a
+  dish, a few coins or a piece of furniture. Old letters can be reread. `src/Letters.java`.
+- **Checked:** full tests (every letter opens for every homeland); one letter opened in an emulated phone, no console errors.
+
+## 2026-12-26 · Combat plan finished: choose your manual art
+- **By:** Claude Code
+- A hero with several manuals picks which art is always ready in a fight (Hero & settings, Build & skills). That was the last
+  open item of "Read, Break, Finish". What is left is Andrew's feel check on a real phone ("Waiting on Andrew").
+- **Checked:** server and client tests. The new buttons were not looked at on screen.
+
+## 2026-12-26 · Area map on phones; four fixes from the bug check
+- **By:** Claude Code (bug check by a separate agent)
+- On a phone the area map lists its places as buttons, nearest first, instead of hiding tiny pins behind the panel.
+- Fixed: in co-op, a partner covered by Protect no longer also "parries" the blow that lands on the protector; the gear hint no
+  longer points at gear in the home chest; equipping from the chest needs room in the bag; older saves get their trophies.
+- **Checked:** full tests with a test for each server rule except the hint; fast travel from the list in an emulated phone.
+
+## 2026-12-26 · Wayside spots (bigger continent, step 3)
+- **By:** Claude Code
+- Ninety fishing banks, herb patches and ore outcrops lie along the roads, the same places every visit. Walk up and work one
+  with the usual timed play; it rests until you next open the map. Same server rules and costs as the gathering menu.
+- **Checked:** all ninety reachable from both homelands, one worked on screen, no console errors.
+
+## 2026-12-26 · A home of your own
+- **By:** Claude Code
+- Any empty house you can walk into is for sale (500 coins, 100 to move, two extensions). Inside: carry furniture and put it
+  down where you stand, a trophy for each region's boss you beat, a chest for spare gear, and a garden that grows with
+  fights won, not time. Menu, Pastimes, "Go home" opens it from the map. Comfort only; it never touches a fight.
+- Uses art already in the repo. Everything is stored in the hero's existing flags: no database change, and gear in the chest
+  stays in the save.
+- **Checked:** `HomesTest`, full tests, bought and furnished on screen on desktop and an emulated phone, both homelands.
+  Not yet: friends visiting, outfits, an attic of saved layouts.
+
+## 2026-12-26 · Combat: each region leans on its own foes and tells
+- **By:** Claude Code
+- Every ordinary foe now has a family. From level 6, armoured foes gather and then land one big blow, casters wind up
+  something to interrupt or feed on you, swift foes strike twice, and river and marsh foes poison. Before this most Nine
+  Peaks foes only swung.
+- Two weak spots found by testing more fights per check: a Warden could mash through the White Lynx (5 of 8 tries, now 0),
+  because thorns paid for being hit (20% down to 12%); and the Lich Acolyte dragged on for a Cleric (heals less now).
+- **Checked:** full tests, with the mash check on eight different fights and twice the pacing seeds. Not played by hand.
+
+## 2026-12-26 · Combat: partners break a foe and finish it together
+- **By:** Claude Code
+- Co-op foes have a break bar both partners fill, by dodging, parrying (a late strike against a quick blow at one partner),
+  interrupting or Flow techniques. Plain strikes do not fill it: that let button-mashers win too often. A full bar drops the
+  foe; each partner has one finisher and the second hits half again as hard. "Plain fights" still works per hero.
+- Fixed: a co-op foe's coming blow lost its danger ring on 2026-12-22 (a comment had swallowed the code). It was live too.
+- **Checked:** full tests; bot pairs; a two-browser fight on an emulated phone (bar, drop, both finishers). Not by hand.
+
+## 2026-12-26 · Combat: marked ground; the fight bar keeps class and sect arts
+- **By:** Claude Code (bug check by a separate agent)
+- The fourth tell: an elite's heavy blow (level 8 up) or a desperate boss's falls on a ring of ground. Walk out or dodge;
+  the foe is then stuck for a moment and its break bar fills. Same damage as before; plain fights unchanged.
+- The bug check found that the new shorter bar hid the Nine Peaks class art and sect technique (never deployed). Fixed: those
+  always stay. Co-op uses the same rule, so a high-level hero sees their ultimate there again.
+- **Checked:** tests; bots; the ring, walking out and the opening in an emulated phone fight. Not tried by hand.
+
+## 2026-12-26 · The Wilds: ground, camps and co-op
+- **By:** Claude Code
+- The northern land is four regions with roads: Windsea Plains, Mossfall Wood, Whitepine Taiga, the Heartwood. Three small
+  camps (Longgrass, Snowline, Last Fire) each have a keeper, a waystone, fast travel and their region's roads; Elderlodge's
+  gate now lists Mossfall only. Twelve sights to find. The area map shows the Wilds by itself. All with borrowed pictures.
+- In co-op a Wilds hero's companion and class mechanic now work.
+- **Checked:** every camp, door and sight is reachable on foot; Cindergard and Nine Peaks maps unchanged; full suite passes.
+
+## 2026-12-26 · The Wilds: Elderlodge and Mossfall Wood with stand-in art (task 45, first pass)
+- **By:** Claude Code
+- Hidden: the homeland card shows only on `/play/?wilds`. A Wilds hero's map gets a northern band (`openNorth`) with
+  Elderlodge, its townsfolk, the road gate and Mossfall ground; the companion follows on the map (creature art); a
+  Companion menu; the tracker follows the Wilds roads. Other homelands' maps and lists are unchanged.
+- Also fixed: the hidden kingdom's roads and regions no longer appear in other players' game at all.
+- **Checked:** emulated phone: create, intro, town, take a road, fight. Not checked: interiors, the Great Hunt from the
+  screens, co-op. All art is borrowed.
+
+## 2026-12-26 · The Wilds: inn, lodge house and companion in fights
+- **By:** Claude Code
+- Elderlodge's fire hall and lodge house work (sit by the fire, Seasons, Great Hunt button); each homeland's ladder words
+  and origin names come from its own file; the companion walks the road and stands by in fights (art only).
+  `tests/play_regression_test.cjs` passes again (stale stubs).
+- **Checked:** emulated phone screens; client tests. The Great Hunt itself only by the server test.
+
+## 2026-12-26 · Fixed live: the game froze on returning to the map
+- **By:** Claude Code
+- A hero past the first rank or realm froze the whole game on coming back to the map, until a reload: the glow, horse and
+  bonded weapon were reused after the last visit destroyed them. Reproduced on the live code (0 frames), gone after the fix.
+- `tests/play_regression_test.cjs` now fails if a picture made on demand is not reset.
+- A fourth deploy that day, allowed as a broken-game fix.
+
+## 2026-12-26 · The Wilds: companion orders; fewer buttons in a fight
+- **By:** Claude Code
+- The companion attacks, guards (takes one blow in nine) or fetches coins; set in its menu. A fight shows four techniques
+  and the ultimate (a saved loadout decides), for every kingdom. Closer stand-in backdrops for the four Wilds regions.
+- **Checked:** emulated phone: all four regions, tracking, calming, the Great Hunt (a loss) from the screens; bots with
+  each order in the Great Hunt. Not seen on screen: a Great Hunt win, co-op.
+
+## 2026-12-26 · The Wilds: tracking and calming; bug check of the day's work; tests 20 times faster
+- **By:** Claude Code (bug check by a separate agent)
+- **Tracking:** once per trip, read three signs and find a rare beast, one per region (`WildHunt.java`). **Calming:** a worn
+  beast leaves in peace if two of its blows miss while you hold back: extra Kinship, no loot. Screens for both.
+- **Fixed before going live:** other players shown at the wrong place on the bigger map; heroes with four regions from
+  mixed kingdoms would have lost the Endless Tower; the explored share dropped for old saves; Cloud Gate's road line.
+- **Tests:** bots read only the fight, not the whole view; the suite runs in about a minute in three processes.
+- **Checked:** full suite, `WildHuntTest`.
+
+## 2026-12-26 · The Wilds: plains, taiga and Heartwood (tasks 46 to 48, first pass)
+- **By:** Claude Code
+- Three regions, routes 27 to 35, the Thunder Elk, White Lynx and Rootwyrm with their own patterns. Still hidden; all art
+  borrowed. The Endless Tower now opens on Ashwing or on clearing all four regions of any kingdom.
+- **Checked:** `WildsTest`: a skilled bot clears all twelve roads with each class; attack-only fails the three later
+  bosses. Not checked: these regions on a screen. Not built: class moves of their own, companion commands, tracking,
+  calming.
+
+## 2026-12-26 · A bigger continent (step 2)
+- **By:** Claude Code
+- Places are still written on the old 760 x 285 sketch and spread by `SPREAD` in `core.js` (1.7 across, 1.4 down) to
+  1292 x 399. Towns keep their size. Explored ground carries over (`fog-v4`). Scenery is made when first seen and the
+  area-map picture is written as pixels, so map start got faster (about 0.55 s to 0.4 s in software rendering).
+  A Nine Peaks hero's area map now shows Cloud Gate from the start.
+- **Checked:** every town, door and find reachable by flood fill for both kingdoms; emulated phone and desktop. Not on a
+  real phone. `tests/play_regression_test.cjs` fails with or without this change (`URLSearchParams is not defined`).
+
+## 2026-12-26 · The Wilds: server side of Mossfall Wood, classes and companion (tasks 43, 44)
+- **By:** Claude Code
+- `resources/kingdoms/wilds.json` marked `"hidden": true`: Mossfall Wood (routes 24 to 26, Old Mossback with its own
+  pattern), Kinship, Seasons, the Great Hunt (the Pale Stag), words and townsfolk, two taught moves a class. Players are
+  not offered it; only `/api/character` with `homeland:"wilds"` reaches it.
+- `WildArts.java`: wolf, hawk or bear that joins every third strike and grows with the Season; Warden thorns, Hunter weak
+  spots, Shaman storm, Beastmaster lunges. No client, art or map for it yet.
+- **Checked:** `WildsTest`: all four classes clear the three roads and win the Great Hunt 10/10 playing carefully;
+  swinging without dodging stops at Old Mossback and wins 0/10 hunts.
+
+## 2026-12-26 · The world loads in pieces (bigger continent, step 1)
+- **By:** Claude Code
+- The base ground is painted in 32-tile pieces around the camera (`GroundPieces`) over a small whole-world picture, and
+  the fog is half as fine, so a much bigger map fits a phone. It looks the same.
+- **Checked:** emulated phone, both kingdoms: map start about 0.77 s to 0.55 s in software rendering; same view before and
+  after; desktop area map and the March. Not on a real phone.
+
+## 2026-12-26 · Kingdom words moved into data (task 41, server)
+- **By:** Claude Code
+- Followers, charms, natal prefix, dish names, townsfolk and their stories, villages, board opponents, move names and the
+  visiting master now live in each `resources/kingdoms/*.json` under `words`, checked at load. The server no longer
+  chooses between "Nine Peaks or else Cindergard" for them, so a third kingdom cannot fall back to Cindergard's. Teachings
+  are keyed by kingdom id. Saves unchanged. The new-hero screen, opening scene, welcome panel, class names and hero art
+  now come from a `KINGDOM_UI` entry in each `play/kingdoms/*.js`; the new-hero screen takes any number of homelands. Also fixed: a new Nine Peaks hero's first log line no longer says Cindergard.
+- **Checked:** full test run (server); new-hero screen and opening scene in a browser, desktop and emulated phone. Terrain checked first on an emulated iPhone, both kingdoms, no console errors.
+
+## 2026-12-26 · Part 12 terrain art in the game
+- **By:** Claude Code (art by Codex, merged from `art/outlined-pixel-hero-test`)
+- New road paintings (the March too, now soft paths), new town cobble and flagstone, rounded street edges, quieter scatter.
+  Re-encoded at the usual WebP quality, about half the size. Border strips are in the repo but unused: each repeats one
+  zigzag, so the soft blend stays.
+- **Checked:** full test run; browser shots of a capital gate, a village, Cloud Gate and a road, no console errors. Not
+  checked on a phone. No `rework` push.
 
 ## Part 12 terrain art · Codex
 - Exported 3 roads, 17 biome borders, 2 town surfaces and 12 scatter strips as PNG and lossless WebP. Checked border bands against source pixels and previewed terrain in isolated Phaser with emulated phone layouts.
+
+## 2026-12-26 · Phone screen sweep and three fixes
+- **By:** Claude Code
+- The welcome panel returned after every trip if closed; "Back" from Adventure tools screens went to the main menu; Nine
+  Peaks heroes were offered Cindergard practice duels with Cedric.
+- **Checked:** emulated phone, Nine Peaks hero: guild and shared house, Stats, Adventure tools, Build, herb shop; no console
+  errors. Full test run. Duel button change not seen in the browser. No `rework` push.
 
 ## 2026-12-26 · Saber walk and attack test
 - **By:** Codex (branch `art/outlined-pixel-hero-test`)

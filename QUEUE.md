@@ -3,12 +3,32 @@
 Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 
 ## In progress
+- **finish d4** (Codex, art/outlined-pixel-hero-test). Verify hidden map and use the Elderlodge pin and route art.
 - **give summary of what you did so far and then start that** (Codex, art/outlined-pixel-hero-test). D4 sources saved. Check in game with actual terrain and scenery loaders before D3. Then D3 D5 D1 D2 D7 D8 D6 D9 D10. Keep Wilds hidden pending art and play checks.
 - **can you finish the rest of p12** (Codex, art/outlined-pixel-hero-test). Paused after terrain exports. Map integration and full map check open. Andrew: finish it in full and write me all the parts we need to finish (Codex, art/outlined-pixel-hero-test). F and A3, B icons, G3-4, I5-6 and H UI exported. Open A1-2, B effects, C, D, E, G1-2, H effects, I1-4. Integration and browser check pending. Finish remaining sections. Keep scenes calm and readable, light martial arts influence, fewer pagodas, lanterns, red and gold accents or ornaments.
-Nothing right now.
-
-**Art:** hero walk/attack test made and checked in an emulated phone. Terrain sources ready for integration
-(`docs/art-packs/ORDER.md`).
+- **"start continuous building while chatgpt does art"** (Andrew, 2026-12-26; Claude, `claude/continuous-build-1226`). Work that
+  needs no art or decision. Done, on `main`, waiting for the next push to `rework`: Ten Bells, seasons, comfort settings, tests on every push, friendly duels,
+  own keys, colour-blind cues, music and place sounds, six more hidden places, road summary, three Nine Peaks co-op dungeons, a faster first visit, road events for each homeland, the creature journal for every homeland, guests at the middle stop of each road, lines for foes who can talk, errands for followers, players no longer queueing behind each other. Three pushes to `rework` were already used on 2026-12-26, so deploy on 2026-12-27 or later. Every
+  win screen has now been seen. Next: more numbered tasks in `docs/NEW_AREAS.md` that need no art.
+- **"Build and plan for game development"** (Andrew, 2026-12-26; Claude, `claude/tender-dirac-ym8amr`). Everything that needs no
+  art, real phone or decision is built and live since 2026-12-26 15:19 UTC (bc18d24). The chat is closed. Next: Andrew's answers
+  ("Waiting on Andrew"), then art in the order of `docs/art-packs/ORDER.md` (its first prompt is there). Andrew: "when you get there you can build the wilds".
+  Andrew, same chat: "Continuously build and be optimal and get everything done and run bug checks in code"; separate
+  Sonnet agents do the test runs and bug checks while the main chat builds.
+  - **Works:** kingdoms mostly as data; the bigger continent (1292 x 399); the Wilds hidden behind `/play/?wilds`: four
+    regions, twelve roads, four great beasts, companion, Great Hunt, Elderlodge. `WildsTest` covers all four classes.
+  - **The Wilds is built, waiting on art** (`docs/art-packs/PART-12.md` section D; point the stand-ins in `art.js`,
+    `route.js`, `wilds.js` at it). D4 is in and passed its map check on 2026-12-26, so D3 (five backdrops) is next, then D5, D1, D2,
+    D7, D8, D6, D9, D10. ChatGPT stopped on 2026-12-26, nearly out of usage. For new ground sheets: no shading at cell edges. Unhide only when it looks right.
+  - (3) townsfolk, life and crafts, (4) combat, classes and balance, (5) map, Academy and small items: built.
+  - Town paving and outskirts (`world-art.js` `paveTown`, `OUTSKIRT_*`) only know two kingdom styles; add the Wilds with its art.
+- **A bigger continent** (Andrew, 2026-12-26). Ground, wayside spots and quick travel (map and waystones) are in. Left: a few
+  more small sights in the emptiest stretches, best done with the new art.
+- **Part 12 art, the rest** (started by Codex): terrain is live, not seen on a real phone. F4
+  backdrops and the remaining sections need ChatGPT. Keep scenes calm, light martial-arts flavour, fewer pagodas,
+  lanterns, red and gold.
+- **Phone terrain check** (2026-12-26): passed in an emulated iPhone, both kingdoms, no console errors. Cosmetic only, left
+  for the rework: the welcome panel is see-through over the map; far-road fog has a hard edge.
 
 ### What Andrew wants (said 2026-12-25)
 1. **Combat that is super fun and not a headache to grind**, clean and responsive. Plan "Read, Break, Finish" at the end of
@@ -40,7 +60,8 @@ Nothing right now.
   and weapons that get confusing maybe even do add certain weapons that do better against certain things etc"
 
 - "Just like make it a full in depth game not just a fighting sim etc"
-- "Queue buying property like houses and stuff and animal crossing feel to decorate low priority maybe also a storage for
+- (Home, decorating, chest and garden built 2026-12-26; letters and road races too; friends visiting too; festivals too; a stall at home too; left: dyes and outfits, and festival decorations in towns (both need art).)
+  "Queue buying property like houses and stuff and animal crossing feel to decorate low priority maybe also a storage for
   your items and add like things since it's not realistic to carry everything on you always etc. upgraded bags etc you know
   all small stuff like that think of more things" (low priority)
 - "Also make sure names of towns etc isn't corn ball names important should feel realistic but not too hard to understand"
@@ -70,8 +91,6 @@ the designs until the night of 2026-12-26, so everything that needs no new art c
     festivals, board game (done: Watchfires), seasons. (Also done: pets with stand-in art, six hidden places as the first secret realms, squires and disciples, the Academy's Teachers' Court and Party Board; these last two wait for the next push to `rework`.)
 11. **Bigger steps:** deeper kingdoms (tasks 11 to 18), the Academy, data-driven kingdoms, the Wilds, the Gate Lands.
 - Gaps in the new work: rebuilt villages look no different (needs art).
-- Still open from earlier tasks, fitted in where they belong: co-op class arts
-  have names and follow-up hits, but not the tier helpers.
 
 ### Done in the old chat (all live)
 Handheld mode, faster map start, Taoist Seals, class art tiers, named moves and ultimates, Nine Peaks bot play-test, side
@@ -79,7 +98,7 @@ story and cave tests, Heaven's Ladder.
 
 ### Notes for a cloud session
 - `./mvnw` cannot download here. Use `mvn`, with `~/.m2/settings.xml` mirroring central to `https://repo1.maven.org/maven2`.
-- The full suite takes about 5 minutes. `docs/BROWSER_CHECKS.md` has the browser helper; software rendering needs long waits.
+- The full suite takes about a minute with `-DforkCount=3 -DreuseForks=true`. `docs/BROWSER_CHECKS.md` has the browser helper; software rendering needs long waits.
 
 ## Road to the third kingdom (stages in `docs/NEW_AREAS.md`; Andrew asked 2026-12-25, Andrew said "do everything in the order you think", 2026-12-25)
 1. Feel good now: the load time, theme and Nine Peaks items below.
@@ -100,7 +119,7 @@ with the Taoist's Seals). The live site was not checked after the last pushes.
   landmarks load after the world appears (throttled test: first visit 9.7 s to 8.7 s; return visit about 4 s, unchanged).
   Left: a first visit is still mostly pictures loaded before the world (animal strips, village buildings; old-style villages in
   `world-art.js` need their life art at create). Animal strips moved after the world on 2026-12-25 (about 0.6 s faster in a throttled test). Measured 2026-12-26: a first visit is about 3.6 MB; village buildings draw at once, so deferring far villages means
-  reordering world building (not done). The bigger wait was the server waking: about 60 s on Render, cut to roughly a third on 2026-12-26 (check the live logs). A return visit is mostly painting the ground canvas in `world.js` and
+  reordering world building (not done). Done later that day: far towns and landmarks no longer hold up the first view (5.6 s to 4.0 s on a slowed connection). The bigger wait was the server waking: about 60 s on Render, cut to roughly a third on 2026-12-26 (check the live logs). A return visit is mostly painting the ground canvas in `world.js` and
   uploading pictures, not downloading. Also check the live server's wake-up time. Failed: running the boot API calls in
   parallel caused 401 errors on the signed-out title screen (reverted).
 - **A map that makes sense** (Andrew, 2026-12-25): a real continent, big mountains on the edges, water and so on, like a real
@@ -119,19 +138,29 @@ with the Taoist's Seals). The live site was not checked after the last pushes.
 - **Two bridge pictures have nowhere to go** (`bridge-wood-plank-v2`, `bridge-stone-long-v2`): no walk-in town or road has a
   river yet. They go in with the rivers in `docs/KINGDOM_MAP.md`.
 
-## Waiting on art (`docs/art-packs/PART-12.md`, then `PART-13.md`)
+## Waiting on art (order: `docs/art-packs/ORDER.md`)
 - Part 13 (in parts 13A to 13F): weapons, crafts, fishing and gathering, foe badges, running, guide icons. Nothing waits on it.
-- Section F redesigns first: roads, borders, town ground, wide backdrops, lighter HUD, map markers, quieter scatter.
+- Section F: wide backdrops, lighter HUD and map markers are left; roads, borders, town ground and scatter are done.
 - Wide fight backdrops; today they repeat as mirrored copies.
 - A home to furnish (section G).
 
-## Phone screen sweep, paused 2026-12-26
-Checked on emulated phones: sign-in to first fight, journal, map, equipment, co-op lobby and first fight. Not yet opened:
-Guild, Stats, Adventure tools, Hero & settings, the guild room, building interiors, later dungeon rooms.
+## Phone screen sweep, left to open
+The Rootbound Warden needs its own picture (a stone golem stands in). Academy still
+open: the city outside the hall (art), and a market between players (rules against abuse first).
 
 ## Waiting on Andrew
+- **Connect the Ohio server** (Andrew said yes, 2026-12-26). `wayfarer-ohio` exists on Render: free, next to the database, same `rework`
+  version, https://wayfarer-ohio.onrender.com. It cannot start until Andrew copies `DATABASE_URL`, `DATABASE_USERNAME` and
+  `DATABASE_PASSWORD` from the old service (`wayfarer`) in the Render dashboard. An AI must not enter these.
+  Then: check sign-in, saves and speed against the old server. Keep the old one until Andrew says it is proven.
+  - Automatic builds are off there, so a push to `rework` updates only the old server: deploy the new one by hand, and count its builds.
+  - It is allowed to sleep (`KEEPALIVE_URL` points at itself): the old server stays awake all month and uses about 744 of the 750 free
+    hours they share. When switching, suspend the old one, then remove `KEEPALIVE_URL` and turn on automatic builds.
+- **Make the first backup of the live saves:** run `.\scripts\backup.ps1` on your PC and paste the three `DATABASE_` values from Render
+  when it asks. It only reads. Steps in `docs/DEPLOYMENT.md`, "Backups".
 - **Saber hero animation:** open `docs/art-packs/references/saber-preview.html` and decide whether it goes into the game. The
   walk has a high step, and it is untried on a real phone. The live hero is unchanged.
+- **Listen to the new music** (once live): too loud, too busy or dull anywhere? It was only measured, not heard.
 - **Try the phone fixes on a real phone** (live 2026-12-26): sign-in, menus, turning the phone, equipment, co-op. Also not
   played by hand: the other 2026-12-25 and 26 additions (forging, digging, oath and fitting are tested only through the server).
 - **New combat system** (Andrew, 2026-12-25: fights feel "kinda meh"; the game must stay fun for tens of hours). Proposal
@@ -144,13 +173,14 @@ Guild, Stats, Adventure tools, Hero & settings, the guild room, building interio
 - **Speed pass check:** on the live site, see if fights feel quicker, and open co-op help on a phone (sent live 2026-12-25).
 - **Old files on Andrew's PC:** two git stashes from the old work branch (local edits, and copies of `ground-v3` art). `main` already has
   files with those art names. Don't `stash pop`; look inside before dropping them.
-- **Hotbar:** show only the 4 chosen techniques in each fight? (Asked 2026-12-22. Claude recommends yes: it fits "few controls",
-  and the four-slot loadout already exists.)
+- **Try a road race** (board outside each big town): are gold times fair on a phone and a computer?
 - **Combat feel at real speed,** both kingdoms and a phone: stagger, the two-hit dodge, ranged foes, the low-health pulse.
 - **Speed check, first thing:** walk through the rebuilt Cindergard on a real phone and computer. More is on screen since 2026-12-24.
   The cloud browser can't measure it. If it stutters, look at `updateTownLife` and the number of pictures first. To undo, `git revert`
   `5c0227d` (the live version before it was `76766c0`).
 - **Co-op check** on real devices: one player leaves mid-fight.
+- **Decide:** show the Wilds now with borrowed art (recommended: no)? A market between players (recommended: not yet; needs
+  rules against abuse first)?
 - **Decide:** keep the name "The Nine Peaks"? Should the Gate Lands be the shared endgame?
 - **Names to approve** (`docs/NAMES_REWORK.md`): Hearthglen to Emberwick, Ashen Moon to Withered Moon, and enemy renames.
 - **Try one fight on a real phone** (boss bar, move pad, technique bar): the 2026-12-23 layout fixes were only checked in an
@@ -167,7 +197,6 @@ Guild, Stats, Adventure tools, Hero & settings, the guild room, building interio
   never lose progress). The current rule stands until Andrew decides.
 
 ## Ideas, not started
-- **Larger text on the Path screen and help on upright phones** (they are drawn in the game picture; found 2026-12-25).
 - **A 3DS version (CIA file)** (Andrew asked how long, 2026-12-25). A rebuild, not a conversion: offline, C++ with devkitPro,
   shrunk art, needs a modded 3DS and Andrew to test. Guess: hours for a one-town demo, days or more for the whole game.
 - **Desktop program with no online server** (Andrew asked 2026-12-21; only an answer, nothing built). Bundle the Java server
@@ -176,7 +205,5 @@ Guild, Stats, Adventure tools, Hero & settings, the guild room, building interio
 - **From the earlier planning chat** (not found in the code, 2026-12-25):
   - A balanced auto-attack toggle (basic strikes only, off when a boss telegraphs). It was asked for in the turn-based game;
     fights are real time now and held keys deliberately don't auto-attack (`docs/HISTORY.md`, 2026-12-16), so it may be dropped.
-  - A "run complete" summary after a dungeon listing everything gained (items, coins, XP, drops).
   - Lower sell prices (`Equipment.value()` is `2 + level + 4 per rarity + 2 per upgrade`).
-  - Short combat banter lines.
 - See "Later" in `docs/MASTER_PLAN.md`. Check the code before starting one.

@@ -140,7 +140,7 @@ function drawTownPlan(scene,node,base){
   g.fillStyle(st.ground);for(const r of plan.streets)g.fillRect(...r);
   // ragged edges: uneven stones reaching into the verge (seeded, so a town looks the same every visit)
   {const rag=new Phaser.Math.RandomDataGenerator(['kerb-'+node.id]);
-    const stone=(x,y)=>g.fillRect(x-rag.between(8,16),y-rag.between(6,12),rag.between(18,30),rag.between(12,22));
+    const stone=(x,y)=>g.fillEllipse(x+rag.between(-4,4),y+rag.between(-3,3),rag.between(22,36),rag.between(16,26),12);
     for(const [x,y,w,h] of plan.streets){for(let i=0;i<w;i+=rag.between(20,34)){stone(x+i,y);stone(x+i,y+h);}for(let i=0;i<h;i+=rag.between(20,34)){stone(x,y+i);stone(x+w,y+i);}}}
 
   // front walls are painted segments; side walls are the wall's top seen from above, broken up by towers
@@ -213,7 +213,7 @@ function drawTownPlan(scene,node,base){
   scene.add.circle(X+sx,Y+sy-14,34,0x9ad7ff,.2).setDepth(3.1);stand(stone,sx,sy,110);solid(sx-26,sy-20,52,18);
   doors.push({id:'stone:'+(cap?'capital':node.vid),kind:'stone',x:X+sx,y:Y+sy,sid:cap?'capital':node.vid,label:'Touch the waystone'});
   if(plan.road){const [rx,ry]=plan.road;stand('bldg-gate',rx,ry,170);solid(rx-80,ry-20,40,18);solid(rx+40,ry-20,40,18);
-    doors.push({id:'road:'+node.vid,kind:'road',x:X+rx,y:Y+ry-20,area:'CLOUDFOOT_VALLEY',title:'Cloudfoot Valley',blurb:'',label:'Take the roads: Cloudfoot Valley'});}
+    doors.push({id:'road:'+node.vid,kind:'road',x:X+rx,y:Y+ry-20,area:'CLOUDFOOT_VALLEY',title:'Cloudfoot Valley',blurb:'Mist on the stair, wind in the bamboo, drums in the pass.',label:'Take the roads: Cloudfoot Valley'});}
 
   // people walking the streets: they only move while the camera is near them
   const walkers=scene.walkers||(scene.walkers=[]),rnd=new Phaser.Math.RandomDataGenerator(['walkers-'+node.id]),{x:wx,y:wy}=plan.walks;

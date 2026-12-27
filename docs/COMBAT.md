@@ -35,7 +35,7 @@ Enemy types that favour a kind of move in real-time fights (armoured: pierce; sh
 ## Deliberately left out
 Toggles, channeling, summons, twelve martial paths, hidden elemental maths, many keybinds, training-dummy grinding. They are in the ideas file if we ever want them.
 
-## Next system: Read, Break, Finish (2026-12-25, to build)
+## Read, Break, Finish (planned 2026-12-25; built 2026-12-26)
 
 **Andrew (2026-12-25):** it must feel super fun and not be a headache when grinding; no trial needed first. So: ordinary
 foes stay quick and relaxed (break in a few hits, finisher ends it; no tell ever has to be answered), elites and bosses use
@@ -65,7 +65,7 @@ you stand hardly matters.
   **finisher**, one per class, using the class art's look.
 - **Foe families** want different answers: armoured (break with charged hits), swift (parry), caster (interrupt).
 - **Bosses** have two phases with their own patterns.
-- **Co-op:** one breaks, both finish together for more.
+- **Co-op:** both fill one bar by reading (plain strikes do not); each has one finisher, the second hits harder.
 - **Unchanged:** Flow, techniques, ultimates, class mechanics. No new buttons.
 - **Simple is never worse:** dodging and striking still wins; reading just wins faster.
 - **Lag:** the parry window is as wide as today's dodge window (about 450 ms), so a slow connection is not punished.
@@ -80,5 +80,6 @@ Same buttons, no big move lists. Three things differ:
   placed marks or traps, bursts from stealth), per homeland.
 - **Three weapon types:** cut, crush, pierce. Each is better against one foe family (swift, armoured, caster) and breaks its
   bar faster. The wrong type still works (no penalty). Crafted and found weapons come in these types.
-- **Areas:** each region leans on its own mix of foe families and tells, on top of its dodge rule.
+- **Areas** (built 2026-12-26): foes fight like their family (`Enemy.move`), so each region leans on the tells of the foes
+  that live there, on top of its dodge rule. A new foe name must fit a family; `FamiliesTest` checks.
 

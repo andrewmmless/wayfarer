@@ -59,8 +59,12 @@ public class GameRepository {
         Map<String,Object> result=new LinkedHashMap<>(game.view());result.put("coopActive",account.coop());result.put("version",version);result.put("generation",account.generation());return result;
     }
     public Map<String,Object> load(String user) {
-        return transactions.execute(status->{SocialStore.lock(jdbc);Account a=account(user);return a.row()==null?Map.of("needsCharacter",true,"generation",a.generation()):response(a,decode(a.row().payload()),a.row().version());});
+        return transactions.execute(status->{SocialStore.share(jdbc);Account a=account(user);return a.row()==null?Map.of("needsCharacter",true,"generation",a.generation()):response(a,decode(a.row().payload()),a.row().version());});
     }
+    /** The creature journal, read only when someone opens it: too long to send with every command. */
+    public List<Map<String,Object>> journal(String user) {Row r=row(user);return r==null?List.of():decode(r.payload()).journal();}
+    /** The room of another player, for a visitor: read only, and refused unless they opened their door. */
+    public Map<String,Object> visitHome(String user) {Row r=row(user);if(r==null)throw new IllegalArgumentException("Nobody answers the door.");return Homes.visit(decode(r.payload()).snapshot());}
     public Map<String,Object> create(String user,String name,String className,long generation) {return create(user,name,className,generation,null);}
     public Map<String,Object> create(String user,String name,String className,long generation,String homeland) {
         if(name==null || !name.matches("[\\p{L}\\p{N} _-]{1,40}") || name.isBlank())throw new IllegalArgumentException("Use 1–40 letters, numbers, spaces, underscores or dashes for your character name.");
@@ -78,14 +82,22 @@ public class GameRepository {
         });
     }
     public Map<String,Object> command(String user,long expectedVersion,String action,String value,long generation) {
+        return change(user,expectedVersion,generation,game->game.command(action,value));
+    }
+    /** A duel with a copy of another player's hero. */
+    public Map<String,Object> duel(String user,String other,long expectedVersion,long generation) {
+        if(user.equals(other))throw new IllegalArgumentException("You cannot duel yourself.");
+        return change(user,expectedVersion,generation,game->{Row r=row(other);if(r==null)throw new IllegalArgumentException("That adventurer is no longer nearby.");game.duel(decode(r.payload()));});
+    }
+    private Map<String,Object> change(String user,long expectedVersion,long generation,java.util.function.Consumer<GameSession> step) {
         return transactions.execute(status -> {
-            SocialStore.lock(jdbc);Account account=account(user);
+            SocialStore.share(jdbc);Account account=account(user);
             if(account.generation()!=generation)throw new StaleGameException();
             if(account.coop())throw new IllegalArgumentException("Leave or finish your co-op party before playing solo.");
             Row row=account.row();
             if(row==null)throw new IllegalArgumentException("Create a character first.");
             if(row.version()!=expectedVersion)throw new StaleGameException();
-            GameSession game=decode(row.payload());List<Object> ranking=ranking(game);game.command(action,value);
+            GameSession game=decode(row.payload());List<Object> ranking=ranking(game);step.accept(game);
             int updated=jdbc.update("UPDATE hearthglen.rpg_saves SET payload=?,version=version+1 WHERE username=? AND version=?",encode(game),user,expectedVersion);
             if(updated!=1)throw new StaleGameException();
             if(!ranking.equals(ranking(game)))scores(user,game,null); // most strikes change nothing on the leaderboard
@@ -95,7 +107,7 @@ public class GameRepository {
     /** Adds time played. The save version is left alone, so a heartbeat never makes an open tab stale. */
     public Map<String,Object> beat(String user,long generation) {
         return transactions.execute(status -> {
-            SocialStore.lock(jdbc);Account account=account(user);Row row=account.row();
+            SocialStore.share(jdbc);Account account=account(user);Row row=account.row();
             if(account.generation()!=generation)throw new StaleGameException();
             if(row==null)return Map.of();
             GameSession game=decode(row.payload());game.beat();

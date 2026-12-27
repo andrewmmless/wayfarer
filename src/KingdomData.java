@@ -20,8 +20,17 @@ public final class KingdomData {
     public record Route(int index,Area area,String name,int minLevel,int maxLevel,String captain,String mission,String opening,String ending,String guardian,String hazard,Map<String,String> hazardText){}
     public record BeatEntry(int route,String waystation,String guardian){}
     /** A homeland's power ladder: tier names every 10 levels, the trial that breaks each wall, and its lines. */
-    public record Ascension(String word,List<String> tiers,String trial,String wall,String win,String loss,String resource,String gather){}
-    public record Kingdom(String id,String kingdom,String about,String hub,String unlockedBy,String harbour,Integer joinsRoute,Ascension ascension,List<Campaign.Region> regions,
+    public record Ascension(String word,List<String> tiers,String trial,String wall,String win,String loss,String resource,String gather,String foe,String step){
+        /** The name of the foe you meet at the trial. */
+        public String foeName(){return foe==null?trial:foe;}
+        public String stepName(){return step==null?"Layer":step;}
+    }
+    /** A kingdom's own words for things every kingdom has, so no rule needs to ask which kingdom it is. */
+    public record Person(String name,String role,List<String> lines,List<String> tales){}
+    public record Village(String id,String name,List<String> works){}
+    public record Words(String follower,List<String> followers,String natal,List<String> charms,String pageText,String boardTag,List<String> boardOpponents,
+                        String master,Map<String,String> dishes,Map<String,Person> townsfolk,List<Village> villages,Map<String,String> moveNames){}
+    public record Kingdom(String id,String kingdom,String about,boolean hidden,String hub,String unlockedBy,String harbour,Integer joinsRoute,Words words,Ascension ascension,List<Campaign.Region> regions,
                           List<Route> routes,List<Chapters.Chapter> chapters,List<Chapters.SideStory> sideStories,
                           List<BeatEntry> beats,List<PostGame.Bounty> bounties,List<String> bosses){
         public String name(){return kingdom;}
@@ -30,7 +39,7 @@ public final class KingdomData {
     }
     private record Index(String about,List<String> kingdoms){}
 
-    private static final JsonMapper JSON=JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES).build();
+    private static final JsonMapper JSON=JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES).disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES).build();
 
     /** Every kingdom, in story order. */
     public static final List<Kingdom> ALL=loadAll();
@@ -40,6 +49,8 @@ public final class KingdomData {
         return ALL.stream().filter(k->k.id().equals(id)).findFirst().orElseThrow(()->new IllegalArgumentException("Unknown kingdom."));
     }
     public static Kingdom of(Area area){return kingdom(area.getKingdom());}
+    /** The kingdoms players are told about. A hidden one is still being built: it can be chosen only by asking for it. */
+    public static List<Kingdom> open(){return ALL.stream().filter(k->!k.hidden()).toList();}
 
     public static List<Route> routes(){return all(Kingdom::routes);}
     public static List<Campaign.Region> regions(){return all(Kingdom::regions);}
@@ -77,9 +88,21 @@ public final class KingdomData {
             check(areas.contains(r.area()),path+": route "+r.index()+" is in "+r.area()+", which belongs to another kingdom");
             check(r.hazard()!=null&&Arrays.stream(RouteHazard.values()).anyMatch(h->h.name().equals(r.hazard())),path+": route "+r.index()+" needs a hazard from src/RouteHazard.java");
         }
+        checkWords(path,k.words());
         if(k.ascension()!=null)check(k.ascension().tiers()!=null&&k.ascension().tiers().size()>=6&&k.ascension().trial()!=null,path+": ascension needs six tier names and a trial");
         if(k.joinsRoute()!=null)check(k.joinsRoute()>=0,path+": joinsRoute must be a route index");
         return k;
+    }
+
+    private static void checkWords(String path,Words w){
+        check(w!=null,path+": needs a words block (see the other kingdoms)");
+        check(w.follower()!=null&&w.natal()!=null&&w.pageText()!=null&&w.master()!=null&&w.moveNames()!=null,path+": words needs follower, natal, pageText, master and moveNames");
+        check(w.boardTag()!=null&&!w.boardTag().isBlank(),path+": words needs a boardTag");
+        for(List<String> three:Arrays.asList(w.followers(),w.charms(),w.boardOpponents()))check(three!=null&&three.size()==3,path+": followers, charms and boardOpponents need three names each");
+        for(Cooking c:Cooking.values())check(w.dishes()!=null&&w.dishes().get(c.name())!=null,path+": no name for dish "+c);
+        for(Bonds b:Bonds.values()){Person p=w.townsfolk()==null?null:w.townsfolk().get(b.name());
+            check(p!=null&&p.name()!=null&&p.role()!=null&&p.lines()!=null&&p.lines().size()==3&&p.tales()!=null&&p.tales().size()==2,path+": townsfolk "+b+" needs a name, a role, three lines and two tales");}
+        check(w.villages()!=null&&!w.villages().isEmpty()&&w.villages().stream().allMatch(v->v.works()!=null&&v.works().size()==3),path+": villages need three works each");
     }
 
     private static void validateTogether(List<Kingdom> all){
@@ -89,6 +112,7 @@ public final class KingdomData {
             check(r.area().ordinal()==next/3,"kingdoms/"+k.id()+".json: route "+next+" should be in "+Area.values()[Math.min(next/3,Area.values().length-1)]+" (three routes per region)");
             next++;
         }
+        check(all.stream().map(k->k.words().boardTag()).distinct().count()==all.size(),"two kingdoms share a boardTag");
         Set<String> ids=new HashSet<>();
         for(Kingdom k:all){
             check(ids.add(k.id()),"kingdoms/index.json lists "+k.id()+" twice");

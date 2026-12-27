@@ -1,3 +1,4 @@
+import org.springframework.transaction.support.*;
 import org.springframework.jdbc.core.JdbcTemplate;
 import tools.jackson.databind.json.JsonMapper;
 import java.util.*;
@@ -7,7 +8,26 @@ import java.util.*;
 public class SocialStore {
     final JdbcTemplate jdbc;final JsonMapper json=JsonMapper.builder().build();
     public SocialStore(JdbcTemplate jdbc){this.jdbc=jdbc;}
-    public static void lock(JdbcTemplate jdbc){jdbc.queryForList("SELECT id FROM hearthglen.rpg_social_lock WHERE id=1 FOR UPDATE");}
+    /** First come, first served inside this server, so a stream of solo commands cannot keep a co-op move waiting. */
+    private static final java.util.concurrent.locks.ReentrantReadWriteLock QUEUE=new java.util.concurrent.locks.ReentrantReadWriteLock(true);
+    /** For anything that touches more than one hero, or swaps heroes: nothing else runs until this transaction ends. */
+    public static void lock(JdbcTemplate jdbc){
+        if(QUEUE.getReadHoldCount()>0&&!QUEUE.isWriteLockedByCurrentThread())throw new IllegalStateException("A shared lock cannot become an exclusive one.");
+        hold(QUEUE.writeLock());jdbc.queryForList("SELECT id FROM hearthglen.rpg_social_lock WHERE id=1 FOR UPDATE");
+    }
+    /** For a command that changes only the player's own save, which its version number protects: players do not wait for each other. */
+    public static void share(JdbcTemplate jdbc){
+        hold(QUEUE.readLock());
+        // the row also keeps two servers apart while a new version takes over; H2 cannot share a row, but only ever has one server
+        if(postgres(jdbc))jdbc.queryForList("SELECT id FROM hearthglen.rpg_social_lock WHERE id=1 FOR SHARE");
+    }
+    private static boolean postgres(JdbcTemplate jdbc){return Boolean.TRUE.equals(jdbc.execute((java.sql.Connection c)->c.getMetaData().getDatabaseProductName().equals("PostgreSQL")));}
+    private static void hold(java.util.concurrent.locks.Lock lock){
+        if(!TransactionSynchronizationManager.isSynchronizationActive())throw new IllegalStateException("Locks belong inside a transaction.");
+        lock.lock();
+        try{TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization(){@Override public void afterCompletion(int status){lock.unlock();}});}
+        catch(RuntimeException e){lock.unlock();throw e;}
+    }
     String guildId(String user){return jdbc.query("SELECT guild_id FROM hearthglen.rpg_guild_member WHERE username=?",(r,n)->r.getString(1),user).stream().findFirst().orElse(null);}
     GuildHouse guild(String id){return jdbc.query("SELECT payload FROM hearthglen.rpg_guild WHERE id=?",(r,n)->json.readValue(r.getString(1),GuildHouse.class),id).stream().findFirst().orElseThrow(()->new IllegalArgumentException("Guild not found."));}
     List<String> members(String id){return jdbc.query("SELECT username FROM hearthglen.rpg_guild_member WHERE guild_id=? ORDER BY username",(r,n)->r.getString(1),id);}

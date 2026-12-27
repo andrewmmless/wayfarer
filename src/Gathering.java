@@ -11,6 +11,7 @@ public enum Gathering {
     private int number(Set<String> flags,String kind){String prefix=key(kind);return flags.stream().filter(f->f.startsWith(prefix)).mapToInt(f->Integer.parseInt(f.substring(prefix.length()))).findFirst().orElse(0);}
     private void put(Set<String> flags,String kind,int value){String prefix=key(kind);flags.removeIf(f->f.startsWith(prefix));flags.add(prefix+value);}
     public int owned(Set<String> flags,int tier){return number(flags,"item"+tier);}
+    void gain(Set<String> flags,int tier,int amount){put(flags,"item"+tier,Math.min(999,owned(flags,tier)+amount));}
     public void consume(Set<String> flags,int tier,int amount){CoopDungeon.require(amount>=0&&owned(flags,tier)>=amount,"Not enough materials.");put(flags,"item"+tier,owned(flags,tier)-amount);}
     public int tool(Set<String> flags){return number(flags,"tool");}
     public String toolName(){return switch(this){case FISHING->"Fishing rod";case MINING->"Pickaxe";case FORAGING->"Forester's axe";};}
@@ -18,12 +19,12 @@ public enum Gathering {
     public String findName(int tier){return switch(this){case FISHING->new String[]{"Amber trout","Moonfin carp","Crown pearl"}[tier];case MINING->new String[]{"Copper geode","Star iron","Ember crystal"}[tier];case FORAGING->new String[]{"Silverleaf","Singing acorn","Cinder orchid"}[tier];};}
     public Map<String,Object> progression(Set<String> flags){int rank=tool(flags);return Map.of("toolName",toolName(),"toolRank",rank,"toolLevel",2+rank*3,"toolCoins",20+rank*30,"toolMaterials",8+rank*4,"basicOwned",owned(flags,0),"collection",java.util.stream.IntStream.range(0,3).mapToObj(t->Map.of("name",findName(t),"found",flags.contains(key("find")+t),"progress",number(flags,"survey"+t),"site",sites[t])).toList(),"collectionComplete",java.util.stream.IntStream.range(0,3).allMatch(t->flags.contains(key("find")+t)));}
     public int level(Set<String> flags){return 1+number(flags,"xp")/100;}
-    /** Sites and recipes follow the story roads. A disciple opens them by the matching Nine Peaks road as well. */
+    /** Sites and recipes follow the story roads. Other homelands open them by their own matching road as well. */
     static boolean roadOpen(int road,Set<String> flags,Set<String> cleared){
         if(SubArea.get(road).unlocked(flags,cleared))return true;
-        int peak=road+PEAKS_ROADS;return flags.contains(Kingdoms.ORIGIN+"ninepeaks")&&SubArea.get(peak).unlocked(flags,cleared);
+        int own=road+Kingdoms.origin(flags).routes().get(0).index();
+        return own!=road&&own<SubArea.ALL.size()&&SubArea.get(own).area().getKingdom().equals(Kingdoms.origin(flags).id())&&SubArea.get(own).unlocked(flags,cleared);
     }
-    private static final int PEAKS_ROADS=12;
     private boolean open(int tier,Set<String> flags,Set<String> cleared){return roadOpen(route+tier,flags,cleared)&&level(flags)>=1+tier*3;}
     public Map<String,Object> view(Set<String> flags,Set<String> cleared){
         List<Map<String,Object>> choices=new ArrayList<>();for(int i=0;i<3;i++)choices.add(Map.of("tier",i,"name",sites[i],"material",materials[i],"owned",number(flags,"item"+i),"unlocked",open(i,flags,cleared),"requiredLevel",1+i*3,"route",SubArea.get(route+i).name()));
@@ -47,6 +48,8 @@ public enum Gathering {
         flags.removeIf(x->x.startsWith("gx:"));if(f.isEmpty())return false;
         long at=Long.parseLong(f.get().substring(pre.length()));return now>=at-SLACK&&now<=at+WINDOW+SLACK;
     }
+    /** One more in this trade's own season. */
+    String extra(int tier,Set<String> flags){if(number(flags,"item"+tier)>=999)return "";put(flags,"item"+tier,number(flags,"item"+tier)+1);return " In season: +1 more.";}
     public String bonus(int tier,Set<String> flags){if(number(flags,"item"+tier)>=999)return "";put(flags,"item"+tier,number(flags,"item"+tier)+1);
         return switch(this){case FISHING->" A clean catch! +1 "+materials[tier]+".";case MINING->" A clean strike! +1 "+materials[tier]+".";case FORAGING->" A clean cut! +1 "+materials[tier]+".";};}
     public String gather(int tier,Player p,Set<String> flags,Set<String> cleared,Random random){
@@ -62,5 +65,5 @@ public enum Gathering {
 
         return "Gathered "+amount+" "+materials[tier]+". "+(before<10?"+"+(survey?35:25)+" profession XP.":"Profession mastered.")+(level(flags)>before?" Profession level "+level(flags)+"!":"")+discovery;
     }
-    public String sell(int tier,Player p,Set<String> flags){CoopDungeon.require(tier>=0&&tier<3,"Choose a material.");int owned=number(flags,"item"+tier);CoopDungeon.require(owned>=5,"You need five materials to sell a bundle.");int value=10+10*tier;p.addCoins(value);put(flags,"item"+tier,owned-5);return "Sold five "+materials[tier]+" for "+value+" coins.";}
+    public String sell(int tier,Player p,Set<String> flags,Seasons season){CoopDungeon.require(tier>=0&&tier<3,"Choose a material.");int owned=number(flags,"item"+tier);CoopDungeon.require(owned>=5,"You need five materials to sell a bundle.");int value=season.price(tier);p.addCoins(value);put(flags,"item"+tier,owned-5);return "Sold five "+materials[tier]+" for "+value+" coins.";}
 }

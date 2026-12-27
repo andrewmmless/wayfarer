@@ -49,6 +49,10 @@ final class RealTime {
             case JADE_RIVER_GORGES -> new Rule(440,COUNTER+.6,"The river pulls at you: a small window, a good counter.");
             case SECT_PEAKS -> new Rule(420,COUNTER+1.2,"Sect duels: precise dodges, devastating counters.");
             case HEAVENS_RIDGE -> new Rule(380,COUNTER+.8,"Thin air: almost no slack, large counters.");
+            case MOSSFALL_WOOD -> new Rule(520,COUNTER,"Soft moss underfoot: a wide dodge window.");
+            case WINDSEA_PLAINS -> new Rule(440,COUNTER+.6,"Open ground: less room to dodge, a sharper counter.");
+            case WHITEPINE_TAIGA -> new Rule(420,COUNTER+1.2,"Deep snow: precise dodges, hard counters.");
+            case HEARTWOOD -> new Rule(380,COUNTER+.8,"The roots move under you: almost no slack, large counters.");
         };
     }
     /** Flow: strikes build up to FLOW_MAX pips; techniques spend them. A perfect dodge and a counter give extra. An ultimate takes a full bar and can be used once per fight. */
@@ -93,7 +97,7 @@ final class RealTime {
     static void set(Set<String> flags,String key,long value){String p="rt:"+key+":";flags.removeIf(f->f.startsWith(p));flags.add(p+value);}
     static void clear(Set<String> flags){flags.removeIf(f->f.startsWith("rt:"));}
     /** A fight left alone restarts its timers, but keeps what the player earned or spent: Flow, the boss shield and the used ultimate. */
-    private static final List<String> KEEP=List.of("rt:flow:","rt:shield:","rt:shieldInit:","rt:ult:","rt:art","rt:brk","rt:cin");
+    private static final List<String> KEEP=List.of("rt:flow:","rt:shield:","rt:shieldInit:","rt:ult:","rt:art","rt:brk","rt:cin","rt:wild");
     static void restartClock(Set<String> flags){flags.removeIf(f->f.startsWith("rt:")&&KEEP.stream().noneMatch(f::startsWith));}
     private static long left(Set<String> flags,String key,long plus,long now){long t=get(flags,key);return t==0?0:Math.max(0,t+plus-now);}
 
@@ -152,7 +156,7 @@ final class RealTime {
         v.put("beat",beat(enemy));
         Enemy.Move next=enemy.move(round);
         v.put("flow",flow(flags));v.put("shield",shield(flags));v.put("shieldMax",enemy.isBoss()?Math.max(1,enemy.getMaxHealth()*SHIELD_PERCENT/100):0);v.put("flowMax",FLOW_MAX);v.put("ultUsed",get(flags,"ult")>0);
-        v.put("next",next.name());v.put("dangerous",CombatEngine.damaging(next));v.put("tell",flags.contains("rt:follow")?FOLLOW-50:tell(next));v.put("twoHit",next==Enemy.Move.FRENZY);v.put("heavy",heavy(next));v.put("staggered",flags.contains("rt:stag"));v.put("hits",get(flags,"hits"));
+        v.put("next",next.name());v.put("dangerous",CombatEngine.damaging(next));boolean marked=BreakSystem.marked(flags,round)&&CombatEngine.damaging(next);v.put("marked",marked);v.put("tell",flags.contains("rt:follow")?FOLLOW-50:marked?BreakSystem.MARK_TELL:tell(next));v.put("twoHit",next==Enemy.Move.FRENZY);v.put("heavy",heavy(next));v.put("staggered",flags.contains("rt:stag"));v.put("hits",get(flags,"hits"));
         v.put("swingIn",left(flags,"swing",0,now));
         v.put("dodgeIn",left(flags,"dodge",DODGE_COOLDOWN,now));
         v.put("potionIn",left(flags,"potion",0,now));

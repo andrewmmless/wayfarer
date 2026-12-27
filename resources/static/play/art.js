@@ -15,31 +15,55 @@ function artQueue(scene,n){const f=ART_FILES[n];if(f.frames)scene.load.spriteshe
 // a looping 4-frame life strip (animals, townsfolk at work). h: height on screen, feet on y.
 function lifeStrip(scene,x,y,n,h,ms=240,flip=false){if(!artReady(scene,n))return null;const f=ART_FILES[n],fw=Math.floor(f.w/4),s=h/f.h;const sp=scene.add.sprite(x,y,artKey(n),0).setOrigin(.5,1).setScale(s).setFlipX(flip);let i=0;const t=scene.time.addEvent({delay:ms,loop:true,callback:()=>{if(!sp.active){t.remove();return;}i=(i+1)%4;sp.setFrame(i);}});return sp;}
 function artNeed(scene,names){for(const n of [].concat(names))if(n&&artOk(n)&&!scene.textures.exists(artKey(n)))artQueue(scene,n);}
+// Pictures the player can't see yet. Call at the start of create(): each gets a see-through stand-in of its real size, so the scene can
+// place it at once; the picture takes over its stand-in as soon as it arrives. Never for strips or sheets cut from the picture itself.
+const ART_SOON=new Set();let artSoonRun=0;
+function artSoon(scene,names){
+  const want=[...new Set(names)].filter(n=>n&&artOk(n)&&!ART_FILES[n].frames&&!scene.textures.exists(artKey(n)));if(!want.length)return;
+  for(const n of want){const f=ART_FILES[n];ART_SOON.add(n);scene.textures.createCanvas(artKey(n),1,1).get().setTrim(f.w,f.h,0,0,1,1);}
+  const tag='soon'+(++artSoonRun)+':'; // its own name each time: a picture still on its way when you left would otherwise block the next request
+  const arrive=key=>{
+    const n=String(key).startsWith(tag)?key.slice(tag.length):'';if(!ART_SOON.has(n)||!want.includes(n))return;
+    const t=scene.textures.get(artKey(n)),src=scene.textures.get(key).source[0],old=t.source[0];ART_SOON.delete(n);
+    t.source[0]=src;
+    for(const f of Object.values(t.frames)){f.source=src;if(f.name==='__BASE'){f.data.trim=false;f.setSize(src.width,src.height,0,0);}else f.setSize(f.cutWidth,f.cutHeight,f.cutX,f.cutY);}
+    old.destroy();
+    const v=scene.cameras.main.worldView,seen=scene.children.list.filter(o=>o.texture===t&&o.visible&&o.alpha===1&&Phaser.Geom.Intersects.RectangleToRectangle(v,o.getBounds()));
+    if(seen.length){seen.forEach(o=>o.setAlpha(0));scene.tweens.add({targets:seen,alpha:1,duration:220});}
+    scene.load.emit('filecomplete',artKey(n)); // anyone waiting for this picture by name
+  };
+  scene.load.on('filecomplete',arrive);
+  scene.events.once('preupdate',()=>{for(const n of want)scene.load.image(tag+n,ART_FILES[n].src);scene.load.start();});
+  // left before they all came: drop the stand-ins, so the next scene fetches the real pictures
+  scene.events.once('shutdown',()=>{scene.load.off('filecomplete',arrive);for(const n of want)if(ART_SOON.delete(n))scene.textures.remove(artKey(n));});
+}
 // load images after create(); calls done() once they are all there
 function artLoad(scene,names,done){
-  const want=[].concat(names).filter(n=>n&&artOk(n));
-  const left=()=>want.filter(n=>!scene.textures.exists(artKey(n)));
+  const want=[...new Set([].concat(names))].filter(n=>n&&artOk(n));
+  const left=()=>want.filter(n=>ART_SOON.has(n)||!scene.textures.exists(artKey(n)));
   if(!left().length){done&&done();return;}
   const check=()=>{if(!left().length){scene.load.off('filecomplete',check);done&&scene.sys&&scene.sys.isActive()&&done();}};
-  scene.load.on('filecomplete',check);
-  for(const n of left())artQueue(scene,n);
-  scene.load.start();
+  const go=()=>{scene.load.on('filecomplete',check);for(const n of left())if(!ART_SOON.has(n))artQueue(scene,n);scene.load.start();check();};
+  // called while the scene is still being built, its loader is closing its first round and would fetch some of these twice
+  if(scene.sys.settings.status<Phaser.Scenes.RUNNING)scene.events.once('preupdate',go);else go();
 }
 // your dog or cat: it trots a few steps behind the hero and waits when you stop. feet: from the hero's centre to the ground.
 function petFollower(scene,hero,feet=24){
   let sp=null,shade=null,kind='',t=0,face=1;
   const drop=()=>{sp?.destroy();shade?.destroy();sp=shade=null;kind='';};
   const step=(time,dt)=>{
-    const want=game?.pet?.active||'';
-    if(want!==kind){drop();kind=want;if(want)artLoad(scene,['pet-'+want],()=>{if(kind!==want||sp||!hero.active)return;
-      const h=want==='dog'?34:28,s=h/ART_FILES['pet-'+want].h;
+    // a Wilds companion stands in with creature art until it has its own; it takes the place of a dog or cat
+    const beast=game?.companion?.beast,want=beast||game?.pet?.active||'';
+    if(want!==kind){drop();kind=want;const name=beast?{wolf:'enemy-forest-wolf',hawk:'enemy-thunder-hawk',bear:'enemy-mountain-bear'}[beast]:'pet-'+want;
+      if(want)artLoad(scene,[name],()=>{if(kind!==want||sp||!hero.active)return;
+      const grown=beast?({pup:.7,young:.85,grown:1,elder:1.15}[game.companion.age]||1):1,h=beast?{wolf:48,hawk:38,bear:66}[beast]*grown:want==='dog'?34:28,s=h/ART_FILES[name].h;
       shade=scene.add.ellipse(hero.x-30,hero.y+feet,h*.8,7,0x000000,.3).setDepth(9);
-      sp=scene.add.image(hero.x-30,hero.y+feet,artKey('pet-'+want)).setOrigin(.5,1).setScale(s).setDepth(9.8);});}
+      sp=scene.add.image(hero.x-30,hero.y+feet,artKey(name)).setOrigin(.5,1).setScale(s).setDepth(9.8);sp.facesLeft=!!beast;});}
     if(!sp||!hero.active)return;
     const gx=hero.x-face*30,gy=hero.y+feet-2,dx=gx-shade.x,dy=gy-shade.y,d=Math.hypot(dx,dy);
     if(d>420){shade.setPosition(gx,gy);}                       // fast travel: come along at once
     else if(d>6){const v=Math.min(d,Math.max(.09,d*.004)*dt);shade.x+=dx/d*v;shade.y+=dy/d*v;t+=dt;
-      if(Math.abs(dx)>4)sp.setFlipX(dx<0);}
+      if(Math.abs(dx)>4)sp.setFlipX((dx<0)!==sp.facesLeft);}
     else t=0;
     const moved=hero.x-(step.lastX??hero.x);if(Math.abs(moved)>.3)face=Math.sign(moved);step.lastX=hero.x;
     sp.setPosition(shade.x,shade.y-(t?Math.abs(Math.sin(t/90))*5:0)).setDepth(shade.y>hero.y+feet?10.2:9.8).setVisible(hero.visible);shade.setVisible(hero.visible);
@@ -52,8 +76,9 @@ function artFit(img,n,h,maxW){const f=ART_FILES[n];let w=h*f.w/f.h;if(maxW&&w>ma
 
 // ----- scene backdrops -----
 const ROUTE_BG={'The Rope Bridges':'bg-rope-bridges','Venom Marsh':'bg-venom-marsh','Dragon Gate Falls':'bg-dragon-gate-falls','Thousand Sword Forest':'bg-thousand-sword-forest','The Bell Tower Stair':'bg-bell-tower-stair','Crimson Lotus Temple':'bg-crimson-lotus-temple','Cloudsea Ridge':'bg-cloudsea-ridge','The Ruined Immortal Palace':'bg-immortal-palace','Heaven\u2019s Pillar':'bg-heavens-pillar','The Misty Stair':'bg-misty-stair','The Bamboo Sea':'bg-bamboo-sea','Black Wind Pass':'bg-black-wind-pass','Blighted Grove':'bg-blighted-grove','The Drowned Archive':'bg-drowned-archive',"The Wyrm's Hollow":'bg-wyrms-hollow'};
-const AREA_BG={WHISPERING_WOODS:'bg-whispering-woods',STONEFANG_CAVES:'bg-stonefang-caves',FORGOTTEN_RUINS:'bg-forgotten-ruins',DRAGONS_SPIRE:'bg-dragons-spire',CLOUDFOOT_VALLEY:'bg-cloud-gate',JADE_RIVER_GORGES:'bg-reedwater',SECT_PEAKS:'bg-bellrest',HEAVENS_RIDGE:'bg-skyrest'};
+const AREA_BG={WHISPERING_WOODS:'bg-whispering-woods',STONEFANG_CAVES:'bg-stonefang-caves',FORGOTTEN_RUINS:'bg-forgotten-ruins',DRAGONS_SPIRE:'bg-dragons-spire',CLOUDFOOT_VALLEY:'bg-cloud-gate',JADE_RIVER_GORGES:'bg-reedwater',SECT_PEAKS:'bg-bellrest',HEAVENS_RIDGE:'bg-skyrest',MOSSFALL_WOOD:'bg-bamboo-sea',WINDSEA_PLAINS:'bg-black-wind-pass',WHITEPINE_TAIGA:'bg-thousand-sword-forest',HEARTWOOD:'bg-blighted-grove'};
 function backdropName(){
+  if(game.yard||game.bells?.on||game.duel?.on)return 'bg-training-yard';
   const e=game.enemy||{},r=game.route||{};
   if(/Heart Demon/i.test(e.name||''))return 'bg-heart-demon';
   if(ROUTE_BG[r.name])return ROUTE_BG[r.name];
@@ -70,9 +95,8 @@ function artCover(scene,n,x0,y0,x1,y1,opt={}){
 }
 
 // ----- heroes -----
-const HERO_ART={peaks:{WARRIOR:'saber',MAGE:'palm',CLERIC:'monk',ROGUE:'hidden'},cinder:{WARRIOR:'holy-knight',MAGE:'flamebinder',CLERIC:'priest',ROGUE:'inquisitor'}};
 function heroArtName(type,walk,home){
-  const set=HERO_ART[(home?home==='ninepeaks':inPeaks())?'peaks':'cinder'],t=String(type||game.player?.type||'WARRIOR').toUpperCase(),b=set[t]||set.WARRIOR;
+  const set=kd(home).heroes,t=String(type||game.player?.type||'WARRIOR').toUpperCase(),b=set[t]||set.WARRIOR;
   return 'hero-'+b+(walk?'-walk':'');
 }
 const heroAnim=(type,home)=>{const b=heroArtName(type,false,home).slice(5);return {walk:'hero-'+b+'-walk4',attack:'hero-'+b+'-attack4',dodge:'hero-'+b+'-dodge4',hurt:'hero-'+b+'-hurt-death4',cast:'hero-'+b+'-cast4',heavy:'hero-'+b+'-heavy4',ult:'hero-'+b+'-ult6'};};
@@ -140,13 +164,18 @@ function artPuff(scene,n,x,y,h,depth,ms=60,opt={}){
 }
 
 // ----- enemies and bosses: by name first, then by kind -----
-const ENEMY_ART=[
-  [/Cave Salamander/i,'boss-cave-salamander'],
+const ENEMY_ART=[[/^Wooden Post/,'bldg-training-post'],[/^Sparring Partner/,'enemy-rogue-disciple'],
+  // Wilds stand-ins
+  [/Old Mossback/i,'enemy-mountain-bear'],[/Pale Stag/i,'enemy-demon-tiger'],[/Thorn Sprite/i,'enemy-fox-spirit'],[/Poacher|Trapper|Raider Chief|Garrick|Warden Ulf|Drumcaller/i,'enemy-bandit'],[/Plains Raider/i,'enemy-black-wind-bandit'],
+  [/Stormhawk/i,'enemy-thunder-hawk'],[/Grass Viper/i,'enemy-jade-serpent'],[/Thunder Elk/i,'boss-thunder-roc'],[/White Lynx/i,'enemy-demon-tiger'],[/Rootwyrm/i,'boss-old-jade-carp'],
+  [/Moose|Rime Bear/i,'enemy-mountain-bear'],[/Ice Wisp/i,'enemy-cloud-spirit'],[/Treant|Root Horror|Rootbound Warden/i,'enemy-stone-golem'],[/Spore|Mother of Spores/i,'enemy-venom-moths'],[/Rot Hound/i,'enemy-mountain-wolf'],[/Rot Shaman/i,'enemy-dark-cultist'],
+  [/Mistbinder/i,'enemy-dark-cultist'],
+  [/Salamander/i,'boss-cave-salamander'],
   [/Admiral Mok/i,'boss-admiral-mok'],[/Cliff Ape Matriarch/i,'boss-cliff-ape-matriarch'],[/Marsh Toad Elder/i,'boss-marsh-toad-elder'],[/Sword Puppet General/i,'boss-sword-puppet-general'],[/Fallen Abbot/i,'boss-fallen-abbot'],
-  [/Ashen Moon Envoy/i,'boss-ashen-moon-envoy'],[/Ashen Moon Sovereign/i,'boss-ashen-moon-sovereign'],[/Thunder Roc/i,'boss-thunder-roc'],[/Celestial Guardian/i,'boss-celestial-guardian'],[/Old Jade Carp/i,'boss-old-jade-carp'],[/Stone Arhat/i,'boss-stone-arhat'],[/Mirror Self/i,'boss-mirror-self'],
+  [/Ashen Moon Envoy/i,'boss-ashen-moon-envoy'],[/Ashen Moon Sovereign/i,'boss-ashen-moon-sovereign'],[/Thunder Roc/i,'boss-thunder-roc'],[/Celestial Guardian/i,'boss-celestial-guardian'],[/Old Jade Carp/i,'boss-old-jade-carp'],[/Arhat/i,'boss-stone-arhat'],[/Mirror Self/i,'boss-mirror-self'],
   [/Pirate Harpooner/i,'enemy-pirate-harpooner'],[/River Pirate/i,'enemy-river-pirate'],[/Jade Water Serpent/i,'enemy-jade-serpent'],[/Marsh Toad/i,'enemy-marsh-toad'],[/Venom Moth/i,'enemy-venom-moths'],[/Cliff Ape/i,'enemy-cliff-ape'],
   [/Ashen Moon Cultist/i,'enemy-ashen-moon-cultist'],[/Moon Assassin/i,'enemy-moon-assassin'],[/Sword Puppet/i,'enemy-sword-puppet'],[/Hungry Ghost/i,'enemy-hungry-ghost'],[/Corrupted Monk/i,'enemy-corrupted-monk'],[/Lotus Thrall/i,'enemy-lotus-thrall'],
-  [/Thunder Hawk/i,'enemy-thunder-hawk'],[/Cloud Spirit/i,'enemy-cloud-spirit'],[/Palace Sentinel/i,'enemy-palace-sentinel'],[/Demon Tiger/i,'enemy-demon-tiger'],[/Ashen Moon Elite/i,'enemy-ashen-moon-elite'],[/Elder Fox/i,'enemy-elder-fox'],
+  [/Thunder Hawk/i,'enemy-thunder-hawk'],[/Cloud Spirit/i,'enemy-cloud-spirit'],[/Palace Sentinel/i,'enemy-palace-sentinel'],[/Demon Tiger/i,'enemy-demon-tiger'],[/Ashen Moon Elite/i,'enemy-ashen-moon-elite'],[/Elder Fox|Lantern Fox/i,'enemy-elder-fox'],
   [/Mountain Bear/i,'enemy-mountain-bear'],[/Fox Spirit/i,'enemy-fox-spirit'],[/Guardian Lion/i,'enemy-stone-guardian-lion'],[/Archer/i,'enemy-bandit-archer'],
   [/Heart Demon/i,'boss-heart-demon'],[/Your Doubt/i,'boss-mirror-self'],[/Black Wind Bandit King/i,'boss-black-wind-king'],[/Bamboo Sea Bandit Captain/i,'boss-bamboo-captain'],[/Mist Wolf/i,'boss-mist-wolf'],
   [/Bamboo Boar/i,'enemy-bamboo-boar'],[/Black Wind Bandit/i,'enemy-black-wind-bandit'],[/Cliff Spider/i,'enemy-cliff-spider'],[/Mountain Wolf/i,'enemy-mountain-wolf'],[/Rogue Disciple/i,'enemy-rogue-disciple'],
@@ -163,7 +192,15 @@ function enemyArtName(name,kind){
   for(const [re,n] of ENEMY_ART)if(name&&re.test(name))return n;
   return (inPeaks()&&PEAKS_KIND_ART[kind])||KIND_ART[kind]||null;
 }
-const enemyArtAll=(name,kind)=>{const n=enemyArtName(name,kind);return n?[n,n+'-anim4']:[];};
+/** A friendly duel: the other player's own hero, standing in for a painted enemy. */
+function echoArt(scene,x,y,size){
+  const d=game.duel,s=Math.min(size,64),img=heroArt(scene,x,y,s,d.type,undefined,d.home);if(!img)return null;
+  const A=heroAnim(d.type,d.home),frames=[null,['attack',0],['attack',2],['hurt',0]];let shown=0;
+  img.noWalk=true;img.stance='side';img.rest();img.animated=true;img.artName='hero';
+  img.pose=i=>{if(i===shown||!img.active)return;shown=i;const f=frames[i];if(f&&artReady(scene,A[f[0]]))artPose(img,A[f[0]],f[1],img.artH,s/2);else img.rest();};
+  return img;
+}
+const enemyArtAll=(name,kind)=>{if(game.duel?.on)return heroArtAll(game.duel.type,game.duel.home);const n=enemyArtName(name,kind);return n?[n,n+'-anim4']:[];};
 // Painted enemies. With a 4-frame strip (idle, wind-up, strike, hurt) img.pose(0..3) shows a frame; strips face right.
 // Single pictures face left. Either way setFlipX(true) means "face left", as with the old tiles.
 function enemyArt(scene,x,y,n,size){

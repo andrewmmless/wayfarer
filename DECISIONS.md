@@ -2,6 +2,13 @@
 
 Lasting choices and why, newest first.
 
+- **2026-12-26: A fight shows four techniques and the ultimate.** Claude recommended it on 2026-12-22; done under Andrew's
+  "auto approve everything". A saved loadout picks the four.
+- **2026-12-26: Build the Wilds now** (Andrew: "when you get there you can build the wilds"). It stays hidden from players
+  until it looks right.
+- **2026-12-26: A bigger continent, about 3 times the area** (Andrew asked for the plan; timing left to Claude).
+- **2026-12-26: Simple and nice looking, not over-Chinese** (Andrew). The Nine Peaks keeps a light martial-arts flavour:
+  fewer pagoda roofs, lanterns, red and gold and ornament; calm, readable scenes. Applies to all new art.
 - **2026-12-25: Medium difficulty, overlevelling allowed.** Not too easy, not Elden Ring hard. Spending time to outlevel a
   wall makes it easier but is slower than moving on, and must not be boring.
 - **2026-12-25: Claude may push tested work live when it sees fit** (Andrew, during the long build), and reports errors.

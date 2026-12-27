@@ -97,15 +97,27 @@ const EAST_BIOMES=[
   {name:'The Sect Peaks', ground:['#8b7f78','#9c9088','#ad9f95'], ink:'#6a5e58', light:'#d6c4b0', prop:'crag', density:.13},
   {name:'Heaven’s Ridge', ground:['#aab4bd','#bcc6ce','#cfd8de'], ink:'#7f8b95', light:'#f0f4f6', prop:'crag', density:.09}
 ];
+// The Wilds, west to east: grass by the sea, the lodge's wood, white pines under snow, and the old forest the Rot has reached.
+const WILD_BIOMES=[
+  {name:'Windsea Plains', ground:['#8f9455','#9ea262','#b0b070'], ink:'#6f7440', light:'#d6d092', prop:'reed', density:.03},
+  {name:'Mossfall Wood', ground:['#3c5438','#486040','#546c46'], ink:'#24402c', light:'#8a9a54', prop:'oak', density:.2},
+  {name:'Whitepine Taiga', ground:['#aab4bd','#bcc6ce','#cfd8de'], ink:'#7f8b95', light:'#f0f4f6', prop:'pine', density:.17},
+  {name:'The Heartwood', ground:['#4c5240','#575c47','#636650'], ink:'#33382e', light:'#8b7f58', prop:'oak', density:.24}
+];
+const WILD_EDGES=[112,250,440];
+/** Where a road crosses into another part of the Wilds: a wandering line, never a straight one. */
+function wildBiome(x,y){const xx=x+9*Math.sin(y/11)+4*Math.sin(y/4+x/9);let i=0;while(i<WILD_EDGES.length&&xx>=WILD_EDGES[i])i++;return WILD_BIOMES[i];}
 const EAST_EDGES=[440,540,620,700];
-function kingdomBiome(x,y,cols,rows){
-  if(x>=WORLD_BASE_COLS){
+function kingdomBiome(x,y){
+  x/=SPREAD.x;y=(y-SPREAD.north)/SPREAD.y; // regions are drawn on the sketch
+  if(SPREAD.north&&y<6*Math.sin(x/23)+3*Math.sin(x/7)-4)return wildBiome(x,y); // north of the old edge: the Wilds
+  if(x>=360){
     const xx=x+Math.round(5*Math.sin(y/9)+3*Math.sin(y/4+x/13));
     let i=0;while(i<EAST_EDGES.length&&xx>=EAST_EDGES[i])i++;
     return EAST_BIOMES[i];
   }
-  const u=x/WORLD_BASE_COLS+.042*Math.sin(y/15)+.018*Math.sin((x+y)/7);
-  const v=y/rows+.038*Math.sin(x/19)+.016*Math.cos((x-y)/8);
+  const u=x/360+.042*Math.sin(y/15)+.018*Math.sin((x+y)/7);
+  const v=y/285+.038*Math.sin(x/19)+.016*Math.cos((x-y)/8);
   let best=KINGDOM_BIOMES[0],distance=Infinity;
   for(const biome of KINGDOM_BIOMES){
     const d=(u-biome.x)**2+(v-biome.y)**2;
@@ -157,12 +169,18 @@ function paintKingdomGround(ctx,x,y,roll,biome){
 
 // Small original silhouettes share a cached pixel texture per region and variation.
 // Painted scenery strips (Part 10 H): 6 cells of 64x72 per region. A prop picks one cell by its position; until a strip is loaded the code silhouette below is used.
-const SCENERY={'The King’s Forest':'scenery-kings-forest','Stonefang Highlands':'scenery-stonefang','The Crown Estates':'scenery-crown-estates','Lanternfall Heath':'scenery-lanternfall','Ashwatch Barrens':'scenery-ashwatch','Saltreach Coast':'scenery-saltreach','The Reedwater Fens':'scenery-reedwater','Wayfarers’ March':'scenery-march','Cloudfoot Valley':'scenery-cloudfoot','Jade River Gorges':'scenery-jade-gorge','The Sect Peaks':'scenery-sect-peaks','Heaven’s Ridge':'scenery-heavens-ridge'};
+const SCENERY={'Mossfall Wood':'scenery-mossfall','Windsea Plains':'scenery-windsea','Whitepine Taiga':'scenery-whitepine','The Heartwood':'scenery-heartwood','The King’s Forest':'scenery-kings-forest','Stonefang Highlands':'scenery-stonefang','The Crown Estates':'scenery-crown-estates','Lanternfall Heath':'scenery-lanternfall','Ashwatch Barrens':'scenery-ashwatch','Saltreach Coast':'scenery-saltreach','The Reedwater Fens':'scenery-reedwater','Wayfarers’ March':'scenery-march','Cloudfoot Valley':'scenery-cloudfoot','Jade River Gorges':'scenery-jade-gorge','The Sect Peaks':'scenery-sect-peaks','Heaven’s Ridge':'scenery-heavens-ridge'};
+/** Strips a map needs: the Wilds' own only once that land is open. */
+const sceneryArt=()=>Object.entries(SCENERY).filter(([b])=>SPREAD.north||!WILD_BIOMES.some(w=>w.name===b)).map(([,n])=>n);
+// A Wilds strip is big tree, small tree, rock, bush, stump, hut. Mostly trees, and never the hut: homes stand in camps, not every few steps.
+const WILD_MIX=[0,1,0,1,3,0,2,1,0,4,1,0,3];
 /** [textureKey, frame] for a painted prop, or null while its strip is not loaded. */
 function sceneryProp(scene,biome,col,row){
   const n=SCENERY[biome.name];if(!n||!artReady(scene,n))return null;
   const t=scene.textures.get(artKey(n));if(!t.has('p5'))for(let i=0;i<6;i++)t.add('p'+i,0,i*64,0,64,72);
-  return [artKey(n),'p'+(((col*7+row*13)>>1)%6+6)%6];
+  const i=(col*7+row*13)>>1;
+  if(WILD_BIOMES.includes(biome))return [artKey(n),'p'+WILD_MIX[((i%13)+13)%13]];
+  return [artKey(n),'p'+(i%6+6)%6];
 }
 function kingdomProp(scene,biome,variant){
   const key='kingdom-prop-'+biome.name+'-'+variant;
@@ -307,18 +325,21 @@ function wardenArt(scene) {
 
 /* Painted paving over a town's code-drawn floor: the floor graphics become the mask, so streets, squares and walls read as stone,
    not flat colour. One fill per kingdom style: royal plaza for the capital, cobbles for Cindergard villages, cloud-carved slabs for the Peaks. */
-const PAVE={cap:'tiles-plaza-cind',cind:'tiles-road-cind-cobble',peaks:'tiles-plaza-peaks'};
+// Part 12 town ground: one seamless painting per homeland (the capital shares Cindergard's). The older tile sheets are the
+// fallback. Getters, because this file loads before the art helpers.
+const paveArt=(n,old)=>typeof artOk==='function'&&artOk('ground-v3-town-'+n)?'ground-v3-town-'+n:old;
+const PAVE={get cap(){return paveArt('cind','tiles-plaza-cind');},get cind(){return paveArt('cind','tiles-road-cind-cobble');},get peaks(){return paveArt('peaks','tiles-plaza-peaks');}};
 function paveTown(scene,n,base,g){
   const peaks=PEAKS_VIDS.includes(n.vid),src=n.kind==='capital'?PAVE.cap:peaks?PAVE.peaks:PAVE.cind;
   if(!g||!artReady(scene,src))return;
-  const key='pave-'+src;
-  if(!scene.textures.exists(key)){ // the top row of each sheet is four seamless fill tiles
+  const seamless=/^ground-v3-/.test(src),key=seamless?artKey(src):'pave-'+src;
+  if(!seamless&&!scene.textures.exists(key)){ // the top row of each sheet is four seamless fill tiles
     const img=scene.textures.get(artKey(src)).getSourceImage(),c=scene.textures.createCanvas(key,512,128);
     // each tile has a dark outline painted round it, which drew a grid over every street: cut it off
     const x=c.getContext(),E=6;for(let i=0;i<4;i++)x.drawImage(img,i*128+E,E,128-2*E,128-2*E,i*128,0,128,128);c.refresh();}
   const K=VILLAGE_SCALE,plan=townPlan(n),hw=plan?plan.hw:390*K,depth=plan?plan.dep-plan.oy:500*K;
-  const t=scene.add.tileSprite(n.x,base-depth,hw*2,depth+90*K,key).setOrigin(.5,0).setDepth(3.05).setTileScale(.75);
-  if(peaks)t.setTint(0xfff0d8); // the carved stone reads cold and grey without it
+  const t=scene.add.tileSprite(n.x,base-depth,hw*2,depth+90*K,key).setOrigin(.5,0).setDepth(3.05).setTileScale(seamless?.5:.75);
+  if(peaks&&!seamless)t.setTint(0xfff0d8); // the old carved stone reads cold and grey without it
   t.setMask(g.createGeometryMask());
 }
 /* Painted stand-ins for the survey sites (the code-drawn versions stay as the fallback while art loads). */
@@ -547,10 +568,10 @@ function drawKingdomEntrance(scene,node,base){
   }else if(node.kind==='village'){
     const colors={
       hearthglen:[0x8b5344,0xb29880],stonefang:[0x585a65,0x9c9190],
-      lanternfall:[0x655977,0xa194a0],ashwatch:[0x7e4546,0xa48580],saltreach:[0x49676c,0xb3a18b],cloudgate:[0x2f5d50,0xeadfc4],reedwater:[0x35575f,0xe0d6bd],bellrest:[0x6a3b32,0xe6d9c0],skyrest:[0x4a5a6a,0xf0ede6],gullharbour:[0x3c5a74,0xe8dcc2]
+      lanternfall:[0x655977,0xa194a0],ashwatch:[0x7e4546,0xa48580],saltreach:[0x49676c,0xb3a18b],elderlodge:[0x5a4630,0xc2a67c],cloudgate:[0x2f5d50,0xeadfc4],reedwater:[0x35575f,0xe0d6bd],bellrest:[0x6a3b32,0xe6d9c0],skyrest:[0x4a5a6a,0xf0ede6],gullharbour:[0x3c5a74,0xe8dcc2]
     };
     const [roof,wall]=colors[node.vid];
-    const terrain={hearthglen:0xa58051,stonefang:0x80776d,lanternfall:0x777184,ashwatch:0x75636a,saltreach:0xab9171,cloudgate:0x6f8a6a,reedwater:0x6b7d84,bellrest:0x8f8176,skyrest:0xb7c2ca,gullharbour:0x8e9a98};
+    const terrain={hearthglen:0xa58051,stonefang:0x80776d,lanternfall:0x777184,ashwatch:0x75636a,saltreach:0xab9171,elderlodge:0x56704a,cloudgate:0x6f8a6a,reedwater:0x6b7d84,bellrest:0x8f8176,skyrest:0xb7c2ca,gullharbour:0x8e9a98};
     // The village is a big walled-in district: an inner square, an outer ring of side streets and a north avenue.
     poly(terrain[node.vid],[[-600,-55],[-590,-420],[-470,-660],[-250,-720],[260,-720],[470,-640],[600,-400],[590,-100],[470,-8],[-470,-8]]);
     poly(0xb59a7d,[[-37,0],[-38,-113],[-72,-237],[-58,-399],[35,-420],[12,-236],[38,-115],[39,0]]);
@@ -613,7 +634,7 @@ function drawKingdomEntrance(scene,node,base){
       scene.add.text(sx,sy-6,'◈',{fontSize:'38px',color:'#bfe6ff',stroke:'#27507a',strokeThickness:5}).setOrigin(.5,1).setDepth(3.3);
       (scene.doors||(scene.doors=[])).push({id:'stone:'+node.vid,kind:'stone',x:sx,y:sy-30,sid:node.vid,label:'Touch the waystone'});
     }
-    const GATE={cloudgate:['CLOUDFOOT_VALLEY','Cloudfoot Valley',''],reedwater:['JADE_RIVER_GORGES','Jade River Gorges','Rope bridges, poison mist and pirate water.'],bellrest:['SECT_PEAKS','The Sect Peaks','Sword formations, tolling bells and a blood rite.'],skyrest:['HEAVENS_RIDGE','Heaven\u2019s Ridge','Thin air, ruined palace wards and the Sovereign\u2019s summit.']}[node.vid];
+    const GATE={elderlodge:['MOSSFALL_WOOD','Mossfall Wood','Ferns, old oaks and wire on every bend.'],cloudgate:['CLOUDFOOT_VALLEY','Cloudfoot Valley',''],reedwater:['JADE_RIVER_GORGES','Jade River Gorges','Rope bridges, poison mist and pirate water.'],bellrest:['SECT_PEAKS','The Sect Peaks','Sword formations, tolling bells and a blood rite.'],skyrest:['HEAVENS_RIDGE','Heaven\u2019s Ridge','Thin air, ruined palace wards and the Sovereign\u2019s summit.']}[node.vid];
     if(node.vid==='saltreach'||node.vid==='gullharbour'){
       const px=node.x-215,py=base+18,to=node.vid==='saltreach'?'gullharbour':'saltreach';
       if(artReady(scene,'bldg-ferry-pier')){const im=artStand(scene,px,py+10,'bldg-ferry-pier',104);if(im)im.setDepth(3.3);}
@@ -683,4 +704,17 @@ const EAST_LANDMARKS=[
   ['wind-shrine',722,130,'bldg-wind-bell-shrine',110,'Wind-bell shrine','Hundreds of tiny bells on thin cord. When the wind turns they all ring the same note.'],
   ['cloud-bridge',740,150,'bridge-rope-gorge',130,'The cloud bridge','A bridge strung between two peaks, half lost in cloud. The far end is not yet in sight.']
 ];
-const EAST_BIOME_NOTE={'Wayfarers’ March':'The Wayfarers’ March: neutral ground. No kingdom keeps the roads here.','Cloudfoot Valley':'Cloudfoot Valley: the first Nine Peaks region. Green, quiet, a good place to start.','Jade River Gorges':'The Jade River Gorges: steeper roads and stronger foes. (Region content is still being built.)','The Sect Peaks':'The Sect Peaks: sect land. Expect disciples who test strangers. (Region content is still being built.)','Heaven’s Ridge':'Heaven’s Ridge: the high ridge above the clouds. Only the strong come here. (Region content is still being built.)'};
+/** Every landmark this hero's world holds: the Wilds has its own only while its ground is open. */
+const landmarks=()=>SPREAD.north?EAST_LANDMARKS.concat(WILD_LANDMARKS):EAST_LANDMARKS;
+/** A lodge camp: a shelter, a fire, its keeper, the roads of its region and a waystone. */
+function drawCamp(scene,c,late){
+  const {x,y}=c,stand=(art,dx,dy,h,solid=true)=>{if(!artOk(art))return;late.push([art,()=>{const im=artStand(scene,x+dx,y+dy,art,h);if(im){im.setDepth(3.2);scene.add.ellipse(x+dx,y+dy-2,Math.min(150,im.displayWidth*.8),14,0x000000,.22).setDepth(3.1);}}]);
+    if(solid){const w=h*ART_FILES[art].w/ART_FILES[art].h;scene.walk.add(x+dx-w*.36,y+dy-26,w*.72,24);}};
+  stand(c.shelter,-20,-70,190);stand('landmark-caravan-camp',-210,20,110);stand('prop-hay-bale',-120,70,40);stand('prop-barrels',118,-62,46);
+  stand('prop-cind-signpost',150,40,84);stand('prop-cind-waystone',230,-30,96);stand(c.look,-20,36,58,false);
+  scene.add.text(x,y+66,c.label,{fontFamily:'Georgia',fontSize:'15px',color:'#fff',stroke:'#000',strokeThickness:4}).setOrigin(.5,0).setDepth(6);
+  scene.doors.push({id:'road:'+c.vid,kind:'road',x:x+150,y:y+20,area:c.area,title:c.region,blurb:c.blurb,label:'Take the roads: '+c.region},
+    {id:'stone:'+c.vid,kind:'stone',x:x+230,y:y-50,sid:c.vid,label:'Touch the waystone'},
+    {id:'vfolk:'+c.vid+':0',kind:'vfolk',nm:c.keeper,lines:c.lines,talk:0,vid:c.vid,vname:c.label,x:x-20,y:y+16,label:'Talk to '+c.keeper});
+}
+const EAST_BIOME_NOTE={'Windsea Plains':'The Windsea Plains: grass to the sea, and herds that shake the ground.','Mossfall Wood':'Mossfall Wood: soft moss, old oaks, and the lodge fire never far.','Whitepine Taiga':'The Whitepine Taiga: white pines and quiet snow. Something heavy walks here.','The Heartwood':'The Heartwood: the oldest trees in the world, and the Rot among them.','Wayfarers’ March':'The Wayfarers’ March: neutral ground. No kingdom keeps the roads here.','Cloudfoot Valley':'Cloudfoot Valley: the first Nine Peaks region. Green, quiet, a good place to start.','Jade River Gorges':'The Jade River Gorges: steeper roads and stronger foes. (Region content is still being built.)','The Sect Peaks':'The Sect Peaks: sect land. Expect disciples who test strangers. (Region content is still being built.)','Heaven’s Ridge':'Heaven’s Ridge: the high ridge above the clouds. Only the strong come here. (Region content is still being built.)'};

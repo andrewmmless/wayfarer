@@ -9,7 +9,7 @@ class TownCommandsTest {
     }
     @Test void fiveMaterialsSellForCoins(){
         GameSave s=base(5);Set<String> flags=new HashSet<>(s.claimed());flags.add("gather:FISHING:item0:7");
-        GameSession g=with(s,"TOWN",0,Set.of(),flags);int coins=g.snapshot().player().coins();
+        GameSession g=with(s,"TOWN",0,Set.of(),flags);g.useClock(()->0);int coins=g.snapshot().player().coins(); // a fixed season
         g.command("sell_material","FISHING:0");
         assertEquals(coins+10,g.snapshot().player().coins());assertTrue(g.snapshot().claimed().contains("gather:FISHING:item0:2"));
         assertThrows(IllegalArgumentException.class,()->g.command("sell_material","FISHING:0"),"two are not a bundle");

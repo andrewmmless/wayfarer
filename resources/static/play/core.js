@@ -35,8 +35,24 @@ const timberlineRestored = () => !!timberline()?.complete;
 
 // Homelands: Nine Peaks disciples live in Cloud Gate village instead of on the Cindergard map.
 const inPeaks=()=>game.kingdom==='ninepeaks';
+// What the screens need to know about each kingdom: each file in kingdoms/ adds its own entry, so a new kingdom is a new file.
+const KINGDOM_UI={};
+const kd=id=>KINGDOM_UI[id||game.kingdom]||KINGDOM_UI.cindergard;
+/** The once-only origin gifts, in each homeland's words. */
+const originNames=()=>({ninepeaks:{hardy:'Iron Body',keen:'Sword Heart',swift:'Wind Step'},wilds:{hardy:'Thick Hide',keen:'Hawk Eye',swift:'Deer Step'}})[game.origin]||{hardy:'Shield-born',keen:'Keen-eyed',swift:'Light-footed'};
+/** Words for the hero's own power ladder (it stays with them when they travel). Cindergard has ranks instead. */
+const ladderWords=()=>kd(game.origin).ladder||KINGDOM_UI.ninepeaks.ladder;
 // Everyone goes home to the one continent map (Nine Peaks heroes appear at Cloud Gate).
-function homeScene(scene){scene.scene.start('map');}
+function homeScene(scene){
+  // sideways, some screens share the width with a sheet: give it back first, or the map is built twice
+  const root=document.documentElement;
+  if(root.classList.contains('deck-side')){root.classList.remove('deck-side','deck-sheet');const n=calcCW();if(Math.abs(n-CW)>=40){canvasWidth(scene.game,n);scene.scene.get('ui')?.scene.restart();}}
+  scene.scene.start('map');
+}
+function canvasWidth(g,n){
+  CW=n;OFFX=(CW-W)/2;window.CW=CW;window.OFFX=OFFX;
+  try{g.scale.getParentBounds();g.scale.setGameSize(CW,H+DOCK);}catch(e){} // not resize(): that keeps the old proportions and stretches the picture
+}
 function peaksQuest(){
   const a=game.ascension,c=game.cultivation,at=(label,place,detail)=>({label,town:'cloudgate',place,node:'V_cloudgate',detail});
   if(a?.ready)return at('Face your '+a.trial+' at the Sect Hall','velder','You have '+a.insight+'/'+a.need+' Insight. No potions: dodge as the ring closes.');
@@ -51,7 +67,7 @@ function peaksQuest(){
 /** Horizons: a few things worth doing now, read from the hero. A direction, not a quest list: nothing is handed out, and
  *  pinning one only changes where "Guide me" and the tracker point. */
 function horizons(){
-  const out=[],peaks=inPeaks(),lv=game.player?.level||1,home=peaks?'cloudgate':'capital',node=peaks?'V_cloudgate':'CAPITAL';
+  const out=[],peaks=inPeaks(),lv=game.player?.level||1,home=kd().village||'capital',node=home==='capital'?'CAPITAL':'V_'+home;
   const add=(id,kind,label,detail,place,town=home,at=node)=>out.push({id,kind,label,detail,place,town,node:at});
   const story=storyQuest();if(story)out.push({id:'story',kind:'Your story',...story});
   // grow stronger: the nearest thing the next levels bring
@@ -92,8 +108,17 @@ function nextQuest(){
   return storyQuest();
 }
 
+function wildsQuest(){
+  const a=game.ascension,at=(label,place,detail)=>({label,town:'elderlodge',place,node:'V_elderlodge',detail});
+  if(a?.ready)return at('Face the '+a.trial+' from the Lodge House','velder','You have '+a.insight+'/'+a.need+' '+a.resource+'.');
+  if(a?.atWall)return at('Gather '+a.resource+' to break through','vinn',a.insight+'/'+a.need+'. '+a.gather);
+  const route=(game.routes||[]).find(r=>r.kingdom==='wilds'&&r.unlocked&&!r.complete);
+  const camp=route&&WILD_CAMPS.find(c=>c.area===route.area);
+  return camp?{...at(route.name,'vgate',route.mission),node:'V_'+camp.vid}:route?at(route.name,'vgate',route.mission):at('Mossfall Wood is quiet','vgate','Walk the roads again, or look around the wood.');
+}
 function storyQuest(){
   if(inPeaks())return peaksQuest();
+  if(game.kingdom==='wilds')return wildsQuest();
   const story=game.story;
   if(game.storyDecision?.available)
     return {label:'Decide Cedric’s sealed order',town:'capital',place:'barracks',node:'CAPITAL',detail:game.storyDecision.title};
@@ -112,8 +137,18 @@ function storyQuest(){
 const regionPos=[[14.4,28],[47.8,19],[81,28],[90,56]];
 const gatherPos=[[14.4,86.8],[50,88],[85.5,86.8]],peakGather=[[528,182],[640,205],[532,246]] /* disciples' own grounds, in map columns and rows */,gatherNames=['Foraging woods','Mining grounds','Fishing island'];
 // One continent: Cindergard fills the first 360 columns, then the neutral Wayfarers' March, then the Nine Peaks regions (valley, gorges, sect peaks, cloud ridge).
-const WORLD_SCALE=19,WORLD_BASE_COLS=360,WORLD_COLS=760,WORLD_ROWS=285;
-const WORLD_TILE_PIXELS=8, FOG_SCALE=8, FOG_RADIUS=56;
+// The world is drawn on a 760 x 285 sketch and spread over a much bigger continent. Places are written in sketch
+// columns and rows; towns keep their own size, so only the country between them grows. `north` is empty room to add
+// above the sketch (the Wilds), in tiles.
+const WORLD_SCALE=19,SPREAD={x:1.7,y:1.4,north:0};
+const mapCol=c=>Math.round(c*SPREAD.x),mapRow=r=>Math.round(r*SPREAD.y)+SPREAD.north;
+const mapX=px=>px*SPREAD.x,mapY=px=>px*SPREAD.y+SPREAD.north*48;
+/** World-pixel position of a map node (its x and y are kept in sketch units). */
+const nodeX=n=>mapX(n.x*WORLD_SCALE),nodeY=n=>mapY(n.y*WORLD_SCALE);
+const WORLD_BASE_COLS=mapCol(360),WORLD_COLS=mapCol(760);let WORLD_ROWS=mapRow(285);
+/** A Wilds hero's world has a northern band with their forest in it; everyone else's is unchanged. */
+function openNorth(){SPREAD.north=124;WORLD_ROWS=mapRow(285);}
+const WORLD_TILE_PIXELS=8, WORLD_OVERVIEW_PIXELS=1, FOG_SCALE=24, FOG_RADIUS=19; // fog is coarse so it still fits a phone on a bigger map
 let questsVisible=true;
 try{questsVisible=localStorage.getItem('wf-quest-tracker')!=='off';}catch(e){}
 
@@ -144,19 +179,42 @@ function tipOnce(scene,id,text,pos){
   scene.tweens.add({targets:[box,tx],alpha:1,duration:300});
   scene.time.delayedCall(7000,()=>scene.tweens.add({targets:[box,tx],alpha:0,duration:600,onComplete:()=>{box.destroy();tx.destroy();scene.tipBusy=false;}}));
 }
-// Creature journal: remembers every enemy you have met, what it is weak to, and how many you have beaten.
-const BEAST_ALL=['Rat','Goblin','Wild Boar','Bandit Scout','Forest Wolf','Alpha Wolf','Cave Spider','Skeleton','Bandit','Orc Grunt','Cave Troll','Orc Chieftain','Skeleton Knight','Wraith','Stone Golem','Dark Cultist','Gargoyle','Lich Acolyte','Wyvern','Frost Elemental','Shadow Knight','Storm Harpy','Ancient Guardian','Ashwing, the Red Wyrm'];
+// What this browser noted before the server kept the creature journal (src/Journal.java); still written, and read by the journal screen.
 const beastKey=()=>'wf-bestiary-'+(game.player.name||'x');
 const beastLoad=()=>{try{return JSON.parse(localStorage.getItem(beastKey()))||{};}catch(e){return {};}};
 function beastNote(e,kill){try{const b=beastLoad(),o=b[e.name]||{seen:0,kills:0};if(kill)o.kills++;else{o.seen++;o.level=e.level;o.boss=!!e.boss;o.weak=e.weak||[];o.resists=e.resists||[];}b[e.name]=o;localStorage.setItem(beastKey(),JSON.stringify(b));}catch(err){}}
+// Road events. land: where they happen (none: anywhere). art: [picture or life strip, height]; npc: the old tile, if the picture is missing. With neither, only a glow in the grass.
+// What each choice does lives in src/RoadEvents.java.
 const ROAD_EVENTS=[
-  {id:'merchant',npc:85,title:'A stranded merchant',text:'His cart wheel is cracked and the road is empty. "Please, friend. A hand, or at least a fair price?"',choices:[['help','Help fix the cart'],['haggle','Haggle for his goods'],['ignore','Walk on']]},
-  {id:'knight',npc:97,title:'A wounded knight',text:'A knight of the old Watch leans against a tree, her armour dented. "Not dead yet. Spare a drink, or take what you will."',choices:[['aid','Tend her wounds'],['loot','Take her purse'],['leave','Leave her be']]},
-  {id:'pup',npc:100,title:'A lost pup',text:'A hunting pup circles your boots and whines, then trots a few steps away and looks back at you.',choices:[['follow','Follow the pup'],['ignore','Ignore it']]},
-  {id:'shrine',npc:98,title:'A roadside shrine',text:'A small hearth-shrine, its candle still burning. Someone has been here recently.',choices:[['pray','Say a prayer'],['offer','Leave 10 coins'],['leave','Walk on']]},
-  {id:'fork',npc:88,title:'A fork in the path',text:'A scout waves you down. "The safe path is long. The ridge is fast, but the ground there is poor."',choices:[['safe','Take the safe path'],['risky','Take the ridge']]},
-  {id:'trap',npc:86,title:'A hunter\'s trap',text:'Half-hidden in the leaves, a snare trap with a broken trigger. You could disarm it, or just spring it.',choices:[['disarm','Disarm it'],['spring','Spring it'],['leave','Step around it']]}
+  {id:'merchant',npc:85,art:['villager-merchant',62],title:'A stranded merchant',text:'His cart wheel is cracked and the road is empty. "Please, friend. A hand, or at least a fair price?"',choices:[['help','Help fix the cart'],['haggle','Haggle for his goods'],['ignore','Walk on']]},
+  {id:'pup',npc:100,art:['life-dog',44],title:'A lost pup',text:'A hunting pup circles your boots and whines, then trots a few steps away and looks back at you.',choices:[['follow','Follow the pup'],['ignore','Ignore it']]},
+  {id:'fork',npc:88,art:['villager-farmer',62],title:'A fork in the path',text:'A farmer waves you down. "The safe path is long. The ridge is fast, but the ground there is poor."',choices:[['safe','Take the safe path'],['risky','Take the ridge']]},
+  {id:'trap',title:'A hunter\'s trap',text:'Half-hidden in the leaves, a snare trap with a broken trigger. You could disarm it, or just spring it.',choices:[['disarm','Disarm it'],['spring','Spring it'],['leave','Step around it']]},
+  {id:'knight',land:'cindergard',npc:97,art:['villager-guard',64],title:'A wounded knight',text:'A knight of the old Watch leans on her spear, her armour dented. "Not dead yet. Spare a drink, or take what you will."',choices:[['aid','Tend her wounds'],['loot','Take her purse'],['leave','Leave her be']]},
+  {id:'shrine',land:'cindergard',npc:98,art:['landmark-lone-shrine',84],title:'A roadside shrine',text:'A small hearth-shrine, its candle still burning. Someone has been here recently.',choices:[['pray','Say a prayer'],['offer','Leave 10 coins'],['leave','Walk on']]},
+  {id:'sweeper',land:'cindergard',npc:98,art:['life-cind-sweeper',66],title:'Leaves on the lane',text:'"The Bishop rides through at noon," she says, "and look at it." She holds out a second broom.',choices:[['sweep','Take the broom'],['look','Kick through the leaves'],['leave','Wish her luck']]},
+  {id:'smith',land:'cindergard',npc:86,art:['life-cind-smith',68],title:'A smith at the roadside',text:'He has set his anvil down where the axle broke. "No boy to pump the bellows, and a blade half done."',choices:[['pump','Work the bellows'],['buy','Ask what he can spare'],['leave','Walk on']]},
+  {id:'children',land:'cindergard',npc:100,art:['life-cind-children',56],title:'Knights with wooden swords',text:'A very small knight bars the road. "Halt! Are you a teacher or a dragon?"',choices:[['teach','Show them a stance'],['play','Be the dragon'],['leave','Surrender and pass']]},
+  {id:'sentry',land:'cindergard',npc:97,art:['villager-guard',64],title:'A bored sentry',text:'"Nine hours and nothing but crows. Cross blades with me? Or sleep, if you like. I am awake anyway."',choices:[['spar','Cross blades'],['rest','Rest by his fire'],['leave','Salute and pass']]},
+  {id:'cloth',land:'cindergard',npc:85,art:['life-cind-merchant',84],title:'A cloth stall and dark clouds',text:'"Rain on the way and forty bales in the open! Help me, or guess where this wool is from and win double."',choices:[['carry','Carry the bales'],['guess','Feel the wool and guess'],['leave','Walk on']]},
+  {id:'teaseller',land:'ninepeaks',npc:98,art:['life-peaks-tea',80],title:'Tea at the bend',text:'An old woman pours before you sit down. "Six coins. Or fetch my water, and we will call it a lesson."',choices:[['sit','Drink (6 coins)'],['water','Fetch the water'],['leave','Bow and walk on']]},
+  {id:'cook',land:'ninepeaks',npc:85,art:['life-peaks-cook',72],title:'A wok by the road',text:'Flames leap past his eyebrows. "Eat! Or cut radish, if you are too proud to eat for free."',choices:[['eat','Try the noodles'],['chop','Cut the radish'],['leave','Walk on']]},
+  {id:'porter',land:'ninepeaks',npc:88,art:['life-peaks-porter',74],title:'A porter on the stair',text:'"Two baskets, nine hundred steps. Take an end, or race me to the bend. I will even keep the baskets."',choices:[['shoulder','Take an end'],['race','Race him'],['leave','Let him pass']]},
+  {id:'monk',land:'ninepeaks',npc:98,art:['life-peaks-monk',66],title:'The monk who sweeps the mountain',text:'He has cleared one step. There are a great many steps. He does not look worried.',choices:[['breathe','Breathe with him'],['sweep','Sweep the next step'],['leave','Walk on softly']]},
+  {id:'angler',land:'ninepeaks',npc:88,art:['life-peaks-fisher',62],title:'An angler far from water',text:'His line hangs in a puddle. "The river comes up under here. Sit. Or take the rod, if you think you are lucky."',choices:[['wait','Sit and wait'],['pull','Take the rod'],['leave','Leave him to it']]},
+  {id:'disciples',land:'ninepeaks',npc:97,art:['life-peaks-disciples',62],title:'Practice in the open',text:'Outer disciples run one form over and over. The youngest looks at your hands. "Senior, is it right?"',choices:[['correct','Correct the form'],['spar','"Come at me."'],['leave','Nod and pass']]},
+  {id:'cairn',land:'wilds',npc:86,art:['landmark-standing-stones',84],title:'A cairn on the ridge',text:'Every traveller has added a stone. Some have tucked other things between them.',choices:[['stone','Add a stone'],['search','Feel between the stones'],['leave','Walk on']]},
+  {id:'honey',land:'wilds',title:'A humming tree',text:'Honey runs down the bark. The hum inside is not a friendly one.',choices:[['smoke','Smoke them first'],['grab','Reach in now'],['leave','Back away slowly']]},
+  {id:'calf',land:'wilds',title:'A calf in the roots',text:'It has a leg caught and has stopped struggling. Something large is breathing in the trees.',choices:[['free','Cut it loose'],['leave','Leave it']]},
+  {id:'teller',land:'wilds',npc:98,art:['villager-old-woman',60],title:'A fire and a story',text:'"Sit. I give one story for nothing, or trade for a good one."',choices:[['listen','Listen'],['trade','Trade a story'],['leave','Walk on']]}
 ];
+/** The next road event for a land: its own and the ones that happen anywhere, none twice until all have been seen. */
+const roadSeen=new Set();
+function nextRoadEvent(land,pick=Phaser.Utils.Array.GetRandom){
+  const all=ROAD_EVENTS.filter(e=>!e.land||e.land===land);let left=all.filter(e=>!roadSeen.has(e.id));
+  if(!left.length){all.forEach(e=>roadSeen.delete(e.id));left=all;}
+  const e=pick(left);roadSeen.add(e.id);return e;
+}
 const ENEMY_FRAME={rat:120,wolf:123,boar:124,spider:122,orc:112,knight:97,skeleton:121,caster:84,golem:109,elemental:108,winged:120,bandit:110};
 function kload(scene,noHero){
   if(!scene.textures.exists('kt'))scene.load.spritesheet('kt','/play/art/kenney/town.png',{frameWidth:16,frameHeight:16});
@@ -168,7 +226,8 @@ const _enter=FX.enter;FX.enter=(s,k,a)=>{kfix(s);return _enter(s,k,a);};
 const heroFrame=type=>HERO_FRAME[type]||96;
 function heroImg(scene,x,y,size,type,home){const a=heroArt(scene,x,y,size,type,undefined,home);if(a)return a;if(type&&artOk(heroArtName(type,false,home)))artLoad(scene,heroArtAll(type,home));return scene.add.image(x,y,'kd',heroFrame(type||game.player.type)).setDisplaySize(size,size);}
 function enemyImg(scene,x,y,kind,size,name){
-  const an=kind==='warden'?null:enemyArtName(name,kind);
+  if(game.duel?.on){const a=echoArt(scene,x,y,size);if(a)return a;return scene.add.image(x,y,'kd',heroFrame(game.duel.type)).setDisplaySize(size,size);}
+  const an=enemyArtName(name,kind);
   if(an){const a=enemyArt(scene,x,y,an,size);if(a)return a;artLoad(scene,[an,an+'-anim4']);}
   if(kind==='mirror')return scene.add.image(x,y,'kd',heroFrame(game.player.type)).setDisplaySize(size,size).setTint(0xb03a5a).setFlipX(true); // the Heart Demon wears your face
   if(kind==='warden')return scene.add.image(x,y,wardenArt(scene)).setDisplaySize(size,size);
@@ -183,7 +242,6 @@ const DOCK=170,UFONT="'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif"
 /* Each kingdom names the four classes its own way (docs/NEW_AREAS.md). */
 /** One line for inn panels: the meal waiting for (or working on) this outing. */
 function mealLine(){const K=game.cooking||{};return K.meal?'<p><small>Meal ready for your next outing: '+esc(K.meal)+'</small></p>':K.fed?'<p><small>Well fed: '+esc(K.fed)+'</small></p>':'';}
-const CLASS_NAMES={cindergard:{WARRIOR:'Holy Knight',MAGE:'Flamebinder',CLERIC:'Priest',ROGUE:'Inquisitor'},ninepeaks:{WARRIOR:'Swordsman',MAGE:'Taoist',CLERIC:'Monk',ROGUE:'Assassin'}};
-function classLabel(type,home){const t=String(type||'').toUpperCase();return (CLASS_NAMES[home||(typeof game!=='undefined'&&game&&game.origin)]||{})[t]||t.charAt(0)+t.slice(1).toLowerCase();}
+function classLabel(type,home){const t=String(type||'').toUpperCase();return KINGDOM_UI[home||(typeof game!=='undefined'&&game&&game.origin)]?.classes[t]||t.charAt(0)+t.slice(1).toLowerCase();}
 /** How many pieces of gear the hero can carry (bigger bags are bought in town). */
 function bagRoom(){return game.bag?.size||30;}

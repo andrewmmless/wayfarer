@@ -252,19 +252,19 @@ public class CoopDungeon {
         for(int i=0;i<2;i++)if(guard[i])players[i].applyStatus(new StatusEffect("party-guard",StatusEffect.Kind.GUARD,0,1));
         if(!enemy.isDead()){
             List<String> counters=new ArrayList<>();boolean interrupted=BossCounters.interrupt(enemy,planned,damagingAbility||liveBeat&&beatAbilityHit,enemyHealth-enemy.getHealth()+(liveBeat?beatDamage:0),counters);for(String line:counters)say(line);
-            if(interrupted){}
+            if(interrupted)cutShort=true;
             else if(enemy.hasStatus(StatusEffect.Kind.STUN))say(enemyName()+" is stunned; its attack is interrupted.");
             else if(regionalBoss()){
                 int target=round%2,recipient=protector[target]>=0?protector[target]:target;
                 List<String> events=new ArrayList<>();
                 boolean wave=planned==Enemy.Move.HEAVY;
-                if(wave&&members.get(recipient).dodge)events.add(players[recipient].getName()+" jumps the shockwave!");
-                else if(!wave&&(ledge(recipient)||liveBeat&&members.get(recipient).dodge)&&planned!=Enemy.Move.GUARD&&planned!=Enemy.Move.RECOVER)events.add(players[recipient].getName()+" leaps clear from the ledge.");else enemy.performPlannedTurn(planned,players[recipient],random,events);
-                if(wave){int other=1-recipient;if(members.get(other).dodge)events.add(players[other].getName()+" jumps the shockwave!");else{int splash=players[other].receiveDamage(Math.max(1,bossAttack/2),DamageType.PHYSICAL);events.add("The shockwave hits "+players[other].getName()+" for "+splash+".");}}
+                if(wave&&members.get(recipient).dodge)events.add(jumps(recipient,players[recipient].getName()," jumps the shockwave!"));
+                else if(!wave&&(ledge(recipient)||liveBeat&&members.get(recipient).dodge)&&planned!=Enemy.Move.GUARD&&planned!=Enemy.Move.RECOVER)events.add(jumps(recipient,players[recipient].getName()," leaps clear from the ledge."));else enemy.performPlannedTurn(planned,players[recipient],random,events);
+                if(wave){int other=1-recipient;if(members.get(other).dodge)events.add(jumps(other,players[other].getName()," jumps the shockwave!"));else{int splash=players[other].receiveDamage(Math.max(1,bossAttack/2),DamageType.PHYSICAL);events.add("The shockwave hits "+players[other].getName()+" for "+splash+".");}}
                 for(String line:events)say(line);
             }
             else {int[] targets=round%3==1?new int[]{0,1}:new int[]{round%2};for(int target:targets){int raw=bossAttack;if(round%3==2)raw*=2;if(round%3==1)raw=(int)Math.round(raw*.75);if(taskWorkers>0)raw=Math.max(1,raw*(4-taskWorkers)/4);if(storyRoute!=null&&objective()==MissionObjective.SEAL&&workers>0)raw=(raw+1)/2;
-                if(storyRoute!=null&&objective()==MissionObjective.INVESTIGATE&&"OBJECTIVE".equals(members.get(target).action))raw=(int)Math.round(raw*1.25);int recipient=protector[target]>=0?protector[target]:target;if((round%3!=0||liveBeat)&&members.get(recipient).dodge){say(players[recipient].getName()+" jumps the "+(round%3==1?"sweep":"heavy blow")+"!");continue;}if(round%3==0&&ledge(recipient)){say(players[recipient].getName()+" leaps clear from the ledge.");continue;}int damage=players[recipient].receiveDamage(raw,DamageType.PHYSICAL);say(enemyName()+" hits "+players[recipient].getName()+" for "+damage+".");}}
+                if(storyRoute!=null&&objective()==MissionObjective.INVESTIGATE&&"OBJECTIVE".equals(members.get(target).action))raw=(int)Math.round(raw*1.25);int recipient=protector[target]>=0?protector[target]:target;if((round%3!=0||liveBeat)&&members.get(recipient).dodge){say(jumps(recipient,players[recipient].getName()," jumps the "+(round%3==1?"sweep":"heavy blow")+"!"));continue;}if(round%3==0&&ledge(recipient)){say(players[recipient].getName()+" leaps clear from the ledge.");continue;}int damage=players[recipient].receiveDamage(raw,DamageType.PHYSICAL);say(enemyName()+" hits "+players[recipient].getName()+" for "+damage+".");}}
             enemy.endTurn();
         }
         if(support!=null&&!support.isDead()){
@@ -284,6 +284,8 @@ public class CoopDungeon {
         supportHealth=support==null?0:support.getHealth();
         supportStatuses=support==null?new ArrayList<>():support.snapshotStatuses();
         for(Player p:players)p.removeStatus("party-guard");
+        for(int i=0;i<2;i++){int barbs=WildArts.thorns(members.get(i).original.claimed(),players[i],players[i].getHealth()<hpBefore[i]);
+            if(barbs>0&&!enemy.isDead())say(players[i].getName()+"'s thorns bite back for "+enemy.receiveDamage(barbs,DamageType.TRUE)+".");}
         enemyStatuses=enemy.snapshotStatuses();enemyHealth=enemy.getHealth();for(int i=0;i<2;i++){players[i].restoreResource(4);members.get(i).store(players[i]);members.get(i).action=null;}
         for(int i=0;i<2;i++){Member m=members.get(i);Set<String> art=artFlags(m);CinderArts.foeBlow(art,players[i],m.health<hpBefore[i]);keepArt(m,art);}
         round++;deadline=now+60000;
@@ -303,7 +305,40 @@ public class CoopDungeon {
     public long strikeAt;
     public int beatDamage;
     public boolean beatAbilityHit;
-    private boolean liveBeat;
+    private boolean liveBeat,cutShort;
+    // ---------- The shared break bar (BreakSystem, for two) ----------
+    /** How full the foe's bar is, and until when it lies open; who has already used their finisher on it. */
+    public int brk;
+    public long downUntil;
+    public List<String> finished=new ArrayList<>();
+    static final long PAIR_DOWN=2600;static final double TOGETHER=1.5;static final int PAIR_DODGE=12;
+    private boolean bossFight(){return regionalBoss()||dungeonRun()&&room==3;}
+    int brkMax(){return bossFight()?220:110;}
+    boolean isDown(long now){return downUntil>now&&enemyHealth>0;}
+    private static boolean reads(Member m){return BreakSystem.on(m.original.claimed());}
+    /** Fill the bar; a full one drops the foe, and its next blow waits until it is back up. */
+    private void breaks(int amount,long now){
+        if(amount<=0||enemyHealth<=0||isDown(now)||!state.equals("BATTLE"))return;
+        brk=Math.min(brkMax(),brk+amount);if(brk<brkMax())return;
+        brk=0;downUntil=now+PAIR_DOWN;finished.clear();strikeAt=Math.max(strikeAt,now)+PAIR_DOWN;say("Broken! "+enemyName()+" drops. Finish it together!");
+    }
+    /** Whether this swing is a finisher: each partner has one while the foe is down, and the second lands harder. 0 when not. */
+    private double finisher(Member m,long now){
+        if(!isDown(now)||!reads(m)||finished.contains(m.username))return 0;
+        finished.add(m.username);if(finished.size()<2)return BreakSystem.FINISHER;
+        downUntil=0;strikeAt=Math.min(strikeAt,now+FIRST);return BreakSystem.FINISHER*TOGETHER;
+    }
+    /** Who the next blow is aimed at. */
+    List<Integer> targets(){
+        if(state.equals("HAZARD")||enemyHealth>0&&(regionalBoss()?foe(1).move(round)==Enemy.Move.HEAVY:round%3==1))return List.of(0,1);
+        return enemyHealth==0?List.of():List.of((int)(round%2));
+    }
+    /** A blow a rested, well-timed strike can turn aside: one aimed at a single partner, and not a heavy one. */
+    private boolean quickBlow(){
+        if(!state.equals("BATTLE")||enemyHealth==0||foe(1).hasStatus(StatusEffect.Kind.STUN))return false;
+        return regionalBoss()?BreakSystem.quick(foe(1).move(round)):round%3==0;
+    }
+    private boolean parried(Member m){long at=timer(m,"parry");return at>0&&at>=strikeAt-BreakSystem.PARRY&&at<=strikeAt+GRACE;}
     private String comboMove(int i){Member m=members.get(i);return liveBeat&&m.hit!=null?m.hit:m.action;}
     private static int flow(Member m){return (int)timer(m,"flow");}
     private static void addFlow(Member m,int d){m.timers.put("flow",(long)Math.max(0,Math.min(RealTime.FLOW_MAX,flow(m)+d)));}
@@ -311,17 +346,49 @@ public class CoopDungeon {
     private Member member(String user){return members.stream().filter(m->m.username.equals(user)).findFirst().orElseThrow(()->new IllegalArgumentException("Not a party member."));}
     private Enemy foe(int attack){Enemy e=new Enemy(enemyName(),level,enemyMaxHealth,attack,5+level,0,0,0,0);e.restoreHealth(enemyHealth);e.restoreStatuses(enemyStatuses);if(regionalBoss())e.asBoss();return e;}
     /** The member's own flags plus this fight's memory, the shape CinderArts reads. */
-    private static Set<String> artFlags(Member m){Set<String> f=new HashSet<>(m.original.claimed());f.removeIf(x->x.startsWith("rt:cin"));f.addAll(m.art);return f;}
-    private static void keepArt(Member m,Set<String> f){m.art=new HashSet<>();for(String x:f)if(x.startsWith("rt:cin"))m.art.add(x);}
-    /** A Nine Peaks class art's follow-up hits, at the tier this hero brought in (mastery is only earned solo). */
-    private void artHits(Member m,Player p,Enemy target,String id,int dealt){
-        Set<String> f=m.original.claimed();if(!ArtTiers.isArt(f,p.getPlayerClass(),id))return;
-        for(ArtTiers.Hit hit:ArtTiers.followUps(p.getPlayerClass(),ArtTiers.tier(f,p.getPlayerClass()),dealt)){
+    private static Set<String> artFlags(Member m){Set<String> f=new HashSet<>(m.original.claimed());f.removeIf(x->x.startsWith("rt:art")||x.startsWith("rt:cin")||x.startsWith("rt:wild")||x.startsWith("beastdo:"));f.addAll(m.art);return f;} // a companion simply attacks in a party
+    private static void keepArt(Member m,Set<String> f){m.art=new HashSet<>();for(String x:f)if(x.startsWith("rt:art")||x.startsWith("rt:cin")||x.startsWith("rt:wild"))m.art.add(x);}
+    /** A Wilds hero's companion or class mechanic joining in. */
+    private void wild(Player p,Enemy target,WildArts.Burst b){if(target!=null&&!target.isDead())say(p.getName()+": "+b.line()+target.receiveDamage(b.damage(),DamageType.TRUE)+".");}
+    /** A Nine Peaks class art at the tier this hero brought in (mastery is only earned solo): its follow-up hits, then the
+     *  helpers it leaves behind. Any other technique is repeated by an Assassin's double. */
+    private void artHits(Set<String> f,Player p,Enemy target,String id,int dealt,boolean main){
+        if(!RealTime.peaks(f))return;PlayerClass c=p.getPlayerClass();int tier=ArtTiers.tier(f,c);
+        shadow(f,p,target,true,dealt);
+        if(!ArtTiers.isArt(f,c,id))return;
+        for(ArtTiers.Hit hit:ArtTiers.followUps(c,tier,dealt)){
             if(target.isDead())break;say(p.getName()+": "+hit.line()+target.receiveDamage(hit.damage(),hit.type())+".");}
+        ArtTiers.arm(f,c,tier,dealt,clock);
+        if(ArtTiers.smoke(c,tier))p.applyStatus(new StatusEffect("art_smoke",StatusEffect.Kind.GUARD,0,2));
+        if(main&&!isDown(clock))strikeAt+=ArtTiers.delay(c,tier);
     }
+    private void shadow(Set<String> f,Player p,Enemy target,boolean technique,int dealt){
+        if(p.getPlayerClass()!=PlayerClass.ROGUE||!RealTime.peaks(f)||target.isDead())return;
+        int e=ArtTiers.echo(f,ArtTiers.tier(f,PlayerClass.ROGUE),technique,dealt);
+        if(e>0)say(p.getName()+"'s shadow repeats it for "+target.receiveDamage(e,DamageType.TRUE)+".");
+    }
+    /** As the foe strikes: a floating sword or array hits it, and a blade or bell takes the blow for whoever it would land on. */
+    private void helpers(){
+        int back=0;
+        for(Member m:members){Set<String> f=artFlags(m);if(m.health<=0||!RealTime.peaks(f))continue;
+            int hit=ArtTiers.swordStrike(f);if(hit>0){back+=hit;say(m.original.player().name()+(m.original.player().type()==PlayerClass.MAGE?"'s array flashes for ":"'s floating sword strikes for ")+hit+".");}
+            keepArt(m,f);}
+        for(int t:targets()){int r="PROTECT".equals(members.get(1-t).stance)?1-t:t;Member m=members.get(r);Set<String> f=artFlags(m);
+            if(m.health<=0||m.dodge||!RealTime.peaks(f))continue;int blade=ArtTiers.block(f);if(blade<0)continue;
+            m.dodge=true;covered.add(r);keepArt(m,f);back+=blade;
+            say(m.original.player().type()==PlayerClass.CLERIC?"The Golden Bell takes the blow.":m.original.player().type()==PlayerClass.MAGE?"The Spirit Ward takes the blow.":"A blade of the Sword Ring takes the blow.");}
+        if(back>0){Enemy e=foe(1);e.receiveDamage(back,DamageType.TRUE);enemyHealth=e.getHealth();enemyStatuses=e.snapshotStatuses();}
+    }
+    /** Whose blow a helper took this time, so it is not also called a jump; and the time of the move being made. */
+    private final Set<Integer> covered=new HashSet<>();
+    private long clock;
+    private String jumps(int i,String name,String how){return covered.contains(i)?name+" is untouched.":name+how;}
     /** What this member's class mechanic has built up, in words for the party view; empty for most classes. */
     public String artCount(Member m){
-        Set<String> f=artFlags(m);if(!CinderArts.on(f))return "";
+        Set<String> f=artFlags(m);if(WildArts.on(f))return "with a "+WildArts.beast(f);
+        if(RealTime.peaks(f)){int sw=ArtTiers.swordStrikes(f),bl=ArtTiers.blades(f);boolean mage=m.original.player().type()==PlayerClass.MAGE;
+            return String.join(", ",java.util.stream.Stream.of(sw>0?(mage?"array ":"sword ")+sw:"",bl>0?(m.original.player().type()==PlayerClass.CLERIC?"bell ":"blades ")+bl:"").filter(x->!x.isEmpty()).toList());}
+        if(!CinderArts.on(f))return "";
         return switch(m.original.player().type()){
             case MAGE->CinderArts.count(f,"Embers")>0?"embers "+CinderArts.count(f,"Embers")+"/"+CinderArts.EMBERS_MAX:"";
             case CLERIC->CinderArts.count(f,"Light")>0?"light "+CinderArts.count(f,"Light")+"/"+CinderArts.LIGHT_MAX:"";
@@ -335,10 +402,10 @@ public class CoopDungeon {
     }
     private void resetClock(){
         for(Member m:members){ // a Knight who kept the oath through the last fight is steadied by it (Faith is only earned solo)
-            if(!m.art.isEmpty()&&m.health>0&&m.original.player().type()==PlayerClass.WARRIOR&&CinderArts.kept(artFlags(m))){
+            if(!m.art.isEmpty()&&CinderArts.on(artFlags(m))&&m.health>0&&m.original.player().type()==PlayerClass.WARRIOR&&CinderArts.kept(artFlags(m))){
                 Player p=m.player();p.heal(Math.max(1,p.getMaxHealth()*CinderArts.OATH_HEAL_PERCENT/100));m.store(p);say(p.getName()+" kept their oath.");}
             m.art=new HashSet<>();}
-        strikeAt=0;beatDamage=0;beatAbilityHit=false;for(Member m:members){m.stance=null;m.hit=null;m.dodgeAt=0;m.timers.remove("flow");}}
+        strikeAt=0;brk=0;downUntil=0;finished.clear();beatDamage=0;beatAbilityHit=false;for(Member m:members){m.timers.remove("parry");m.timers.remove("act");m.stance=null;m.hit=null;m.dodgeAt=0;m.timers.remove("flow");}}
     public void act(String user,String value,long now,Random random){
         require(fighting(),"There is no fight right now.");
         Member m=member(user);int i=members.indexOf(m);value=value==null?"":value;
@@ -362,13 +429,20 @@ public class CoopDungeon {
         if(action.startsWith("ability:")){String id=action.substring(8);ability=m.player().getAvailableAbilities().stream().filter(a->a.id().equals(id)).findFirst().orElseThrow();require(now>=timer(m,"cd:"+id),ability.name()+" is not ready.");require(flow(m)>=Moves.flowCost(ability,m.player().getBuildFlags()),"Build Flow with strikes first ("+Moves.flowCost(ability,m.player().getBuildFlags())+" needed).");}
         if(action.equals("POTION"))require(now>=timer(m,"potion"),"Still drinking.");
         boolean wasUp=enemyHealth>0||supportHealth>0;
-        applyNow(i,action,atSupport,random);
+        boolean swing=action.equals("ATTACK");
+        if(swing&&(timer(m,"act")==0||now-timer(m,"act")>=BreakSystem.PARRY_REST))m.timers.put("parry",now);
+        if(swing||ability!=null)m.timers.put("act",now);
+        finish=swing&&!atSupport?finisher(m,now):0;boolean whole=finish==0;
+        clock=now;applyNow(i,action,atSupport,random);finish=0;
+
+        if(whole&&reads(m)&&!atSupport&&ability!=null&&Moves.flowCost(ability,m.player().getBuildFlags())>0)breaks(BreakSystem.TECHNIQUE/2,now); // plain strikes do not fill it: two pairs of hands would mash it open
         m.timers.put("swing",now+(action.equals("ATTACK")?SWING:LOCK));
         if(action.equals("ATTACK"))addFlow(m,1);else if(ability!=null)addFlow(m,-Moves.flowCost(ability,m.player().getBuildFlags()));
         if(action.equals("POTION"))m.timers.put("potion",now+POTION_LOCK);
         if(ability!=null)m.timers.put("cd:"+ability.id(),now+Math.max(MIN_COOLDOWN,ability.cooldown()*BEAT));
         if(state.equals("BATTLE")&&enemyHealth==0&&supportHealth==0&&wasUp){String st=state;int rm=room,sg=stage;stageCleared(now);if(!state.equals(st)||room!=rm||stage!=sg)resetClock();}
     }
+    private double finish;
     /** One player's instant move: the same effects as in resolve(), applied now. */
     private void applyNow(int i,String action,boolean atSupport,Random random){
         Player[] players=members.stream().map(Member::player).toArray(Player[]::new);Member m=members.get(i);Player p=players[i];
@@ -377,12 +451,12 @@ public class CoopDungeon {
         Enemy target=enemy==null?null:support!=null&&!support.isDead()&&(atSupport||enemy.isDead())?support:enemy;
         int before=target==null?0:target.getHealth();List<String> effects=new ArrayList<>();CombatAction kind;Set<String> art=artFlags(m);
         switch(action){
-            case "ATTACK" -> {kind=CombatAction.ATTACK;if(target!=null&&!target.isDead()){int raw=Math.max(1,(int)Math.round(p.rollDamage(random,-2,2)*SWING_SCALE*CinderArts.strikeScale(art,p.getPlayerClass())*Families.pairScale(m.original.claimed(),p.getPlayerClass(),target.getName())));if(ledge(i))raw=Math.max(1,raw*7/10);int had=target.getHealth();target.receiveDamage(raw,DamageType.PHYSICAL);
-                if(target.getHealth()<had){CinderArts.struck(art);CinderArts.mark(art,p.getPlayerClass());}}}
+            case "ATTACK" -> {kind=CombatAction.ATTACK;if(target!=null&&!target.isDead()){int raw=Math.max(1,(int)Math.round(p.rollDamage(random,-2,2)*(finish>0?finish:SWING_SCALE)*CinderArts.strikeScale(art,p.getPlayerClass())*Families.pairScale(m.original.claimed(),p.getPlayerClass(),target.getName())));if(ledge(i))raw=Math.max(1,raw*7/10);int had=target.getHealth();target.receiveDamage(raw,DamageType.PHYSICAL);if(finish>0)say((finish>BreakSystem.FINISHER?"Together! ":"Finisher! ")+p.getName()+" lands "+(had-target.getHealth())+".");
+                if(target.getHealth()<had){CinderArts.struck(art);CinderArts.mark(art,p.getPlayerClass());shadow(art,p,target,false,had-target.getHealth());for(WildArts.Burst b:WildArts.struck(art,p)){wild(p,target,b);if(WildArts.beast(art).equals("hawk"))addFlow(m,1);}}}}
             case "MEND" -> {kind=CombatAction.ABILITY;p.spendResource(12);Player partner=players[1-i];int hp=partner.getHealth();partner.heal(Math.max(10,partner.getMaxHealth()/5));say(p.getName()+" mends "+partner.getName()+" for "+(partner.getHealth()-hp)+" health.");CinderArts.light(art,p.getPlayerClass());}
             case "RALLY" -> {kind=CombatAction.DEFEND;duoUsed=true;for(Player partner:players){partner.heal(Math.max(1,partner.getMaxHealth()/10));partner.restoreResource(6);}say("Together: Rally restores 10% health and 6 resource to both partners.");}
             case "POTION" -> {kind=CombatAction.POTION;p.usePotion();say(p.getName()+" drinks a potion.");CinderArts.drank(art);}
-            default -> {kind=CombatAction.ABILITY;Ability a=p.getAvailableAbilities().stream().filter(x->x.id().equals(action.substring(8))).findFirst().orElseThrow();p.spendResource(a.cost());if(target!=null&&!target.isDead()){int had=target.getHealth();a.effect().apply(p,target,random,effects);int did=had-target.getHealth();if(did>0)CinderArts.struck(art);burst(art,p,target,Moves.of(a.id()),did);artHits(m,p,target,a.id(),did);}else effects.add(a.name()+" finds no target.");}
+            default -> {kind=CombatAction.ABILITY;Ability a=p.getAvailableAbilities().stream().filter(x->x.id().equals(action.substring(8))).findFirst().orElseThrow();p.spendResource(a.cost());if(target!=null&&!target.isDead()){int had=target.getHealth();a.effect().apply(p,target,random,effects);int did=had-target.getHealth();if(did>0)CinderArts.struck(art);burst(art,p,target,Moves.of(a.id()),did);{Enemy at=target;WildArts.technique(art,p,did).ifPresent(b->wild(p,at,b));}artHits(art,p,target,a.id(),did,target==enemy);}else effects.add(a.name()+" finds no target.");}
         }
         keepArt(m,art);
         int dealt=target==null?0:before-target.getHealth();
@@ -400,10 +474,15 @@ public class CoopDungeon {
         String st=state;int rm=room,sg=stage;
         for(int k=0;k<6&&fighting()&&strikeAt+GRACE<=now;k++){
             for(Member m:members){m.action=m.health>0&&m.stance!=null?m.stance:"WAIT";m.dodge=m.health>0&&m.dodgeAt>0&&m.dodgeAt>=strikeAt-WINDOW&&m.dodgeAt<=strikeAt+GRACE;}
+            int fill=0;boolean quick=quickBlow(),real=state.equals("BATTLE")&&enemyHealth>0&&!foe(1).hasStatus(StatusEffect.Kind.STUN)&&(!regionalBoss()||CombatEngine.damaging(foe(1).move(round)));
+            if(real)for(int t:targets()){Member m=members.get(t);if(m.health<=0||!reads(m))continue;
+                if(m.dodge)fill+=PAIR_DODGE;else if(quick&&parried(m)&&!"PROTECT".equals(members.get(1-t).stance)){m.dodge=true;fill+=BreakSystem.PARRIED;say("Parry! "+m.original.player().name()+" turns the blow aside.");}}
+            covered.clear();if(real)helpers();
             liveBeat=true;try{resolve(now,random);}finally{liveBeat=false;}
             for(Member m:members){m.stance=null;m.hit=null;m.action=null;m.dodge=false;}
-            beatDamage=0;beatAbilityHit=false;strikeAt+=BEAT;
+            beatDamage=0;beatAbilityHit=false;strikeAt+=BEAT;long landed=strikeAt-BEAT;if(cutShort){cutShort=false;fill+=BreakSystem.INTERRUPT;}
             if(!state.equals(st)||room!=rm||stage!=sg){resetClock();return true;}
+            breaks(fill,Math.max(landed,now-GRACE));
         }
         if(strikeAt+GRACE<=now)strikeAt=now+BEAT;
         return false;
@@ -420,7 +499,7 @@ public class CoopDungeon {
             else if(regionalBoss()){Enemy.Move mv=e.move(round);next=mv.name();heavy=mv==Enemy.Move.HEAVY;danger=CombatEngine.damaging(mv);if(heavy){targets.add(0);targets.add(1);}else targets.add(round%2);}
             else if(round%3==1){targets.add(0);targets.add(1);next="SWEEP";}
             else{targets.add(round%2);heavy=round%3==2;next=heavy?"HEAVY":"ATTACK";}}
-        v.put("targets",targets);v.put("heavy",heavy);v.put("tell",heavy?900:650); // co-op keeps a steady beat (two players share it); solo fights have the varied rhythmv.put("dangerous",danger);v.put("next",next);
+        v.put("targets",targets);v.put("heavy",heavy);v.put("tell",heavy?900:650);v.put("dangerous",danger);v.put("next",next);v.put("quick",quickBlow());v.put("brk",brk);v.put("brkMax",brkMax());v.put("down",isDown(now));v.put("downIn",Math.max(0,downUntil-now));v.put("finished",finished.contains(user)); // co-op keeps a steady beat (two players share it); solo fights have the varied rhythm
         Member me=members.stream().filter(m->m.username.equals(user)).findFirst().orElse(null);
         if(me!=null){v.put("you",members.indexOf(me));v.put("swingIn",Math.max(0,timer(me,"swing")-now));v.put("dodgeIn",Math.max(0,me.dodgeAt+DODGE_COOLDOWN-now));v.put("potionIn",Math.max(0,timer(me,"potion")-now));
             Map<String,Long> cd=new LinkedHashMap<>();for(Ability a:me.player().getAvailableAbilities())cd.put(a.id(),Math.max(0,timer(me,"cd:"+a.id())-now));v.put("cooldowns",cd);v.put("flow",flow(me));v.put("flowMax",RealTime.FLOW_MAX);}

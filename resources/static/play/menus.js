@@ -49,9 +49,10 @@ class TitleScene extends Phaser.Scene{
   }
 }
 // Character creation: pick a name and a class with the four heroes on stage.
+const offeredHomes=()=>Object.entries(KINGDOM_UI).filter(([,u])=>!u.hidden||new URLSearchParams(location.search).has('wilds'));
 class CreateScene extends Phaser.Scene{
   constructor(){super('create');}
-  preload(){kload(this);artNeed(this,['bg-two-lands',...['WARRIOR','MAGE','CLERIC','ROGUE'].flatMap(k=>[heroArtName(k,false,'cindergard'),heroArtName(k,false,'ninepeaks')])]);}
+  preload(){kload(this);artNeed(this,['bg-two-lands',...['WARRIOR','MAGE','CLERIC','ROGUE'].flatMap(k=>offeredHomes().map(([h])=>heroArtName(k,false,h)))]);}
   create(){
     FX.enter(this,'town','leaves');
     this.add.rectangle(W/2,H/2,CW,H,0x2a2030);
@@ -61,12 +62,11 @@ class CreateScene extends Phaser.Scene{
     this.classes=[['WARRIOR','Warrior','Sturdy armour. Powerful strikes.'],['MAGE','Mage','Fire, frost, and arcane power.'],['CLERIC','Cleric','Healing light. Holy judgement.'],['ROGUE','Rogue','Swift blades. Poison and escape.']];
     this.cls='WARRIOR';this.nameVal='';this.sprites=[];this.plates=[];this.home='cindergard';
     // Homelands: where you start and which power system grows with you.
-    this.homes=[['cindergard','Cindergard','The Holy Kingdom','Knights, saints and a dragon. Story routes, bosses and gear.',0x8fbf9f],
-                ['ninepeaks','The Nine Peaks','Martial cultivation','Train through realms, break through walls, join a sect, master manuals.',0x7fd6c4]];
-    this.paths={cindergard:{WARRIOR:'Holy Knight',MAGE:'Flamebinder',CLERIC:'Priest',ROGUE:'Inquisitor'},ninepeaks:{WARRIOR:'Swordsman',MAGE:'Taoist',CLERIC:'Monk',ROGUE:'Assassin'}};
-    this.pathText={ninepeaks:{WARRIOR:'Sword qi and flying swords.',MAGE:'Talismans, seals and thunder.',CLERIC:'Iron body, palm and breath.',ROGUE:'Shadow steps, needles and poison.'}};
-    this.homeCards=this.homes.map(([id,name,tag,desc,col],i)=>{const x=W/2+(i?190:-190),y=148;
-      const card=this.add.rectangle(x,y,350,74,0x1a1020,.88).setStrokeStyle(3,col).setInteractive({useHandCursor:true});card.on('pointerdown',()=>this.pickHome(id));
+    this.homes=offeredHomes().map(([id,u])=>[id,u.name,u.card.tag,u.card.desc,u.card.colour]);
+    this.paths=Object.fromEntries(Object.entries(KINGDOM_UI).map(([id,u])=>[id,u.classes]));
+    this.pathText=Object.fromEntries(Object.entries(KINGDOM_UI).map(([id,u])=>[id,u.pathText]));
+    this.homeCards=this.homes.map(([id,name,tag,desc,col],i)=>{const n=this.homes.length,cw=n>2?276:350,x=W/2+(i-(n-1)/2)*(cw+(n>2?14:30)),y=148;
+      const card=this.add.rectangle(x,y,cw,74,0x1a1020,.88).setStrokeStyle(3,col).setInteractive({useHandCursor:true});card.on('pointerdown',()=>this.pickHome(id));
       const t=this.add.text(x,y-14,name,{fontFamily:UFONT,fontSize:'22px',fontStyle:'bold',color:'#fff',stroke:'#000',strokeThickness:4}).setOrigin(.5);
       const sub=this.add.text(x,y+14,tag,{fontFamily:UFONT,fontSize:'15px',color:'#'+col.toString(16),stroke:'#000',strokeThickness:3}).setOrigin(.5);
       return {id,card,t,sub,col};});
@@ -98,7 +98,7 @@ class CreateScene extends Phaser.Scene{
     let h;
     if(st===1)h=`<h2>1 of 3 · Choose a homeland</h2><p>Where you start, and how you grow strong.</p>`+this.homes.map(([id,n])=>`<button id="h-${id}">${id===home?'● ':'○ '}${n}</button>`).join('')+nav(false,true,'Next: class →');
     else if(st===2)h=`<h2>2 of 3 · Choose a class</h2><p>How you fight.</p>`+this.classes.map(([k])=>`<button id="c-${k}">${k===this.cls?'● ':'○ '}${this.paths[home][k]}</button>`).join('')+nav(true,true,'Next: name →');
-    else h=`<h2>3 of 3 · Name your hero</h2><p>${esc(hn||'')} · ${esc(cn||'')}</p><input id="c-name" data-label="Hero name" maxlength="40" value="${esc(this.nameVal)}">`+`<div class="row"><button id="c-back">← Back</button><button id="c-go">${home==='ninepeaks'?'Climb to Cloud Gate →':'Enter crown service →'}</button></div>`;
+    else h=`<h2>3 of 3 · Name your hero</h2><p>${esc(hn||'')} · ${esc(cn||'')}</p><input id="c-name" data-label="Hero name" maxlength="40" value="${esc(this.nameVal)}">`+`<div class="row"><button id="c-back">← Back</button><button id="c-go">${kd(home).enter}</button></div>`;
     $('panel').innerHTML=h;
     if(st===1)this.homes.forEach(([id])=>$('h-'+id).onclick=()=>this.pickHome(id));
     if(st===2)this.classes.forEach(([k])=>$('c-'+k).onclick=()=>this.pick(k));
@@ -138,7 +138,24 @@ function openWatchfires(){
 }
 /** Where each hidden place lies: a column of the hint list and a spot on the map (world.js snaps it to open ground). */
 const HIDDEN_SPOTS={chapel:[3300,4300,'east of the Whispering Woods'],watchtower:[12200,2400,'north-east of Stonefang village'],ford:[7200,8900,'east of Saltreach'],
-  shrine:[24400,5800,'east of Cloud Gate'],lanterns:[29600,4700,'east of Reedwater'],lotus:[30600,9800,'south-west of Bellrest']};
+  shrine:[24400,5800,'east of Cloud Gate'],lanterns:[29600,4700,'east of Reedwater'],lotus:[30600,9800,'south-west of Bellrest'],
+  toll:[5900,7700,'north of Saltreach'],millpond:[5700,2400,'west of the Stonefang Caves'],crypt:[13300,5700,'south of the Forgotten Ruins'],
+  apothecary:[26000,8400,'south-east of Cloud Gate'],heron:[32600,4300,'west of Skyrest'],grotto:[34600,7600,'south of Skyrest']};
+const SLIDES=[[-1,0],[0,1],[1,0],[0,-1]]; // up, right, down, left, as in HiddenPlaces.java
+/** The ice: slide(cell, way) is the cell where that move stops. */
+function iceBoard(board){
+  const rows=board.split('|'),w=rows[0].length,flat=rows.join('');
+  return {flat,start:flat.indexOf('S'),slide(cell,way){let r=Math.floor(cell/w),c=cell%w;const [dy,dx]=SLIDES[way];
+    while(rows[r][c]!=='G'&&rows[r+dy]&&rows[r+dy][c+dx]&&rows[r+dy][c+dx]!=='#'){r+=dy;c+=dx;}return r*w+c;}};
+}
+/** The beam after these mirrors were turned: the cells it lights, and whether both crystals are among them. */
+function mirrorBeam(board,turned){
+  const rows=board.split('|'),w=rows[0].length,flat=rows.join(''),at=i=>turned.includes(i)?(flat[i]==='/'?'\\':'/'):flat[i],path=new Set();
+  let i=flat.indexOf('>'),r=Math.floor(i/w),c=i%w,way=1;path.add(i);
+  for(let n=0;n<200;n++){r+=SLIDES[way][0];c+=SLIDES[way][1];if(!rows[r]||!rows[r][c]||'#>'.includes(rows[r][c]))break;
+    i=r*w+c;path.add(i);const m=at(i);if(m==='/')way^=1;else if(m==='\\')way=3-way;}
+  return {flat,path,at,done:[...flat].every((ch,k)=>ch!=='C'||path.has(k))};
+}
 /** A hidden place's puzzle, in the same layer as the board game. The moves are made here; the server checks them. */
 function openPlace(id){
   let box=document.getElementById('hidden');
@@ -157,6 +174,16 @@ function openPlace(id){
       else if(p.kind==='lamps'){const lit=[...p.board].map(c=>c==='x');
         for(const t of moves)for(const [dr,dc] of [[0,0],[1,0],[-1,0],[0,1],[0,-1]]){const r=Math.floor(t/3)+dr,c=t%3+dc;if(r>=0&&r<3&&c>=0&&c<3)lit[r*3+c]=!lit[r*3+c];}
         h+='<p><small>Light all nine.</small></p><div class="grid three">'+lit.map((on,i)=>'<button data-lamp="'+i+'" class="'+(on?'mine':'')+'" aria-label="lamp '+(i+1)+(on?', lit':', dark')+'"></button>').join('')+'</div>';}
+      else if(p.kind==='scales'){const sum=moves.reduce((a,i)=>a+ +p.bells[i],0);
+        h+='<p><small>Put weights on the scale to make exactly '+p.board+'. Tap again to take one off.</small></p><p aria-live="polite"><b class="'+(sum>+p.board?'over':'mine')+'">'+sum+'</b> of '+p.board+'</p><div class="grid three">'+
+          p.bells.map((n,i)=>'<button data-weight="'+i+'" class="weight'+(moves.includes(i)?' on':'')+'" aria-pressed="'+moves.includes(i)+'">'+esc(n)+'</button>').join('')+'</div>';}
+      else if(p.kind==='ice'){const b=iceBoard(p.board),at=moves.reduce((c,d)=>b.slide(c,d),b.start),stops=new Map([0,1,2,3].map(d=>[b.slide(at,d),d]));stops.delete(at);
+        h+='<p><small>Reach the star. Tap where you will slide to.</small></p><div class="grid six">'+[...b.flat].map((c,i)=>c==='#'?'<span class="rock"></span>':
+          '<button data-slide="'+(stops.get(i)??'')+'" class="'+(i===at?'mine':stops.has(i)?'theirs':'ice')+'"'+(stops.has(i)?'':' disabled')+' aria-label="'+(i===at?'you are here':stops.has(i)?'slide '+['up','right','down','left'][stops.get(i)]:'ice')+(c==='G'?', the goal':'')+'">'+(c==='G'?'★':'')+'</button>').join('')+'</div>';}
+      else if(p.kind==='mirrors'){const b=mirrorBeam(p.board,moves);
+        h+='<p><small>Turn the mirrors so the light passes through both crystals.</small></p><div class="grid">'+[...b.flat].map((c,i)=>{const on=b.path.has(i)?' beam':'',mir=c==='/'||c==='\\';
+          return c==='#'?'<span class="rock"></span>':mir?'<button data-mirror="'+i+'" class="mirror'+on+'" aria-label="mirror '+(i+1)+', leaning '+(b.at(i)==='/'?'right':'left')+(on?', lit':'')+'"><i style="transform:rotate('+(b.at(i)==='/'?-45:45)+'deg)"></i></button>':
+            '<span class="cell'+on+'">'+(c==='C'?'◆':c==='>'?'▶':'')+'</span>';}).join('')+'</div>';}
       else{const rows=p.board.split('|'),w=rows[0].length,flat=rows.join(''),at=moves[moves.length-1];
         const next=i=>Math.abs(Math.floor(i/w)-Math.floor(at/w))+Math.abs(i%w-at%w)===1&&!moves.includes(i)&&flat[i]!=='#';
         h+='<p><small>Start on the marked stone. Step on every stone once.</small></p><div class="grid">'+[...flat].map((c,i)=>c==='#'?'<span></span>':
@@ -168,13 +195,19 @@ function openPlace(id){
       if(box.querySelectorAll('[data-lamp].mine').length===9)send();});
     box.querySelectorAll('[data-stone]').forEach(e=>e.onclick=()=>{moves.push(+e.dataset.stone);FX.sfx('step');wrong='';draw();
       if(moves.length===p.board.replace(/[|#]/g,'').length)send();});
+    box.querySelectorAll('[data-weight]').forEach(e=>e.onclick=()=>{const i=+e.dataset.weight;moves=moves.includes(i)?moves.filter(x=>x!==i):[...moves,i];FX.sfx('clink');wrong='';draw();
+      if(moves.reduce((a,x)=>a+ +p.bells[x],0)===+p.board)send();});
+    box.querySelectorAll('[data-slide]').forEach(e=>e.onclick=()=>{if(moves.length>=40)start();const b=iceBoard(p.board);moves.push(+e.dataset.slide);FX.sfx('step');wrong='';draw();
+      if(b.flat[moves.reduce((c,d)=>b.slide(c,d),b.start)]==='G')send();});
+    box.querySelectorAll('[data-mirror]').forEach(e=>e.onclick=()=>{const i=+e.dataset.mirror;moves=moves.includes(i)?moves.filter(x=>x!==i):[...moves,i];FX.sfx('clink');wrong='';draw();
+      if(mirrorBeam(p.board,moves).done)send();});
     const r=box.querySelector('[data-reset]');if(r)r.onclick=()=>{moves=[];wrong='';start();draw();};
     box.querySelector('[data-close]').onclick=()=>box.remove();
   };
-  const start=()=>{const p=find();if(p&&p.kind==='stones')moves=[p.board.replace(/\|/g,'').indexOf('S')];};
+  const start=()=>{const p=find();moves=p&&p.kind==='stones'?[p.board.replace(/\|/g,'').indexOf('S')]:[];};
   start();draw();
 }
-const BTN=(id,label,o={})=>`<button id="${id}" ${o.dis?'disabled':''} data-desc="${esc(o.desc||'')}">${esc(label)}</button>`;
+const BTN=(id,label,o={})=>`<button id="${id}" ${o.dis?'disabled':''} ${o.plain?'data-plain':''} data-desc="${esc(o.desc||'')}">${esc(label)}</button>`;
 /** Hands-on gathering: cast (or wind up), wait for the cue, then press (Space, Enter, click or tap). The server times it:
     acting on the cue earns one extra material; a miss, or no press at all, still gathers normally. */
 function gatherPlay(scene,id,tier){
@@ -185,9 +218,11 @@ function gatherPlay(scene,id,tier){
 }
 /** At the anvil: the same timing as gathering. A strike on the cue makes a finer piece; a miss still makes the piece. */
 function temperPlay(scene,id){return workPlay(scene,{start:'temper',done:'craft',value:id,say:'The piece is finished.',cue:'The metal glows. Strike!',wait:'You work the heat…'});}
+/** Resolves true once the work is done, false when it could not start. */
 async function workPlay(scene,{start,done:finishAction,value,say,cue,wait}){
-  if(scene._gp)return;
-  try{game=await api('/api/command',{version:game.version,action:start,value});}catch(e){flash(e.message);FX.sfx('deny');if(e.status===409)game=await api('/api/game');return;}
+  if(scene._gp)return false;
+  try{game=await api('/api/command',{version:game.version,action:start,value});}catch(e){flash(e.message);FX.sfx('deny');if(e.status===409)game=await api('/api/game');return false;}
+  let ended;const over=new Promise(f=>{ended=f;});
   const bite=game.castBite||1200,cam=scene.cameras.main,cx=cam.width/2,cy=cam.height*.42,D=900;
   const box=scene.add.rectangle(cx,cy,340,118,0x1a1410,.86).setStrokeStyle(2,0xd9b46a,.9).setScrollFactor(0).setDepth(D);
   const t=scene.add.text(cx,cy-30,wait,{fontFamily:'Georgia,serif',fontSize:'20px',color:'#f3e6c8'}).setOrigin(.5).setScrollFactor(0).setDepth(D+1);
@@ -197,15 +232,16 @@ async function workPlay(scene,{start,done:finishAction,value,say,cue,wait}){
   FX.sfx('step');const t0=performance.now();let done=false,cued=false;
   const cueT=setTimeout(()=>{if(done||!t.active)return;cued=true;t.setText(cue).setColor('#ffd24a');bob.setFillStyle(0xffd24a);sway.stop();
     scene.tweens.add({targets:bob,scale:1.5,duration:90,yoyo:true,repeat:2});cam.shake(90,.003);FX.sfx('hit');},bite); // wall clock, like the server: Phaser timers stretch when frames drop
-  const finish=async()=>{if(done)return;done=true;cleanup();
-    if(!cued){t.setText('');}
-    await sact(scene,finishAction,value,()=>(game.log||[]).slice(-1)[0]||say);};
+  const finish=async()=>{if(done)return;done=true;
+    if(!t.active){cleanup();try{game=await api('/api/command',{version:game.version,action:finishAction,value});flash((game.log||[]).slice(-1)[0]||say);}catch(e){}ended(true);return;} // left the place meanwhile: the work still counts
+    cleanup();if(!cued){t.setText('');}
+    await sact(scene,finishAction,value,()=>(game.log||[]).slice(-1)[0]||say);ended(true);};
   const late=setTimeout(finish,bite+1400);
   const key=e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();e.stopImmediatePropagation();finish();}};
   const tap=()=>{if(performance.now()-t0>150)finish();};
   window.addEventListener('keydown',key,true);scene.input.on('pointerdown',tap);
-  function cleanup(){window.removeEventListener('keydown',key,true);scene.input.off('pointerdown',tap);clearTimeout(cueT);clearTimeout(late);sway.stop();scene.time.delayedCall(250,()=>{[box,t,hint,bob].forEach(o=>o.destroy());scene._gp=null;});}
-  scene._gp=true;
+  function cleanup(){window.removeEventListener('keydown',key,true);scene.input.off('pointerdown',tap);clearTimeout(cueT);clearTimeout(late);scene._gp=null;if(!t.active)return;sway.stop();scene.time.delayedCall(250,()=>[box,t,hint,bob].forEach(o=>o.destroy()));}
+  scene._gp=true;return over;
 }
 async function sact(scene,action,value,msg){
   try{game=await api('/api/command',{version:game.version,action,value:value??''});if(msg)flash(typeof msg==='function'?msg():msg);FX.sfx(/craft|upgrade|claim|gather|survey/.test(action)?'level':'coin');}
@@ -216,9 +252,10 @@ async function sact(scene,action,value,msg){
 }
 function showScreen(scene,name,arg){
   scene.screenRefresh=()=>showScreen(scene,name,arg);
+  if(!$('panel').innerHTML)scene.hubSection='main'; // opened from the world, not from a menu list
   const R=SCREENS[name](scene,arg);$('panel').innerHTML=R.html;
   (R.binds||[]).forEach(([id,fn])=>{const el=$(id);if(el)el.onclick=fn;});
-  const back=$('s-back');if(back&&!back.onclick)back.onclick=()=>{scene.screenRefresh=null;hub(scene);};
+  const back=$('s-back');if(back&&!back.onclick)back.onclick=()=>{scene.screenRefresh=null;hub(scene,scene.hubSection||'main');};
 }
 function openCoopMenu(scene,joinOnly=false){
   scene.openNow();
@@ -228,7 +265,7 @@ function openCoopMenu(scene,joinOnly=false){
   }else{
     panel.innerHTML=(joinOnly
       ?'<h2>Join your partner</h2><p>Ask them for the six-character party code shown in their dungeon lobby.</p>'
-      :'<h2>Play together</h2><p>Start with The Rootbound Gate. Share the party code with your partner, then start once both heroes are in the lobby.</p>'+
+      :'<h2>Play together</h2><p>Start with '+esc(contracts.find(c=>c.unlocked)?.name||'the first dungeon')+'. Share the party code with your partner, then start once both heroes are in the lobby.</p>'+
         contracts.map((c,i)=>BTN('co-host-'+i,c.name+' (Lv '+c.minLevel+'–'+c.maxLevel+')',{dis:!c.unlocked,desc:c.unlocked?c.description:c.requirement})).join(''))+
       '<input id="t-code" maxlength="16" data-label="Party code" placeholder="Party code">'+BTN('co-join','Join party')+BTN('co-back','Back');
   }
@@ -258,24 +295,42 @@ function openCoopMenu(scene,joinOnly=false){
   }
 }
 
+/** Wilds heroes choose which beast walks with them. */
+const BEAST_TEXT={wolf:'Bites hardest.',hawk:'Builds Flow.',bear:'Heals you a little.'};
+const BEAST_ORDER={attack:['Attack','It strikes as hard as it can.'],guard:['Guard me','It takes one blow for you, then rests for eight. Its own strikes are half as strong.'],fetch:['Fetch','It finds coins after each win. Its own strikes are half as strong.']};
+function companionMenu(scene){
+  const c=game.companion;
+  $('panel').innerHTML='<h2>Your companion</h2><p>A '+c.age+' '+c.beast+'. It joins every third strike that lands, and grows with your Season.</p>'+
+    Object.keys(BEAST_ORDER).map(o=>BTN('co-'+o,(o===c.order?'● ':'○ ')+BEAST_ORDER[o][0],{dis:game.mode==='COMBAT',desc:BEAST_ORDER[o][1]})).join('')+
+    c.all.map(b=>BTN('cb-'+b,b[0].toUpperCase()+b.slice(1)+(b===c.beast?' · with you':''),{dis:b===c.beast||game.mode!=='TOWN',desc:BEAST_TEXT[b]})).join('')+BTN('cb-back','‹ Back');
+  c.all.forEach(b=>{const el=$('cb-'+b);if(el)el.onclick=async()=>{
+    try{game=await api('/api/command',{version:game.version,action:'beast',value:b});FX.sfx('coin');}catch(e){flash(e.message);if(e.status===409)game=await api('/api/game');}
+    companionMenu(scene);};});
+  Object.keys(BEAST_ORDER).forEach(o=>{$('co-'+o).onclick=async()=>{
+    try{game=await api('/api/command',{version:game.version,action:'beast_order',value:o});FX.sfx('click');}catch(e){flash(e.message);if(e.status===409)game=await api('/api/game');}
+    companionMenu(scene);};});
+  $('cb-back').onclick=()=>hub(scene,'pastimes');
+}
+
 function hub(scene,section='main'){
-  scene.openNow&&scene.openNow();scene.screenRefresh=null;
+  scene.openNow&&scene.openNow();scene.screenRefresh=null;scene.hubSection=section;
   const pl=game.player,town=game.mode==='TOWN';
   const heading={main:'Menu',adventure:'Adventure tools',pastimes:'Pastimes'}[section]||'Hero & settings';
   const options={
     main:()=> (town?BTN('h-coop','Play together'):'')+
-      BTN('h-journal','Quests')+BTN('h-path',game.ascension?'Cultivation':'Your path')+BTN('h-pack','Equipment')+BTN('h-guild','Guild')+BTN('h-stats','Stats')+
+      BTN('h-journal','Quests')+BTN('h-path',game.ascension?ladderWords().title:'Your path')+BTN('h-pack','Equipment')+BTN('h-guild','Guild')+BTN('h-stats','Stats')+
       (scene.sys.settings.key==='route'?BTN('h-town','Return to town'):'')+
       BTN('h-adventure','Adventure tools')+BTN('h-settings','Hero & settings'),
     adventure:()=> (scene.openWorldMap?BTN('h-map','Area map'):'')+BTN('h-wmap','World map')+
       (scene.city?BTN('h-directions','Town directions'):'')+
-      BTN('h-beast','Creature journal')+BTN('h-deeds','Deeds book')+BTN('h-works','Village works')+BTN('h-circuit','Second Circuit')+((game.tower||{}).open?BTN('h-tower','Endless Tower'):'')+BTN('h-relics','Named treasures')+BTN('h-forge','Crafting',{dis:!town})+
-      BTN('h-rival','Practice fights')+BTN('h-pastimes','Pastimes')+BTN('h-board','Adventurers')+BTN('h-back','‹ Main menu'),
-    pastimes:()=> BTN('h-wf','Watchfires (board game)',{dis:!town})+BTN('h-pet','Dog or cat',{dis:!town})+BTN('h-places','Hidden places')+BTN('h-academy','The Academy')+BTN('h-crew','Your '+((game.crew||{}).word||'squire')+'s',{dis:!town})+BTN('h-adventure','‹ Back'),
+      (game.tracking?BTN('h-track','Tracking',{dis:!town}):'')+BTN('h-beast','Creature journal')+BTN('h-deeds','Deeds book')+BTN('h-works','Village works')+BTN('h-circuit','Second Circuit')+((game.tower||{}).open?BTN('h-tower','Endless Tower'):'')+BTN('h-bells','Ten Bells',{desc:'This week’s climb: ten foes, one after another.'})+BTN('h-relics','Named treasures')+BTN('h-forge','Crafting',{dis:!town})+
+      BTN('h-rival','Training yard',{dis:!town})+
+      BTN('h-pastimes','Pastimes')+BTN('h-board','Adventurers')+BTN('h-back','‹ Main menu'),
+    pastimes:()=> BTN('h-season',seasonName(),{desc:seasonLine()})+BTN('h-fest',(game.festival?.on?'':'Next: ')+(game.festival?.name||'Festivals'),{desc:festivalLine()})+BTN('h-home',homeOwned()?'Go home · '+game.home.town:'A home of your own',{dis:!town,desc:homeOwned()?'':'Any empty house in a town is for sale. Walk in and have a look.'})+BTN('h-wf','Watchfires (board game)',{dis:!town})+(game.companion?BTN('h-companion','Companion · '+game.companion.beast,{dis:!town}):BTN('h-pet','Dog or cat',{dis:!town}))+BTN('h-places','Hidden places')+BTN('h-academy','The Academy')+BTN('h-crew','Your '+((game.crew||{}).word||'squire')+'s',{dis:!town})+BTN('h-adventure','‹ Back'),
     settings:()=> BTN('h-chars','Switch hero',{dis:!town})+
       BTN('h-build','Build & skills')+
       BTN('h-diff','Difficulty · '+({story:'Story',standard:'Standard',heroic:'Heroic'}[game.difficulty||'standard']),{dis:!town})+
-      (game.player.type==='WARRIOR'&&!inPeaks()?BTN('h-oath','Oath · '+OATHS[oathNow()][0],{dis:!town,desc:OATHS[oathNow()][1]}):'')+
+      (game.player.type==='WARRIOR'&&(game.kingdom||'cindergard')==='cindergard'?BTN('h-oath','Oath · '+OATHS[oathNow()][0],{dis:!town,desc:OATHS[oathNow()][1]}):'')+
       BTN('h-fit','Weapon fit · '+(FITS[game.fit]||FITS.keen)[0],{dis:!town,desc:(FITS[game.fit]||FITS.keen)[1]})+
       BTN('h-fights','Fights · '+((game.claimed||[]).includes('fight:plain')?'plain':'parry & break'),{dis:!town})+
       BTN('h-snd',FX.muted?'Sound: off':'Sound: on')+BTN('h-back','‹ Main menu')
@@ -287,10 +342,12 @@ function hub(scene,section='main'){
   on('h-works',()=>showScreen(scene,'works'));
   on('h-circuit',()=>showScreen(scene,'circuit'));
   on('h-wf',()=>openWatchfires());
-  on('h-pet',()=>showScreen(scene,'pet'));on('h-academy',()=>showScreen(scene,'academy'));
+  on('h-companion',()=>companionMenu(scene));on('h-track',()=>showScreen(scene,'tracking'));
+  on('h-pet',()=>showScreen(scene,'pet'));on('h-academy',()=>enterAcademy(scene));
   on('h-places',()=>showScreen(scene,'places'));
-  on('h-crew',()=>showScreen(scene,'crew'));
+  on('h-crew',()=>showScreen(scene,'crew'));on('h-home',()=>goHome(scene));on('h-fest',()=>showScreen(scene,'festival'));
   on('h-tower',()=>showScreen(scene,'tower'));
+  on('h-season',()=>flash(seasonLine()));on('h-bells',()=>showScreen(scene,'bells'));
   on('h-relics',()=>showScreen(scene,'relics'));
   on('h-deeds',()=>showScreen(scene,'deeds'));
   on('h-stats',async()=>{await beat();showScreen(scene,'stats');});
@@ -306,7 +363,7 @@ function hub(scene,section='main'){
       p.innerHTML='<h2>Your heroes</h2><p>Four slots, each with its own story. Pick one to play, or an empty slot to start a new hero.</p>'+v.slots.map(s=>`<button id="ch${s.slot}" ${s.active?'disabled':''}>${s.empty?'New hero · slot '+(s.slot+1):esc(s.name)+' · '+esc(String(s.type).toLowerCase())+' Lv '+s.level+(s.active?' (playing)':'')}</button> `).join('')+(v.slots.some(s=>!s.empty)?'<button id="ch-del" style="background:#6a2a22">Delete a hero…</button> ':'')+'<button id="ch-x" style="background:#2c3d31">Back</button>';
       if($('ch-del'))$('ch-del').onclick=()=>deleteHeroes(scene,v);
       v.slots.forEach(s=>{const el=$('ch'+s.slot);if(el&&!s.active)el.onclick=async()=>{p.querySelectorAll('button').forEach(b=>b.disabled=true);try{await rawPost('/api/characters/select',{slot:s.slot,generation:v.generation});location.reload();}catch(e){flash(e.message);hub(scene);}};});
-      $('ch-x').onclick=()=>hub(scene);
+      $('ch-x').onclick=()=>hub(scene,'settings');
     }catch(e){flash(e.message);}
   });
   on('h-diff',async()=>{const o=['story','standard','heroic'],cur=game.difficulty||'standard',n=o[(o.indexOf(cur)+1)%3];try{game=await api('/api/command',{version:game.version,action:'difficulty',value:n});flash('Difficulty: '+n);}catch(e){flash(e.message);}hub(scene,'settings');});on('h-beast',()=>showScreen(scene,'bestiary'));on('h-town',()=>{scene.open=false;run(scene,'town');});on('h-map',()=>{$('panel').innerHTML='';scene.openWorldMap();});on('h-pack',()=>{scene.open=false;if(scene.city)scene.openPack();else{scene.registry.set('packFrom',scene.sys.settings.key);scene.scene.start('pack');}});on('h-journal',()=>showScreen(scene,'journal'));on('h-build',()=>showScreen(scene,'build'));
@@ -342,14 +399,43 @@ const oathNow=()=>((game.claimed||[]).find(f=>f.startsWith('oath:'))||'oath:firs
 /** Walk the hero toward a quest or horizon, in a town or on the world map. */
 function guideTo(scene,quest){
   if(scene.city){scene.guideQuest(quest);return;}
-  const node=scene.wn.find(n=>n.id===quest.node);if(!node)return;
+  const node=scene.wn.concat(scene.camps||[]).find(n=>n.id===quest.node);if(!node)return;
   scene.waypoint={x:node.x,y:node.y+45,label:node.label};
   const door=(scene.doors||[]).find(d=>quest.place==='vgate'?d.id==='road:'+node.vid:d.kind==='door'&&d.town===node.label&&d.svc===quest.place); // go right to the person's door when the town has one
   scene.target=door?{x:door.x,y:door.y+30}:{x:node.x,y:node.y+45};if(door)scene.waypoint={x:door.x,y:door.y+30,label:node.label};
 }
 /** On a phone the drawn path and help screens shrink to a few pixels, so these plain versions are shown instead. */
 function onPhone(){return typeof Handheld!=='undefined'&&(Handheld.portrait()||Handheld.sideways());}
+/** "ends in 2 days" and the like, for the festival button. */
+function seasonName(){const s=game.season;return s?s.name+' · '+s.days+(s.days===1?' day':' days')+' left':'The season';}
+function seasonLine(){const s=game.season;return s?s.text+(s.wanderer?' On roads you have cleared, look out for the '+s.wanderer+'.':''):'';}
+function festivalLine(){
+  const f=game.festival;if(!f)return '';const n=f.hours>36?Math.round(f.hours/24)+' days':f.hours>1?f.hours+' hours':'an hour';
+  return f.on?f.done?'You have done your part. Ends in '+n+'.':'On now, for '+n+' more.':'Begins in '+n+'.';
+}
+let followerTale=null; // what a follower just told you, shown until you leave their page
 const SCREENS={
+  festival(scene){
+    const f=game.festival,town=game.mode==='TOWN',binds=[];let h='<h2>'+esc(f.name)+'</h2><p>'+esc(f.text)+'\n'+festivalLine()+'</p>';
+    if(f.on&&!f.done){
+      h+='<p>'+f.tasks.map(t=>(t.have>=t.need?'✓ ':'· ')+esc(t.text)+(f.joined?' ('+t.have+'/'+t.need+')':'')).join('\n')+'</p>';
+      if(!f.joined){h+=BTN('fe-join','Join in',{desc:'Three small things, no hurry. A keepsake for your home at the end.'});binds.push(['fe-join',()=>sact(scene,'festival_join','',()=>(game.log||[]).slice(-1)[0])]);}
+      else{h+=BTN('fe-claim','Hand in your list',{dis:!town||f.tasks.some(t=>t.have<t.need)});binds.push(['fe-claim',()=>sact(scene,'festival_claim','',()=>(game.log||[]).slice(-1)[0])]);}
+    }
+    return {html:h+BTN('s-back','‹ Back'),binds};
+  },
+  /** The Wilds: read three signs, find a rare beast. Once per trip. */
+  tracking(scene){
+    const t=game.tracking||{},town=game.mode==='TOWN',binds=[];let h='<h2>Tracking</h2>';
+    if(t.clue){
+      h+='<p>'+esc(t.at)+' · sign '+(t.read+1)+' of '+t.of+'\n'+esc(t.clue)+'</p>';
+      t.choices.forEach((c,i)=>{h+=BTN('tk'+i,c,{dis:!town});binds.push(['tk'+i,()=>sact(scene,'sign',String(i),()=>(game.log||[]).slice(-1)[0]||'')]);});
+    }else{
+      h+='<p>'+(t.spent?'The tracks are cold. Walk a road, then look again.':'Read the signs and find a rare beast. Good reading finds it tired.')+'</p>';
+      (t.regions||[]).filter(r=>r.open).forEach(r=>{h+=BTN('tr-'+r.id,r.name+(r.beast?' · ✓ '+r.beast:''),{dis:!town||t.spent});binds.push(['tr-'+r.id,()=>sact(scene,'track',r.id,'')]);});
+    }
+    return {html:h+BTN('s-back','‹ Back'),binds};
+  },
   /** Named treasures: how far off each one is, and which you carry. */
   relics(scene){
     const binds=[],lines=[];let h='';
@@ -359,7 +445,7 @@ const SCREENS={
   },
   /** Cleared roads again, each with its one twist. */
   circuit(scene){
-    const binds=[],town=game.mode==='TOWN',list=(game.circuit||[]).filter(r=>(r.kingdom==='ninepeaks')===inPeaks());
+    const binds=[],town=game.mode==='TOWN',list=(game.circuit||[]).filter(r=>r.kingdom===(game.kingdom||'cindergard'));
     let h='<h2>Second Circuit</h2><p>'+(list.length?'A road you have cleared, walked again with one twist. Tougher, and it pays better. A first finish adds coins.':'Clear a road once and it opens here.')+'</p>';
     list.forEach(r=>{const id='cir-'+r.index;h+=BTN(id,(r.done?'✓ ':'')+r.name+' · '+r.twist,{dis:!town,desc:r.text+(r.done?' Walked before.':' First finish: +'+r.bonus+' coins.')});
       binds.push([id,()=>sact(scene,'circuit',String(r.index),'You set out on the Second Circuit.')]);});
@@ -371,6 +457,16 @@ const SCREENS={
     let h='<h2>Endless Tower</h2><p>Floor '+t.floor+(t.twist?' · '+esc(t.twist):'')+'. '+esc(t.text||'')+(town?' Pick what you climb with.':' Return to town to climb.')+'</p>';
     for(const [id,label,desc] of [['keen','Keen edge','Foes on this floor have less health.'],['stout','Stout heart','Foes on this floor hit softer.']]){
       h+=BTN('tw-'+id,'Climb · '+label,{dis:!town,desc});binds.push(['tw-'+id,()=>sact(scene,'tower',id,'You climb the tower.')]);}
+    return {html:h+BTN('s-back','‹ Back'),binds};
+  },
+  /** Ten Bells: the week's climb, its order of foes and the best run so far. */
+  bells(scene){
+    const b=game.bells||{},town=game.mode==='TOWN',binds=[];
+    let h='<h2>Ten Bells</h2><p>Ten foes in a row. How far can you get?\n'+
+      (b.best?'This week: '+b.best+' of '+b.rounds+' in '+b.time+'.':'No bell rung yet this week.')+(b.ever>b.best?' Best ever: '+b.ever+'.':'')+' New order in '+b.days+(b.days===1?' day.':' days.')+'</p>';
+    h+=BTN('tb-go',b.open?'Ring the first bell':'Opens at level '+b.level,{dis:!town||!b.open,desc:'Two draughts, a breath between foes, and nothing lost if you fall. '+(b.marks||[]).map(m=>m.at+' bells: '+(m.paid?'✓':m.coins+' coins')).join(' · ')});
+    binds.push(['tb-go',()=>{scene.registry.set('resume',scene.d?.from||{k:'map',x:scene.hero.x,y:scene.hero.y});sact(scene,'bells','');}]);
+    h+=BTN('tb-who','This week’s ten',{desc:'The same for everyone. '+(b.foes||[]).map((n,i)=>(i+1)+' '+n).join(', ')+'. The fifth and tenth are great foes.'});
     return {html:h+BTN('s-back','‹ Back'),binds};
   },
   help(){
@@ -386,10 +482,11 @@ const SCREENS={
     const add=(id,label,desc,on,action,value,msg)=>{const key='pt-'+id;return BTN(key,label,{dis:!on,desc})+(binds.push([key,()=>sact(scene,action,value,msg)]),'');};
     const lines=[];let h='';
     if(A){
-      lines.push(A.title+' · Level '+pl.level,(A.resource||'Insight')+' '+A.insight+' / '+A.need,'Combat power '+A.power,A.ready?'Face your '+A.trial+' at the Sect Hall.':A.atWall?A.wallText:(A.gather||''));
+      lines.push(A.title+' · Level '+pl.level,(A.resource||'Insight')+' '+A.insight+' / '+A.need,'Combat power '+A.power,A.ready?'Face the '+A.trial+' at the '+ladderWords().hall+'.':A.atWall?A.wallText:(A.gather||''));
       if(C)lines.push(C.sect?'Sect: '+C.sect.name+' · '+C.sect.technique:C.canJoin?'Choose a sect at the Sect Hall.':'Sects take disciples from stage '+C.sectLevel+'.');
-      h+=add('med','Meditate · +3 Insight',A.meditated?'Already done this trip.':'In a town or village.',town&&!A.meditated,'meditate','','You meditate. +3 Insight.');
-      h+=add('brk','Break through',A.ready?'Your '+A.trial+' rises to meet you.':'At the Peak (layer 9), with enough '+(A.resource||'Insight')+'.',town&&A.ready,'breakthrough','','Your '+A.trial+' rises.');
+      const w=ladderWords(),res=A.resource||'Insight';
+      h+=add('med',w.sit+' · +3 '+res,A.meditated?'Already done this trip.':'In a town or village.',town&&!A.meditated,'meditate','',w.msg+' +3 '+res+'.');
+      h+=add('brk','Break through',A.ready?'Your '+A.trial+' rises to meet you.':w.peak+', with enough '+res+'.',town&&A.ready,'breakthrough','','Your '+A.trial+' rises.');
     }else{
       lines.push('Level '+pl.level+(pl.rank?' · '+pl.rank:''));
       if(R&&R.next)lines.push('Next rank: '+R.next+' at level '+R.nextLevel+'.');
@@ -401,10 +498,10 @@ const SCREENS={
         if(!R.order&&pl.level>=10)for(const [o,n,t] of [['dawn','Dawn','+1 Faith per win'],['shield','Shield','rites cost 6'],['lance','Lance','heal 2% per win']])
           h+=add('ord-'+o,'Swear to the '+n+' (once)',t,town,'order',o,'You swear to the Order of the '+n+'.');}
     }
-    const names={hardy:A?'Iron Body':'Shield-born',keen:A?'Sword Heart':'Keen-eyed',swift:A?'Wind Step':'Light-footed'},gift={hardy:'+defence',keen:'+attack',swift:'wider dodge'};
+    const names=originNames(),gift={hardy:'+defence',keen:'+attack',swift:'wider dodge'};
     if(names[game.heroOrigin])lines.push('Origin: '+names[game.heroOrigin]+' ('+gift[game.heroOrigin]+')');
     else for(const o of Object.keys(names))h+=add('org-'+o,'Origin (once): '+names[o],gift[o],town,'origin',o,'Origin set: '+names[o]+'.');
-    return {html:'<h2>'+(A?'Cultivation':'Your path')+'</h2><p>'+esc(lines.filter(Boolean).join('\n'))+'</p>'+h+BTN('s-back','‹ Back'),binds};
+    return {html:'<h2>'+(A?ladderWords().title:'Your path')+'</h2><p>'+esc(lines.filter(Boolean).join('\n'))+'</p>'+h+BTN('s-back','‹ Back'),binds};
   },
   stats(scene){
     const s=game.stats||{},n=v=>Number(v||0).toLocaleString('en-GB'),mins=Math.floor((s.millis||0)/60000);
@@ -422,13 +519,15 @@ const SCREENS={
       ['Coins earned',n(s.earned),'Spent: '+n(s.spent)+'.'],['Loot found',n(s.loot),'Legendary: '+n(s.legendary)+'.'],
       ['Expeditions',n(s.expeditions),'Times you set out.'],['Co-op clears',n(s.coop),'Dungeons finished together.'],
       ...(s.heaven?[['Heaven\'s Ladder','rank '+n(s.heaven),'Your best climb.']]:[]),
+      ...(s.bells?[['Ten Bells',n(s.bells)+' of 10','Most bells rung in one climb.']]:[]),
+      ...(s.duels?[['Friendly duels won',n(s.duels),'Against the heroes of players you met.']]:[]),
       ['Gathering trips',n(s.gathered),'Meals cooked: '+n(s.cooked)+'. Items crafted: '+n(s.crafted)+'.']];
     let h='<h2>Stats</h2><p>Everything but foes and falls is counted from '+since+'.</p>';
     rows.forEach((r,i)=>{h+=BTN('sr'+i,r[0]+': '+r[1],{desc:r[2]});});
     h+=BTN('s-back','‹ Back');return {html:h,binds:[['s-back',()=>hub(scene)]]};
   },
   journal(scene){
-    const qs=journalQuests(),binds=[];let h='<h2>Journal</h2><p>Your objectives and the requests of '+(inPeaks()?'the valley':'Cindergard')+'\'s people.</p>';
+    const qs=journalQuests(),binds=[];let h='<h2>Journal</h2><p>Your objectives and the requests of '+(inPeaks()?'the valley':kd().name)+'\'s people.</p>';
     const extra=()=>{if(!(game.storyCatchupXp>0))return '';binds.push(['j-catch',()=>sact(scene,'story_catchup','','Training caught up.')]);
       return BTN('j-catch','Claim +'+game.storyCatchupXp+' XP · campaign training',{dis:game.mode!=='TOWN',desc:'Catches your level up with the story you have finished. Claim it in town.'});};
     if(scene.city||scene.wn){
@@ -481,12 +580,22 @@ const SCREENS={
       if(v.next)binds.push(['vw'+i,()=>sact(scene,'works',v.id,()=>(game.log||[]).slice(-2)[0]||'Done.')]);});
     h+=BTN('s-back','‹ Back');return {html:h,binds};
   },
-  bestiary(scene){
-    const b=beastLoad(),seen=BEAST_ALL.filter(n=>b[n]),extra=Object.keys(b).filter(n=>!BEAST_ALL.includes(n)&&b[n].seen);
-    let h=`<h2>Creature journal</h2><p>Discovered ${seen.length+extra.length} of ${BEAST_ALL.length}. ${onPhone()?'Tap Details':'Highlight one'} to read what each fears.</p>`;
-    [...seen,...extra].forEach((n,i)=>{const o=b[n];h+=BTN('b'+i,(o.boss?'☠ ':'')+n+(o.level?' · Lv '+o.level:''),{desc:(o.weak.length?'Weak to: '+o.weak.join(', ')+'. ':'No known weakness. ')+(o.resists.length?'Resists: '+o.resists.join(', ')+'. ':'')+'Met '+o.seen+'x, defeated '+(o.kills||0)+'x.'});});
-    if(!seen.length&&!extra.length)h+='<p>You have not met any creatures yet.</p>';
-    h+=BTN('s-back','‹ Back');return {html:h,binds:[]};
+  /** The creature journal: regions first, then the foes of one. The server keeps it; what this browser noted before that still counts as met. */
+  bestiary(scene,area){
+    const J=game.journalBook,binds=[];
+    if(!J){api('/api/journal').then(b=>{game.journalBook=b;if($('jr-wait'))showScreen(scene,'bestiary',area);}).catch(e=>flash(e.message));return {html:'<h2>Creature journal</h2><p id="jr-wait">Turning the pages…</p>'+BTN('s-back','‹ Back'),binds};}
+    const old=beastLoad(),met=f=>f.met||!!old[f.name]?.seen,count=r=>r.foes.filter(met).length,R=J.find(r=>r.id===area);
+    if(!R){
+      let h=`<h2>Creature journal</h2><p>You know ${J.reduce((t,r)=>t+count(r),0)} of ${J.reduce((t,r)=>t+r.foes.length,0)} foes. Open a region to read what each one fears.</p>`;
+      J.forEach((r,i)=>{h+=BTN('jr'+i,(count(r)===r.foes.length?'✓ ':'')+r.name+' · '+count(r)+'/'+r.foes.length,{plain:true,desc:count(r)?'':'You have met nothing from here yet.'});binds.push(['jr'+i,()=>showScreen(scene,'bestiary',r.id)]);});
+      return {html:h+BTN('s-back','‹ Back'),binds};
+    }
+    const FAM={armoured:'Armoured: a heavy fitting bites it.',swift:'Swift: a keen fitting bites it.',caster:'Caster: a needle fitting bites it.'},left=R.foes.length-count(R);
+    let h=`<h2>${esc(R.name)}</h2><p>${left?left+' still unknown.':'You know everything that walks here.'} ${onPhone()?'Tap Details':'Highlight one'} to read about it.</p>`;
+    R.foes.filter(met).forEach((f,i)=>{const w=Math.max(f.wins,old[f.name]?.kills||0);
+      h+=BTN('jf'+i,(f.boss?'☠ ':'')+f.name+(w?' · '+w:''),{plain:true,desc:[f.weak.length?'Weak to: '+f.weak.join(', ')+'.':'No known weakness.',f.resists.length?'Resists: '+f.resists.join(', ')+'.':'',FAM[f.family]||'',f.lesson,w?'Beaten '+w+(w===1?' time.':' times.'):'Not beaten yet.'].filter(Boolean).join(' ')});});
+    binds.push(['s-back',()=>showScreen(scene,'bestiary')]);
+    return {html:h+BTN('s-back','‹ Back'),binds};
   },
   chapter(scene,num){
     const ch=(num&&(game.chapters||[]).find(c=>c.number===num))||game.chapter,binds=[['s-back',()=>showScreen(scene,'journal')]];
@@ -514,10 +623,13 @@ const SCREENS={
       tl.forEach((t,i)=>{h+=BTN('t'+i,(t.known?'✓ ':'')+t.name+(t.known?'':' · '+t.price+' coins'),{dis:!town||t.known||game.player.coins<t.price,desc:t.role+' · '+t.cost+' resource. '+(t.known?'Known. Add it in the loadout below.':'Learn it from your teacher, or find it as a page after a boss.')});binds.push(['t'+i,()=>sact(scene,'learn',t.id,'Technique learned.')]);});}
     const ab=(b.abilities||[]).filter(a=>a.unlocked);
     if(ab.length>4){scene._lo=scene._lo||new Set((b.loadout||[]).length>4?[]:b.loadout||[]); // the default set can hold more than four: start empty then, or saving would be refused
-      h+='<p>Loadout: pick up to 4 techniques, or keep the default (everything you know). Evolved techniques replace their parent automatically.</p>';
+      h+='<p>Loadout: pick up to 4 techniques, or keep the default (a fitting set of what you know). Sect and manual arts come on top. Evolved techniques replace their parent automatically.</p>';
       ab.forEach((a,i)=>{const on=scene._lo.has(a.id);h+=BTN('l'+i,(on?'● ':'○ ')+a.name,{dis:!town,desc:on?'In your loadout.':'Click to add.'});binds.push(['l'+i,()=>{if(on)scene._lo.delete(a.id);else if(scene._lo.size>=4){flash('Four at most. Take one out first.');FX.sfx('deny');return;}else if(scene._lo.size<4)scene._lo.add(a.id);else flash('Four techniques at most.');scene.screenRefresh&&scene.screenRefresh();}]);});
       h+=BTN('l-save','Save loadout',{dis:!town||!scene._lo.size,desc:'Use only the selected techniques.'});binds.push(['l-save',()=>sact(scene,'loadout',[...scene._lo].join(','),'Loadout saved.')]);
-      h+=BTN('l-def','Use the default loadout',{dis:!town,desc:'Everything you know, evolved forms included.'});binds.push(['l-def',()=>{scene._lo=null;sact(scene,'default_loadout','','Default loadout.');}]);}
+      h+=BTN('l-def','Use the default loadout',{dis:!town,desc:'The newest of each kind you know, evolved forms included.'});binds.push(['l-def',()=>{scene._lo=null;sact(scene,'default_loadout','','Default loadout.');}]);}
+    const arts=(game.abilities||[]).filter(a=>/^art_/.test(a.id)); // a fight has room for the sect technique and one or two of these
+    if(arts.length>1){const now=arts.find(a=>a.front)||arts[arts.length-1];h+='<p>Manual art you always have ready in a fight:</p>';
+      arts.forEach((a,i)=>{h+=BTN('ma'+i,(a===now?'● ':'○ ')+a.name,{dis:!town||a===now&&a.front});binds.push(['ma'+i,()=>sact(scene,'manual_art',a.id,a.name+' is ready in every fight.')]);});}
     const up=(b.abilities||[]).filter(a=>a.unlocked&&a.rank<3);
     if(up.length&&(b.skillPoints>0||(b.abilities||[]).some(a=>a.rank>0))){h+='<p>Training: '+b.skillPoints+' skill point'+(b.skillPoints===1?'':'s')+'. Each rank makes a technique cheaper and stronger.</p>';
       up.forEach((a,i)=>{h+=BTN('u'+i,'Train '+a.name+' · rank '+a.rank+'/3',{dis:!town||!b.skillPoints,desc:'Costs a skill point. Lower resource cost and 8% more direct damage or healing per rank.'});binds.push(['u'+i,()=>sact(scene,'upgrade_ability',a.id,a.name+' trained.')]);});}
@@ -575,19 +687,30 @@ const SCREENS={
   /** Which hidden places you have solved, and roughly where the rest are. */
   places(){
     const list=game.places||[];
-    const h='<h2>Hidden places</h2><p>Six spots off the roads, each with a puzzle and 80 coins. Look for the glint.\n\n'+
+    const h='<h2>Hidden places</h2><p>'+list.length+' spots off the roads, each with a puzzle and 80 coins. Look for the glint.\n\n'+
       esc(list.map(x=>x.solved?'✓ '+x.name:'· Somewhere '+(HIDDEN_SPOTS[x.id]||[0,0,'off the roads'])[2]).join('\n'))+'</p>';
     return {html:h+BTN('s-back','‹ Back'),binds:[]};
   },
   /** Your own squires or disciples: each tends one craft and brings materials back as you fight. */
   crew(scene){
     const c=game.crew||{all:[],word:'squire'},binds=[];
-    let h='<h2>Your '+c.word+'s</h2><p>One for each craft. Every third fight you win, each brings back one material, finer as they learn.'+(game.player.level<c.minLevel?' Anyone will follow you from level '+c.minLevel+'.':'')+'</p>';
-    c.all.forEach((m,i)=>{h+=BTN('r'+i,m.joined?m.name+' · '+m.craft:'Take on '+m.name+' · '+c.price+' coins',
-        {dis:m.joined||game.player.level<c.minLevel||game.player.coins<c.price,desc:m.joined?'Brings '+m.brings+'. '+(m.trips<30?m.trips+' trips so far.':'A veteran.'):
+    let h='<h2>Your '+c.word+'s</h2><p>One for each craft. Every third fight you win, each brings back one material. Or send one on an errand.'+(game.player.level<c.minLevel?' Anyone will follow you from level '+c.minLevel+'.':'')+'</p>';
+    c.all.forEach((m,i)=>{
+      if(m.joined){h+=BTN('r'+i,m.name+(m.left===0?' · back, with a story':m.left>0?' · away':' · '+m.craft),{plain:true,desc:m.nature+' '+(m.left===0?'Hear how it went.':m.left>0?m.errand+'. Back after '+m.left+(m.left===1?' won fight.':' won fights.'):'Brings '+m.brings+'. '+(m.trips<30?m.trips+' trips so far.':'A veteran.'))});
+        binds.push(['r'+i,async()=>{if(m.left===0)await sact(scene,'errand_hear',m.id,()=>{followerTale={id:m.id,text:(game.log||[]).slice(-1)[0]||''};return m.name+' is back.';});if(game.mode==='TOWN')showScreen(scene,'follower',m.id);}]);return;}
+      h+=BTN('r'+i,'Take on '+m.name+' · '+c.price+' coins',
+        {dis:game.player.level<c.minLevel||game.player.coins<c.price,desc:
           game.player.level<c.minLevel?'Reach level '+c.minLevel+' first.':'Looks after '+m.craft.toLowerCase()+'.'});
       binds.push(['r'+i,()=>sact(scene,'recruit',m.id,()=>(game.log||[]).slice(-1)[0]||'Joined.')]);});
     return {html:h+BTN('s-back','‹ Back'),binds};
+  },
+  /** One squire or disciple: who they are becoming, and what to ask of them. */
+  follower(scene,id){
+    const c=game.crew||{all:[]},m=c.all.find(x=>x.id===id),binds=[];if(!m)return SCREENS.crew(scene);
+    const tale=followerTale&&followerTale.id===id&&m.left<0?followerTale.text:'';
+    let h='<h2>'+esc(m.name)+'</h2><p>'+(tale?esc(tale):esc(m.nature)+(m.left>0?' Away now: '+esc(m.errand.toLowerCase())+'. Back after '+m.left+(m.left===1?' won fight.':' won fights.'):' An errand lasts five won fights. They fetch nothing for you meanwhile.'))+'</p>';
+    if(!(m.left>=0))(c.errands||[]).forEach((e,i)=>{h+=BTN('e'+i,e.ask,{plain:true,desc:e.brings+'. It makes them '+(e.trait==='sharp'?'sharper':e.trait==='brave'?'braver':'kinder')+'.'});binds.push(['e'+i,()=>{followerTale=null;sact(scene,'errand',m.id+':'+e.id,()=>(game.log||[]).slice(-1)[0]||'Off they go.');}]);});
+    binds.push(['s-back',()=>{followerTale=null;showScreen(scene,'crew');}]);return {html:h+BTN('s-back','‹ Back'),binds};
   },
   gather(scene,id){
     const g=(game.gathering||[]).find(x=>x.id===id),binds=[];
@@ -600,7 +723,7 @@ const SCREENS={
       binds.push(['g'+i,()=>gatherPlay(scene,g.id,s.tier)]);
       h+=BTN('x'+i,'Explore: '+s.name,{dis:!s.unlocked||!g.open||game.mode!=='TOWN',desc:'Look for discoveries. Costs 12 resource, earns 35 profession XP, fewer materials. Three trips guarantee a find.'});
       binds.push(['x'+i,()=>sact(scene,'survey',g.id+':'+s.tier,()=>(game.log||[]).slice(-1)[0]||'You explore.')]);
-      if(s.owned>=5){h+=BTN('v'+i,'Sell 5 '+s.material+' · '+(10+10*s.tier)+' coins',{dis:game.mode!=='TOWN'});binds.push(['v'+i,()=>sact(scene,'sell_material',g.id+':'+s.tier,'Sold five.')]);}});
+      if(s.owned>=5){h+=BTN('v'+i,'Sell 5 '+s.material+' · '+(game.season?.prices||[10,20,30])[s.tier]+' coins',{dis:game.mode!=='TOWN'});binds.push(['v'+i,()=>sact(scene,'sell_material',g.id+':'+s.tier,'Sold five.')]);}});
     if(pr&&pr.toolRank<3){h+=BTN('s-tool','Improve '+pr.toolName,{dis:!g.open||g.level<pr.toolLevel||game.player.coins<pr.toolCoins||pr.basicOwned<pr.toolMaterials,desc:'Rank '+pr.toolRank+'/3. Next: level '+pr.toolLevel+', '+pr.toolCoins+' coins, '+pr.toolMaterials+' materials ('+pr.basicOwned+' owned). Each rank adds one material per trip.'});binds.push(['s-tool',()=>sact(scene,'upgrade_tool',g.id,'Tool improved.')]);}
     h+=BTN('s-back','‹ Back');return {html:h,binds:[...binds,['s-back',()=>{scene.screenRefresh=null;scene.open=false;$('panel').innerHTML='';scene.registry.set('closable',false);scene.refreshHint&&scene.refreshHint();}]]};
   },
@@ -730,8 +853,11 @@ const SCREENS={
   },
   rival(scene){
     const ds=(game.rivals||[]).filter(d=>d.unlocked||d.complete),binds=[];
-    let h='<h2>The practice yard · Cedric</h2><p>Optional bouts. Health, resource and potions are restored after a win, loss or escape.</p>';
-    if(!ds.length)h+='<p>Cedric will meet you here after Hollow Reach.</p>';
+    let h='<h2>Training yard</h2><p>Try your moves. Nothing is won or lost here: you leave as you came.</p>'+
+      BTN('y-post','The wooden post',{dis:game.mode!=='TOWN',desc:'It turns and swings its arms, and never hurts you. Leave whenever you like.'})+BTN('y-spar','A sparring partner',{dis:game.mode!=='TOWN',desc:'Someone of your own level who hits back.'});
+    const yard=who=>()=>{scene.registry.set('resume',scene.d?.from||{k:'map',x:scene.hero.x,y:scene.hero.y});sact(scene,'yard',who);}; // you come back to where you stood
+    binds.push(['y-post',yard('post')],['y-spar',yard('spar')]);
+    if(ds.length)h+='<p>Cedric’s duels, each with a prize the first time:</p>'; // he is a Cindergard man, met after Hollow Reach
     ds.forEach((d,i)=>{h+=BTN('d'+i,(d.complete?'✓ ':'')+d.title+' · Lv '+d.level,{dis:d.complete||game.mode!=='TOWN',desc:d.opening+(d.complete?' (Complete)':' Win for '+d.coins+' coins.')});binds.push(['d'+i,()=>sact(scene,'rival',d.id)]);});
     h+=BTN('s-back','‹ Back');return {html:h,binds};
   },
@@ -746,24 +872,26 @@ const SCREENS={
 
 // ---------- Shared world: guild mates walk beside you in the overworld and the town ----------
 function installPresence(scene,key){
-  const ghosts=new Map(),world=key==='map',
-    note=scene.add.text(12,world?32:12,'',{fontFamily:'Georgia',fontSize:'15px',color:'#bfe9ff',stroke:'#000',strokeThickness:4}).setDepth(60);
+  // heights are shared from the old northern edge: a Wilds hero's map has an extra band above it
+  const ghosts=new Map(),world=key==='map',north=world?SPREAD.north*48:0,
+    note=scene.add.text(12,world?166:12,'',{fontFamily:'Georgia',fontSize:'15px',color:'#bfe9ff',stroke:'#000',strokeThickness:4}).setDepth(60);
   note.setScrollFactor(0).setDepth(960);
   scene.ghosts=ghosts;
   let busy=false,stopped=false;
   const tick=async()=>{
     if(busy||stopped||document.hidden||!scene.scene.isActive()||!scene.hero)return;busy=true;
     try{
-      const r=await api('/api/presence',{scene:key,x:Math.round(scene.hero.x),y:Math.round(scene.hero.y),cls:String(game.player.type||'WARRIOR').toUpperCase(),home:game.origin,flip:!!scene.hero.flipX,name:game.player.name});
+      const r=await api('/api/presence',{scene:key,x:Math.round(scene.hero.x),y:Math.round(scene.hero.y-north),cls:String(game.player.type||'WARRIOR').toUpperCase(),home:game.origin,flip:!!scene.hero.flipX,name:game.player.name});
       if(stopped||!scene.scene.isActive()){busy=false;return;}
       const now=new Set();
       r.others.filter(o=>o.scene===key).forEach(o=>{
-        now.add(o.id);let g=ghosts.get(o.id);
+        now.add(o.id);o.y+=north;let g=ghosts.get(o.id);if(world&&o.y<0)o.y=0;
         if(!g){
           const sp=heroImg(scene,o.x,o.y,world?52:54,o.cls,o.home).setDepth(world?32:11),
             lb=scene.add.text(o.x,o.y-42,o.name,{fontFamily:'Georgia',fontSize:'14px',color:o.friend?'#ffe08a':'#bfe9ff',stroke:'#000',strokeThickness:4}).setOrigin(.5).setDepth(world?33:12);
           g={sp,lb,tx:o.x,ty:o.y,name:o.name,friend:o.friend};ghosts.set(o.id,g);if(o.friend){flash(o.name+' joined you on the road.');FX.sfx('coin');}
         }
+        if(!g.sp.artIdle&&artReady(scene,heroArtName(o.cls,false,o.home))){const old=g.sp;g.sp=heroImg(scene,old.x,old.y,world?52:54,o.cls,o.home).setDepth(old.depth);old.destroy();} // their picture has arrived
         g.tx=o.x;g.ty=o.y;g.sp.setFlipX(!!o.flip);
       });
       for(const [n,g] of ghosts)if(!now.has(n)){g.sp.destroy();g.lb.destroy();ghosts.delete(n);}

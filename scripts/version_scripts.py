@@ -21,9 +21,13 @@ def main():
         if not os.path.exists(disk):
             return m.group(0)
         n += 1
-        return '<script src="' + path + '?v=' + hashlib.sha1(open(disk, 'rb').read()).hexdigest()[:10] + '">'
+        data = open(disk, 'rb').read()
+        if b'\r\n' in data:  # git stores LF, so a CRLF copy would get a stamp that is wrong everywhere else
+            data = data.replace(b'\r\n', b'\n')
+            open(disk, 'wb').write(data)
+        return '<script src="' + path + '?v=' + hashlib.sha1(data).hexdigest()[:10] + '">'
     out = re.sub(r'<script src="(/play/[A-Za-z0-9_./-]+\.js)(?:\?v=[0-9a-f]*)?">', stamp, html)
-    open(INDEX, 'w', encoding='utf-8').write(out)
+    open(INDEX, 'w', encoding='utf-8', newline='\n').write(out)
     print(f'{n} scripts versioned')
 
 

@@ -1,22 +1,28 @@
 // Wayfarer 2D client: sound, music, particles and polish. No external assets: sound is synthesised, particles use generated textures.
 (function(){
 const W=900,H=680;
-let ctx=null,master=null,muted=localStorage.getItem('wf-muted')==='1',musicTimer=null,mood=null;
+// Comfort settings, kept in this browser: how loud the music and the effects are, and whether the picture may shake.
+const pref=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}},keep=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+const LEVELS=[0,.35,1],vol={music:LEVELS.includes(+pref('wf-vol-music',1))?+pref('wf-vol-music',1):1,sfx:LEVELS.includes(+pref('wf-vol-sfx',1))?+pref('wf-vol-sfx',1):1};
+let still=pref('wf-still',window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?'1':'0')==='1';
+const bus={music:null,sfx:null};
+let ctx=null,master=null,muted=localStorage.getItem('wf-muted')==='1';
 function audio(){
-  if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC();master=ctx.createGain();master.gain.value=muted?0:1;master.connect(ctx.destination);}
+  if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC();master=ctx.createGain();master.gain.value=muted?0:1;master.connect(ctx.destination);
+    for(const k of ['music','sfx']){bus[k]=ctx.createGain();bus[k].gain.value=vol[k];bus[k].connect(master);}}
   if(ctx.state==='suspended')ctx.resume();return ctx;
 }
 function tone(freq,dur=.15,type='sine',vol=.12,{slide=0,delay=0,attack=.005,dest}={}){
   const c=audio();if(!c)return;const t=c.currentTime+delay,o=c.createOscillator(),g=c.createGain();
   o.type=type;o.frequency.setValueAtTime(freq,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(20,freq+slide),t+dur);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+attack);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  o.connect(g).connect(dest||master);o.start(t);o.stop(t+dur+.05);
+  o.connect(g).connect(dest||bus.sfx);o.start(t);o.stop(t+dur+.05);
 }
 function noise(dur=.12,vol=.15,{lp=2000,delay=0}={}){
   const c=audio();if(!c)return;const n=Math.floor(c.sampleRate*dur),buf=c.createBuffer(1,n,c.sampleRate),d=buf.getChannelData(0);
   for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
   const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=buf;f.type='lowpass';f.frequency.value=lp;g.gain.value=vol;
-  s.connect(f).connect(g).connect(master);s.start(c.currentTime+delay);
+  s.connect(f).connect(g).connect(bus.sfx);s.start(c.currentTime+delay);
 }
 const N=(semi,base=220)=>base*Math.pow(2,semi/12);
 const sfxs={
@@ -38,26 +44,6 @@ const sfxs={
   break:()=>{noise(.3,.28,{lp:2500});tone(110,.35,'sawtooth',.16,{slide:-60});tone(660,.18,'square',.07,{slide:-400});},
   finish:()=>{noise(.35,.32,{lp:3500});tone(70,.5,'sine',.2,{slide:-30});[0,7,12].forEach((s,i)=>tone(N(s,440),.3,'triangle',.08,{delay:.04+i*.05}));}
 };
-const moods={
-  map:{root:146.8,scale:[0,2,3,5,7,9,10],bpm:48,vol:.045},      // D dorian, calm
-  town:{root:196,scale:[0,2,4,7,9],bpm:64,vol:.05},              // G pentatonic, warm
-  trail:{root:110,scale:[0,3,5,7,10],bpm:44,vol:.045},           // A minor pentatonic
-  combat:{root:82.4,scale:[0,1,3,5,7,8,10],bpm:96,vol:.055,pulse:true}, // E phrygian, tense
-  pack:{root:174.6,scale:[0,2,4,7,9],bpm:40,vol:.035}
-};
-function music(name){
-  if(mood===name)return;mood=name;clearInterval(musicTimer);const m=moods[name];if(!m)return;
-  let beat=0;const step=60000/m.bpm/2;
-  const play=()=>{
-    if(muted||!ctx||ctx.state!=='running')return;
-    const deg=m.scale[Math.floor(Math.random()*m.scale.length)],oct=Math.random()<.3?2:1;
-    tone(m.root*oct*Math.pow(2,deg/12),step/1000*3.2,'sine',m.vol,{attack:.15});
-    if(beat%8===0)tone(m.root/2,step/1000*7,'triangle',m.vol*.9,{attack:.3});
-    if(m.pulse&&beat%2===0)tone(m.root/2,.12,'square',m.vol*.5);
-    beat++;
-  };
-  musicTimer=setInterval(play,step);
-}
 function sparkTex(scene){
   if(scene.textures.exists('spark'))return;
   const g=scene.make.graphics({x:0,y:0,add:false});g.fillStyle(0xffffff,1).fillCircle(8,8,8);g.generateTexture('spark',16,16);g.destroy();
@@ -67,10 +53,18 @@ function sparkTex(scene){
 }
 const FX={
   sfx(n){try{(sfxs[n]||(()=>{}))();}catch(e){}},
-  music,
+  music(){}, // music.js
+  tone,
+  /** What music.js plays through; null until the first key or click unlocks sound. */
+  output(){return ctx?{ctx,bus,on:{music:!muted&&vol.music>0,sfx:!muted&&vol.sfx>0}}:null;},
   get muted(){return muted;},
   toggleMute(){muted=!muted;localStorage.setItem('wf-muted',muted?'1':'0');audio();if(master)master.gain.value=muted?0:1;return muted;},
   unlock(){audio();},
+  /** Loudness of 'music' or 'sfx': off, low or full. */
+  level(k){return LEVELS.indexOf(vol[k]);},
+  nextLevel(k){vol[k]=LEVELS[(LEVELS.indexOf(vol[k])+1)%LEVELS.length];keep('wf-vol-'+k,vol[k]);if(bus[k])bus[k].gain.value=vol[k];return this.level(k);},
+  get still(){return still;},
+  toggleStill(){still=!still;keep('wf-still',still?'1':'0');return still;},
   // Standard scene setup: fade in, vignette, music, optional ambient particles.
   enter(scene,key,ambient){
     sparkTex(scene);const same=scene.registry.get('lastKey')===key;scene.registry.set('lastKey',key);
@@ -81,12 +75,14 @@ const FX={
         edge(0,0,sw,0,0,0,sw,H);edge(cw,0,cw-sw,0,cw-sw,0,sw,H);edge(0,0,0,sh,0,0,cw,sh);edge(0,H,0,H-sh,0,H-sh,cw,sh);c.refresh();}
       scene.add.image(ox,0,key).setOrigin(0).setDepth(900).setScrollFactor(fixed?0:1);}
     /* full-screen colour-matrix post effect removed: it forced an extra render pass every frame and made weaker GPUs lag */
-    music(key);if(ambient)FX.ambient(scene,ambient);
+    FX.music(key);if(ambient)FX.ambient(scene,ambient);
   },
   ambient(scene,kind){
     const cfg={
       fireflies:{x:{min:typeof OFFX!=='undefined'&&scene.sys.settings.key!=='map'?-OFFX:0,max:typeof CW!=='undefined'?(scene.sys.settings.key==='map'?CW:W+OFFX):W},y:{min:60,max:H-60},lifespan:5000,speed:{min:6,max:18},angle:{min:0,max:360},scale:{start:.35,end:0},alpha:{start:.9,end:0},tint:0xfff2a0,frequency:260,blendMode:'ADD'},
       leaves:{x:{min:-20,max:W},y:-20,lifespan:14000,speedX:{min:8,max:22},speedY:{min:14,max:26},rotate:{min:0,max:360},angle:{min:0,max:0},scale:{start:.32,end:.22},alpha:{onEmit:()=>.5,onUpdate:(p,k,t)=>Math.sin(t*Math.PI)*.5},tint:[0x9db86a,0xc9ae62,0xb8774a],frequency:2600,quantity:1},
+      petals:{x:{min:-20,max:W},y:-20,lifespan:15000,speedX:{min:6,max:20},speedY:{min:12,max:24},rotate:{min:0,max:360},angle:{min:0,max:0},scale:{start:.26,end:.18},alpha:{onEmit:()=>.6,onUpdate:(p,k,t)=>Math.sin(t*Math.PI)*.6},tint:[0xf6c9d6,0xfbe3ea,0xf0aebf],frequency:1500,quantity:1},
+      snow:{x:{min:-40,max:typeof CW!=='undefined'?CW:W},y:-10,lifespan:13000,speedX:{min:-6,max:14},speedY:{min:34,max:62},scale:{min:.1,max:.26},alpha:{start:.85,end:.3},tint:0xffffff,frequency:240,quantity:1},
       embers:{x:{min:0,max:W},y:H+10,lifespan:6000,speedY:{min:-50,max:-25},speedX:{min:-12,max:12},scale:{start:.4,end:0},alpha:{start:.9,end:0},tint:[0xff8a3a,0xffc04a],frequency:180,blendMode:'ADD'},
       dust:{x:{min:0,max:W},y:{min:0,max:H},lifespan:6000,speed:{min:4,max:12},angle:{min:0,max:360},scale:{start:.3,end:0},alpha:{start:.5,end:0},tint:0xcfc6b0,frequency:240}
     }[kind];
@@ -109,6 +105,8 @@ const FX={
   }
 };
 window.FX=FX;
+// With "Screen shake" off, the camera neither shakes nor flashes, wherever in the game it is asked to.
+if(window.Phaser)for(const k of ['shake','flash']){const cam=Phaser.Cameras.Scene2D.Camera.prototype,real=cam[k];cam[k]=function(...a){return still?this:real.apply(this,a);};}
 // First user gesture unlocks audio; every panel button gets a click sound.
 addEventListener('pointerdown',()=>FX.unlock(),{once:true});
 addEventListener('keydown',()=>FX.unlock(),{once:true});

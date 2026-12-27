@@ -103,7 +103,7 @@ const Handheld={
     const u=this.ui(),covered=!!(u&&(u.help||u.pathLayer||u.atlas));
     // the co-op lobby and its end screens have buttons of their own, which the floating walk controls cannot show
     const party=!!u&&!u.hud.techOn&&u.entries.length>0&&['dungeon','pack','guild-room'].includes(this.world()?.sys.settings.key);
-    const sheet=!covered&&this.sideways()&&!!u&&(party||!!this.story()||!this.world()?._gp&&!u.hud.techOn&&u.entries.length>0&&(this.signup()||!!this.world()?.open));
+    const sheet=!covered&&this.sideways()&&!!u&&(party||!!this.story()||!this.world()?._gp&&!u.hud.techOn&&u.entries.length>0&&(this.signup()||!!this.world()?.open||!!this.world()?.shrine)); // a road stop (waystation, task, end of the road) waits for a choice without a menu being open
     const wide=!covered&&!sheet&&!!u&&this.overlay();
     // choosing a hero and watching the opening: the picture matters, so the sheet stands beside it instead of over it
     const side=sheet&&(party||!!this.story()||u.scene.manager.getScenes(true).some(s=>s.sys.settings.key==='create'));
@@ -137,9 +137,10 @@ const Handheld={
       return;
     }
     this.status(play.querySelector('.stat'));
-    this.fill(play.querySelector('.techs'),fight?u.hud.techs().map(t=>({label:t.base+(t.cd?' '+Math.ceil(t.cd)+'s':''),off:!!t.e.disabled,go:()=>u.choose(t.i)})):[]);
-    const hint=fight?'':u.registry.get('hint')||'',line=play.querySelector('.hint'),text=hint?'▶ '+hint:(!fight&&u.body)||'';
-    if(line.textContent!==text)line.textContent=text;
+    // a room's own job (disarm, sever) goes first: at the end of the row it would be off the screen
+    this.fill(play.querySelector('.techs'),fight?u.hud.techs().sort((a,b)=>(b.e.el.id==='c-obj')-(a.e.el.id==='c-obj')).map(t=>({label:t.base+(t.cd?' '+Math.ceil(t.cd)+'s':''),off:!!t.e.disabled,go:()=>u.choose(t.i)})):[]);
+    const hint=fight?'':u.registry.get('hint')||'',line=play.querySelector('.hint'),text=hint?'▶ '+hint:fight?this.world()?.live?.deckLine?.()||'':u.body||'';
+    line.classList.toggle('now',fight);if(line.textContent!==text)line.textContent=text;
     const sc=this.world();
     play.querySelector('.map').hidden=sc.sys.settings.key!=='map';
     for(const [k,show] of [['.a',!fight],['.strike',fight],['.dodge',fight],['.charge',fight&&typeof LiveFight!=='undefined'&&sc.live instanceof LiveFight]])play.querySelector(k).hidden=!show;

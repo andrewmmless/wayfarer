@@ -16,6 +16,8 @@ exports.start = async (name, cls = 'WARRIOR', home = 'cindergard', context = {})
   p.on('console', m => m.type() === 'error' && errs.push(m.text()));
   p.on('pageerror', e => errs.push(String(e)));
   await p.goto('http://localhost:18080/play/index.html');
+  // Let the page's own first requests finish, or two sessions race and sign-up is refused with 401.
+  await p.waitForFunction(() => window.__wf && typeof me !== 'undefined' && me, null, { timeout: 60000 });
   await p.evaluate(async ([name, cls, home]) => {
     const post = async (url, body, type = 'application/json') => {
       const c = await (await fetch('/api/csrf')).json();
@@ -90,3 +92,6 @@ exports.town = async (p, id = 'capital', zoom = 0) => {
 
 ## What to cover
 Both homelands, all four classes, desktop and phone. Look for console errors, missing art, clipped text and overlapping panels.
+
+If every run suddenly lands on the title screen, it is the game's own limit of 30 sign-ins per 10 minutes: restart the local
+server to clear it.

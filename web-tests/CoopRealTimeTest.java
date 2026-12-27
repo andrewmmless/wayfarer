@@ -72,7 +72,7 @@ class CoopRealTimeTest {
     }
     @Test void harderContractsRewardDodging(){
         int skilled=0,mashers=0,n=0;
-        for(String id:List.of("FORGE","ARCHIVE"))for(int seed=0;seed<3;seed++){
+        for(String id:List.of("FORGE","ARCHIVE","HOTSPRING","BELLCOURT"))for(int seed=0;seed<3;seed++){
             PlayerClass[] pair={PlayerClass.values()[seed],PlayerClass.values()[(seed+2)%4]};int lv=DungeonContract.get(id).minLevel();n++;
             CoopDungeon a=contract(id,pair,lv);if(play(a,.85,seed).equals("VICTORY"))skilled++;
             CoopDungeon b=contract(id,pair,lv);if(play(b,0,seed).equals("VICTORY"))mashers++;
@@ -94,5 +94,29 @@ class CoopRealTimeTest {
         for(int i=0;i<2;i++){Player pl=PlayerClass.values()[i].create("S"+i);pl.setLevel(SubArea.get(0).maxLevel());pl.setHealth(pl.getMaxHealth());pl.setResource(pl.getMaxResource());p.add("p"+i,new GameSession(pl,new Random(i)).snapshot());}
         p.start("p0",0);String end=play(p,.85,7);
         assertEquals("VICTORY",end,String.join("\n",p.log));
+    }
+    /** Dodges and parries fill one bar for both; each partner then has one finisher, and the second hits harder. */
+    @Test void partnersBreakAFoeAndFinishItTogether(){
+        CoopDungeon p=party(PlayerClass.WARRIOR,PlayerClass.WARRIOR,4);Random r=new Random(3);p.act("p0","tick",0,r);
+        assertEquals(Boolean.TRUE,p.liveView("p0",0).get("quick"),"the first blow is a quick one at one partner");
+        int hp=p.members.get(0).health;p.act("p0","swing",p.strikeAt-150,r);p.act("p0","tick",p.strikeAt+CoopDungeon.GRACE,r);
+        assertEquals(hp,p.members.get(0).health,"parried");assertTrue(p.brk>=BreakSystem.PARRIED,"bar "+p.brk);
+        p.enemyHealth=p.enemyMaxHealth;p.brk=p.brkMax()-1;
+        while(p.targets().size()!=2)p.act("p0","tick",p.strikeAt+CoopDungeon.GRACE,r);
+        p.act("p1","dodge",p.strikeAt-100,r);long now=p.strikeAt+CoopDungeon.GRACE;p.act("p0","tick",now,r);assertTrue(p.isDown(now));assertTrue(p.strikeAt>=now+CoopDungeon.PAIR_DOWN,"it cannot strike while down");
+        int before=p.enemyHealth;p.act("p0","swing",now,r);int first=before-p.enemyHealth;assertTrue(p.isDown(now),"the partner still has a finisher");
+        before=p.enemyHealth;p.act("p1","swing",now+100,r);int second=before-p.enemyHealth;
+        assertTrue(second>first,"together hits harder: "+first+" then "+second);assertFalse(p.isDown(now+100));assertEquals(0,p.brk);
+        before=p.enemyHealth;p.act("p0","swing",now+CoopDungeon.SWING,r);assertTrue(before-p.enemyHealth<first,"back to plain strikes");
+    }
+    @Test void aCoopFightTellsTheClientWhatIsComing(){
+        CoopDungeon p=party(PlayerClass.MAGE,PlayerClass.ROGUE,4);p.act("p0","tick",0,new Random(1));Map<String,Object> v=p.liveView("p0",0);
+        for(String key:List.of("dangerous","next","targets","heavy","tell","brk","brkMax","down"))assertTrue(v.containsKey(key),key);
+        assertEquals(Boolean.TRUE,v.get("dangerous"));
+    }
+    /** A blow a partner steps in front of lands on the partner, so the one it was meant for has nothing to parry. */
+    @Test void aCoveredPartnerDoesNotAlsoParry(){
+        CoopDungeon p=party(PlayerClass.WARRIOR,PlayerClass.WARRIOR,4);Random r=new Random(3);p.act("p0","tick",0,r);
+        p.act("p1","protect",p.strikeAt-900,r);p.act("p0","swing",p.strikeAt-150,r);p.act("p0","tick",p.strikeAt+CoopDungeon.GRACE,r);assertEquals(0,p.brk);
     }
 }

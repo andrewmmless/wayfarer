@@ -1,6 +1,15 @@
 // Scene routing (go/run) and the route walking scene.
 // Part of the 2D client: plain scripts loaded in order by index.html, sharing globals. boot.js starts the game.
 // Pick the right 2D scene for the current game mode; combat and other screens stay in the classic UI for now.
+/** What the whole road brought in, shown once it is finished. Gear stronger than what is worn is pointed out. */
+function tripSummary(){
+  const r=game.expeditionRewards;if(!r)return '';
+  const worn=i=>(game.inventory||[]).find(x=>x.equipped&&x.item.slot===i.slot),better=i=>i.power>(worn(i)?.item.power||0);
+  const items=[...(r.items||[])].sort((a,b)=>better(b)-better(a)||b.power-a.power),more=items.length-4;
+  const lines=[...items.slice(0,4).map(i=>'<li><b style="color:'+(RARITY_COL[i.rarity]||RARITY_COL.COMMON)+'">'+esc(i.name)+'</b> · '+esc(String(i.rarity).toLowerCase())+(better(i)?' · stronger than yours':'')+'</li>'),
+    more>0?'<li>and '+more+' more in your pack</li>':'',r.sold?'<li>Pack full: '+r.sold+(r.sold===1?' piece':' pieces')+' sold</li>':'',r.trophy?'<li>Boss trophy: '+esc(r.trophy)+' (you have '+r.trophyOwned+')</li>':''].join('');
+  return '<div class="trip"><p><b>'+r.xp+' XP</b> · <b>'+r.coins+' coins</b></p>'+(lines?'<ul>'+lines+'</ul>':'')+'</div>';
+}
 const TRAIL_MODES=['TRAIL','SHRINE','COMPLETE','DEFEAT','OBJECTIVE'];
 let lastLevel=1; // set by boot.js
 function go(scene){
@@ -56,7 +65,9 @@ async function run(scene,action,value){
 // How each region's road is dressed: ground painting, small plants, trees or rocks behind, and the colour of the worn path.
 const STAGE={WHISPERING_WOODS:['woods','woods','kings-forest',0x7a5a38],STONEFANG_CAVES:['highland-rock','highland-rock','stonefang',0x4a4048],
   FORGOTTEN_RUINS:['heath','heath','lanternfall',0x5c5648],DRAGONS_SPIRE:['barrens','barrens','ashwatch',0x5a4440],CLOUDFOOT_VALLEY:['cloudfoot','cloudfoot','cloudfoot',0x9a8a6a],
-  JADE_RIVER_GORGES:['jade-gorge','jade-gorge','jade-gorge',0x8a806a],SECT_PEAKS:['sect-stone','sect-stone','sect-peaks',0x8c8884],HEAVENS_RIDGE:['ridge','ridge','heavens-ridge',0x8e8c92]};
+  JADE_RIVER_GORGES:['jade-gorge','jade-gorge','jade-gorge',0x8a806a],SECT_PEAKS:['sect-stone','sect-stone','sect-peaks',0x8c8884],HEAVENS_RIDGE:['ridge','ridge','heavens-ridge',0x8e8c92],
+  // the Wilds borrow painted ground until their own art arrives
+  MOSSFALL_WOOD:['woods','woods','kings-forest',0x6a5c34],WINDSEA_PLAINS:['heath','heath','kings-forest',0x8a7a48],WHITEPINE_TAIGA:['ridge','ridge','heavens-ridge',0x8a8c98],HEARTWOOD:['cloudfoot','woods','lanternfall',0x5a5440]};
 const stageArt=area=>{const s=STAGE[area];return s?['ground-v3-'+s[0],'ground-v3-objects-'+s[1],'scenery-'+s[2]]:[];};
 /** The road as a place: one painted ground, a worn path with ragged soft edges, scenery standing behind it and plants in
  *  front. False when the pictures are not in yet, so the old tiles are drawn. */
@@ -159,6 +170,7 @@ class RouteScene extends Phaser.Scene{
         const fire=this.add.text(sx,y-6,'🔥',{fontSize:'42px'}).setOrigin(.5).setDepth(6);this.tweens.add({targets:fire,scale:1.15,yoyo:true,repeat:-1,duration:420});
         this.add.text(sx-80,y+4,'⛺',{fontSize:'44px'}).setOrigin(.5).setDepth(5);this.add.text(sx+78,y+10,'💧',{fontSize:'34px'}).setOrigin(.5).setDepth(5);
         this.add.text(sx,y-52,i===room?'Waystation':'Waystation ahead',{fontFamily:UFONT,fontSize:'15px',color:'#ffe08a',stroke:'#000',strokeThickness:4}).setOrigin(.5).setDepth(6);
+        if(i===room&&game.guest){const n=game.guest.art,strip=/^life-/.test(n),h=strip?84:78;artLoad(this,[n],()=>(strip?lifeStrip(this,sx+150,y+36,n,h):artStand(this,sx+150,y+36,n,h))?.setDepth(6));}
         if(i===room&&!shrine)this.stopObj=null;
         return;
       }
@@ -166,7 +178,7 @@ class RouteScene extends Phaser.Scene{
       if(boss){ // gate
         for (const x of [sx-130, sx+90]) this.walk.add(x, ROAD0*S+108, 40, 32);
         const g=this.add.graphics().setDepth(4);if(painted)g.setAlpha(0);g.fillStyle(0x2a2230,1).fillRect(sx-130,ROAD0*S-90,40,230).fillRect(sx+90,ROAD0*S-90,40,230).fillRect(sx-130,ROAD0*S-120,260,36);g.lineStyle(3,0xffd24a,1).strokeRect(sx-130,ROAD0*S-120,260,36);
-        if(!duel)this.add.text(sx,ROAD0*S-102,route.guardian?'☠ '+route.guardian:'☠ Guardian',{fontFamily:UFONT,fontSize:'17px',color:'#ffd24a',stroke:'#000',strokeThickness:4}).setOrigin(.5).setDepth(6);
+        if(!duel&&game.mode==='TRAIL')this.add.text(sx,ROAD0*S-102,route.guardian?'☠ '+route.guardian:'☠ Guardian',{fontFamily:UFONT,fontSize:'17px',color:'#ffd24a',stroke:'#000',strokeThickness:4}).setOrigin(.5).setDepth(6);
       }
       if(i===room&&game.mode==='OBJECTIVE'){
         const esc2=mo&&mo.escort;const prop=this.add.text(sx,y,esc2?'🛒':'✦',{fontSize:esc2?'54px':'60px',color:'#9ad8ff',stroke:'#1a4a7a',strokeThickness:5}).setOrigin(.5).setDepth(8);
@@ -187,6 +199,7 @@ class RouteScene extends Phaser.Scene{
     this.hshadow=this.add.ellipse(sx0,spawnY+26,40,12,0x000000,.4).setDepth(9);
     this.hero=heroImg(this,sx0,spawnY,54).setDepth(10);
     this.walk.place(this.hero);
+    if(game.companion)petFollower(this,this.hero,26); // the beast walks the road and stands by in fights
     const prev=this.registry.get('prevRoom');this.registry.set('prevRoom',room);
     this.keys=this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT');
     const cam=this.cameras.main;cam.setBackgroundColor('#14100e');cam.setSize(CW,H);cam.setBounds(0,0,WW,WH);cam.startFollow(this.hero,true,.12,.12,-60,0);cam.setRoundPixels(true);
@@ -195,19 +208,24 @@ class RouteScene extends Phaser.Scene{
     // HUD
     const hudW=Math.max(320,Math.min(460,(CW-560)/2+40)),hudBg=this.add.rectangle(6,120,hudW,56,0x0c0806,.62).setOrigin(0,0).setStrokeStyle(1,0xc8a050,.35).setScrollFactor(0).setDepth(59);
     const hud=this.add.text(14,128,live&&!route.name?(game.ascension?.inTrial?'Your '+(game.ascension.trial||'trial')+' · inner duel':game.tutorial?'Training at the gate':game.enemy.name):(route.name||'Expedition')+'  ·  Stop '+(room+1)+' of 5: '+names[room],{fontFamily:UFONT,fontSize:'18px',color:'#ffe08a',stroke:'#000',strokeThickness:5}).setScrollFactor(0).setDepth(60);
-    this.add.text(14,152,live?(TouchPad.supported()?'⚔ strike · DODGE as the ring closes · pad to move':'Space strike · Shift dodge as the ring closes · WASD move · number keys for techniques'):room===4?(route.guardianScene||'The guardian waits beyond the gate. Watch for heavy strikes.'):room===2?'Reach the waystation to rest and choose supplies.':'Walk east to meet what is ahead. Esc for the menu.',{fontFamily:UFONT,fontSize:'14px',color:'#f3e6d3',stroke:'#000',strokeThickness:4}).setScrollFactor(0).setDepth(60);
+    this.add.text(14,152,live?(TouchPad.supported()?'⚔ strike · DODGE as the ring closes · pad to move':KEYS.name('strike')+' strike · '+KEYS.name('dodge')+' dodge as the ring closes · '+['up','left','down','right'].map(KEYS.name).join('')+' move · number keys for techniques'):room===4?(route.guardianScene||'The guardian waits beyond the gate. Watch for heavy strikes.'):room===2?'Reach the waystation to rest and choose supplies.':'Walk east to meet what is ahead. Esc for the menu.',{fontFamily:UFONT,fontSize:'14px',color:'#f3e6d3',stroke:'#000',strokeThickness:4}).setScrollFactor(0).setDepth(60);
     if(game.routeHazard&&!inPeaks())this.add.text(14,174,'⚑ '+game.routeHazard.title+': '+game.routeHazard.rule,{fontFamily:UFONT,fontSize:'14px',color:'#ffd24a',stroke:'#000',strokeThickness:4,wordWrap:{width:hudW-20}}).setScrollFactor(0).setDepth(60);
     {const kids=this.children.list.filter(o=>o.depth===60&&o.scrollFactorX===0&&o.type==='Text');const bottom=Math.max(...kids.map(o=>o.y+o.height),40);const right=Math.max(...kids.map(o=>o.x+o.width),hudW);hudBg.setSize(Math.min(right+12,CW-20),bottom+8-120);}
-    if(prev!==room&&!(live&&!route.name))FX.banner('Stop '+(room+1)+': '+names[room],room===0?shortLine(route.opening||'',100):room===4?shortLine(route.guardian||'',120):shortLine(route.mission||'',120));
+    if(prev!==room&&!(live&&!route.name))FX.banner('Stop '+(room+1)+': '+names[room],room===0?shortLine(route.opening||'',100):room===4?shortLine(route.guardian||'',120):room===2&&route.waystation?route.waystation:shortLine(route.mission||'',120));
     if(shrine){
       this.events.once('shutdown',()=>{$('panel').innerHTML='';this.registry.set('closable',false);});
       const p=$('panel'),m=game.mode;
-      p.innerHTML=m==='SHRINE'?'<h2>The waystation</h2><p>'+(route.waystation?esc(route.waystation)+'\n\n':'')+'A spring and a supply cache. Pick one.</p><button id="c-spring">Spring (+'+(area==='WHISPERING_WOODS'&&(game.claimed||[]).includes('side:done:lost_patrol')?60:45)+'% health)</button><button id="c-cache">Take supplies'+(area==='STONEFANG_CAVES'&&(game.claimed||[]).includes('side:done:night_shift')?' (+2 potions)':'')+'</button>'+(game.route?'<p>Or choose an approach instead. Rescue: relief pay when the route is done. Scout: the fights ahead start guarded.</p><button id="c-rescue"'+(game.player.resource<12?' disabled':'')+'>Rescue workers · 12 resource</button><button id="c-scout">Scout ahead</button>':'')+'<button id="c-town">Return to camp</button>'
+      p.innerHTML=m==='SHRINE'?'<h2>The waystation</h2><p>'+(game.guest?esc(game.guest.name+' is resting here. '+game.guest.words):'A spring and a supply cache.')+' Pick one.</p>'
+          +'<button id="c-spring" data-plain data-desc="Drink and rest. The plain, safe choice.">Spring (+'+(area==='WHISPERING_WOODS'&&(game.claimed||[]).includes('side:done:lost_patrol')?60:45)+'% health)</button>'
+          +'<button id="c-cache" data-plain data-desc="A potion and a pouch of coins.">Take supplies'+(area==='STONEFANG_CAVES'&&(game.claimed||[]).includes('side:done:night_shift')?' (+2 potions)':'')+'</button>'
+          +(game.guest?'<button id="c-guest" data-plain data-desc="'+esc(game.guest.effect+'. In place of the spring or the supplies.')+'">'+esc(game.guest.offer)+'</button>':'')
+          +(game.route?'<button id="c-rescue" data-plain data-desc="Relief pay when the road is done."'+(game.player.resource<12?' disabled':'')+'>Rescue workers · 12 resource</button><button id="c-scout" data-plain data-desc="The fights ahead start with you guarded.">Scout ahead</button>':'')
+          +'<button id="c-town">Return to camp</button>'
         :m==='OBJECTIVE'?`<h2>${esc(mo?.title||'The task')}</h2><p>${esc(mo?.help||'')}</p><p>The fight is won. Press the button below once to secure the site and the road opens.${mo?.escort?' (Supply integrity '+esc(mo.integrity)+'/100)':''}</p><button id="c-obj">${esc(mo?.action||'Finish the task')}</button><button id="c-town">Return to camp</button>`
-        :m==='COMPLETE'?`<h2>${esc(route.name||'Expedition')} complete</h2><p>${esc(shortLine(route.ending||'A trail reclaimed.'))}${String(game.story?.action).startsWith('report')&&(game.routes||[]).some(r=>r.name===route.name&&r.index%3===2)?' Report to Captain Elin in Cindergard to finish the chapter.':''}</p><button id="c-town">${route.name==='Old Timberline'?'Return to Emberwick':'Return to town'}</button>`
-        :`<h2>${game.player.health>0?'The convoy is lost':'Defeated'}</h2><p>${game.player.health>0?'Raiders broke the wagons. Next time, '+(TouchPad.supported()?'tap':'press E to')+' escort when integrity runs low.':'You fell. Tip: enemies wind up before big hits. '+(TouchPad.supported()?'Tap Dodge':'Dodge (Shift)')+' as the ring closes, and use techniques.'}</p><button id="c-recover">Recover in town</button>`;
+        :m==='COMPLETE'?`<h2>${esc(route.name||'Expedition')} complete</h2><p>${esc(shortLine(route.ending||'A trail reclaimed.'))}${String(game.story?.action).startsWith('report')&&(game.routes||[]).some(r=>r.name===route.name&&r.index%3===2)?' Report to Captain Elin in Cindergard to finish the chapter.':''}</p>${tripSummary()}<button id="c-town">${route.name==='Old Timberline'?'Return to Emberwick':'Return to town'}</button>`
+        :`<h2>${game.player.health>0?'The convoy is lost':'Defeated'}</h2><p>${game.player.health>0?'Raiders broke the wagons. Next time, '+(TouchPad.supported()?'tap':'press '+esc(KEYS.name('use'))+' to')+' escort when integrity runs low.':'You fell. Tip: enemies wind up before big hits. '+(TouchPad.supported()?'Tap Dodge':'Dodge ('+esc(KEYS.name('dodge'))+')')+' as the ring closes, and use techniques.'}</p><button id="c-recover">Recover in town</button>`;
       const on=(id,a,v='')=>{const el=$(id);if(el)el.onclick=()=>{p.querySelectorAll('button').forEach(x=>x.disabled=true);run(this,a,v);};};
-      on('c-spring','spring');on('c-cache','cache');on('c-rescue','road_choice','rescue');on('c-scout','road_choice','scout');on('c-obj','objective');on('c-town','town');on('c-recover','recover');
+      on('c-spring','spring');on('c-cache','cache');on('c-guest','guest');on('c-rescue','road_choice','rescue');on('c-scout','road_choice','scout');on('c-obj','objective');on('c-town','town');on('c-recover','recover');
       this.hero.setPosition(game.mode==='OBJECTIVE'?xs[room]+110:xs[room]-60,ROAD0*S+S*1.5+30);
       this.hshadow.setPosition(this.hero.x,this.hero.y+26);
       if(game.mode==='DEFEAT')this.hero.setAngle(90).setAlpha(.75);

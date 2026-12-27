@@ -7,6 +7,7 @@ if(!me.signedIn)bootScene='title';
 else{$('who').textContent=me.username;try{game=await api('/api/game');}catch(e){game=null;}if(!game||!game.player)bootScene='create';}
 if(bootScene)game={player:{name:'',type:'WARRIOR',level:1,health:1,maxHealth:1,resource:0,maxResource:0,coins:0,potions:0},regions:[],routes:[],gathering:[],mode:'TOWN',generation:game?.generation??0};
 lastLevel=game.player.level;
+if(game.origin==='wilds'){openNorth();const n={id:'V_elderlodge',vid:'elderlodge',kind:'village',art:'village',label:'Elderlodge',x:170*48/WORLD_SCALE,y:-52*48/WORLD_SCALE,open:true};nodes.push(n);VILLAGE_NODES.push(n);}
 game.regions.filter(r=>!r.kingdom||r.kingdom==='cindergard').forEach((r,i)=>nodes.push({id:r.id,kind:'region',art:regionArt[r.id]||'woods',label:r.name,region:r,...px(regionPos[i]),open:r.unlocked}));
 (()=>{const VV=['hearthglen','stonefang','lanternfall','ashwatch','saltreach'],POS={hearthglen:[24,46],stonefang:[62,12],lanternfall:[68,38],ashwatch:[84,72],saltreach:[34,74]},NM={hearthglen:'Emberwick',stonefang:'Stonefang Camp',lanternfall:'Lanternfall',ashwatch:'Ashwatch',saltreach:'Saltreach'},RG={hearthglen:'WHISPERING_WOODS',stonefang:'STONEFANG_CAVES',lanternfall:'FORGOTTEN_RUINS',ashwatch:'DRAGONS_SPIRE',saltreach:'STONEFANG_CAVES'};
   VV.forEach(id=>{const r=game.regions.find(x=>x.id===RG[id]);const n={id:'V_'+id,vid:id,kind:'village',art:'village',label:NM[id],...px(POS[id]),open:id==='hearthglen'||!!(r&&r.unlocked)};nodes.push(n);VILLAGE_NODES.push(n);});})();
@@ -25,7 +26,7 @@ window.__wf=new Phaser.Game({type:Phaser.AUTO,parent:'game',render:{powerPrefere
       const refit=()=>setTimeout(()=>{if(Handheld.typing())return; // the keyboard, not a new screen
         const n=calcCW();if(Math.abs(n-CW)<40)return;
         const s=g.scene.getScenes(true).find(s=>s.hero&&['map','town','village'].includes(s.sys.settings.key));if(s)g.registry.set('resume',{k:s.sys.settings.key,x:s.hero.x,y:s.hero.y});
-        CW=n;OFFX=(CW-W)/2;window.CW=CW;window.OFFX=OFFX;try{g.scale.getParentBounds();g.scale.setGameSize(CW,H+DOCK);}catch(e){} // not resize(): that keeps the old proportions and stretches the picture
+        canvasWidth(g,n);
         g.scene.getScenes(true).forEach(x=>x.scene.restart());},350);
       document.addEventListener('fullscreenchange',refit);document.addEventListener('webkitfullscreenchange',refit);window.addEventListener('resize',refit);try{new ResizeObserver(()=>{clearTimeout(window.__rf);window.__rf=setTimeout(refit,200);}).observe(document.getElementById('game'));}catch(e){}g.scene.scenes.forEach(s=>{const k=s.sys.settings.key;if(!['map','route','town','village','ui'].includes(k))s.events.on('create',()=>s.cameras.main.setScroll(-OFFX,0));});}},input:{windowEvents:false},scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH},scene:(()=>{const all={title:TitleScene,create:CreateScene,map:MapScene,route:RouteScene,combat:CombatScene,town:TownScene,village:VillageScene,pack:PackScene,dungeon:DungeonScene,'guild-room':GuildRoomScene,ending:EndingScene,opening:OpeningScene,interior:InteriorScene};return [all[startScene],...Object.values(all).filter(c=>c!==all[startScene]),UIScene];})(),backgroundColor:'#0d110f'});
 })();

@@ -29,7 +29,7 @@ class UIScene extends Phaser.Scene{
   read(){
     const p=$('panel'),clone=p.cloneNode(true),entries=[];
     p.querySelectorAll('button,input').forEach(el=>{
-      if(el.tagName==='BUTTON')entries.push({type:'btn',el,label:el.textContent.replace(/\s+/g,' ').trim(),disabled:el.disabled,desc:el.getAttribute('data-desc')||''});
+      if(el.tagName==='BUTTON')entries.push({type:'btn',el,label:el.textContent.replace(/\s+/g,' ').trim(),disabled:el.disabled,desc:el.getAttribute('data-desc')||'',plain:el.hasAttribute('data-plain')});
       else entries.push({type:'field',el,label:el.getAttribute('data-label')||'Code'});});
     clone.querySelectorAll('button,input').forEach(e=>e.remove());
     const h=clone.querySelector('h2,h3');let title='';if(h){title=h.textContent.replace(/\s+/g,' ').trim();h.remove();}
@@ -86,7 +86,7 @@ class UIScene extends Phaser.Scene{
           const ti=asc?(asc.tiers||[]).indexOf(asc.tier):-1;
           if(ti>=0&&artReady(this,'realm-badges'))add(this.add.image(62,y0+44,artKey('realm-badges'),ti).setDisplaySize(20,20));}
         else if(!this.porWait&&artOk(hp)){this.porWait=true;artLoad(this,[hp,...(game.ascension&&game.ascension.tier?['realm-badges']:[])],()=>{this.porWait=false;this.draw();});}
-        text(nx,y0+16,pl.name+'  ·  '+classLabel(pl.type)+'  ·  '+(asc?asc.title+(asc.atWall?' · Insight '+asc.insight+'/'+asc.need:''):'Lv '+pl.level),20,GOLDS,true);
+        text(nx,y0+16,pl.name+'  ·  '+classLabel(pl.type)+'  ·  '+(asc?asc.title+(asc.atWall?' · '+(asc.resource||'Insight')+' '+asc.insight+'/'+asc.need:''):'Lv '+pl.level),20,GOLDS,true);
         add(this.add.image(W-262,y0+28,'atlas-coin').setScale(2.3));
         text(W-248,y0+17,pl.coins+' coins',17,CREAM,false);
         add(this.add.image(W-138,y0+28,'atlas-potion').setScale(2.3));
@@ -101,7 +101,7 @@ class UIScene extends Phaser.Scene{
         g.fillStyle(0x244031,1).fillRoundedRect(30,y0+84,W-60,28,8);g.lineStyle(2,GOLD,1).strokeRoundedRect(30,y0+84,W-60,28,8);
         text(44,y0+88,'▶  '+(TouchPad.supported()?'Tap A':'Enter')+'  ·  '+hint,16,GOLDS,true);
       }else text(34,y0+88,'Nothing nearby. Walk up to a building, a person or a ✦ glint.',15,MUTED,false);
-      let kx=34;(TouchPad.supported()?[['Pad','move'],['A','use'],['Minimap','map'],['Tracker','quests'],['Menu','menu'],['?','help']]:[['WASD','move'],['Enter','use'],['M','map'],['J','quests'],['Esc','menu'],['H','help']]).forEach(([k,l])=>{kx=chip(kx,y0+122,k,l);});
+      let kx=34;(TouchPad.supported()?[['Pad','move'],['A','use'],['Minimap','map'],['Tracker','quests'],['Menu','menu'],['?','help']]:[[['up','left','down','right'].map(KEYS.name).join(''),'move'],['Enter','use'],[KEYS.name('map'),'map'],[KEYS.name('journal'),'quests'],['Esc','menu'],['H','help']]).forEach(([k,l])=>{kx=chip(kx,y0+122,k,l);});
       if(hint){const z=add(this.add.zone(0,H,W,DOCK).setOrigin(0).setInteractive({useHandCursor:true}));z.on('pointerdown',()=>this.game.events.emit('uiInteract'));}
       return;
     }
@@ -128,7 +128,7 @@ class UIScene extends Phaser.Scene{
     });
     if(!hasMenu)return;
 
-    {const need=this.entries.map(e=>e.type==='field'?null:iconFor(e.label)?.split('#')[0]).filter(n=>n&&!artReady(this,n));if(need.length&&!artReady(this,'ui-hotbar-slot'))need.push('ui-hotbar-slot');
+    {const need=this.entries.map(e=>e.type==='field'||e.plain?null:iconFor(e.label)?.split('#')[0]).filter(n=>n&&!artReady(this,n));if(need.length&&!artReady(this,'ui-hotbar-slot'))need.push('ui-hotbar-slot');
      if(need.length&&!this.iconWait){this.iconWait=true;artLoad(this,need,()=>{this.iconWait=false;this.draw();});}}
     const cw=Math.floor((W-x0-28)/cols),ch=Math.floor((menuH-32)/4);
     const panelX=x0-10;
@@ -151,7 +151,7 @@ class UIScene extends Phaser.Scene{
         const value=e.el.type==='password'?'•'.repeat(e.el.value.length):e.el.value;
         label=e.label+(value?' · '+value:'')+(sel&&Math.floor(Date.now()/500)%2===0?' |':'');
       }
-      const [icon,iconFr]=(e.type==='field'?'':iconFor(e.label)||'').split('#');let iconW=0;
+      const [icon,iconFr]=(e.type==='field'||e.plain?'':iconFor(e.label)||'').split('#');let iconW=0;
       if(icon&&artReady(this,icon)){iconW=Math.min(bh-6,40);const ix=x+bw-6-iconW/2;
         if(artReady(this,'ui-hotbar-slot'))add(this.add.image(ix,yy+bh/2,artKey('ui-hotbar-slot'),sel?1:0).setDisplaySize(iconW+6,iconW+6).setAlpha(e.disabled?.5:1));
         add(this.add.image(ix,yy+bh/2,artKey(icon),iconFr!==undefined?+iconFr:undefined).setDisplaySize(iconW-8,iconW-8).setAlpha(e.disabled?.4:1));iconW+=6;}
@@ -187,6 +187,7 @@ class UIScene extends Phaser.Scene{
     this.draw();
   }
   layout(){
+    if(this.entries.length&&this.entries.length<=3&&(this.body||'').length>120&&this.entries.every(e=>e.type!=='field'))return {cols:1,x0:560,paged:false,rows:4,pageSize:4}; // mostly text: give it the room
     const short=this.entries.every(entry=>entry.type!=='field'&&entry.label.length<=24);
     const cols=short&&this.entries.length>8?3:2;
     const paged=this.entries.length>cols*4,rows=paged?3:4;
@@ -207,7 +208,8 @@ class UIScene extends Phaser.Scene{
     if(onPhone()&&!this.hud?.techOn){const sc=this.scene.manager.getScenes(true).find(x=>x.sys.settings.key!=='ui'&&x.openNow);if(sc){sc.openNow();showScreen(sc,'help');return;}}
     const c=this.help=this.add.container(OFFX,0).setDepth(2000),g=this.add.graphics();
     g.fillStyle(0x000000,.72).fillRect(-OFFX,0,CW,H+DOCK).fillStyle(0x1f3327,1).fillRoundedRect(70,40,W-140,H+DOCK-80,14).fillStyle(0xf1f5ee,1).fillRoundedRect(76,46,W-152,H+DOCK-92,11);
-    const rows=[['HOW TO PLAY',''],['Move','Arrow keys or WASD, or click on the ground to walk there'],['World map','Press M or click the minimap. Set a waypoint and walk there, or fast travel to places you have already visited'],['Talk / use','Press Enter (or E) when the prompt at the bottom shows something nearby, or click the prompt'],['Menu','Esc or M, or click the ☰ Menu button. Pack, journal, build, forge, guild and more'],['Inside a menu','Arrows or WASD move the ▶ cursor. Enter or Z picks. Esc or X goes back. Number keys 1-9 pick quickly'],['Typing','On a text box press Enter, type, then Enter again'],['Fullscreen','F key, or the ⛶ button'],['This help','H key, or the ? button'],['In dungeons','Arrow keys walk and jump (Up). Number keys choose actions. Red ▼ shows who the boss targets'],['Goal','Explore the kingdom, glint spots (✦) hold secrets. Region monsters chase you. Gather, craft, clear regions, face Ashwing'],['','Press any key or click to close']];
+    const wasd=['up','left','down','right'].map(KEYS.name).join('');
+    const rows=[['HOW TO PLAY',''],['Move','Arrow keys or '+wasd+', or click on the ground to walk there. Change your keys under Settings, Keys'],['World map','Press '+KEYS.name('map')+' or click the minimap. Set a waypoint and walk there, or fast travel to places you have already visited'],['Talk / use','Press Enter (or '+KEYS.name('use')+') when the prompt at the bottom shows something nearby, or click the prompt'],['Menu','Esc, or click the ☰ Menu button. Pack, journal, build, forge, guild and more'],['Inside a menu','Arrows or '+wasd+' move the ▶ cursor. Enter or Z picks. Esc or X goes back. Number keys 1-9 pick quickly'],['Typing','On a text box press Enter, type, then Enter again'],['Fullscreen','F key, or the ⛶ button'],['This help','H key, or the ? button'],['In dungeons','Arrow keys walk and jump (Up). Number keys choose actions. Red ▼ shows who the boss targets'],['Goal','Explore the kingdom, glint spots (✦) hold secrets. Region monsters chase you. Gather, craft, clear regions, face Ashwing'],['','Press any key or click to close']];
     let y=72;rows.forEach(([a,b],i)=>{
       c.add(this.add.text(110,y,a,{fontFamily:UFONT,fontSize:i===0?'26px':'17px',fontStyle:'bold',color:i===0?'#2f5a40':'#2f5a40'}));
       if(b)c.add(this.add.text(290,y+1,b,{fontFamily:UFONT,fontSize:'15px',color:'#1f3327',wordWrap:{width:W-370},lineSpacing:3}));

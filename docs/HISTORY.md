@@ -6,12 +6,12 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 529
+- commits: 636
 - activeDays: 14
 - firstCommit: 2026-08-24
 - lastCommit: 2026-12-26
-- linesOfCode: 14376
-- testLines: 3830
+- linesOfCode: 16766
+- testLines: 4893
 - regions: 4
 - routes: 12
 - classes: 4
@@ -142,6 +142,38 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 - **2026-12-25**: Quicker first load. Animals and passers-by now load just after you arrive, so the world appears sooner.
 - **2026-12-25**: Class abilities in co-op. Cindergard's oath, embers, sanctity and marks now work in two-player dungeons, each player keeping their own, with a counter by your name.
 - **2026-12-25**: Class arts in co-op. Nine Peaks arts keep their names and follow-up hits in two-player dungeons.
+- **2026-12-26**: Quicker when friends are on. When several people play at once, your strikes and choices no longer wait for everyone else's to finish first.
+- **2026-12-26**: Send someone. Your squires, disciples and trackers can now go on errands: scout an old road, sell at the market, or lend a hand in a village. They come back with a story and a little something, and slowly become who you ask them to be.
+- **2026-12-26**: Words between blows. Bandits, pirates, cultists, raiders and the great villains now have something to say when a fight starts and when it turns against them. Beasts still let their teeth do the talking.
+- **2026-12-26**: Someone at the fire. The middle stop of a road is no longer the same every time. A healer, a smith, a cook, an old soldier, a storyteller or a forager may be resting there, different people in every kingdom, each with something to offer in place of the spring or the supplies.
+- **2026-12-26**: A journal for every land. The creature journal now covers every region of every kingdom you know: what each foe fears, which weapon fitting bites it, how its boss fights, and how often you have beaten it. It is saved with your hero, so it follows you to any device.
+- **2026-12-26**: New faces on the road. Fifteen new meetings on the open road. Pump the bellows for a stranded smith in Cindergard, race a porter up the stair in the Nine Peaks, or sit with the monk who sweeps the mountain.
+- **2026-12-26**: Into the world sooner. A first visit opens about a second and a half sooner on a slower connection. Far-off towns and landmarks now arrive after you are already walking.
+- **2026-12-26**: Three dungeons for the Nine Peaks. The Nine Peaks now has its own two-player dungeons: the Fox Shrine for new heroes, the Boiling Grotto under the falls, and the Buried Bell Court, where a stone monk strikes like a falling bell.
+- **2026-12-26**: What the road gave you. Finishing a road now lists the XP, coins, gear and trophies you earned, and points out gear stronger than yours.
+- **2026-12-26**: Music for every place. Each homeland now has its own instrument and tunes for towns, roads, fights and bosses, with wind, birds and dripping caves around you.
+- **2026-12-26**: Six more hidden places. Weigh out an exact toll, slide across frozen pools and turn mirrors onto crystals. Look for the glint off the roads in both homelands.
+- **2026-12-26**: Friendly duels. Meet another player on the map and fight their hero, played by the game. Levels are evened out and nothing is lost.
+- **2026-12-26**: Your own keys. Choose your own keyboard keys under Settings. Rare gear and safe ground are now marked by shape as well as colour.
+- **2026-12-26**: Ten Bells. A new climb every week: ten foes in a row, the same for everyone. See how many bells you can ring. Nothing is lost if you fall.
+- **2026-12-26**: Seasons. The world turns through four seasons, four weeks each. Each one helps a different trade, changes the land, and sends a wanderer down roads you have already cleared.
+- **2026-12-26**: Comfort settings. Set music and effects separately, turn off screen shake, and make panel text larger on a phone. This list of news is new too.
+- **2026-12-26**: Road stops on a sideways phone. The waystation, task, victory and defeat screens on the roads show their choices again when you hold your phone sideways.
+- **2026-12-26**: Dungeons you can read on a phone. Two-player dungeons tell you what to do in readable words, put the room's own button first and list the rewards at the end.
+- **2026-12-26**: A stall of your own. Leave spare gear on the stall at home and it sells for half as much again while you are out winning fights.
+- **2026-12-26**: The Academy's hall. Once your home region is cleared you can walk into the Academy: visiting masters, the Party Board, the Great Library and the way to the training yard.
+- **2026-12-26**: A training yard. Try your moves on a wooden post or a sparring partner of your level. Nothing is won or lost, and it tells you your damage a second.
+- **2026-12-26**: Weekend festivals. Every Friday to Sunday one of four festivals is on. Join in, do three small things and take home a keepsake.
+- **2026-12-26**: Visiting. Open your door to visitors, and look in on players you meet on the map.
+- **2026-12-26**: Road races. Six timed races between towns, from the noticeboard outside each start. Three medals each; gold wants a horse.
+- **2026-12-26**: Letters. People who know you write to your home about what you have done, and some enclose a little something.
+- **2026-12-26**: Fish, forage and mine by the road. Ninety fishing banks, herb patches and ore outcrops lie along the roads. Walk up and work one.
+- **2026-12-26**: A home of your own. Any empty house in a town is for sale. Furnish it, store spare gear in the chest and grow a small garden.
+- **2026-12-26**: Foes fight like their kind. Beasts, undead, bandits and the rest each fight their own way, so every region asks for different answers.
+- **2026-12-26**: Finish it together. In a dungeon, two partners can now break a foe's guard and finish it together. The danger rings that had gone missing in co-op are back.
+- **2026-12-26**: Marked ground. Captains and bosses mark the ground under you. Walk out of it and their blow leaves them open.
+- **2026-12-26**: A bigger continent. The land between towns is more than twice as large, so journeys feel like journeys. Towns are unchanged, explored ground is kept, and Fast travel still reaches places you have walked to.
+- **2026-12-26**: No more freeze on the way back to the map. Heroes past their first rank or realm could freeze the whole game when they left a fight or a road and came back to the map. That is fixed.
 - **2026-12-26**: Ultimates wind up. Ultimate moves gather over a marked patch of ground before they land.
 - **2026-12-26**: The Endless Tower is back. Enter the Tower from Adventure tools once all four Cindergard regions are won, and pick a keen edge or a stout heart for each floor.
 - **2026-12-26**: Ability training and more, back on the game screen. Spend skill points on techniques under Build, claim campaign catch-up XP in the Journal, choose Rescue or Scout at a waystation, and sell spare materials.
@@ -159,6 +191,8 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 - **2026-12-26**: Phone and tablet screens fixed. Tapping a menu button no longer also presses a hidden button underneath. Turning the phone no longer stretches the picture, tablets get proper buttons and text boxes, you can see your hero while creating them sideways, the minimap shows your surroundings, and new knights start in sight of the city gate.
 - **2026-12-26**: Co-op works with the phone held sideways. The dungeon lobby shows its Start button again, and every fight button fits on screen.
 - **2026-12-26**: Equipment works on phones. The equipment page has readable details and real buttons for every piece, on a phone held either way.
+- **2026-12-26**: Menu fixes on phones. Back returns to the list you came from, a closed welcome panel stays closed, and Nine Peaks heroes are no longer offered duels with a Cindergard rival.
+- **2026-12-26**: Softer roads and stone streets. Roads are painted as soft worn paths, towns are paved in new cobble and flagstone, and the ground scatter is quieter.
 
 ## Up next
 
@@ -172,6 +206,113 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `48487b1` 2026-12-26 Log the shared lock and its load test
+- `0d55d53` 2026-12-26 Players no longer wait for each other's commands to finish
+- `4b5532d` 2026-12-26 Practice fights stay out of the journal and win streaks; random-button test
+- `c51405b` 2026-12-26 History: hash [skip render]
+- `2df2b9e` 2026-12-26 Send your followers on errands and see who they become
+- `cdeca4c` 2026-12-26 History: hash [skip render]
+- `f36dc87` 2026-12-26 Foes who can talk say a line or two in a fight
+- `ec74642` 2026-12-26 Back up and restore every save, with a check that it works
+- `8bf4891` 2026-12-26 History: hash [skip render]
+- `8a7bda6` 2026-12-26 Guests rest at the middle stop of each road
+- `cb25f48` 2026-12-26 History: hash [skip render]
+- `9ee2cf7` 2026-12-26 Creature journal covers every homeland and is kept in the save
+- `3bbb25d` 2026-12-26 History: hash [skip render]
+- `6825519` 2026-12-26 Road events for each homeland, with painted townsfolk
+- `856c631` 2026-12-26 History: hash [skip render]
+- `2f597b2` 2026-12-26 First visit opens sooner: far pictures arrive after the map does
+- `4e6337e` 2026-12-26 History: hash [skip render]
+- `dbfc164` 2026-12-26 Three Nine Peaks co-op dungeons, homeland dungeons listed first
+- `d60171f` 2026-12-26 History: hash [skip render]
+- `19e3bfc` 2026-12-26 Road summary, the tally counts real-time fights, wider text in short menus
+- `3b44df8` 2026-12-26 History: hash [skip render]
+- `739ed27` 2026-12-26 Music and place sounds for every homeland, six more hidden places
+- `281830e` 2026-12-26 Stamp scripts by the line endings git stores, so the tests agree everywhere [skip render]
+- `55cb244` 2026-12-26 Wilds: its own ground, scatter and scenery on the hidden map [skip render]
+- `75082f1` 2026-12-26 CLEAR sign in blue, area tip clear of the foe's name, notes [skip render]
+- `6fceabe` 2026-12-26 History: hash [skip render]
+- `2f9cf8b` 2026-12-26 Friendly duels, your own keys and clearer signs
+- `60a6eaa` 2026-12-26 History: hash [skip render]
+- `053273d` 2026-12-26 Seasons: a turning year with favoured trades and wanderers on cleared roads
+- `3a118c1` 2026-12-26 Comfort settings, what's new, and tests on every push
+- `2005caf` 2026-12-26 Ten Bells: a weekly climb of ten foes
+- `92b3c19` 2026-12-26 Update the art order and close the build chat [skip render]
+- `66d6a26` 2026-12-26 Queue: the build is live; what is left waits for Andrew or art [skip render]
+- `bc18d24` 2026-12-26 History: hash
+- `49cb3b4` 2026-12-26 Show the choices at road stops on a sideways phone
+- `0eff75c` 2026-12-26 Make every co-op dungeon room readable on a phone; painted stand-ins for the Warden and Mistbinder
+- `20556b2` 2026-12-26 Point the resize test at the function's new home
+- `b8bb656` 2026-12-26 Start Nine Peaks heroes at Cloud Gate again; load the map's art during the opening and build the map once
+- `0c26a72` 2026-12-26 Fix the browser check helper's sign-up race; log measured race times
+- `3e415bc` 2026-12-26 Add a stall at home; let close furniture win over the signs behind it
+- `d82185f` 2026-12-26 Return from the training yard to where you stood; partner keeps pace; festival messages
+- `31b16eb` 2026-12-26 Give Nine Peaks class arts their higher-tier helpers in co-op
+- `44ba307` 2026-12-26 Add the release's history entries and the deploy note [skip render]
+- `0945f7c` 2026-12-26 Write the history entries for the next release [skip render]
+- `132e39d` 2026-12-26 Open the Academy's hall and library
+- `ffd1455` 2026-12-26 Add a training yard where nothing is won or lost
+- `759af7c` 2026-12-26 Add weekend festivals with a keepsake for the home
+- `7eff10a` 2026-12-26 Never leave gathering blocked after leaving mid-work
+- `40fbe0c` 2026-12-26 Visit other players' homes; fix gathering, race and old-save gaps
+- `f31fce4` 2026-12-26 Add six timed road races between towns
+- `5a3035f` 2026-12-26 Bring letters from people you know to your home
+- `c679815` 2026-12-26 Let a hero choose which manual art is ready in fights
+- `c98a09a` 2026-12-26 List area map places on phones; fix co-op cover parry, chest limits and old trophies
+- `f901599` 2026-12-26 Put fishing, foraging and mining spots along the roads of the open map
+- `7163565` 2026-12-26 Add a home of your own: buy a house, furnish it, store gear, grow a garden
+- `bcd9644` 2026-12-26 Make foes fight like their family, so each region asks for its own answers
+- `e3c4f1a` 2026-12-26 Let co-op partners break a foe and finish it together; bring back co-op danger rings
+- `d20a49d` 2026-12-26 Add marked ground to elite and boss fights; keep class and sect arts on the fight bar
+- `b2c3f38` 2026-12-26 Give the Wilds walkable regions, camps and sights
+- `beb1372` 2026-12-26 Merge the live freeze fix
+- `22f567c` 2026-12-26 Companions and Wilds class mechanics work in co-op
+- `5bcc153` 2026-12-26 History: hash
+- `126c17f` 2026-12-26 Fix the freeze on returning to the map
+- `aae0b7e` 2026-12-26 Fix the freeze on returning to the map; companion orders and a shorter fight bar
+- `5268548` 2026-12-26 Add tracking and calming to the Wilds, fix what the bug check found, and make the tests fast
+- `d86317b` 2026-12-26 Hand off: queue what is left on the Wilds [skip render]
+- `14ea223` 2026-12-26 Add the Wilds' plains, taiga and Heartwood with their three great beasts
+- `6e63109` 2026-12-26 Show the companion on Wilds roads and fix the client regression test's stubs
+- `b6e672d` 2026-12-26 The Wilds' inn and lodge house, and each homeland's own words for its power ladder
+- `4eebc87` 2026-12-26 Add the Wilds' first screens with stand-in art: Elderlodge, Mossfall Wood and the companion, hidden behind ?wilds
+- `cf74230` 2026-12-26 Keep the hidden kingdom's roads and regions out of everyone else's game
+- `b9d6d61` 2026-12-26 History: rebuild
+- `0571a3d` 2026-12-26 History: hash
+- `9534051` 2026-12-26 Spread the world over a continent about 2.4 times bigger
+- `7f66d60` 2026-12-26 Add the Wilds' server side: Mossfall Wood, companion and class mechanics, hidden from players
+- `8e20956` 2026-12-26 Paint the world's ground in pieces so the continent can grow
+- `1a61806` 2026-12-26 Screens read each kingdom from one table; any number of homelands
+- `8b005a5` 2026-12-26 Plan a bigger continent [skip render]
+- `e33b0b7` 2026-12-26 Kingdom words and names come from each kingdom's data file [skip render]
+- `fba905c` 2026-12-26 Queue: non-stop build started, Wilds approved, terrain checked on a phone [skip render]
+- `9223f51` 2026-12-26 Queue: Andrew wants continuous work in the next chat [skip render]
+- `5629257` 2026-12-26 Queue: what is not deployed yet [skip render]
+- `ca7592d` 2026-12-26 Queue: handoff for a new chat [skip render]
+- `7d68358` 2026-12-26 Queue: the plan from here [skip render]
+- `89d3f44` 2026-12-26 History rebuilt; drop committed Python cache [skip render]
+- `0f842fd` 2026-12-26 History: hash [skip render]
+- `4dabb5f` 2026-12-26 Merge the Part 12 terrain art and use it on the map
+- `6d03521` 2026-12-26 History: hash [skip render]
+- `4af69e2` 2026-12-26 Fix phone menu Back, welcome panel and Nine Peaks duel button; hand off to a cloud chat [skip render]
+- `a3d200c` 2026-12-26 Save Part 12 terrain artwork and preview results
+- `cefb9cf` 2026-12-26 Queue remaining Part 12 artwork
+- `1221df0` 2026-12-26 Bring in the saber walk and attack preview [skip render]
+- `7cb0d31` 2026-12-26 Record the test chat's queue note as merged [skip render]
+- `fc7d6ef` 2026-12-26 Merge the art branch, tidy the queue, keep scripts LF [skip render]
+- `140ced1` 2026-12-26 Complete isolated saber walk and attack phone preview
+- `cf37c68` 2026-12-26 Save first saber walk draft for animation review
+- `71dee17` 2026-12-26 Queue: what the test chat left open [skip render]
+- `5d5dc85` 2026-12-26 Handoff: open items after the long build [skip render]
+- `867eae8` 2026-12-26 Art: one order for all the parts [skip render]
+- `76c8981` 2026-12-26 Art: leave the style rules to ChatGPT's update [skip render]
+- `6b5d695` 2026-12-26 Art lists: chosen pixel style, Part 14 [skip render]
+- `0655fd5` 2026-12-26 Save official swordsman reference and opt-in game preview
+- `6ed0c09` 2026-12-26 Make Wayfarer art resumable from a single command
+- `f55d56b` 2026-12-26 Save hero animation test prompt and next steps
+- `af5d797` 2026-12-26 Set outlined pixel art direction and gate hero animation testing
+- `297e9ee` 2026-12-26 Queue: phone co-op and equipment fixes go to the live game
+- `a73a032` 2026-12-26 History: hash [skip render]
 - `3b514cc` 2026-12-26 Equipment and guild room work on phones; art direction recorded
 - `dc7a977` 2026-12-26 History: hash [skip render]
 - `2f303e0` 2026-12-26 Co-op on a sideways phone: lobby buttons reachable, fight buttons all fit
