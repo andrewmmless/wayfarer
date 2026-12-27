@@ -10,7 +10,7 @@
   ],
   "generated": "2026-12-26",
   "stats": {
-    "commits": 614,
+    "commits": 615,
     "activeDays": 14,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-26",
@@ -21,22 +21,6 @@
     "classes": 4
   },
   "highlights": [
-    {
-      "title": "Music for every place",
-      "commit": "HEAD",
-      "tags": [
-        "interface"
-      ],
-      "text": "Each homeland now has its own instrument and tunes for towns, roads, fights and bosses, with wind, birds and dripping caves around you."
-    },
-    {
-      "title": "Six more hidden places",
-      "commit": "HEAD",
-      "tags": [
-        "world"
-      ],
-      "text": "Weigh out an exact toll, slide across frozen pools and turn mirrors onto crystals. Look for the glint off the roads in both homelands."
-    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -1192,6 +1176,24 @@
       ],
       "text": "Nine Peaks arts keep their names and follow-up hits in two-player dungeons.",
       "date": "2026-12-25"
+    },
+    {
+      "title": "Music for every place",
+      "commit": "739ed27",
+      "tags": [
+        "interface"
+      ],
+      "text": "Each homeland now has its own instrument and tunes for towns, roads, fights and bosses, with wind, birds and dripping caves around you.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Six more hidden places",
+      "commit": "739ed27",
+      "tags": [
+        "world"
+      ],
+      "text": "Weigh out an exact toll, slide across frozen pools and turn mirrors onto crystals. Look for the glint off the roads in both homelands.",
+      "date": "2026-12-26"
     },
     {
       "title": "Friendly duels",
@@ -4649,6 +4651,11 @@
       "hash": "281830e",
       "date": "2026-12-26",
       "subject": "Stamp scripts by the line endings git stores, so the tests agree everywhere [skip render]"
+    },
+    {
+      "hash": "739ed27",
+      "date": "2026-12-26",
+      "subject": "Music and place sounds for every homeland, six more hidden places"
     }
   ]
 }
