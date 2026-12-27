@@ -517,7 +517,10 @@ const SCREENS={
       h+=add('brk','Break through',A.ready?'Your '+A.trial+' rises to meet you.':w.peak+', with enough '+res+'.',town&&A.ready,'breakthrough','','Your '+A.trial+' rises.');
     }else{
       lines.push('Level '+pl.level+(pl.rank?' · '+pl.rank:''));
-      if(R&&R.next)lines.push('Next rank: '+R.next+' at level '+R.nextLevel+'.');
+      if(R&&R.next){const V=R.vows;
+        lines.push('To become a '+R.next+': level '+R.nextLevel+' · vows kept '+Math.min(V.kept,R.nextVows)+' of '+R.nextVows+' · '+R.nextFaith+' Faith'+(R.next==='Saint'&&!R.vigil?' · the Vigil':''));
+        h+=add('knight','Be knighted: '+R.next,R.ready?'Kneel, and rise a '+R.next+'.':'Keep vows and gather Faith first.',town&&R.ready,'knight','','You rise a '+R.next+'.');}
+      if(R&&R.vows)h+=vowButtons(R.vows,town,add,lines);
       if(R&&R.faith!=null){lines.push('Faith '+R.faith+' / '+R.faithMax);
         h+=add('mend','Rite of Mending · '+R.riteCost+' Faith','Restores you.',town&&R.faith>=R.riteCost,'rite','','You are restored.');
         h+=add('bless','Blessing · '+R.blessCost+' Faith','Stronger for your next few wins.',town&&R.faith>=R.blessCost,'rite','blessing','Rite of Blessing.');

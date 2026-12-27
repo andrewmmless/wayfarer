@@ -1,9 +1,9 @@
 import java.util.*;
 
 /**
- * The steady path for homelands without realm walls (Cindergard): an order of ranks reached by level.
- * No walls and no trial, so progress never stops; each new rank pays out once (potions and coins).
- * Homelands with an "ascension" block use Ascension instead. Flags: rank:N (highest rank rewarded).
+ * The steady path for homelands without realm walls (Cindergard). Levels never stop. A rank is opened by level and earned with kept
+ * vows and Faith, then given at a knighting.
+ * Homelands with an "ascension" block use Ascension instead. Flags: rank:N (the rank held).
  */
 public final class Ranks {
     private Ranks(){}
@@ -61,20 +61,34 @@ public final class Ranks {
         CoopDungeon.require(origin(flags)==null,"You have already chosen your origin.");
         flags.add("origin:"+id);return "Your origin is set. It will not change.";
     }
-    /** Pays each rank reached since the last call. Returns a line, or null. */
-    public static String onLevel(Player p,Set<String> flags){
+    /** What each rank asks for besides its level: vows kept (Vows) and Faith given. A Saint has also kept the Vigil. */
+    static final int[] VOWS={0,1,3,5,8},GIVE={0,10,15,20,25};
+    /** Supplies the Order sends at each rank's level, knighted or not, once each. Flag supplies:N; a rank already held counts as sent. */
+    static String onLevel(Player p,Set<String> flags){
         if(!active(flags))return null;
-        int now=index(p.getLevel()),done=rewarded(flags);if(now<=done)return null;
-        flags.removeIf(f->f.startsWith("rank:"));flags.add("rank:"+now);
+        int now=index(p.getLevel()),sent=Math.max(rewarded(flags),flags.stream().filter(f->f.startsWith("supplies:")).mapToInt(f->Integer.parseInt(f.substring(9))).max().orElse(0));if(now<=sent)return null;
+        flags.removeIf(f->f.startsWith("supplies:"));flags.add("supplies:"+now);
         int coins=40*now,potions=1+now/2;p.addCoins(coins);p.setPotions(p.getPotions()+potions);
-        return "Rank earned: "+NAMES.get(now)+". +"+coins+" coins and "+potions+" potion"+(potions==1?"":"s")+".";
+        return "The Order has heard of you and sends supplies: +"+coins+" coins and "+potions+" potion"+(potions==1?"":"s")+"."+(rewarded(flags)<now?" Keep your vows, and they will knight you.":"");
+    }
+    static boolean ready(Player p,Set<String> flags){
+        int n=rewarded(flags)+1;return active(flags)&&n<AT.length&&p.getLevel()>=AT[n]&&Vows.kept(flags)>=VOWS[n]&&faith(flags)>=GIVE[n]&&(n<4||vigilDone(flags));
+    }
+    /** The knighting: raises you one rank and pays it out. */
+    static String knight(Player p,Set<String> flags){
+        CoopDungeon.require(active(flags),"Your homeland has no knights.");
+        int n=rewarded(flags)+1;CoopDungeon.require(n<AT.length,"There is no higher rank.");
+        CoopDungeon.require(ready(p,flags),NAMES.get(n)+" asks for level "+AT[n]+", "+VOWS[n]+(VOWS[n]==1?" vow":" vows")+" kept and "+GIVE[n]+" Faith"+(n==4?", and the Vigil":"")+".");
+        setFaith(flags,faith(flags)-GIVE[n]);flags.removeIf(f->f.startsWith("rank:"));flags.add("rank:"+n);p.addCoins(100*n);
+        return "Kneel a "+NAMES.get(n-1)+", rise a "+NAMES.get(n)+". +"+100*n+" coins.";
     }
 
     public static Map<String,Object> view(Player p,Set<String> flags){
         if(!active(flags))return null;
-        int i=index(p.getLevel());Map<String,Object> m=new LinkedHashMap<>();
+        int i=rewarded(flags);Map<String,Object> m=new LinkedHashMap<>();
         m.put("faith",faith(flags));m.put("vigil",vigilDone(flags));m.put("riteCost",riteCost(flags));m.put("order",Objects.toString(order(flags),""));m.put("faithMax",FAITH_MAX);m.put("blessWins",blessWins(flags));m.put("blessCost",blessingCost(flags,false));m.put("valourCost",blessingCost(flags,true));m.put("names",NAMES);m.put("at",Arrays.stream(AT).boxed().toList());m.put("index",i);m.put("title",NAMES.get(i));
         m.put("next",i+1<NAMES.size()?NAMES.get(i+1):"");m.put("nextLevel",i+1<AT.length?AT[i+1]:0);
+        m.put("nextVows",i+1<AT.length?VOWS[i+1]:0);m.put("nextFaith",i+1<AT.length?GIVE[i+1]:0);m.put("ready",ready(p,flags));m.put("vows",Vows.view(flags));
         return m;
     }
 }

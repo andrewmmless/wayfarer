@@ -49,4 +49,27 @@ class WildFightTest {
         });
         assertTrue(bad.isEmpty(),bad.toString());
     }
+    /** Every dark shrine at the level its country opens (and the first ones at level 2): fair with steady play, a real risk without. */
+    @Test void shrinesAreFairForEveryClass(){
+        List<String> bad=Collections.synchronizedList(new ArrayList<>());List<String> all=new ArrayList<>();
+        for(KingdomData.Place s:KingdomData.kingdom("cindergard").practice().places())for(PlayerClass t:PlayerClass.values())all.add(s.id()+":"+t);
+        all.parallelStream().forEach(k->{String id=k.split(":")[0];PlayerClass t=PlayerClass.valueOf(k.split(":")[1]);
+            KingdomData.Place s=KingdomData.kingdom("cindergard").practice().places().stream().filter(x->x.id().equals(id)).findFirst().orElseThrow();
+            int[] won=new int[3];double[] skill={0,.6,.85};int runs=10,level=Math.max(2,s.area().getMinLevel()+1);
+            for(int q=0;q<3;q++)for(int i=0;i<runs;i++){RealTimeFightTest bot=new RealTimeFightTest();GameSession g=hero(t,false,level,bot,i);g.command("wild","shrine:"+id);bot.fight(g,skill[q],new Random(i));if(flags(g).contains("pp:lit:"+id))won[q]++;}
+            System.out.printf("shrine %-13s %-7s lv %d: careless %d, learning %d, steady %d of %d%n",id,t,level,won[0],won[1],won[2],runs);
+            if(won[2]<8)bad.add(k+Arrays.toString(won));});
+        assertTrue(bad.isEmpty(),bad.toString());
+    }
+    /** The first shrines must forgive a newcomer who only swings and drinks, never dodging and with no techniques. */
+    @Test void theFirstShrinesForgiveANewcomer(){
+        StringBuilder bad=new StringBuilder();
+        for(String id:List.of("edda","woodcutters","ploughman"))for(PlayerClass t:PlayerClass.values()){int won=0;
+            for(int i=0;i<10;i++){RealTimeFightTest bot=new RealTimeFightTest();GameSession g=hero(t,false,1,bot,i);g.command("wild","shrine:"+id);
+                for(int n=0;n<6000&&g.snapshot().mode().equals("COMBAT");n++){Map<String,Object> a=RealTimeFightTest.act(g);Player p=g.player();boolean drink=p.getHealth()<p.getMaxHealth()*.4&&p.getPotions()>0&&RealTimeFightTest.ms(a,"potionIn")==0;
+                    if(!(drink&&RealTimeFightTest.tryAct(g,"potion"))&&!(RealTimeFightTest.ms(a,"swingIn")==0&&RealTimeFightTest.tryAct(g,"swing")))RealTimeFightTest.tryAct(g,"tick");bot.now+=50;}
+                if(flags(g).contains("pp:lit:"+id))won++;}
+            System.out.println("newcomer "+id+" "+t+" "+won+" of 10");if(won<8)bad.append(id).append(' ').append(t).append(' ').append(won).append(", ");}
+        assertEquals("",bad.toString());
+    }
 }

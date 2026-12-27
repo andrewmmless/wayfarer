@@ -155,7 +155,7 @@ function placePractice(scene,S,inTown){
 function drawPractice(scene,o){
   const pr=game.practice,p=pr&&pr.places.find(x=>x.id===o.place);if(!p)return;
   const qi=pr.kind==='qi',strong=p.level>game.player.level+3?' · Lv '+p.level+'+':'';
-  o.label=!p.lit?'Dark shrine: '+p.name+strong:pr.verb+': '+p.name;
+  o.label=!p.lit?'Dark shrine: '+p.name+strong:!qi&&(p.last||pr.wins)?'Vows: '+p.name:pr.verb+': '+p.name;
   o.glow.setFillStyle(qi?0x7fe3cf:0xffd98a,1).setVisible(p.lit);
   if(o.im)p.lit?o.im.clearTint():o.im.setTint(0x6f7488);
   if(o.motes)p.last?o.motes.stop():o.motes.start();
@@ -178,9 +178,28 @@ function practiceNearest(scene){
   return fit.sort((a,b)=>far(a)-far(b)||0)[0]||null;
 }
 function refreshPractice(scene){for(const o of scene.practice||[])drawPractice(scene,o);}
+/** The vow you hold, or the three offered, as buttons. add and lines belong to the page that shows them. */
+function vowButtons(V,town,add,lines){
+  if(V.now){lines.push('Your vow: '+V.now.text+' '+V.now.at+' of '+V.now.goal+'.');return add('vow-drop','Let the vow go',V.now.name+'. It costs nothing.',town,'vow','drop','You let the vow go.');}
+  if(!V.open){lines.push('Win back a dark shrine to swear your first vow.');return '';}
+  return V.offered.map(v=>add('vow-'+v.id,'Swear: '+v.name,v.text,town,'vow',v.id,v.name+'.')).join('');
+}
+/** At a lit shrine that cannot be prayed at now: the vows. */
+function vowPanel(scene,p){
+  const R=game.ranks;scene.openNow();const binds=[],lines=[p.text];
+  const add=(id,label,desc,on,action,value)=>{binds.push([id,value]);return '<button id="'+id+'" data-plain data-desc="'+esc(desc)+'"'+(on?'':' disabled')+'>'+esc(label)+'</button>';};
+  const h=vowButtons(R.vows,true,add,lines);
+  $('panel').innerHTML='<h2>'+esc(p.name)+'</h2><p>'+esc(lines.join('\n'))+'</p>'+h;
+  for(const [id,value] of binds)$(id).onclick=async()=>{
+    $('panel').querySelectorAll('button').forEach(b=>b.disabled=true);
+    try{game=await api('/api/command',{version:game.version,action:'vow',value});FX.sfx('level');flash((game.log||[]).slice(-1)[0]);}
+    catch(e){flash(e.message);FX.sfx('deny');if(e.status===409)game=await api('/api/game');}
+    if(scene.sys.isActive())scene.game.events.emit('uiClose');};
+}
 async function usePractice(scene,o){
   const p=game.practice?.places.find(x=>x.id===o.place);if(!p)return;
   if(!p.lit){wildFight(scene,'shrine:'+p.id);return;}
+  if(p.lit&&game.ranks?.vows&&(p.last||game.practice.wins)){vowPanel(scene,p);return;}
   if(p.last){flash(game.practice.kind==='qi'?'This vein is thin from last time. Sit somewhere else first.':'You prayed here last time. Carry the light to another shrine.');FX.sfx('deny');return;}
   doPractice(scene,p);
 }

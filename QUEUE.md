@@ -8,7 +8,7 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 - **Each kingdom should play differently** (Andrew, 2026-12-27; Claude, same branch): "remember this is a progression game ... each path should
   have its own gimmick to leveling up maybe like cultivation can do a mini game or like some type of way to cultivate outside of fighting and
   maybe holy land prayers and quests to increases faith idk just create a good plan so it's not just the same thing each kingdom should play
-  differently". Plan: top of `docs/POWER_SYSTEM.md`. **Built, on `main`, not live:** steps 1 to 3. **Left:** set pieces (step 3), vows and knighting (4),
+  differently". Plan: top of `docs/POWER_SYSTEM.md`. **Built, on `main`, not live:** steps 1 to 4. **Left:** set pieces (step 3),
   meridian opening (5), balance of both lands side by side (6), then deploy (three deploys were used on 2026-12-27).
 - **Fights feel scattered in random spots** (Andrew, 2026-12-27; Claude, same branch): "I feel like the fighting is like randomly scattered in
   specific spots make it more in touch with a real game murim / holy knight world etc integrate it in more spots without being tedious when I'm

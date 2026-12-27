@@ -2,6 +2,15 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-27 · Vows and knighting for Cindergard
+- **By:** Claude Code. Step 4 of the plan in `docs/POWER_SYSTEM.md`. On `main`, **not live yet**.
+- **Vows** (`Vows.java`): once a shrine is lit, swear one of three offered, at a shrine you cannot pray at right now or on the Path page. Five in all: no potion for three
+  wins, three wins above half health, tend the shrines, help two strangers, fell an elite or guardian. Letting one go costs nothing.
+- **Ranks are given at a knighting:** level, kept vows (1, 3, 5, 8) and Faith (10 to 25); Saint also needs the Vigil. Ranks already held stay.
+  The potions and coins that came with a rank's level still come at that level, knighted or not.
+- **Checked:** all test classes pass. Newcomer bots who only swing and drink win the first shrines 10 of 10. Shrine and Path page seen in a browser.
+  Not checked: the knighting button in a browser, and vows on a phone.
+
 ## 2026-12-27 · Cultivation, prayer, and foes across the open country
 - **By:** Claude Code. Steps 1 to 3 of the plan at the top of `docs/POWER_SYSTEM.md`, without step 3's set pieces. On `main`, **not live yet**:
   the day's three deploys were used.

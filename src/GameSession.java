@@ -150,7 +150,9 @@ public final class GameSession {
             case "rite" -> {inTown();say(value.equals("blessing")?Ranks.bless(player,claimed,false):value.equals("valour")?Ranks.bless(player,claimed,true):Ranks.rite(player,claimed));applyEquipment();}
             case "meditate" -> {inTown();say(Ascension.meditate(player,claimed));}
             case "practice" -> {inTown();say(PathPractice.start(value,player,claimed,clock.getAsLong()));}
-            case "practice_done" -> {inTown();PathPractice.finish(value,player,claimed,clock.getAsLong()).forEach(this::say);String rank=Ranks.onLevel(player,claimed);if(rank!=null)say(rank);}
+            case "practice_done" -> {inTown();PathPractice.finish(value,player,claimed,clock.getAsLong()).forEach(this::say);Vows.step(player,claimed,"light",1).ifPresent(this::say);String sent=Ranks.onLevel(player,claimed);if(sent!=null)say(sent);}
+            case "vow" -> {inTown();say(Vows.swear(claimed,value));}
+            case "knight" -> {inTown();say(Ranks.knight(player,claimed));}
             case "wild" -> {
                 inTown();WildFight.Start w=WildFight.start(value,player,claimed);
                 claimed.removeIf(f->f.startsWith("route:active:")||f.startsWith("mission:"));claimed.remove("elite:active");claimed.remove(Circuit.FOE);
@@ -390,7 +392,7 @@ public final class GameSession {
                 String day=java.time.LocalDate.now().toString();claimed.removeIf(c->c.startsWith("evt:")&&!c.startsWith("evt:"+day+":"));
                 int used=(int)claimed.stream().filter(c->c.startsWith("evt:"+day+":")).count();
                 require(used<RoadEvents.DAILY_CAP,"The roads are quiet for today. Come back tomorrow.");
-                claimed.add("evt:"+day+":"+used);say(RoadEvents.resolve(parts[0],parts[1],player,random));
+                claimed.add("evt:"+day+":"+used);say(RoadEvents.resolve(parts[0],parts[1],player,random));if(!Set.of("leave","ignore","loot").contains(parts[1]))Vows.step(player,claimed,"road",1).ifPresent(this::say);
             }
             case "difficulty" -> {
                 inTown();require(java.util.Set.of("story","standard","heroic").contains(value),"Choose Story, Standard or Heroic.");
@@ -455,7 +457,7 @@ public final class GameSession {
         return path.index()==11?" Your campaign is complete.":"";
     }
     /** Victory over anything but a trial, tutorial or rival counts toward Insight. */
-    private void afterVictory(boolean boss){PathPractice.afterVictory(claimed).ifPresent(this::say);if(!WildFight.plain(claimed))Ascension.onVictory(claimed,boss);boolean hadBless=Ranks.blessWins(claimed)==1;if(!WildFight.plain(claimed))Ranks.onVictory(claimed,boss);if(hadBless)applyEquipment();{String rk=Ranks.onLevel(player,claimed);if(rk!=null)say(rk);}bondNatal();itemEffects(boss);if(boss){String pg=MasteryArts.findPage(player,claimed,Kingdoms.origin(claimed).id(),enemy==null?null:enemy.getName(),random);if(pg!=null)say(pg);}if(enemy!=null&&player.getLevel()>=enemy.getLevel()+12&&random.nextInt(100)<25)say("It broke before your strength. Your presence alone had it shaking.");if(route()!=null&&towerFloor==0){String m=SectLife.onVictory(route().index(),claimed);if(m!=null)say(m);}}
+    private void afterVictory(boolean boss){PathPractice.afterVictory(claimed).ifPresent(this::say);if(!WildFight.plain(claimed))Ascension.onVictory(claimed,boss);boolean hadBless=Ranks.blessWins(claimed)==1;if(!WildFight.plain(claimed))Ranks.onVictory(claimed,boss);if(hadBless)applyEquipment();Vows.afterVictory(player,claimed,boss||enemy!=null&&enemy.isElite()).ifPresent(this::say);{String sent=Ranks.onLevel(player,claimed);if(sent!=null)say(sent);}bondNatal();itemEffects(boss);if(boss){String pg=MasteryArts.findPage(player,claimed,Kingdoms.origin(claimed).id(),enemy==null?null:enemy.getName(),random);if(pg!=null)say(pg);}if(enemy!=null&&player.getLevel()>=enemy.getLevel()+12&&random.nextInt(100)<25)say("It broke before your strength. Your presence alone had it shaking.");if(route()!=null&&towerFloor==0){String m=SectLife.onVictory(route().index(),claimed);if(m!=null)say(m);}}
     private void fight(String value) {
         require(mode==Mode.COMBAT,"There is no active battle.");
         CombatAction action;

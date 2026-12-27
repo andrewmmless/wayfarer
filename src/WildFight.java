@@ -60,7 +60,7 @@ final class WildFight {
             KingdomData.Place s=PathPractice.place(flags,r[1]);int step=Integer.parseInt(r[2])+1;
             if(s!=null&&step<s.foes().size()){set(flags,"shrine",s.id(),step);Enemy e=shrineFoe(s,step,p);out.add(e.getName()+" comes out of the dark.");return e;}
             if(s!=null){flags.add("pp:lit:"+s.id());HeroStats.add(flags,"shrines",1);if(Ranks.active(flags))Ranks.addFaith(flags,SHRINE_FAITH);
-                out.add(s.name()+" is lit again. +"+SHRINE_FAITH+" Faith. Kneel here to pray.");}
+                out.add(s.name()+" is lit again. +"+SHRINE_FAITH+" Faith. Kneel here to pray.");Vows.step(p,flags,"light",2).ifPresent(out::add);}
         }
         clear(flags);return null;
     }
