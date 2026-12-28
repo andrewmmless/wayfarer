@@ -9,7 +9,7 @@
     "Render"
   ],
   "highlights": [
-  {"title": "The fish book", "commit": "HEAD", "tags": ["world", "new"], "text": "Each water now has its own fish in every season. Reel on the bite to land it: twelve to find over a year of seasons, with coins for each new one. No luck involved, and a season you miss comes round again."},
+  {"title": "The fish book", "commit": "0d0c623", "tags": ["world", "new"], "text": "Each water now has its own fish in every season. Reel on the bite to land it: twelve to find over a year of seasons, with coins for each new one. No luck involved, and a season you miss comes round again."},
   {"title": "Small snags on phones and hero slots", "commit": "762457c", "tags": ["interface", "phone"], "text": "The direction pad no longer spills onto the Menu button when a fight has a lot to say, and the new-hero screen now shows the way back to your other heroes."},
   {"title": "You stay where you were", "commit": "00c0de0", "tags": ["interface", "world"], "text": "After a road, a duel or a trial you come back to the spot you left, not to your home town. Only a defeat still carries you home."},
   {"title": "More monsters, and sieges against several", "commit": "34ad688", "tags": ["combat", "world", "new"], "text": "More kinds of foe roam the open country, and some packs bring one of another kind: bandits an archer, pirates a harpooner, cultists an assassin. Sieges and held lines are now fought against three at once. Every co-op dungeon opens against two. And beasts and bandits are at each other on the roads: pick a side."},
