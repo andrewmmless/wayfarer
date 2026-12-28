@@ -10,17 +10,26 @@
   ],
   "generated": "2026-12-28",
   "stats": {
-    "commits": 702,
+    "commits": 703,
     "activeDays": 16,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-28",
-    "linesOfCode": 18363,
-    "testLines": 5573,
+    "linesOfCode": 18411,
+    "testLines": 5601,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
+    {
+      "title": "The long table",
+      "commit": "HEAD",
+      "tags": [
+        "social",
+        "new"
+      ],
+      "text": "Guilds can lay a feast: bring cooked dishes to the long table in the guild menu, and when four are down every member may take a helping as their next meal."
+    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -5343,6 +5352,11 @@
       "hash": "b8505de",
       "date": "2026-12-28",
       "subject": "Season finds for mining and foraging"
+    },
+    {
+      "hash": "a3785df",
+      "date": "2026-12-28",
+      "subject": "History: link Stone and wood books"
     }
   ]
 }

@@ -8,8 +8,8 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 - **Menu testing, not covered yet:** a real phone.
 
 ## In progress
-- **"continuously build"** (Andrew, 2026-12-28; Claude, `claude/vigilant-ride-h6ekcf`): running, without asking. Season finds for all three
-  trades done. Now: a guild feast (65), then rivers with the two bridge pictures (14).
+- **"continuously build"** (Andrew, 2026-12-28; Claude, `claude/vigilant-ride-h6ekcf`): running, without asking. Season finds (66) and the guild feast
+  (65) done. Now: rivers with the two bridge pictures (14).
 - **"start continuous building while chatgpt does art"** (Andrew, 2026-12-26; Claude, `claude/continuous-build-1226`). Work that
   needs no art or decision. Done, sent live on 2026-12-27: Ten Bells, seasons, comfort settings, tests on every push, friendly duels,
   own keys, colour-blind cues, music and place sounds, six more hidden places, road summary, three Nine Peaks co-op dungeons, a faster first visit, road events for each homeland, the creature journal for every homeland, guests at the middle stop of each road, lines for foes who can talk, errands for followers, players no longer queueing behind each other, secret realms. Every

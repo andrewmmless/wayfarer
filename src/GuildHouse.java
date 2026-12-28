@@ -23,6 +23,24 @@ public class GuildHouse {
         record("Weekly guild goal complete. The quartermaster delivered 3 supplies.");
         return true;
     }
+    /** The long table: members bring cooked dishes; when it is laid, everyone may take one helping as their next meal. */
+    public List<String> table=new ArrayList<>(),menu=new ArrayList<>();
+    public int feasts;
+    public Set<String> seated=new HashSet<>();
+    public static final int FEAST_DISHES=4,FEAST_KINDS=2;
+    /** True when this dish completes the table and the feast is on. */
+    public boolean bring(String dish,String called,String actor){
+        CoopDungeon.require(table.size()<FEAST_DISHES-1||table.stream().distinct().count()>=FEAST_KINDS||!table.contains(dish),"A feast wants more than one dish. Bring something different.");
+        table.add(dish);record(actor+" brought "+called+" to the long table.");
+        if(table.size()<FEAST_DISHES)return false;
+        feasts++;menu=new ArrayList<>(new TreeSet<>(table));table.clear();seated.clear();record("The table is laid: a guild feast!");return true;
+    }
+    public void sit(String dish,String actor){
+        CoopDungeon.require(feasts>0,"There has been no feast yet.");
+        CoopDungeon.require(!seated.contains(actor),"You have had your helping from this feast.");
+        CoopDungeon.require(menu.contains(dish),"That was not on the table.");
+        seated.add(actor);
+    }
     public static final Set<String> GARDEN_FLOWERS=Set.of("marigolds","bluebells","roses");
     public void plant(String flowers,String actor){
         CoopDungeon.require(GARDEN_FLOWERS.contains(flowers),"Choose marigolds, bluebells, or roses.");

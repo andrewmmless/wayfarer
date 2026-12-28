@@ -888,10 +888,22 @@ const SCREENS={
     h+=BTN('g-buildings','Guild buildings')+BTN('g-decor','Decorate shared house');
     binds.push(['g-buildings',()=>{scene.guildTab='buildings';showScreen(scene,'guild');}]);
     binds.push(['g-decor',()=>{scene.guildTab='decor';showScreen(scene,'guild');}]);
+    h+=BTN('g-feast','Long table',{desc:'Bring cooked dishes; lay a feast for the guild.'});binds.push(['g-feast',()=>showScreen(scene,'guildfeast')]);
     h+=BTN('g-goals','Guild goals')+BTN('g-book','Guestbook')+BTN('g-more','Guild settings');
     binds.push(['g-goals',()=>showScreen(scene,'guildgoals')],
       ['g-book',()=>showScreen(scene,'guildsay')],['g-more',()=>showScreen(scene,'guildmore')]);
     return {html:h+back,binds};
+  },
+  guildfeast(scene){
+    const S=scene._social,F=S.feast,town=game.mode==='TOWN',dishes=game.cooking?.recipes||[],named=id=>game.cooking?.names?.[id]||id.toLowerCase(),binds=[];
+    const act=async(action,id,msg)=>{const here=stillHere(scene);try{scene._social=await api('/api/social',{version:S.version,action,value:id,generation:game.generation});game=await api('/api/game');flash(msg);FX.sfx('coin');}catch(e){flash(e.message);FX.sfx('deny');try{scene._social=await api('/api/social');game=await api('/api/game');}catch(_){}}if(here())showScreen(scene,'guildfeast');};
+    let h='<h2>The long table</h2><p>'+F.table.length+' of '+F.needed+' dishes'+(F.table.length?': '+F.table.map(id=>esc(named(id))).join(', '):'')+'. At least two kinds make a feast.'+
+      (F.feasts?'\nFeasts so far: '+F.feasts+'. '+(F.seated?'You have had your helping.':'A helping is waiting for you.'):'')+'</p>';
+    dishes.filter(d=>d.dishes>0).forEach((d,i)=>{h+=BTN('b'+i,'Bring '+d.name+' ('+d.dishes+')',{dis:!town,desc:'It leaves your pack for the table.'});binds.push(['b'+i,()=>act('feast_bring',d.id,'You set down '+d.name+'.')]);});
+    if(!dishes.some(d=>d.dishes>0))h+='<p>Cook something at the inn, then bring it here.</p>';
+    if(F.feasts&&!F.seated)F.menu.forEach((id,i)=>{const d=dishes.find(x=>x.id===id);h+=BTN('t'+i,'Take a helping: '+named(id),{dis:!town,desc:(d?d.effect+' ':'')+'It is your meal for the next outing.'});binds.push(['t'+i,()=>act('feast_sit',id,'You eat with your guild.')]);});
+    binds.push(['s-back',()=>{scene.guildTab='main';showScreen(scene,'guild');}]);
+    return {html:h+BTN('s-back','‹ Back'),binds};
   },
   guildgoals(scene){
     const guild=scene._social;

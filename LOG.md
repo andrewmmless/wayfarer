@@ -2,6 +2,12 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-28 · The long table
+- **By:** Claude Code (non-stop building; task 65).
+- Members bring cooked dishes; four dishes of at least two kinds make a feast, and each member may take one helping as their next meal. The
+  helping is a small comfort, not coins or power.
+- **Checked:** server tests (guilds saved before this still open), full tests, and four browser players laying one feast. Not a real phone.
+
 ## 2026-12-28 · Stone and wood books
 - **By:** Claude Code (non-stop building; task 66).
 - Mining and foraging have a named find at each site in each season, kept in their own books like the fish book, with deeds at 3, 6 and 12.
