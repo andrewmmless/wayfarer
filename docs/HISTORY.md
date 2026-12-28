@@ -6,7 +6,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 703
+- commits: 704
 - activeDays: 16
 - firstCommit: 2026-08-24
 - lastCommit: 2026-12-28
@@ -18,7 +18,6 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Highlights
 
-- ****: The long table. Guilds can lay a feast: bring cooked dishes to the long table in the guild menu, and when four are down every member may take a helping as their next meal.
 - ****: Chapter I: The Eastern Road is complete. The Whispering Woods is now a finished chapter: three Hearthglen side stories (the lost patrol, wolves at the fold, the glowing feather) with markers on the villagers, companion scenes at each waystation and guardian, a chapter checklist in the journal, and a chapter reward and epilogue that remembers who you helped when you report to Captain Elin.
 - **2026-09-14**: Console game becomes a web RPG. Started as a Java console warrior game with shop and combat; became a Spring Boot service with accounts, saves and a combat engine.
 - **2026-09-15**: Classes, story, crafting, gathering, guilds. Four classes with abilities and builds, a 12-route campaign across four regions with bosses, crafting, gathering, rivals, NPC quests and private guild halls.
@@ -205,6 +204,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 - **2026-12-27**: Menus worth opening. Every menu on a computer now opens in one clear window: your hero beside the main list, tabs for every page, and an equipment page with worn gear, a filtered bag and a straight comparison before you change anything.
 - **2026-12-27**: Duels worth winning. The other hero now fights like their class and raises a guard that turns plain strikes aside. Break it with a charged strike or a technique, dodge the heavy blows, and earn Flow by fighting well. Every fight also starts with enough Flow to use a first technique at once.
 - **2026-12-27**: Secret realms. Six short trials hide behind the roads you have cleared: beat a burning candle, survive a house of glass, or choose which of three keepers to face first. Nothing is lost if you fall. Look under Menu, Adventure tools.
+- **2026-12-28**: The long table. Guilds can lay a feast: bring cooked dishes to the long table in the guild menu, and when four are down every member may take a helping as their next meal.
 - **2026-12-28**: Stone and wood books. Mining and foraging now have their own finds in every season, like the fish book. Strike or cut on the cue to get them.
 - **2026-12-28**: Pick up where you stood. Reload the page, or let your phone close it, and you come back to the same spot on the map.
 - **2026-12-28**: Get up whenever you like. On a phone, the Menu button now ends a cultivation or prayer sitting early.
@@ -223,6 +223,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `7255d5e` 2026-12-28 A guild feast at the long table
 - `a3785df` 2026-12-28 History: link Stone and wood books
 - `b8505de` 2026-12-28 Season finds for mining and foraging
 - `7e211db` 2026-12-28 Queue: where non-stop building stands [skip render]
