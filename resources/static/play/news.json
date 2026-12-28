@@ -1,5 +1,9 @@
 [
  {
+  "title": "Start the story starts the story",
+  "text": "On a new Cindergard hero the welcome sheet now closes when you choose Start the story, so you can walk to Captain Elin."
+ },
+ {
   "title": "Your first fight shows you how to strike",
   "text": "A new hero is now told how to strike before anything cleverer. A heavy blow about to land still warns you to dodge first.",
   "date": "2026-12-28"
@@ -52,11 +56,6 @@
  {
   "title": "Closer fights, Flow you can feel, and a proper handheld",
   "text": "Fights are seen from closer up, foes move without jumping about, and guardians last long enough to learn. Every strike now sends a spark into your Flow; fill it, then let it go. On phones the buttons look and press like a real handheld, and the direction pad walks the map again.",
-  "date": "2026-12-27"
- },
- {
-  "title": "Vows, meridians and trouble on the road",
-  "text": "In Cindergard, swear a vow at a lit shrine and be knighted for keeping your word. In the Nine Peaks, open your meridians before you face your Heart Demon. And keep your eyes open out there: robbed wagons, quiet towers and folded hands are waiting along the way.",
   "date": "2026-12-27"
  }
 ]

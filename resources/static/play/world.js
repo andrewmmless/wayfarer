@@ -450,6 +450,7 @@ class MapScene extends Phaser.Scene{
     $('start-host').onclick=()=>openCoopMenu(this);
     $('start-story').onclick=()=>{
       if(home.welcome.go){flash(home.welcome.go);this.game.events.emit('uiClose');return;}
+      this.game.events.emit('uiClose'); // the sheet closes, or the hero cannot walk to the keep
       this.registry.set('guideToCaptain',true);
       if(OPEN_CAPITAL){const keep=this.doors.find(d=>d.cap&&d.svc==='barracks');if(keep)this.waypoint={x:keep.x,y:keep.y+30,label:'The Ember Keep'};flash('Walk into the keep and speak to Captain Elin to begin.');}else this.enterCapital();
     };

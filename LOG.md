@@ -2,6 +2,12 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-28 · Start the story left new heroes stuck
+- **By:** Claude Code (non-stop building; playing a new hero on an emulated phone).
+- On Cindergard, "Start the story" showed its hint but left the welcome sheet open, so the hero could not walk until Close was pressed. It closes now.
+  Released the same day.
+- **Checked:** pressed it and walked to the keep in a browser, full tests. Not a real phone.
+
 ## 2026-12-28 · The first fight says how to strike
 - **By:** Claude Code (non-stop building).
 - Playing a new hero on an emulated phone, the first words in the first fight could be "Hit it with CHARGE or a technique!", before anything said

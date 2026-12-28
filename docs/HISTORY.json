@@ -10,17 +10,26 @@
   ],
   "generated": "2026-12-28",
   "stats": {
-    "commits": 706,
+    "commits": 707,
     "activeDays": 16,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-28",
-    "linesOfCode": 18412,
+    "linesOfCode": 18413,
     "testLines": 5601,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
+    {
+      "title": "Start the story starts the story",
+      "commit": "HEAD",
+      "tags": [
+        "interface",
+        "story"
+      ],
+      "text": "On a new Cindergard hero the welcome sheet now closes when you choose Start the story, so you can walk to Captain Elin."
+    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -5383,6 +5392,11 @@
       "hash": "bc0d6fc",
       "date": "2026-12-28",
       "subject": "A strike prompt for the very first fight"
+    },
+    {
+      "hash": "4f1f6ef",
+      "date": "2026-12-28",
+      "subject": "History: link Your first fight shows you how to strike"
     }
   ]
 }

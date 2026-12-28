@@ -6,11 +6,11 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 706
+- commits: 707
 - activeDays: 16
 - firstCommit: 2026-08-24
 - lastCommit: 2026-12-28
-- linesOfCode: 18412
+- linesOfCode: 18413
 - testLines: 5601
 - regions: 4
 - routes: 12
@@ -18,6 +18,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Highlights
 
+- ****: Start the story starts the story. On a new Cindergard hero the welcome sheet now closes when you choose Start the story, so you can walk to Captain Elin.
 - ****: Chapter I: The Eastern Road is complete. The Whispering Woods is now a finished chapter: three Hearthglen side stories (the lost patrol, wolves at the fold, the glowing feather) with markers on the villagers, companion scenes at each waystation and guardian, a chapter checklist in the journal, and a chapter reward and epilogue that remembers who you helped when you report to Captain Elin.
 - **2026-09-14**: Console game becomes a web RPG. Started as a Java console warrior game with shop and combat; became a Spring Boot service with accounts, saves and a combat engine.
 - **2026-09-15**: Classes, story, crafting, gathering, guilds. Four classes with abilities and builds, a 12-route campaign across four regions with bosses, crafting, gathering, rivals, NPC quests and private guild halls.
@@ -224,6 +225,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `4f1f6ef` 2026-12-28 History: link Your first fight shows you how to strike
 - `bc0d6fc` 2026-12-28 A strike prompt for the very first fight
 - `ebf61a0` 2026-12-28 History: link The long table
 - `7255d5e` 2026-12-28 A guild feast at the long table
