@@ -78,6 +78,8 @@ class CreateScene extends Phaser.Scene{
     });
     this.glow=this.add.text(W/2,250,'',{fontFamily:UFONT,fontSize:'20px',color:'#eef2ea',stroke:'#000',strokeThickness:5,align:'center'}).setOrigin(.5);
     this.pick('WARRIOR');this.pickHome('cindergard');
+    // opened from an empty slot, or after deleting the hero in play: say the way back to the others
+    this.others=false;api('/api/characters').then(v=>{this.others=v.slots.some(s=>!s.empty);if(this.others&&this.scene.isActive()&&(this.step||1)===1)this.panelFor();}).catch(()=>{});
   }
   pick(k){
     const ne=$('c-name');if(ne)this.nameVal=ne.value;
@@ -99,9 +101,11 @@ class CreateScene extends Phaser.Scene{
     if(st===1)h=`<h2>1 of 3 · Choose a homeland</h2><p>Where you start, and how you grow strong.</p>`+this.homes.map(([id,n])=>`<button id="h-${id}">${id===home?'● ':'○ '}${n}</button>`).join('')+nav(false,true,'Next: class →');
     else if(st===2)h=`<h2>2 of 3 · Choose a class</h2><p>How you fight.</p>`+this.classes.map(([k])=>`<button id="c-${k}">${k===this.cls?'● ':'○ '}${this.paths[home][k]}</button>`).join('')+nav(true,true,'Next: name →');
     else h=`<h2>3 of 3 · Name your hero</h2><p>${esc(hn||'')} · ${esc(cn||'')}</p><input id="c-name" data-label="Hero name" maxlength="40" value="${esc(this.nameVal)}">`+`<div class="row"><button id="c-back">← Back</button><button id="c-go">${kd(home).enter}</button></div>`;
+    if(st===1&&this.others)h+='<button id="c-others">Your other heroes</button>';
     $('panel').innerHTML=h;
     if(st===1)this.homes.forEach(([id])=>$('h-'+id).onclick=()=>this.pickHome(id));
     if(st===2)this.classes.forEach(([k])=>$('c-'+k).onclick=()=>this.pick(k));
+    if($('c-others'))$('c-others').onclick=()=>document.getElementById('s-heroes').click();
     const bk=$('c-back'),nx=$('c-next');
     if(bk)bk.onclick=()=>{this.step=st-1;this.panelFor();FX.sfx('click');};
     if(nx)nx.onclick=()=>{this.step=st+1;this.panelFor();FX.sfx('click');};

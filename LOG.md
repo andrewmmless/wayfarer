@@ -2,6 +2,12 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-28 · Menu testing: heroes
+- **By:** Claude Code (non-stop building).
+- Making, switching and deleting heroes work in a browser. Deleting the hero in play (or opening an empty slot) led to the new-hero screen with no
+  visible way back; it now has "Your other heroes" when you have any.
+- **Checked:** computer and emulated phone. Not a real phone.
+
 ## 2026-12-27 · You stay where you were after a fight
 - **By:** Claude Code, for Andrew's "when beating a battle don't move you back to the town". Also merged the pause fix into `main`.
 - The map remembered your spot only for some fights; after a road or most others it put you at your home town. Now it remembers it every time
