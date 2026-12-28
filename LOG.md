@@ -2,6 +2,12 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-28 · The waiting batch sent live
+- **By:** Claude Code.
+- Pushed `main` to `rework`: group fights, duels, brawls, the two ways to grow, staying put after a fight, the pause fix, the fish book and the
+  phone fixes. A first push ended on a `[skip render]` commit, so Render built nothing; this commit releases it.
+- **Checked before:** full tests. The live site is checked after the build.
+
 ## 2026-12-28 · Random testers run again; a sitting can be left on a phone
 - **By:** Claude Code (non-stop building).
 - Seven random runs on computer and phone. Every "frozen" flag was the cultivation sitting running normally; the testers now know it, and reruns
