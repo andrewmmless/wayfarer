@@ -8,8 +8,10 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 - **Menu testing, not covered yet:** a real phone.
 
 ## In progress
-- **"continuously build"** (Andrew, 2026-12-28; Claude, `claude/vigilant-ride-h6ekcf`): non-stop building is on in this chat only. Order:
-  menu testing (heroes and co-op fights done 2026-12-28), then unbuilt no-art tasks in `docs/NEW_AREAS.md`.
+- **"continuously build"** (Andrew, 2026-12-28; Claude, `claude/vigilant-ride-h6ekcf`): paused. Done: heroes and co-op testing, phone pad
+  and sitting fixes, fish book, spot kept across a reload, longer random play. **Not live yet:** the reload spot and test changes (on `main`; send
+  with the next batch). **Left, if asked:** rare finds for mining and foraging like the fish book (66), a guild feast (65), rivers with the two
+  bridge pictures (14). Most other work needs art, a decision or a phone playtest.
 - **"start continuous building while chatgpt does art"** (Andrew, 2026-12-26; Claude, `claude/continuous-build-1226`). Work that
   needs no art or decision. Done, sent live on 2026-12-27: Ten Bells, seasons, comfort settings, tests on every push, friendly duels,
   own keys, colour-blind cues, music and place sounds, six more hidden places, road summary, three Nine Peaks co-op dungeons, a faster first visit, road events for each homeland, the creature journal for every homeland, guests at the middle stop of each road, lines for foes who can talk, errands for followers, players no longer queueing behind each other, secret realms. Every
