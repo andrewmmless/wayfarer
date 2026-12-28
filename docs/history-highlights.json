@@ -9,6 +9,7 @@
     "Render"
   ],
   "highlights": [
+  {"title": "Clearer first steps in Cindergard", "commit": "HEAD", "tags": ["interface", "story"], "text": "Buying or accepting inside a building no longer errors, the message about Emberwick no longer sends you the wrong way, and the tracker changes once you are on the road."},
   {"title": "Start the story starts the story", "commit": "7850887", "tags": ["interface", "story"], "text": "On a new Cindergard hero the welcome sheet now closes when you choose Start the story, so you can walk to Captain Elin."},
   {"title": "Your first fight shows you how to strike", "commit": "bc0d6fc", "tags": ["combat", "interface"], "text": "A new hero is now told how to strike before anything cleverer. A heavy blow about to land still warns you to dodge first."},
   {"title": "The long table", "commit": "7255d5e", "tags": ["social", "new"], "text": "Guilds can lay a feast: bring cooked dishes to the long table in the guild menu, and when four are down every member may take a helping as their next meal."},

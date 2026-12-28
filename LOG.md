@@ -2,6 +2,13 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-28 · A new Cindergard hero's first road, played on a phone
+- **By:** Claude Code (non-stop building).
+- Every action taken inside a building threw an error after it went through (`refreshMarks`), so what should follow was skipped.
+- "Take the road east" pointed away from Emberwick, which is west; Elder Marl is in the chapel, not on the green; the tracker still said "Find Elder
+  Marl" while on Old Timberline.
+- **Checked:** commission, chapel, the whole first road and back on an emulated phone, full tests. Not a real phone. On `main`, not released yet.
+
 ## 2026-12-28 · Start the story left new heroes stuck
 - **By:** Claude Code (non-stop building; playing a new hero on an emulated phone).
 - On Cindergard, "Start the story" showed its hint but left the welcome sheet open, so the hero could not walk until Close was pressed. It closes now.

@@ -1,5 +1,9 @@
 [
  {
+  "title": "Clearer first steps in Cindergard",
+  "text": "Buying or accepting inside a building no longer errors, the message about Emberwick no longer sends you the wrong way, and the tracker changes once you are on the road."
+ },
+ {
   "title": "Start the story starts the story",
   "text": "On a new Cindergard hero the welcome sheet now closes when you choose Start the story, so you can walk to Captain Elin.",
   "date": "2026-12-28"
@@ -52,11 +56,6 @@
  {
   "title": "Packs, duellists and quarrels",
   "text": "Wolves, goblins and bandits now come at you two or three at once; a charged strike hits them all. Martial artists wait on the road for a real duel, with guards to break. And when two of them are already fighting, you choose whose side to take.",
-  "date": "2026-12-27"
- },
- {
-  "title": "Closer fights, Flow you can feel, and a proper handheld",
-  "text": "Fights are seen from closer up, foes move without jumping about, and guardians last long enough to learn. Every strike now sends a spark into your Flow; fill it, then let it go. On phones the buttons look and press like a real handheld, and the direction pad walks the map again.",
   "date": "2026-12-27"
  }
 ]

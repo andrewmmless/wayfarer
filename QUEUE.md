@@ -11,7 +11,8 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 - **"continuously build"** (Andrew, 2026-12-28; Claude, `claude/vigilant-ride-h6ekcf`): running, without asking. Season finds (66), the guild feast
   (65) and a first-fight strike prompt done. Rivers (14) skipped: Andrew said no more scenery polish, and water can block
   paths. First-hour play as a new hero found and fixed a stuck Cindergard welcome sheet. Three deploys used on 2026-12-28;
-  push nothing more to `rework` until the 29th.
+  push nothing more to `rework` until the 29th. Since then on `main`: building errors, Emberwick
+  directions and the road tracker.
 - **"start continuous building while chatgpt does art"** (Andrew, 2026-12-26; Claude, `claude/continuous-build-1226`). Work that
   needs no art or decision. Done, sent live on 2026-12-27: Ten Bells, seasons, comfort settings, tests on every push, friendly duels,
   own keys, colour-blind cues, music and place sounds, six more hidden places, road summary, three Nine Peaks co-op dungeons, a faster first visit, road events for each homeland, the creature journal for every homeland, guests at the middle stop of each road, lines for foes who can talk, errands for followers, players no longer queueing behind each other, secret realms. Every
