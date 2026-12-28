@@ -10,7 +10,7 @@
   ],
   "generated": "2026-12-28",
   "stats": {
-    "commits": 697,
+    "commits": 698,
     "activeDays": 16,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-28",
@@ -21,15 +21,6 @@
     "classes": 4
   },
   "highlights": [
-    {
-      "title": "Pick up where you stood",
-      "commit": "HEAD",
-      "tags": [
-        "interface",
-        "world"
-      ],
-      "text": "Reload the page, or let your phone close it, and you come back to the same spot on the map."
-    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -1781,6 +1772,16 @@
       ],
       "text": "Six short trials hide behind the roads you have cleared: beat a burning candle, survive a house of glass, or choose which of three keepers to face first. Nothing is lost if you fall. Look under Menu, Adventure tools.",
       "date": "2026-12-27"
+    },
+    {
+      "title": "Pick up where you stood",
+      "commit": "8598c78",
+      "tags": [
+        "interface",
+        "world"
+      ],
+      "text": "Reload the page, or let your phone close it, and you come back to the same spot on the map.",
+      "date": "2026-12-28"
     },
     {
       "title": "Get up whenever you like",
@@ -5307,6 +5308,11 @@
       "hash": "cb65360",
       "date": "2026-12-28",
       "subject": "Release the 2026-12-28 batch"
+    },
+    {
+      "hash": "8598c78",
+      "date": "2026-12-28",
+      "subject": "The map remembers your spot across a reload"
     }
   ]
 }
