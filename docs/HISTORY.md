@@ -6,7 +6,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 709
+- commits: 710
 - activeDays: 16
 - firstCommit: 2026-08-24
 - lastCommit: 2026-12-28
@@ -18,7 +18,6 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Highlights
 
-- ****: Clearer first steps in Cindergard. Buying or accepting inside a building no longer errors, the message about Emberwick no longer sends you the wrong way, and the tracker changes once you are on the road.
 - ****: Chapter I: The Eastern Road is complete. The Whispering Woods is now a finished chapter: three Hearthglen side stories (the lost patrol, wolves at the fold, the glowing feather) with markers on the villagers, companion scenes at each waystation and guardian, a chapter checklist in the journal, and a chapter reward and epilogue that remembers who you helped when you report to Captain Elin.
 - **2026-09-14**: Console game becomes a web RPG. Started as a Java console warrior game with shop and combat; became a Spring Boot service with accounts, saves and a combat engine.
 - **2026-09-15**: Classes, story, crafting, gathering, guilds. Four classes with abilities and builds, a 12-route campaign across four regions with bosses, crafting, gathering, rivals, NPC quests and private guild halls.
@@ -205,6 +204,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 - **2026-12-27**: Menus worth opening. Every menu on a computer now opens in one clear window: your hero beside the main list, tabs for every page, and an equipment page with worn gear, a filtered bag and a straight comparison before you change anything.
 - **2026-12-27**: Duels worth winning. The other hero now fights like their class and raises a guard that turns plain strikes aside. Break it with a charged strike or a technique, dodge the heavy blows, and earn Flow by fighting well. Every fight also starts with enough Flow to use a first technique at once.
 - **2026-12-27**: Secret realms. Six short trials hide behind the roads you have cleared: beat a burning candle, survive a house of glass, or choose which of three keepers to face first. Nothing is lost if you fall. Look under Menu, Adventure tools.
+- **2026-12-28**: Clearer first steps in Cindergard. Buying or accepting inside a building no longer errors, the message about Emberwick no longer sends you the wrong way, and the tracker changes once you are on the road.
 - **2026-12-28**: Start the story starts the story. On a new Cindergard hero the welcome sheet now closes when you choose Start the story, so you can walk to Captain Elin.
 - **2026-12-28**: Your first fight shows you how to strike. A new hero is now told how to strike before anything cleverer. A heavy blow about to land still warns you to dodge first.
 - **2026-12-28**: The long table. Guilds can lay a feast: bring cooked dishes to the long table in the guild menu, and when four are down every member may take a helping as their next meal.
@@ -226,6 +226,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `11b4df3` 2026-12-28 First-session snags: building errors, Emberwick directions, road tracker
 - `9abb6a0` 2026-12-28 History: link Start the story starts the story
 - `7850887` 2026-12-28 Start the story closes the welcome sheet
 - `4f1f6ef` 2026-12-28 History: link Your first fight shows you how to strike

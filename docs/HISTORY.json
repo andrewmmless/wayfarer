@@ -10,7 +10,7 @@
   ],
   "generated": "2026-12-28",
   "stats": {
-    "commits": 709,
+    "commits": 710,
     "activeDays": 16,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-28",
@@ -21,15 +21,6 @@
     "classes": 4
   },
   "highlights": [
-    {
-      "title": "Clearer first steps in Cindergard",
-      "commit": "HEAD",
-      "tags": [
-        "interface",
-        "story"
-      ],
-      "text": "Buying or accepting inside a building no longer errors, the message about Emberwick no longer sends you the wrong way, and the tracker changes once you are on the road."
-    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -1781,6 +1772,16 @@
       ],
       "text": "Six short trials hide behind the roads you have cleared: beat a burning candle, survive a house of glass, or choose which of three keepers to face first. Nothing is lost if you fall. Look under Menu, Adventure tools.",
       "date": "2026-12-27"
+    },
+    {
+      "title": "Clearer first steps in Cindergard",
+      "commit": "11b4df3",
+      "tags": [
+        "interface",
+        "story"
+      ],
+      "text": "Buying or accepting inside a building no longer errors, the message about Emberwick no longer sends you the wrong way, and the tracker changes once you are on the road.",
+      "date": "2026-12-28"
     },
     {
       "title": "Start the story starts the story",
@@ -5417,6 +5418,11 @@
       "hash": "9abb6a0",
       "date": "2026-12-28",
       "subject": "History: link Start the story starts the story"
+    },
+    {
+      "hash": "11b4df3",
+      "date": "2026-12-28",
+      "subject": "First-session snags: building errors, Emberwick directions, road tracker"
     }
   ]
 }
