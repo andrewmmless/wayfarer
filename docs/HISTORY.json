@@ -10,17 +10,26 @@
   ],
   "generated": "2026-12-28",
   "stats": {
-    "commits": 691,
+    "commits": 692,
     "activeDays": 16,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-28",
-    "linesOfCode": 18316,
-    "testLines": 5533,
+    "linesOfCode": 18347,
+    "testLines": 5573,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
+    {
+      "title": "The fish book",
+      "commit": "HEAD",
+      "tags": [
+        "world",
+        "new"
+      ],
+      "text": "Each water now has its own fish in every season. Reel on the bite to land it: twelve to find over a year of seasons, with coins for each new one. No luck involved, and a season you miss comes round again."
+    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -5248,6 +5257,11 @@
       "hash": "762457c",
       "date": "2026-12-28",
       "subject": "Phones: the direction pad stays clear of the Menu row"
+    },
+    {
+      "hash": "8938576",
+      "date": "2026-12-28",
+      "subject": "History: link the phone entry [skip render]"
     }
   ]
 }

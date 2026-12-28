@@ -65,5 +65,24 @@ public enum Gathering {
 
         return "Gathered "+amount+" "+materials[tier]+". "+(before<10?"+"+(survey?35:25)+" profession XP.":"Profession mastered.")+(level(flags)>before?" Profession level "+level(flags)+"!":"")+discovery;
     }
+    /** Fishing only: each water has its own fish in each season, landed by reeling on the bite. Never by luck; a missed season comes round again. */
+    private static final String[][] SEASON_FISH={ // by season (spring, summer, autumn, winter), then by water
+        {"Speckled dace","Reed bream","Pale eel"},{"Sunperch","Marsh catfish","Striped sturgeon"},
+        {"Red char","Broadback carp","Old grayling"},{"Ice smelt","Blackwater burbot","Lantern pike"}};
+    static String seasonFish(Seasons season,int tier){return SEASON_FISH[season.ordinal()][tier];}
+    private static String fishKey(Seasons season,int tier){return "fish:"+season.name()+":"+tier;}
+    static int fishLanded(Set<String> flags){return (int)flags.stream().filter(f->f.startsWith("fish:")).count();}
+    /** A clean reel: the season's fish for this water, the first time only. */
+    String landSeasonFish(int tier,Player p,Set<String> flags,Seasons season){
+        if(this!=FISHING||!flags.add(fishKey(season,tier)))return "";
+        int coins=20+15*tier;p.addCoins(coins);HeroStats.add(flags,"fishbook",1);
+        return " You land a "+seasonFish(season,tier)+", new to your fish book ("+fishLanded(flags)+" of 12): +"+coins+" coins.";
+    }
+    /** The fish book: all twelve, what you have landed, and which three are in the water now. */
+    static Map<String,Object> fishBook(Set<String> flags,Seasons now){
+        List<Map<String,Object>> list=new ArrayList<>();
+        for(Seasons s:Seasons.values())for(int i=0;i<3;i++)list.add(Map.of("name",seasonFish(s,i),"season",s.title,"water",FISHING.sites[i],"landed",flags.contains(fishKey(s,i)),"now",s==now));
+        return Map.of("landed",fishLanded(flags),"fish",list);
+    }
     public String sell(int tier,Player p,Set<String> flags,Seasons season){CoopDungeon.require(tier>=0&&tier<3,"Choose a material.");int owned=number(flags,"item"+tier);CoopDungeon.require(owned>=5,"You need five materials to sell a bundle.");int value=season.price(tier);p.addCoins(value);put(flags,"item"+tier,owned-5);return "Sold five "+materials[tier]+" for "+value+" coins.";}
 }

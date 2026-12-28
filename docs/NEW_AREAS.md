@@ -215,7 +215,7 @@ first. Everything here is optional, pays in looks, comfort or story (not require
 
 **Explore**
 69. (M) Treasure maps and riddles that point to places already on the map.
-70. (M) Fishing, with a different catch for water, season and time.
+70. (M) Fishing, with a different catch for water, season and time. *Water and season built 2026-12-28 (the fish book); time of day left: the server does not know the player's clock.*
 71. (M) Mount races on the roads, with best times.
 
 **Build something of your own**

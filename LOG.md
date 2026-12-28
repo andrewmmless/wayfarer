@@ -2,6 +2,13 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-28 · The fish book
+- **By:** Claude Code (non-stop building; task 70 of `docs/NEW_AREAS.md`).
+- Each of the three waters has a named fish in each of the four seasons. A reel on the bite lands it the first time (20 to 50 coins, a place in the
+  book, and a new deed at 3, 6 and 12). Missed seasons come round again; nothing depends on luck.
+- **Checked:** server tests including a real cast and reel, full tests; the fishing page and book in a browser on a computer and an emulated phone.
+  Not checked: a real catch by hand, a real phone.
+
 ## 2026-12-28 · Co-op played through; the phone pad no longer spills onto Menu
 - **By:** Claude Code (non-stop building).
 - Two browsers cleared The Rootbound Gate together, once with one on an emulated phone; both came back to the map spot they left. No freezes or page

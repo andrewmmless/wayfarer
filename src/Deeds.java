@@ -18,6 +18,7 @@ final class Deeds {
         new Deed("counters","Skill","Answering blade","counters","counters",new int[]{5,50,250}),
         new Deed("staggers","Skill","Off their feet","staggers","foes staggered",new int[]{10,75,300}),
         new Deed("gathered","Trade","Provisioner","gathered","gathering trips",new int[]{5,40,150}),
+        new Deed("fishbook","Trade","Four-season angler","fishbook","season fish landed",new int[]{3,6,12}),
         new Deed("cooked","Trade","Hearth-keeper","cooked","meals cooked",new int[]{3,20,80}),
         new Deed("crafted","Trade","Maker's mark","crafted","things crafted",new int[]{1,10,40}),
         new Deed("expeditions","Road","Far walker","expeditions","expeditions",new int[]{10,75,300}),
