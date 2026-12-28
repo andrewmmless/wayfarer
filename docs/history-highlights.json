@@ -9,7 +9,7 @@
     "Render"
   ],
   "highlights": [
-  {"title": "Your first fight shows you how to strike", "commit": "HEAD", "tags": ["combat", "interface"], "text": "A new hero is now told how to strike before anything cleverer. A heavy blow about to land still warns you to dodge first."},
+  {"title": "Your first fight shows you how to strike", "commit": "bc0d6fc", "tags": ["combat", "interface"], "text": "A new hero is now told how to strike before anything cleverer. A heavy blow about to land still warns you to dodge first."},
   {"title": "The long table", "commit": "7255d5e", "tags": ["social", "new"], "text": "Guilds can lay a feast: bring cooked dishes to the long table in the guild menu, and when four are down every member may take a helping as their next meal."},
   {"title": "Stone and wood books", "commit": "b8505de", "tags": ["world", "new"], "text": "Mining and foraging now have their own finds in every season, like the fish book. Strike or cut on the cue to get them."},
   {"title": "Pick up where you stood", "commit": "8598c78", "tags": ["interface", "world"], "text": "Reload the page, or let your phone close it, and you come back to the same spot on the map."},

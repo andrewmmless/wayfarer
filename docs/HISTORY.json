@@ -10,7 +10,7 @@
   ],
   "generated": "2026-12-28",
   "stats": {
-    "commits": 705,
+    "commits": 706,
     "activeDays": 16,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-28",
@@ -21,15 +21,6 @@
     "classes": 4
   },
   "highlights": [
-    {
-      "title": "Your first fight shows you how to strike",
-      "commit": "HEAD",
-      "tags": [
-        "combat",
-        "interface"
-      ],
-      "text": "A new hero is now told how to strike before anything cleverer. A heavy blow about to land still warns you to dodge first."
-    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -1781,6 +1772,16 @@
       ],
       "text": "Six short trials hide behind the roads you have cleared: beat a burning candle, survive a house of glass, or choose which of three keepers to face first. Nothing is lost if you fall. Look under Menu, Adventure tools.",
       "date": "2026-12-27"
+    },
+    {
+      "title": "Your first fight shows you how to strike",
+      "commit": "bc0d6fc",
+      "tags": [
+        "combat",
+        "interface"
+      ],
+      "text": "A new hero is now told how to strike before anything cleverer. A heavy blow about to land still warns you to dodge first.",
+      "date": "2026-12-28"
     },
     {
       "title": "The long table",
@@ -5377,6 +5378,11 @@
       "hash": "ebf61a0",
       "date": "2026-12-28",
       "subject": "History: link The long table"
+    },
+    {
+      "hash": "bc0d6fc",
+      "date": "2026-12-28",
+      "subject": "A strike prompt for the very first fight"
     }
   ]
 }
