@@ -10,7 +10,7 @@
   ],
   "generated": "2026-12-28",
   "stats": {
-    "commits": 694,
+    "commits": 695,
     "activeDays": 16,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-28",
@@ -21,15 +21,6 @@
     "classes": 4
   },
   "highlights": [
-    {
-      "title": "Get up whenever you like",
-      "commit": "HEAD",
-      "tags": [
-        "interface",
-        "phone"
-      ],
-      "text": "On a phone, the Menu button now ends a cultivation or prayer sitting early."
-    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -1781,6 +1772,16 @@
       ],
       "text": "Six short trials hide behind the roads you have cleared: beat a burning candle, survive a house of glass, or choose which of three keepers to face first. Nothing is lost if you fall. Look under Menu, Adventure tools.",
       "date": "2026-12-27"
+    },
+    {
+      "title": "Get up whenever you like",
+      "commit": "4ff33fb",
+      "tags": [
+        "interface",
+        "phone"
+      ],
+      "text": "On a phone, the Menu button now ends a cultivation or prayer sitting early.",
+      "date": "2026-12-28"
     },
     {
       "title": "The fish book",
@@ -5282,6 +5283,11 @@
       "hash": "4c34295",
       "date": "2026-12-28",
       "subject": "History: link the fish book entry [skip render]"
+    },
+    {
+      "hash": "4ff33fb",
+      "date": "2026-12-28",
+      "subject": "Phones: Menu gets you up from a sitting; random testers know the sitting screen"
     }
   ]
 }
