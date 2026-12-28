@@ -10,7 +10,7 @@
   ],
   "generated": "2026-12-28",
   "stats": {
-    "commits": 701,
+    "commits": 702,
     "activeDays": 16,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-28",
@@ -21,15 +21,6 @@
     "classes": 4
   },
   "highlights": [
-    {
-      "title": "Stone and wood books",
-      "commit": "HEAD",
-      "tags": [
-        "world",
-        "new"
-      ],
-      "text": "Mining and foraging now have their own finds in every season, like the fish book. Strike or cut on the cue to get them."
-    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -1781,6 +1772,16 @@
       ],
       "text": "Six short trials hide behind the roads you have cleared: beat a burning candle, survive a house of glass, or choose which of three keepers to face first. Nothing is lost if you fall. Look under Menu, Adventure tools.",
       "date": "2026-12-27"
+    },
+    {
+      "title": "Stone and wood books",
+      "commit": "b8505de",
+      "tags": [
+        "world",
+        "new"
+      ],
+      "text": "Mining and foraging now have their own finds in every season, like the fish book. Strike or cut on the cue to get them.",
+      "date": "2026-12-28"
     },
     {
       "title": "Pick up where you stood",
@@ -5337,6 +5338,11 @@
       "hash": "7e211db",
       "date": "2026-12-28",
       "subject": "Queue: where non-stop building stands [skip render]"
+    },
+    {
+      "hash": "b8505de",
+      "date": "2026-12-28",
+      "subject": "Season finds for mining and foraging"
     }
   ]
 }

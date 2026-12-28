@@ -9,7 +9,7 @@
     "Render"
   ],
   "highlights": [
-  {"title": "Stone and wood books", "commit": "HEAD", "tags": ["world", "new"], "text": "Mining and foraging now have their own finds in every season, like the fish book. Strike or cut on the cue to get them."},
+  {"title": "Stone and wood books", "commit": "b8505de", "tags": ["world", "new"], "text": "Mining and foraging now have their own finds in every season, like the fish book. Strike or cut on the cue to get them."},
   {"title": "Pick up where you stood", "commit": "8598c78", "tags": ["interface", "world"], "text": "Reload the page, or let your phone close it, and you come back to the same spot on the map."},
   {"title": "Get up whenever you like", "commit": "4ff33fb", "tags": ["interface", "phone"], "text": "On a phone, the Menu button now ends a cultivation or prayer sitting early."},
   {"title": "The fish book", "commit": "0d0c623", "tags": ["world", "new"], "text": "Each water now has its own fish in every season. Reel on the bite to land it: twelve to find over a year of seasons, with coins for each new one. No luck involved, and a season you miss comes round again."},
