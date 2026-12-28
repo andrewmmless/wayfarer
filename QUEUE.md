@@ -6,11 +6,11 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 - **Each kingdom should play differently, and fights in more places** (Andrew, 2026-12-27; Claude, same branch): all six steps of the plan at the
   top of `docs/POWER_SYSTEM.md` are built, tested and on `main`. **Left:** go live. Three deploys were used on 2026-12-27, so push `main` to
   `rework` on the next day (it also carries the combat review, group fights, duels, brawls with allies, two foes in every co-op dungeon, the Flow look, lighter fight data and the new phone buttons). `main` can fast-forward `rework`, and old saves were tested against it. Pausing solo fights and returning to your spot after a fight go in the same push. The chat is closed (2026-12-27) and non-stop building ended with it. Then Andrew plays it on a phone and says how cultivating, praying, group fights and the open country feel.
-- **Menu testing, not covered yet:** co-op fights; making, switching or deleting heroes; a real phone.
+- **Menu testing, not covered yet:** a real phone.
 
 ## In progress
 - **"continuously build"** (Andrew, 2026-12-28; Claude, `claude/vigilant-ride-h6ekcf`): non-stop building is on in this chat only. Order:
-  menu testing that was never covered (heroes, co-op fights), then unbuilt no-art tasks in `docs/NEW_AREAS.md`. The batch on `main` still
+  menu testing (heroes and co-op fights done 2026-12-28), then unbuilt no-art tasks in `docs/NEW_AREAS.md`. The batch on `main` still
   needs its push to `rework` (a permission check blocked it on 2026-12-28).
 - **"start continuous building while chatgpt does art"** (Andrew, 2026-12-26; Claude, `claude/continuous-build-1226`). Work that
   needs no art or decision. Done, sent live on 2026-12-27: Ten Bells, seasons, comfort settings, tests on every push, friendly duels,

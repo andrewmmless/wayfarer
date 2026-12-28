@@ -8,19 +8,28 @@
     "Supabase (Postgres)",
     "Render"
   ],
-  "generated": "2026-12-27",
+  "generated": "2026-12-28",
   "stats": {
-    "commits": 688,
-    "activeDays": 15,
+    "commits": 690,
+    "activeDays": 16,
     "firstCommit": "2026-08-24",
-    "lastCommit": "2026-12-27",
-    "linesOfCode": 18311,
+    "lastCommit": "2026-12-28",
+    "linesOfCode": 18316,
     "testLines": 5533,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
+    {
+      "title": "Small snags on phones and hero slots",
+      "commit": "HEAD",
+      "tags": [
+        "interface",
+        "phone"
+      ],
+      "text": "The direction pad no longer spills onto the Menu button when a fight has a lot to say, and the new-hero screen now shows the way back to your other heroes."
+    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -5223,6 +5232,16 @@
       "hash": "00c0de0",
       "date": "2026-12-27",
       "subject": "You stay where you were after a fight"
+    },
+    {
+      "hash": "9e14f69",
+      "date": "2026-12-27",
+      "subject": "History: link the stay-put entry [skip render]"
+    },
+    {
+      "hash": "ee39e54",
+      "date": "2026-12-28",
+      "subject": "A way back to your other heroes from the new-hero screen"
     }
   ]
 }

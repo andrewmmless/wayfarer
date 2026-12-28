@@ -2,6 +2,13 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-28 · Co-op played through; the phone pad no longer spills onto Menu
+- **By:** Claude Code (non-stop building).
+- Two browsers cleared The Rootbound Gate together, once with one on an emulated phone; both came back to the map spot they left. No freezes or page
+  errors (the refused moves a mashing bot causes show as 400s).
+- In an upright co-op fight the extra lines squeezed the direction pad over the Menu button. The pad's rows now shrink to fit.
+- **Checked:** pad and button positions measured on three emulated phone sizes, solo and co-op. Not a real phone.
+
 ## 2026-12-28 · Menu testing: heroes
 - **By:** Claude Code (non-stop building).
 - Making, switching and deleting heroes work in a browser. Deleting the hero in play (or opening an empty slot) led to the new-hero screen with no

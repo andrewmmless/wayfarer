@@ -6,11 +6,11 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 688
-- activeDays: 15
+- commits: 690
+- activeDays: 16
 - firstCommit: 2026-08-24
-- lastCommit: 2026-12-27
-- linesOfCode: 18311
+- lastCommit: 2026-12-28
+- linesOfCode: 18316
 - testLines: 5533
 - regions: 4
 - routes: 12
@@ -18,6 +18,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Highlights
 
+- ****: Small snags on phones and hero slots. The direction pad no longer spills onto the Menu button when a fight has a lot to say, and the new-hero screen now shows the way back to your other heroes.
 - ****: Chapter I: The Eastern Road is complete. The Whispering Woods is now a finished chapter: three Hearthglen side stories (the lost patrol, wolves at the fold, the glowing feather) with markers on the villagers, companion scenes at each waystation and guardian, a chapter checklist in the journal, and a chapter reward and epilogue that remembers who you helped when you report to Captain Elin.
 - **2026-09-14**: Console game becomes a web RPG. Started as a Java console warrior game with shop and combat; became a Spring Boot service with accounts, saves and a combat engine.
 - **2026-09-15**: Classes, story, crafting, gathering, guilds. Four classes with abilities and builds, a 12-route campaign across four regions with bosses, crafting, gathering, rivals, NPC quests and private guild halls.
@@ -217,6 +218,8 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `ee39e54` 2026-12-28 A way back to your other heroes from the new-hero screen
+- `9e14f69` 2026-12-27 History: link the stay-put entry [skip render]
 - `00c0de0` 2026-12-27 You stay where you were after a fight
 - `2897c44` 2026-12-27 Merge the pause fix
 - `74552ac` 2026-12-27 Whoever you side with fights beside you; close the building chat

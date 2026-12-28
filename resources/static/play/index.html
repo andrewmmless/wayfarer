@@ -96,12 +96,13 @@ html.deck-side #game{width:55%;align-self:flex-start}html.deck-side #deck{left:5
 #deck .hint{font-size:14px;color:#d9e8cf;min-height:20px;max-height:40px;overflow:hidden;text-align:center}
 #deck .techs{flex:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:6px;margin:4px 0}#deck .techs:empty{display:none}#deck .techs button{font-size:13px;min-height:40px;line-height:1.1;padding:2px 4px}#deck .hint:empty{display:none}
 #deck .pad{flex:1;display:flex;justify-content:space-between;align-items:center;min-height:0}
-#deck .cross{display:grid;grid-template:repeat(3,44px)/repeat(3,48px)}#deck .cross button{font-size:18px}
+#deck .pad .cross{align-self:stretch;align-content:center}/* the rows shrink rather than spill onto the Menu row */
+#deck .cross{display:grid;grid-template:repeat(3,minmax(0,44px))/repeat(3,48px)}#deck .cross button{font-size:18px}
 [data-dir=UP]{grid-area:1/2}[data-dir=LEFT]{grid-area:2/1}[data-dir=RIGHT]{grid-area:2/3}[data-dir=DOWN]{grid-area:3/2}
 #deck .keys{display:grid;grid-template-columns:repeat(2,72px);grid-auto-rows:clamp(48px,7.5vh,56px);gap:8px;justify-items:stretch}#deck .keys button{border-radius:36px}#deck .keys .a,#deck .keys .strike{background:#7a3f28;font-size:24px}
 #deck .foot{display:flex;justify-content:center;gap:12px}#deck .foot button{white-space:nowrap;padding:0 4px;flex:1;min-height:38px}#deck button{min-width:0}
-@media(max-height:600px){#deck .cross{grid-template:repeat(3,36px)/repeat(3,44px)}#deck .keys{grid-auto-rows:40px;gap:5px}#deck .stat .xp,#deck .goal{display:none}#deck .stat.fighting .goal{display:block}#deck .techs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(72px,1fr);overflow-x:auto;margin:2px 0}#deck .techs button{min-height:34px;touch-action:pan-x;font-size:12px}#deck .foot button{min-height:32px}#deck .foot{gap:6px}#deck .hint:not(.now){display:none}}
-@media(min-height:601px) and (max-height:700px){#deck .cross{grid-template:repeat(3,38px)/repeat(3,48px)}}
+@media(max-height:600px){#deck .cross{grid-template:repeat(3,minmax(0,36px))/repeat(3,44px)}#deck .keys{grid-auto-rows:40px;gap:5px}#deck .stat .xp,#deck .goal{display:none}#deck .stat.fighting .goal{display:block}#deck .techs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(72px,1fr);overflow-x:auto;margin:2px 0}#deck .techs button{min-height:34px;touch-action:pan-x;font-size:12px}#deck .foot button{min-height:32px}#deck .foot{gap:6px}#deck .hint:not(.now){display:none}}
+@media(min-height:601px) and (max-height:700px){#deck .cross{grid-template:repeat(3,minmax(0,38px))/repeat(3,48px)}}
 @media(max-width:360px){html.handheld header #who{display:none}}
 html.deck-wide #deck{display:block;position:fixed;inset:38px 0 0;z-index:20;pointer-events:none;-webkit-user-select:none;user-select:none;padding:0}
 html.deck-wide #deck::before{content:'';position:absolute;left:0;right:0;bottom:0;height:var(--dock,0px);background:#101612}
@@ -132,7 +133,7 @@ html #deck .cross [data-dir=RIGHT]{border-radius:0 7px 7px 0;box-shadow:inset 0 
 html #deck .pad .cross button:active{background:#22322a}
 html.deck-on #deck .pad{position:relative}html.deck-on #deck .pad::after{content:'';position:absolute;left:calc(50% - 4px);top:50%;width:15px;height:15px;transform:translate(-50%,-50%) rotate(45deg);border-radius:2px;background:#18211c;box-shadow:inset 1px 1px 2px #000,1px 1px 0 #ffffff2e}
 html.deck-on #deck:has(.stat.flowing) .pad::after{background:#ffd24a;box-shadow:0 0 12px #ffd24a}
-@media(max-height:600px){html.deck-on #deck .pad .cross{grid-template-rows:repeat(3,33px)}html.deck-on #deck .pad .cross button::after{height:15px}}@media(max-width:380px){html.deck-on #deck .pad::after{display:none}}
+@media(max-height:600px){html.deck-on #deck .pad .cross{grid-template-rows:repeat(3,minmax(0,33px))}html.deck-on #deck .pad .cross button::after{height:15px}}@media(max-width:380px){html.deck-on #deck .pad::after{display:none}}
 #deck:has(.stat.flowing) .pad .keys .charge{box-shadow:var(--lift),0 0 0 3px #ffd24a,0 0 14px 3px #ffd24a88}
 :is(#watchfires,#hidden){position:fixed;inset:0;z-index:60;background:rgba(5,8,7,.86);display:flex;align-items:center;justify-content:center;padding:10px;overflow:auto}
 :is(#watchfires,#hidden) .card{background:#101612;border:1px solid #4a6b58;border-radius:14px;padding:14px;width:min(360px,100%);max-height:100%;overflow:auto;color:#e8f0ea;text-align:center;font-family:Georgia,serif}
