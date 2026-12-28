@@ -2,6 +2,12 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-28 · The first fight says how to strike
+- **By:** Claude Code (non-stop building).
+- Playing a new hero on an emulated phone, the first words in the first fight could be "Hit it with CHARGE or a technique!", before anything said
+  how to strike. "Tap ⚔ to strike" now shows until you have struck three times; dodge, mark and parry warnings still come first.
+- **Checked:** the prompts read from a new hero's first fight in a browser, full tests. Not a real phone.
+
 ## 2026-12-28 · The long table
 - **By:** Claude Code (non-stop building; task 65).
 - Members bring cooked dishes; four dishes of at least two kinds make a feast, and each member may take one helping as their next meal. The

@@ -10,17 +10,26 @@
   ],
   "generated": "2026-12-28",
   "stats": {
-    "commits": 704,
+    "commits": 705,
     "activeDays": 16,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-28",
-    "linesOfCode": 18411,
+    "linesOfCode": 18412,
     "testLines": 5601,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
+    {
+      "title": "Your first fight shows you how to strike",
+      "commit": "HEAD",
+      "tags": [
+        "combat",
+        "interface"
+      ],
+      "text": "A new hero is now told how to strike before anything cleverer. A heavy blow about to land still warns you to dodge first."
+    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -5363,6 +5372,11 @@
       "hash": "7255d5e",
       "date": "2026-12-28",
       "subject": "A guild feast at the long table"
+    },
+    {
+      "hash": "ebf61a0",
+      "date": "2026-12-28",
+      "subject": "History: link The long table"
     }
   ]
 }

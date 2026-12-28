@@ -1,5 +1,9 @@
 [
  {
+  "title": "Your first fight shows you how to strike",
+  "text": "A new hero is now told how to strike before anything cleverer. A heavy blow about to land still warns you to dodge first."
+ },
+ {
   "title": "The long table",
   "text": "Guilds can lay a feast: bring cooked dishes to the long table in the guild menu, and when four are down every member may take a helping as their next meal.",
   "date": "2026-12-28"
@@ -52,11 +56,6 @@
  {
   "title": "Vows, meridians and trouble on the road",
   "text": "In Cindergard, swear a vow at a lit shrine and be knighted for keeping your word. In the Nine Peaks, open your meridians before you face your Heart Demon. And keep your eyes open out there: robbed wagons, quiet towers and folded hands are waiting along the way.",
-  "date": "2026-12-27"
- },
- {
-  "title": "Two lands, two ways to grow",
-  "text": "In the Nine Peaks, sit down in the open or at a spirit vein and guide your qi round your body. In Cindergard, win back dark shrines and answer their bells in prayer. And the open country is alive: beasts and bandits roam every region, and you fight them right where you stand.",
   "date": "2026-12-27"
  }
 ]

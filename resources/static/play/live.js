@@ -221,7 +221,7 @@ class LiveFight{
     this.s.tweens.add({targets:g,alpha:0,duration:180,onComplete:()=>g.destroy()});
     if(game.action?.down){this.finisher(dir);game.action.down=false;}
     else if(game.action?.brkMax&&this.danger&&!game.action.heavy&&this.next!=='CHARGE'&&this.strikeAt-now<=450&&this.strikeAt-now>=0&&now-(this.lastAct||0)>=1200){FX.sfx('clink');artPuff(this.s,'fx-hit-sparks',this.hero.x+dir*30,this.hero.y-30,70,46,40,{add:true});}
-    this.lastAct=now;FX.sfx('hit');this.swingAt=now+450;if(this.guardUp(now)){this.swingAt=now+700;this.combo=0;}else this.impact(dir,fin);this.send('swing');
+    this.lastAct=now;FX.sfx('hit');this.swingAt=now+450;if(this.guardUp(now)){this.swingAt=now+700;this.combo=0;}else this.impact(dir,fin);learn.did('strike');this.send('swing');
   }
   /** The blow lands on screen at once (flash, a small knock, sparks); the server's reply brings the number. Waiting a round trip made hits feel late. */
   impact(dir,fin){
@@ -476,7 +476,8 @@ class LiveFight{
         if(marked)t=learn.knows('mark')?'':'Get out of the marked ground!';
         else if(a.heavy||!full)t=learn.knows('dodge')?'':(touch?'Tap DODGE!':'Dodge: press '+KEYS.name('dodge')+'!');
         else if(until<550&&!learn.knows('parry'))t=touch?'Tap ⚔ now to parry!':'Press '+KEYS.name('strike')+' now to parry!';
-      }else if(guard&&!learn.knows('guard'))t=a.flow>0?(touch?'Guard up! Break it with CHARGE or a technique.':'Guard up! '+KEYS.name('charge')+' or a technique breaks it.'):'Guard up! Hold your strikes.';
+      }else if(!learn.knows('strike')&&!guard)t=touch?'Tap ⚔ to strike.':'Press '+KEYS.name('strike')+' to strike.'; // the first thing anyone needs, before what answers this foe
+      else if(guard&&!learn.knows('guard'))t=a.flow>0?(touch?'Guard up! Break it with CHARGE or a technique.':'Guard up! '+KEYS.name('charge')+' or a technique breaks it.'):'Guard up! Hold your strikes.';
       else if(full&&this.next==='CHARGE'&&until>0&&until<1400&&!learn.knows('interrupt'))t=a.flow>0?(touch?'Hit it with CHARGE or a technique!':'Press '+KEYS.name('charge')+' or a technique to stop it!'):'';
       if(!t&&!tellOn&&!guard&&!a.down)t=this.flow.lesson(a.flow||0,a.flowMax||3,touch,this.abil.some(x=>x.flowCost),this.mates.size>0);
       if(this.teach.text!==t)this.teach.setText(t);this.teach.setPosition(this.hero.x,this.hero.y-86);}
