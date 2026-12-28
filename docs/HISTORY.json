@@ -10,7 +10,7 @@
   ],
   "generated": "2026-12-28",
   "stats": {
-    "commits": 707,
+    "commits": 708,
     "activeDays": 16,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-28",
@@ -21,15 +21,6 @@
     "classes": 4
   },
   "highlights": [
-    {
-      "title": "Start the story starts the story",
-      "commit": "HEAD",
-      "tags": [
-        "interface",
-        "story"
-      ],
-      "text": "On a new Cindergard hero the welcome sheet now closes when you choose Start the story, so you can walk to Captain Elin."
-    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -1781,6 +1772,16 @@
       ],
       "text": "Six short trials hide behind the roads you have cleared: beat a burning candle, survive a house of glass, or choose which of three keepers to face first. Nothing is lost if you fall. Look under Menu, Adventure tools.",
       "date": "2026-12-27"
+    },
+    {
+      "title": "Start the story starts the story",
+      "commit": "7850887",
+      "tags": [
+        "interface",
+        "story"
+      ],
+      "text": "On a new Cindergard hero the welcome sheet now closes when you choose Start the story, so you can walk to Captain Elin.",
+      "date": "2026-12-28"
     },
     {
       "title": "Your first fight shows you how to strike",
@@ -5397,6 +5398,11 @@
       "hash": "4f1f6ef",
       "date": "2026-12-28",
       "subject": "History: link Your first fight shows you how to strike"
+    },
+    {
+      "hash": "7850887",
+      "date": "2026-12-28",
+      "subject": "Start the story closes the welcome sheet"
     }
   ]
 }
