@@ -10,17 +10,26 @@
   ],
   "generated": "2026-12-28",
   "stats": {
-    "commits": 695,
+    "commits": 697,
     "activeDays": 16,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-28",
-    "linesOfCode": 18348,
+    "linesOfCode": 18358,
     "testLines": 5573,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
+    {
+      "title": "Pick up where you stood",
+      "commit": "HEAD",
+      "tags": [
+        "interface",
+        "world"
+      ],
+      "text": "Reload the page, or let your phone close it, and you come back to the same spot on the map."
+    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -5288,6 +5297,16 @@
       "hash": "4ff33fb",
       "date": "2026-12-28",
       "subject": "Phones: Menu gets you up from a sitting; random testers know the sitting screen"
+    },
+    {
+      "hash": "9bb3628",
+      "date": "2026-12-28",
+      "subject": "History: link the sitting entry [skip render]"
+    },
+    {
+      "hash": "cb65360",
+      "date": "2026-12-28",
+      "subject": "Release the 2026-12-28 batch"
     }
   ]
 }

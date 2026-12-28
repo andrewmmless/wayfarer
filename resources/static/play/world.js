@@ -23,6 +23,12 @@ const mapArtFar=()=>[...Object.values(SITE_ART),'prop-horse-trough','bldg-house-
     :['bldg-gate','bldg-house','bldg-teahouse','bldg-herb-shop','bldg-pilgrim-inn','prop-peaks-statue','prop-peaks-lantern','prop-peaks-bench','prop-peaks-noticeboard','prop-peaks-cart',
       'bldg-cind-guild-estate','bldg-cind-lodge','bldg-keep','bldg-cathedral','bldg-cind-cottage-a','bldg-cind-terrace-a','bldg-cind-library'])];
 const rideArt=()=>game.player?['gallop4','idle4'].map(s=>'hero-'+heroArtName(null,false).slice(5)+'-ride-'+s):[];
+/** Where this hero last stood in this kingdom, kept in the browser. Read only for the first map of a page: arriving by sea still lands you at the port. */
+let spotFresh=true;
+const spotKey=(name=game.player.name,land=game.kingdom)=>'wf-at-'+name+'-'+land;
+const savedSpot=()=>{if(!spotFresh)return null;try{const a=JSON.parse(localStorage.getItem(spotKey()));return a&&Number.isFinite(a.x)&&Number.isFinite(a.y)?a:null;}catch(e){return null;}};
+/** A defeat carries you home, and a new hero never starts where an old one of the same name stood. */
+const forgetSpot=name=>{try{for(const land of Object.keys(KINGDOM_UI))localStorage.removeItem(spotKey(name,land));}catch(e){}};
 class MapScene extends Phaser.Scene{
   constructor(){super('map');}
   preload(){const far=mapArtFar();kload(this);artNeed(this,mapArt().filter(n=>!far.includes(n)));artLater(this,rideArt());this.load.svg('cloud','/play/art/cloud.svg',{width:320,height:120});}
@@ -201,9 +207,12 @@ class MapScene extends Phaser.Scene{
     for(let i=0;i<7;i++){const c=this.add.image(Phaser.Math.Between(0,WW),120+i*190,'cloud').setDisplaySize(170,64).setDepth(28).setAlpha(.5);
       this.tweens.add({targets:c,x:WW+140,duration:90000+i*12000,repeat:-1,onRepeat:()=>{c.x=-140;}});}
     // hero
-    this.hshadow=this.add.ellipse(cap.x,cap.y-66,36,12,0x000000,.38).setDepth(9);this.hero=heroImg(this,cap.x,cap.y-90,52).setDepth(10);{const rs=this.game.registry.get('resume');this.game.registry.remove('resume');if(rs&&rs.k==='map'&&(!rs.land||rs.land===game.kingdom)){this.hero.setPosition(rs.x,rs.y);}else if(kd().village){const home=this.wn.find(n=>n.vid===kd().village);if(home)this.hero.setPosition(home.x,home.y+170);}}this.at=null;this.near=undefined;this.target=null;this.armed=new Set();this.leaving=false;
+    this.hshadow=this.add.ellipse(cap.x,cap.y-66,36,12,0x000000,.38).setDepth(9);this.hero=heroImg(this,cap.x,cap.y-90,52).setDepth(10);{const rs=this.game.registry.get('resume');this.game.registry.remove('resume');if(rs&&rs.k==='map'&&(!rs.land||rs.land===game.kingdom)){this.hero.setPosition(rs.x,rs.y);}else if(savedSpot()){const at=savedSpot();this.hero.setPosition(at.x,at.y);}else if(kd().village){const home=this.wn.find(n=>n.vid===kd().village);if(home)this.hero.setPosition(home.x,home.y+170);}}this.at=null;this.near=undefined;this.target=null;this.armed=new Set();this.leaving=false;
     // whatever takes the hero off the map (any fight, a building, a menu page), they come back to the same spot; another kingdom is another place
-    {const land=game.kingdom;this.events.once('shutdown',()=>this.registry.set('resume',{k:'map',x:this.hero.x,y:this.hero.y,land}));}
+    {const land=game.kingdom,key=spotKey();spotFresh=false;
+      const keep=()=>{try{localStorage.setItem(key,JSON.stringify({x:Math.round(this.hero.x),y:Math.round(this.hero.y)}));}catch(e){}};
+      this.time.addEvent({delay:1500,loop:true,callback:keep}); // so a reloaded page starts where you stood
+      this.events.once('shutdown',()=>{keep();this.registry.set('resume',{k:'map',x:this.hero.x,y:this.hero.y,land});});}
     this.walk.place(this.hero);
     petFollower(this,this.hero);
     this.horse=this.add.graphics().setDepth(9.5).setVisible(false);

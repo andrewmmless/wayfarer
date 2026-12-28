@@ -45,7 +45,7 @@ async function run(scene,action,value){
       beastNote({name:scene.registry.get('prevCombat')?.name||''},true);FX.sfx('victory');FX.burst(scene,scene.enemySprite.x,scene.enemySprite.y,0xffd24a,40,380);
       scene.tweens.add({targets:scene.enemySprite,alpha:0,scale:scene.enemySprite.scale*.4,angle:25,duration:800,onComplete:()=>go(scene)});return;
     }
-    if(action==='recover')scene.registry.remove('resume'); // a defeat is the one thing that carries you home
+    if(action==='recover'){scene.registry.remove('resume');forgetSpot(game.player.name);} // a defeat is the one thing that carries you home
     go(scene);
   }
   catch(e){

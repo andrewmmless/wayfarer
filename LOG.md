@@ -2,6 +2,12 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-28 · A reload no longer sends you home
+- **By:** Claude Code (non-stop building; the rest of "don't move you back to the town").
+- The spot is kept in the browser, per hero and kingdom, and read when the page first opens the map. A defeat clears it; a new hero never takes an old
+  one's spot; arriving by sea in a session still lands you as before. Another device still starts at home.
+- **Checked:** reload in both lands in a browser, full tests. Not a real phone.
+
 ## 2026-12-28 · The waiting batch sent live
 - **By:** Claude Code.
 - Pushed `main` to `rework`: group fights, duels, brawls, the two ways to grow, staying put after a fight, the pause fix, the fish book and the

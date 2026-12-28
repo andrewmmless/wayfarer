@@ -113,6 +113,7 @@ class CreateScene extends Phaser.Scene{
       $('c-go').onclick=async()=>{
         const name=ne.value.trim();if(!name){flash('Give your hero a name.');FX.sfx('deny');return;}
         $('c-go').disabled=true;
+        forgetSpot(name);
         try{await rawPost('/api/character',{name,playerClass:this.cls,homeland:this.home||'cindergard',generation:game.generation});FX.sfx('level');location.reload();}
         catch(e){flash(e.message);FX.sfx('deny');this.panelFor();}};}
   }

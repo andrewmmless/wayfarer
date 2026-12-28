@@ -6,11 +6,11 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 695
+- commits: 697
 - activeDays: 16
 - firstCommit: 2026-08-24
 - lastCommit: 2026-12-28
-- linesOfCode: 18348
+- linesOfCode: 18358
 - testLines: 5573
 - regions: 4
 - routes: 12
@@ -18,6 +18,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Highlights
 
+- ****: Pick up where you stood. Reload the page, or let your phone close it, and you come back to the same spot on the map.
 - ****: Chapter I: The Eastern Road is complete. The Whispering Woods is now a finished chapter: three Hearthglen side stories (the lost patrol, wolves at the fold, the glowing feather) with markers on the villagers, companion scenes at each waystation and guardian, a chapter checklist in the journal, and a chapter reward and epilogue that remembers who you helped when you report to Captain Elin.
 - **2026-09-14**: Console game becomes a web RPG. Started as a Java console warrior game with shop and combat; became a Spring Boot service with accounts, saves and a combat engine.
 - **2026-09-15**: Classes, story, crafting, gathering, guilds. Four classes with abilities and builds, a 12-route campaign across four regions with bosses, crafting, gathering, rivals, NPC quests and private guild halls.
@@ -220,6 +221,8 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `cb65360` 2026-12-28 Release the 2026-12-28 batch
+- `9bb3628` 2026-12-28 History: link the sitting entry [skip render]
 - `4ff33fb` 2026-12-28 Phones: Menu gets you up from a sitting; random testers know the sitting screen
 - `4c34295` 2026-12-28 History: link the fish book entry [skip render]
 - `0d0c623` 2026-12-28 The fish book: each water has its own fish each season
