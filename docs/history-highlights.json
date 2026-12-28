@@ -9,7 +9,7 @@
     "Render"
   ],
   "highlights": [
-  {"title": "Small snags on phones and hero slots", "commit": "HEAD", "tags": ["interface", "phone"], "text": "The direction pad no longer spills onto the Menu button when a fight has a lot to say, and the new-hero screen now shows the way back to your other heroes."},
+  {"title": "Small snags on phones and hero slots", "commit": "762457c", "tags": ["interface", "phone"], "text": "The direction pad no longer spills onto the Menu button when a fight has a lot to say, and the new-hero screen now shows the way back to your other heroes."},
   {"title": "You stay where you were", "commit": "00c0de0", "tags": ["interface", "world"], "text": "After a road, a duel or a trial you come back to the spot you left, not to your home town. Only a defeat still carries you home."},
   {"title": "More monsters, and sieges against several", "commit": "34ad688", "tags": ["combat", "world", "new"], "text": "More kinds of foe roam the open country, and some packs bring one of another kind: bandits an archer, pirates a harpooner, cultists an assassin. Sieges and held lines are now fought against three at once. Every co-op dungeon opens against two. And beasts and bandits are at each other on the roads: pick a side."},
   {"title": "Packs, duellists and quarrels", "commit": "af88707", "tags": ["combat", "world", "new"], "text": "Wolves, goblins and bandits now come at you two or three at once; a charged strike hits them all. Martial artists wait on the road for a real duel, with guards to break. And when two of them are already fighting, you choose whose side to take."},

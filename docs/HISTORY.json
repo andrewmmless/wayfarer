@@ -10,7 +10,7 @@
   ],
   "generated": "2026-12-28",
   "stats": {
-    "commits": 690,
+    "commits": 691,
     "activeDays": 16,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-28",
@@ -21,15 +21,6 @@
     "classes": 4
   },
   "highlights": [
-    {
-      "title": "Small snags on phones and hero slots",
-      "commit": "HEAD",
-      "tags": [
-        "interface",
-        "phone"
-      ],
-      "text": "The direction pad no longer spills onto the Menu button when a fight has a lot to say, and the new-hero screen now shows the way back to your other heroes."
-    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -1781,6 +1772,16 @@
       ],
       "text": "Six short trials hide behind the roads you have cleared: beat a burning candle, survive a house of glass, or choose which of three keepers to face first. Nothing is lost if you fall. Look under Menu, Adventure tools.",
       "date": "2026-12-27"
+    },
+    {
+      "title": "Small snags on phones and hero slots",
+      "commit": "762457c",
+      "tags": [
+        "interface",
+        "phone"
+      ],
+      "text": "The direction pad no longer spills onto the Menu button when a fight has a lot to say, and the new-hero screen now shows the way back to your other heroes.",
+      "date": "2026-12-28"
     }
   ],
   "next": [
@@ -5242,6 +5243,11 @@
       "hash": "ee39e54",
       "date": "2026-12-28",
       "subject": "A way back to your other heroes from the new-hero screen"
+    },
+    {
+      "hash": "762457c",
+      "date": "2026-12-28",
+      "subject": "Phones: the direction pad stays clear of the Menu row"
     }
   ]
 }
