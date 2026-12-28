@@ -209,7 +209,7 @@ first. Everything here is optional, pays in looks, comfort or story (not require
 
 **Deepen what exists**
 65. (M) Cooking: recipes found in the world, favourite dishes of townsfolk, a feast for the guild house.
-66. (M) Gathering: each region has rare finds with their own timing trick.
+66. (M) Gathering: each region has rare finds with their own timing trick. *Season finds built 2026-12-28: twelve per trade, got on the cue.*
 67. (M) Crafting: make looks and furnishings; dyes for clothes.
 68. (L) Bonds: each main townsperson gets a short story that opens in steps and changes their town.
 

@@ -1,5 +1,9 @@
 [
  {
+  "title": "Stone and wood books",
+  "text": "Mining and foraging now have their own finds in every season, like the fish book. Strike or cut on the cue to get them."
+ },
+ {
   "title": "Pick up where you stood",
   "text": "Reload the page, or let your phone close it, and you come back to the same spot on the map.",
   "date": "2026-12-28"
@@ -52,11 +56,6 @@
  {
   "title": "Fights can be paused",
   "text": "Opening any menu in a solo fight now stops it, and it carries on exactly where it was. On a phone held sideways, menus opened in a fight used to stay invisible while the foe kept hitting you.",
-  "date": "2026-12-27"
- },
- {
-  "title": "People talk like people",
-  "text": "Conversations now show a large portrait and a name, with the words arriving a few sentences at a time and your replies after them, on computers and phones. Menus no longer cover the map, and leaving a dungeon party takes you home to your own land.",
   "date": "2026-12-27"
  }
 ]

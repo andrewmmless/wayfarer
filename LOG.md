@@ -2,6 +2,11 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-28 · Stone and wood books
+- **By:** Claude Code (non-stop building; task 66).
+- Mining and foraging have a named find at each site in each season, kept in their own books like the fish book, with deeds at 3, 6 and 12.
+- **Checked:** server tests including a real cut, full tests, the pages in a browser on a computer and an emulated phone. Not a real phone.
+
 ## 2026-12-28 · Longer random play, wider reach
 - **By:** Claude Code (non-stop building).
 - `RandomButtonsTest` gives half its veterans a finished story and some meals, so late-game commands get pressed. Three runs of ten times the usual

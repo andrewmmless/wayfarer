@@ -6,11 +6,11 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 698
+- commits: 701
 - activeDays: 16
 - firstCommit: 2026-08-24
 - lastCommit: 2026-12-28
-- linesOfCode: 18358
+- linesOfCode: 18363
 - testLines: 5573
 - regions: 4
 - routes: 12
@@ -18,6 +18,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Highlights
 
+- ****: Stone and wood books. Mining and foraging now have their own finds in every season, like the fish book. Strike or cut on the cue to get them.
 - ****: Chapter I: The Eastern Road is complete. The Whispering Woods is now a finished chapter: three Hearthglen side stories (the lost patrol, wolves at the fold, the glowing feather) with markers on the villagers, companion scenes at each waystation and guardian, a chapter checklist in the journal, and a chapter reward and epilogue that remembers who you helped when you report to Captain Elin.
 - **2026-09-14**: Console game becomes a web RPG. Started as a Java console warrior game with shop and combat; became a Spring Boot service with accounts, saves and a combat engine.
 - **2026-09-15**: Classes, story, crafting, gathering, guilds. Four classes with abilities and builds, a 12-route campaign across four regions with bosses, crafting, gathering, rivals, NPC quests and private guild halls.
@@ -221,6 +222,9 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `7e211db` 2026-12-28 Queue: where non-stop building stands [skip render]
+- `ea9c57b` 2026-12-28 The random-button test reaches the tower, bounties and gifts
+- `f04b7cd` 2026-12-28 History: link the reload entry
 - `8598c78` 2026-12-28 The map remembers your spot across a reload
 - `cb65360` 2026-12-28 Release the 2026-12-28 batch
 - `9bb3628` 2026-12-28 History: link the sitting entry [skip render]

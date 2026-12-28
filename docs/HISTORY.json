@@ -10,17 +10,26 @@
   ],
   "generated": "2026-12-28",
   "stats": {
-    "commits": 698,
+    "commits": 701,
     "activeDays": 16,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-28",
-    "linesOfCode": 18358,
+    "linesOfCode": 18363,
     "testLines": 5573,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
+    {
+      "title": "Stone and wood books",
+      "commit": "HEAD",
+      "tags": [
+        "world",
+        "new"
+      ],
+      "text": "Mining and foraging now have their own finds in every season, like the fish book. Strike or cut on the cue to get them."
+    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -5313,6 +5322,21 @@
       "hash": "8598c78",
       "date": "2026-12-28",
       "subject": "The map remembers your spot across a reload"
+    },
+    {
+      "hash": "f04b7cd",
+      "date": "2026-12-28",
+      "subject": "History: link the reload entry"
+    },
+    {
+      "hash": "ea9c57b",
+      "date": "2026-12-28",
+      "subject": "The random-button test reaches the tower, bounties and gifts"
+    },
+    {
+      "hash": "7e211db",
+      "date": "2026-12-28",
+      "subject": "Queue: where non-stop building stands [skip render]"
     }
   ]
 }

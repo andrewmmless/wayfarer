@@ -788,9 +788,9 @@ const SCREENS={
     const pr=g.progression,verb=g.id==='FISHING'?'Fish':g.id==='MINING'?'Mine':'Chop';
     let h=`<h2>${esc(g.name)}</h2><p>${esc(g.label)} · Profession level ${g.level}/10${g.mastered?' (mastered)':' · XP '+g.xp+'/100'}\nResource ${game.player.resource}/${game.player.maxResource}. A trip costs 8 resource and earns 25 profession XP.</p>`;
     if(!g.open)h+='<p>The road is not safe yet. Advance the story to open it.</p>';
-    const book=g.id==='FISHING'?game.fishBook:null;
-    if(book){const now=book.fish.filter(f=>f.now);h+='<p>'+esc(now[0].season)+' fish: '+now.map(f=>esc(f.name)+(f.landed?' ✓':'')).join(', ')+'. Reel on the bite to land them. Fish book '+book.landed+' of 12.</p>';
-      h+=BTN('s-fish','Fish book',{desc:'Twelve fish: three waters, four seasons.'});binds.push(['s-fish',()=>showScreen(scene,'fishbook')]);}
+    const book=game.seasonBooks?.[g.id];
+    if(book){const now=book.list.filter(f=>f.now);h+='<p>'+esc(now[0].season)+': '+now.map(f=>esc(f.name)+(f.found?' ✓':'')).join(', ')+'. Act on the cue to get them. '+esc(book.title)+' '+book.found+' of 12.</p>';
+      h+=BTN('s-book',book.title,{desc:'Twelve finds: three places, four seasons.'});binds.push(['s-book',()=>showScreen(scene,'seasonbook',g.id)]);}
     g.sites.forEach((s,i)=>{
       h+=BTN('g'+i,verb+': '+s.name+' ('+s.owned+')',{dis:!s.unlocked||!g.open||game.mode!=='TOWN',desc:s.unlocked?s.material+' · '+s.owned+' stored. Costs 8 resource.':'Requires profession level '+s.requiredLevel+'.'});
       binds.push(['g'+i,()=>gatherPlay(scene,g.id,s.tier)]);
@@ -801,11 +801,11 @@ const SCREENS={
     h+=BTN('s-back','‹ Back');return {html:h,binds:[...binds,['s-back',()=>{scene.screenRefresh=null;scene.open=false;$('panel').innerHTML='';scene.registry.set('closable',false);scene.refreshHint&&scene.refreshHint();}]]};
   },
 
-  fishbook(scene){
-    const book=game.fishBook,seasons=[...new Set(book.fish.map(f=>f.season))];
-    const h='<h2>Fish book · '+book.landed+' of 12</h2><p>In each season: shallows, inlet, depths. ✓ is landed.</p>'+seasons.map(s=>{const all=book.fish.filter(f=>f.season===s);
-      return '<p><b>'+esc(s)+(all[0].now?' (now)':'')+':</b> '+all.map(f=>esc(f.name)+(f.landed?' ✓':'')).join(' · ')+'</p>';}).join('');
-    return {html:h+BTN('s-back','‹ Back'),binds:[['s-back',()=>showScreen(scene,'gather','FISHING')]]};
+  seasonbook(scene,id){
+    const book=game.seasonBooks[id],g=game.gathering.find(x=>x.id===id),seasons=[...new Set(book.list.map(f=>f.season))];
+    const h='<h2>'+esc(book.title)+' · '+book.found+' of 12</h2><p>In each season: '+g.sites.map(x=>esc(x.name)).join(', ')+'. ✓ is found.</p>'+seasons.map(s=>{const all=book.list.filter(f=>f.season===s);
+      return '<p><b>'+esc(s)+(all[0].now?' (now)':'')+':</b> '+all.map(f=>esc(f.name)+(f.found?' ✓':'')).join(' · ')+'</p>';}).join('');
+    return {html:h+BTN('s-back','‹ Back'),binds:[['s-back',()=>showScreen(scene,'gather',id)]]};
   },
 
   guild(scene){
