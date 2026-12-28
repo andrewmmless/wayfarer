@@ -2,6 +2,12 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-28 · Longer random play, wider reach
+- **By:** Claude Code (non-stop building).
+- `RandomButtonsTest` gives half its veterans a finished story and some meals, so late-game commands get pressed. Three runs of ten times the usual
+  length: no crashes, impossible amounts or saves that would not reload.
+- Still never accepted in some runs: furniture placing, hidden-place puzzles and a few others; they rest on their own tests.
+
 ## 2026-12-28 · A reload no longer sends you home
 - **By:** Claude Code (non-stop building; the rest of "don't move you back to the town").
 - The spot is kept in the browser, per hero and kingdom, and read when the page first opens the map. A defeat clears it; a new hero never takes an old

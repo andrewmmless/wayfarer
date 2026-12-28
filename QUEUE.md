@@ -128,7 +128,8 @@ with the Taoist's Seals). The live site was not checked after the last pushes.
   `world-art.js` need their life art at create). Animal strips moved after the world on 2026-12-25 (about 0.6 s faster in a throttled test). Measured 2026-12-26: a first visit is about 3.6 MB; village buildings draw at once, so deferring far villages means
   reordering world building (not done). Done later that day: far towns and landmarks no longer hold up the first view (5.6 s to 4.0 s on a slowed connection). The bigger wait was the server waking: about 60 s on Render, cut to roughly a third on 2026-12-26 (check the live logs). A return visit is mostly painting the ground canvas in `world.js` and
   uploading pictures, not downloading. Also check the live server's wake-up time. Failed: running the boot API calls in
-  parallel caused 401 errors on the signed-out title screen (reverted).
+  parallel caused 401 errors on the signed-out title screen (reverted). Measured 2026-12-28 (returning hero, empty cache, 10 Mbps, local server):
+  map in 3.5 s, 152 files, 1.8 MB, the engine the only big one. Not worth more work unless it still feels slow on a phone.
 - **A map that makes sense** (Andrew, 2026-12-25): a real continent, big mountains on the edges, water and so on, like a real
   world. Plan at the top of `docs/KINGDOM_MAP.md`; approved by "never ask" (2026-12-25), tasks 13 to 16 of the long build.
 - **Nine Peaks looks bad** (Andrew, 2026-12-25). Main cause fixed (towns sat under exploration fog). Waiting on Andrew to say
