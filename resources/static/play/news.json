@@ -1,5 +1,9 @@
 [
  {
+  "title": "Get up whenever you like",
+  "text": "On a phone, the Menu button now ends a cultivation or prayer sitting early."
+ },
+ {
   "title": "The fish book",
   "text": "Each water now has its own fish in every season. Reel on the bite to land it: twelve to find over a year of seasons, with coins for each new one. No luck involved, and a season you miss comes round again.",
   "date": "2026-12-28"
@@ -52,11 +56,6 @@
  {
   "title": "Menus worth opening",
   "text": "Every menu on a computer now opens in one clear window: your hero beside the main list, tabs for every page, and an equipment page with worn gear, a filtered bag and a straight comparison before you change anything.",
-  "date": "2026-12-27"
- },
- {
-  "title": "Duels worth winning",
-  "text": "The other hero now fights like their class and raises a guard that turns plain strikes aside. Break it with a charged strike or a technique, dodge the heavy blows, and earn Flow by fighting well. Every fight also starts with enough Flow to use a first technique at once.",
   "date": "2026-12-27"
  }
 ]

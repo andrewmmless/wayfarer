@@ -10,17 +10,26 @@
   ],
   "generated": "2026-12-28",
   "stats": {
-    "commits": 693,
+    "commits": 694,
     "activeDays": 16,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-28",
-    "linesOfCode": 18347,
+    "linesOfCode": 18348,
     "testLines": 5573,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
+    {
+      "title": "Get up whenever you like",
+      "commit": "HEAD",
+      "tags": [
+        "interface",
+        "phone"
+      ],
+      "text": "On a phone, the Menu button now ends a cultivation or prayer sitting early."
+    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -5268,6 +5277,11 @@
       "hash": "0d0c623",
       "date": "2026-12-28",
       "subject": "The fish book: each water has its own fish each season"
+    },
+    {
+      "hash": "4c34295",
+      "date": "2026-12-28",
+      "subject": "History: link the fish book entry [skip render]"
     }
   ]
 }

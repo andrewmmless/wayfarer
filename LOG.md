@@ -2,6 +2,13 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-28 · Random testers run again; a sitting can be left on a phone
+- **By:** Claude Code (non-stop building).
+- Seven random runs on computer and phone. Every "frozen" flag was the cultivation sitting running normally; the testers now know it, and reruns
+  were clean.
+- On a phone there was no way to leave a cultivation or prayer sitting early. Menu now does it.
+- **Checked:** both sittings on an emulated phone, full tests. Not a real phone.
+
 ## 2026-12-28 · The fish book
 - **By:** Claude Code (non-stop building; task 70 of `docs/NEW_AREAS.md`).
 - Each of the three waters has a named fish in each of the four seasons. A reel on the bite lands it the first time (20 to 50 coins, a place in the

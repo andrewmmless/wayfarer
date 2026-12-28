@@ -11,7 +11,7 @@ const lib=require(process.env.LIB);(async()=>{const [,,land,seed,place,secs]=pro
   const over=!!(u.atlas||u.help||document.querySelector('#news,#help,#wm,.sheet'));
   if(up&&u.atlas)b.push('window and World map together');if(up&&u.atlas===null&&s.mapUI&&w.className.startsWith('page'))b.push('window over the area map');
   if(u.atlas&&s.mapUI)b.push('two maps');
-  if(s.open&&!up&&!over&&!s.mapUI&&!u.entries.length)b.push('FROZEN: open with nothing shown');
+  if(s.open&&!s.sitting&&!up&&!over&&!s.mapUI&&!u.entries.length)b.push('FROZEN: open with nothing shown');
   if(!s.open&&up&&s.hero&&!['guild-room'].includes(s.sys.settings.key)&&w.className.startsWith('page'))b.push('window up while the hero can walk');
   if(up){const q=w.querySelector('.box').getBoundingClientRect();if(q.left<-1||q.top<-1||q.right>innerWidth+1||q.bottom>innerHeight+1)b.push('off screen '+w.className);
    if(!w.querySelector('.cur')&&u.entries.length)b.push('no cursor: '+w.querySelector('h2').textContent);

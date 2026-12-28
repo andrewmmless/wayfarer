@@ -10,7 +10,7 @@ const lib=require(process.env.LIB);(async()=>{const [,,land,seed,way,place,secs]
   const vis=b=>b.offsetParent&&getComputedStyle(b).visibility!=='hidden'&&b.getClientRects().length;
   const look=()=>{const u=window.__wf.scene.getScene('ui'),s=window.__wf.scene.getScenes(true).find(x=>x!==u),d=document.querySelector('#deck'),m=d.querySelector('#deck-menu'),b=[];if(!s)return {b:['no scene'],k:'none'};
    const shown=!d.hidden&&!m.hidden,over=!!(u.atlas||u.help||s.mapUI||document.querySelector('#news,#help,#wm,.sheet'));
-   if(s.open&&!shown&&!over)b.push('FROZEN: open with nothing shown');
+   if(s.open&&!shown&&!over&&!s.sitting)b.push('FROZEN: open with nothing shown');
    if(d.hidden&&!over)b.push('no controls on screen');
    if(!d.hidden){for(const x of d.querySelectorAll('button')){if(!vis(x))continue;const q=x.getBoundingClientRect();if(q.left<-1||q.right>innerWidth+1)b.push('button cut off sideways: '+x.textContent.slice(0,24));if(q.height<30||q.width<30)b.push('tiny button: '+x.textContent.slice(0,24)+' '+Math.round(q.width)+'x'+Math.round(q.height));if(x.scrollWidth>x.clientWidth+2)b.push('text spills: '+x.textContent.slice(0,30));}
     const o=d.innerText.match(/.{0,30}(undefined|NaN|\[object|\bnull\b).{0,20}/);if(o)b.push('odd text: '+o[0]);

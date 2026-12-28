@@ -15,6 +15,7 @@ function qiCircuit(gates,held,rnd=Math.random){
 function qiSitting(tier,rnd,deep){return (deep?[0,1,2,3,4,5]:[0,1,2,3]).map(i=>({...qiCircuit(Math.min(6,4+(i>1?1:0)+(tier>1?1:0)+(tier>3?1:0)),i>0,rnd),ms:Math.round((3500-i*250)*(1-.03*tier))}));}
 /** Dark cloth over the world and the hero in the middle of it. Returns what both games draw on. */
 function practiceStage(scene,word){
+  scene.sitting=true; // this screen is drawn on the canvas, with no menu: the random testers must not call it frozen
   const cam=scene.cameras.main,cx=cam.width/2,cy=Math.min(cam.height,H)*.5,D=900,kit=[];
   const add=o=>{kit.push(o);return o.setScrollFactor(0);};
   const veil=add(scene.add.rectangle(cx,cam.height/2,cam.width+40,cam.height+40,0x0b0f16,.8).setDepth(D).setAlpha(0));scene.tweens.add({targets:veil,alpha:1,duration:350});
@@ -26,7 +27,7 @@ function practiceStage(scene,word){
   const call=add(scene.add.text(cx,cy-62,'',style(17,'#ffffff')).setOrigin(.5).setDepth(D+5));
   return {cx,cy,g,hero,title,hint,call,R:Math.min(150,cy-52,cam.height-cy-62),style,add,D,
     say(t,c){call.setText(t).setColor(c||'#ffffff').setAlpha(1).setY(cy-62);scene.tweens.killTweensOf(call);scene.tweens.add({targets:call,alpha:0,y:cy-78,duration:480});},
-    end(){kit.forEach(o=>o.destroy());}};
+    end(){scene.sitting=false;kit.forEach(o=>o.destroy());}};
 }
 /** Runs a game made of press, lift and frame until it calls done(score), or null when the player gets up. Clock time, not frames. */
 function practiceRun(scene,make){
@@ -37,11 +38,11 @@ function practiceRun(scene,make){
       up=e=>{if(['Space','Enter','KeyE'].includes(e.code)){eat(e);game1.lift&&game1.lift();}},eat=e=>{e.preventDefault();e.stopImmediatePropagation();},
       tap=p=>game1.press(0,'tap',p),untap=()=>game1.lift&&game1.lift(),frame=()=>{if(!over)game1.frame(performance.now());};
     const finish=score=>{if(over)return;over=true;window.removeEventListener('keydown',down,true);window.removeEventListener('keyup',up,true);
-      scene.input.off('pointerdown',tap);scene.input.off('pointerup',untap);scene.events.off('update',frame);scene.events.off('shutdown',gone);scene.game.events.off('uiInteract',deck);scene.game.events.off('uiClose',quit);resolve(score);};
+      scene.input.off('pointerdown',tap);scene.input.off('pointerup',untap);scene.events.off('update',frame);scene.events.off('shutdown',gone);scene.game.events.off('uiInteract',deck);scene.game.events.off('uiClose',quit);scene.game.events.off('uiMenu',quit);resolve(score);};
     const gone=()=>finish(null),deck=()=>game1.press(0,'deck'),quit=()=>finish(null);
     const game1=make(finish);
     window.addEventListener('keydown',down,true);window.addEventListener('keyup',up,true);scene.input.on('pointerdown',tap);scene.input.on('pointerup',untap);
-    scene.events.on('update',frame);scene.events.once('shutdown',gone);scene.game.events.on('uiInteract',deck);scene.game.events.on('uiClose',quit);
+    scene.events.on('update',frame);scene.events.once('shutdown',gone);scene.game.events.on('uiInteract',deck);scene.game.events.on('uiClose',quit);scene.game.events.on('uiMenu',quit); // on a phone, Menu is the only way to get up early
   });
 }
 const QI_NOTES=[261.6,293.7,329.6,392,440,523.3,587.3,659.3]; // five-tone scale: any order sounds right
