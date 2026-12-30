@@ -37,9 +37,9 @@ SCREENS.partyboard=function(scene){
   const load=async()=>{try{scene.partyRows=(await api('/api/academy/board')).parties;}catch(e){scene.partyRows=[];flash(e.message);}
     if($('ac-refresh'))showScreen(scene,'partyboard');};
   if(!rows)setTimeout(load,0);
-  const enter=async work=>{$('panel').querySelectorAll('button').forEach(b=>b.disabled=true);
+  const enter=async work=>{const here=stillHere(scene);$('panel').querySelectorAll('button').forEach(b=>b.disabled=true);
     try{await work();game=await api('/api/game');scene.partyRows=null;scene.scene.start('dungeon');}
-    catch(e){flash(e.message);scene.partyRows=null;try{game=await api('/api/game');}catch{}showScreen(scene,'partyboard');}};
+    catch(e){flash(e.message);scene.partyRows=null;try{game=await api('/api/game');}catch{}if(here())showScreen(scene,'partyboard');}};
   (rows||[]).forEach((r,i)=>{h+=BTN('pb'+i,'Join '+r.name+' · Lv '+r.level,{desc:classLabel(r.type,r.home)+' · '+r.mission});
     binds.push(['pb'+i,()=>enter(async()=>{party=await api('/api/coop/join',{code:r.code});})]);});
   (game.dungeonContracts||[]).forEach((c,i)=>{h+=BTN('ph'+i,'Pin a party: '+c.name,{dis:!c.unlocked||game.coopActive,desc:c.unlocked?'Anyone at the Academy can join it for half an hour.':c.requirement});

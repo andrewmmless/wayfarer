@@ -6,12 +6,12 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 639
-- activeDays: 15
+- commits: 710
+- activeDays: 16
 - firstCommit: 2026-08-24
-- lastCommit: 2026-12-27
-- linesOfCode: 16921
-- testLines: 4947
+- lastCommit: 2026-12-28
+- linesOfCode: 18413
+- testLines: 5601
 - regions: 4
 - routes: 12
 - classes: 4
@@ -193,7 +193,26 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 - **2026-12-26**: Equipment works on phones. The equipment page has readable details and real buttons for every piece, on a phone held either way.
 - **2026-12-26**: Menu fixes on phones. Back returns to the list you came from, a closed welcome panel stays closed, and Nine Peaks heroes are no longer offered duels with a Cindergard rival.
 - **2026-12-26**: Softer roads and stone streets. Roads are painted as soft worn paths, towns are paved in new cobble and flagstone, and the ground scatter is quieter.
+- **2026-12-27**: You stay where you were. After a road, a duel or a trial you come back to the spot you left, not to your home town. Only a defeat still carries you home.
+- **2026-12-27**: More monsters, and sieges against several. More kinds of foe roam the open country, and some packs bring one of another kind: bandits an archer, pirates a harpooner, cultists an assassin. Sieges and held lines are now fought against three at once. Every co-op dungeon opens against two. And beasts and bandits are at each other on the roads: pick a side.
+- **2026-12-27**: Packs, duellists and quarrels. Wolves, goblins and bandits now come at you two or three at once; a charged strike hits them all. Martial artists wait on the road for a real duel, with guards to break. And when two of them are already fighting, you choose whose side to take.
+- **2026-12-27**: Closer fights, Flow you can feel, and a proper handheld. Fights are seen from closer up, foes move without jumping about, and guardians last long enough to learn. Every strike now sends a spark into your Flow; fill it, then let it go. On phones the buttons look and press like a real handheld, and the direction pad walks the map again.
+- **2026-12-27**: Vows, meridians and trouble on the road. In Cindergard, swear a vow at a lit shrine and be knighted for keeping your word. In the Nine Peaks, open your meridians before you face your Heart Demon. And keep your eyes open out there: robbed wagons, quiet towers and folded hands are waiting along the way.
+- **2026-12-27**: Two lands, two ways to grow. In the Nine Peaks, sit down in the open or at a spirit vein and guide your qi round your body. In Cindergard, win back dark shrines and answer their bells in prayer. And the open country is alive: beasts and bandits roam every region, and you fight them right where you stand.
+- **2026-12-27**: Fights can be paused. Opening any menu in a solo fight now stops it, and it carries on exactly where it was. On a phone held sideways, menus opened in a fight used to stay invisible while the foe kept hitting you.
+- **2026-12-27**: People talk like people. Conversations now show a large portrait and a name, with the words arriving a few sentences at a time and your replies after them, on computers and phones. Menus no longer cover the map, and leaving a dungeon party takes you home to your own land.
+- **2026-12-27**: Menus worth opening. Every menu on a computer now opens in one clear window: your hero beside the main list, tabs for every page, and an equipment page with worn gear, a filtered bag and a straight comparison before you change anything.
+- **2026-12-27**: Duels worth winning. The other hero now fights like their class and raises a guard that turns plain strikes aside. Break it with a charged strike or a technique, dodge the heavy blows, and earn Flow by fighting well. Every fight also starts with enough Flow to use a first technique at once.
 - **2026-12-27**: Secret realms. Six short trials hide behind the roads you have cleared: beat a burning candle, survive a house of glass, or choose which of three keepers to face first. Nothing is lost if you fall. Look under Menu, Adventure tools.
+- **2026-12-28**: Clearer first steps in Cindergard. Buying or accepting inside a building no longer errors, the message about Emberwick no longer sends you the wrong way, and the tracker changes once you are on the road.
+- **2026-12-28**: Start the story starts the story. On a new Cindergard hero the welcome sheet now closes when you choose Start the story, so you can walk to Captain Elin.
+- **2026-12-28**: Your first fight shows you how to strike. A new hero is now told how to strike before anything cleverer. A heavy blow about to land still warns you to dodge first.
+- **2026-12-28**: The long table. Guilds can lay a feast: bring cooked dishes to the long table in the guild menu, and when four are down every member may take a helping as their next meal.
+- **2026-12-28**: Stone and wood books. Mining and foraging now have their own finds in every season, like the fish book. Strike or cut on the cue to get them.
+- **2026-12-28**: Pick up where you stood. Reload the page, or let your phone close it, and you come back to the same spot on the map.
+- **2026-12-28**: Get up whenever you like. On a phone, the Menu button now ends a cultivation or prayer sitting early.
+- **2026-12-28**: The fish book. Each water now has its own fish in every season. Reel on the bite to land it: twelve to find over a year of seasons, with coins for each new one. No luck involved, and a season you miss comes round again.
+- **2026-12-28**: Small snags on phones and hero slots. The direction pad no longer spills onto the Menu button when a fight has a lot to say, and the new-hero screen now shows the way back to your other heroes.
 
 ## Up next
 
@@ -207,6 +226,77 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `11b4df3` 2026-12-28 First-session snags: building errors, Emberwick directions, road tracker
+- `9abb6a0` 2026-12-28 History: link Start the story starts the story
+- `7850887` 2026-12-28 Start the story closes the welcome sheet
+- `4f1f6ef` 2026-12-28 History: link Your first fight shows you how to strike
+- `bc0d6fc` 2026-12-28 A strike prompt for the very first fight
+- `ebf61a0` 2026-12-28 History: link The long table
+- `7255d5e` 2026-12-28 A guild feast at the long table
+- `a3785df` 2026-12-28 History: link Stone and wood books
+- `b8505de` 2026-12-28 Season finds for mining and foraging
+- `7e211db` 2026-12-28 Queue: where non-stop building stands [skip render]
+- `ea9c57b` 2026-12-28 The random-button test reaches the tower, bounties and gifts
+- `f04b7cd` 2026-12-28 History: link the reload entry
+- `8598c78` 2026-12-28 The map remembers your spot across a reload
+- `cb65360` 2026-12-28 Release the 2026-12-28 batch
+- `9bb3628` 2026-12-28 History: link the sitting entry [skip render]
+- `4ff33fb` 2026-12-28 Phones: Menu gets you up from a sitting; random testers know the sitting screen
+- `4c34295` 2026-12-28 History: link the fish book entry [skip render]
+- `0d0c623` 2026-12-28 The fish book: each water has its own fish each season
+- `8938576` 2026-12-28 History: link the phone entry [skip render]
+- `762457c` 2026-12-28 Phones: the direction pad stays clear of the Menu row
+- `ee39e54` 2026-12-28 A way back to your other heroes from the new-hero screen
+- `9e14f69` 2026-12-27 History: link the stay-put entry [skip render]
+- `00c0de0` 2026-12-27 You stay where you were after a fight
+- `2897c44` 2026-12-27 Merge the pause fix
+- `74552ac` 2026-12-27 Whoever you side with fights beside you; close the building chat
+- `2dfc19f` 2026-12-27 Brawls on the road: beasts and bandits already at it, and you pick a side
+- `a515ac9` 2026-12-27 Fights use a quarter of the data: a move no longer brings back what a blow cannot change
+- `4a80050` 2026-12-27 Every co-op dungeon opens against two, and the second foe's blow can be read and dodged
+- `e0e08af` 2026-12-27 History: point the new entry at its commit
+- `34ad688` 2026-12-27 More kinds of foe in the open, packs of two kinds, and nobody off the edge of a phone
+- `3d07553` 2026-12-27 The first fight in a country opens sooner: its pictures are fetched when a foe is in sight
+- `75ffde6` 2026-12-27 Co-op: Flow rings are no longer hidden by the log, and the phone deck shows Flow
+- `660f25a` 2026-12-27 Sieges and held lines are fought against several at once
+- `7be586e` 2026-12-27 Ten more road scenes: gangs, duellists and quarrels; ground and duels load sooner
+- `af2aff1` 2026-12-27 Packs on the named roads
+- `34802de` 2026-12-27 History: link the packs entry
+- `af88707` 2026-12-27 Duellists on the road, and quarrels where you pick a side
+- `6c90ee3` 2026-12-27 Group fights: monsters come in packs that take turns, and sweeping blows hit them all
+- `b39e084` 2026-12-27 Merge the live walking fix
+- `2e62ee3` 2026-12-27 Phones: the direction pad walks the map, towns and dungeons again
+- `4ef2288` 2026-12-27 History: link the handheld entry
+- `c107c21` 2026-12-27 Phones: the pad walks the map again and the deck looks like a handheld; Flow rings cut right; softer flashes
+- `ab88e99` 2026-12-27 Work in progress: Flow you can see and hear, welcome screen offers cultivation and shrines
+- `9f05087` 2026-12-27 Momentum between fights; swift foes show their combo sooner
+- `97e7d5c` 2026-12-27 Combat review: no more snapping foes or jumping phone picture, closer fights, longer guardians, next foe walks in
+- `e6dcc9c` 2026-12-27 Early road foes last long enough to strike back
+- `52786d0` 2026-12-27 Fix: turning the screen as a fight ends no longer strands the hero on an empty road
+- `a74d183` 2026-12-27 History: hash [skip render]
+- `63ce846` 2026-12-27 Meridian opening, scenes on the open map, pace of both homelands tested
+- `5fcc796` 2026-12-27 Vows and knighting: Cindergard's ranks are earned
+- `741b58f` 2026-12-27 Log cultivation, prayer and open-country fights [skip render]
+- `855dca1` 2026-12-27 Foes across the open country, fought where you stand; veins and shrines on the maps
+- `334b7c3` 2026-12-27 Practice places, cultivation ring, bell prayer and open-country fights
+- `f4af72e` 2026-12-27 Plan: each kingdom grows in its own way
+- `ced59fa` 2026-12-27 Queue: fights across the open world
+- `d6c1618` 2026-12-27 Queue: stay where you are after winning a battle
+- `914d9ac` 2026-12-27 Close the build chat: queue the next deploy, keep the menu testers
+- `a1d8e4b` 2026-12-27 History: link the pause entry
+- `ab9ec92` 2026-12-27 Solo fights pause while a menu is open; menus show in a fight on a sideways phone
+- `9c0be8a` 2026-12-27 History: link the dialogue entry
+- `3701543` 2026-12-27 Dialogue on phones: portrait, typed lines, replies after them
+- `e80c8fd` 2026-12-27 Dialogue with portrait, name plate and typed lines; menus no longer overlap maps, reopen late or lead to the wrong town
+- `dff7662` 2026-12-27 History: hash
+- `f2a9818` 2026-12-27 Every menu on a computer in one window; hero, bag and details on the Equipment page; fairer Paper Pavilion
+- `8653d79` 2026-12-27 History: hash [skip render]
+- `b469e01` 2026-12-27 Duels reward skill: guards, class styles, earned Flow; ready first moves; no box over moves; M closes the World map
+- `d459980` 2026-12-27 Queue: note two old local commits [skip render]
+- `c81b933` 2026-12-27 Queue four new requests, log the deploy, close the build chat [skip render]
+- `c00ceb6` 2026-12-27 Go live: secret realms, creature journal, road guests, errands, duels, music and shared saves lock
+- `8775285` 2026-12-27 Correct where the database is: unknown, not Ohio; first save backup [skip render]
+- `df26dd1` 2026-12-27 History: hash [skip render]
 - `2ec5470` 2026-12-27 Secret realms: six short trials with one rule each; town fights no longer show the last road
 - `bc577e7` 2026-12-26 Ohio server created; what is left to connect it [skip render]
 - `3daaaab` 2026-12-26 History: hash [skip render]

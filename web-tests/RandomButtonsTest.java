@@ -21,7 +21,10 @@ class RandomButtonsTest {
         Map.entry("road_choice",List.of("rescue","scout")),Map.entry("rite",List.of("","blessing","valour")),Map.entry("pet",List.of("dog","cat","none")),Map.entry("order",Ranks.ORDERS),Map.entry("buy_mount",List.of("","horse")),
         Map.entry("combat",List.of("ATTACK","DEFEND","POTION","RUN")),Map.entry("beast",List.of("wolf","hawk","bear")),Map.entry("beast_order",List.of("attack","guard","fetch")),Map.entry("watchfire",List.of("start:0","start:1","start:2","place:0","place:1","place:2","place:3","place:5","place:6","place:8","place:9","place:11","place:13","place:16","place:18","place:20","place:24")),Map.entry("oath",CinderArts.OATHS),Map.entry("story_choice",List.of("reveal","protect")),Map.entry("home_buy",List.of("door:a|b|Emberwick","door:c|d|Cloud Gate")),Map.entry("home_plant",List.of("0:HERBS","1:HERBS","0:FLOWERS","1:FLOWERS")),Map.entry("home_harvest",List.of("0","1")),
         Map.entry("event",List.of("trap:disarm","honey:take","calf:help","trap:leave","sentry:spar")),Map.entry("realm",List.of("lamplighter","glasshouse","crowns:120","crowns","incense","paper","seats:201")),Map.entry("errand",List.of("FORAGING:market","MINING:help","FISHING:scout")),Map.entry("errand_hear",List.of("FORAGING","MINING","FISHING")),Map.entry("festival_claim",List.of("")),Map.entry("breakthrough",List.of("")),
-        Map.entry("travel",List.of("cindergard","ninepeaks","wilds")));
+        Map.entry("vow",List.of("sober","stand","light","road","lance","drop")),Map.entry("knight",List.of("")),
+        Map.entry("practice",List.of("","old-pine","mist-pool","edda","woodcutters")),Map.entry("practice_done",List.of("40","100")),Map.entry("wild",List.of("foe:forest:0","foe:cloudfoot:1","foe:estates:2","scene:wagon:forest","scene:challenger:cloudfoot","shrine:edda","shrine:woodcutters")),
+        Map.entry("travel",List.of("cindergard","ninepeaks","wilds")),
+        Map.entry("gift",List.of("INN:HEARTY","SHOP:KEEN","FRIEND:CALM")),Map.entry("eat",List.of("HEARTY","KEEN","CALM")),Map.entry("claim",List.of("first_steps")));
     private static void ids(Object o,List<String> out){
         if(o instanceof Map<?,?> m)m.forEach((k,v)->{if((k.equals("id")||k.equals("name")||k.equals("area"))&&v!=null)out.add(v.toString());ids(v,out);});else if(o instanceof Collection<?> c)c.forEach(x->ids(x,out));
         else if(o instanceof Equipment e)out.add(e.id());
@@ -41,7 +44,9 @@ class RandomButtonsTest {
         g.player().setLevel(level);g.player().setCoins(20000);g.player().setPotions(5);
         for(var x:Kingdoms.origin(flags).routes()){SubArea a=SubArea.get(x.index());if(a.minLevel()<level)flags.add(a.key());}
         for(Gathering c:Gathering.values())for(int tier=0;tier<3;tier++)c.gain(flags,tier,60);flags.add("crew:FORAGING:2");Homes.buy("door:x|y|Emberwick",g.player(),flags);
-        GameSave s=g.snapshot();g=GameSession.restore(new GameSave(1,s.player(),"TOWN",s.area(),0,0,0,0,0,s.cleared(),flags,s.inventory(),s.equipped(),s.log(),null),r);g.useClock(()->now[0]);
+        for(Cooking c:Cooking.values())flags.add("dish:"+c.name()+":5");
+        GameSave s=g.snapshot();Set<String> cleared=new HashSet<>(s.cleared());if(level>=30&&seed%2==1)for(Area a:Area.values())cleared.add(a.name()); // half the veterans have finished their story: the tower, bounties and rematches open
+        g=GameSession.restore(new GameSave(1,s.player(),"TOWN",s.area(),0,0,0,0,0,cleared,flags,s.inventory(),s.equipped(),s.log(),null),r);g.useClock(()->now[0]);
         GameSave good=g.snapshot();List<String> pool=new ArrayList<>(),ids=new ArrayList<>();int done=0,fighting=0;
         for(int i=0;i<STEPS;i++){
             if(i%25==0){pool.clear();ids.clear();words(g.view(),pool);ids(g.view(),ids);for(Equipment e:g.snapshot().inventory())ids.add(e.id());pool.addAll(List.of("","0","1","-1","999999999999","x:y","::","attack","swing","dodge","charge","out"));}

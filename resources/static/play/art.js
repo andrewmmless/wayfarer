@@ -92,6 +92,7 @@ function backdropName(){
   if(/Heart Demon/i.test(e.name||''))return 'bg-heart-demon';
   if(ROUTE_BG[r.name])return ROUTE_BG[r.name];
   if(/Ashwing|Wyrm/i.test(e.name||''))return 'bg-wyrms-hollow';
+  if(game.wild)return game.area==='CLOUDFOOT_VALLEY'?'bg-misty-stair':AREA_BG[game.area]||'bg-whispering-woods';
   if(inPeaks())return game.area==='CLOUDFOOT_VALLEY'&&r.name?'bg-misty-stair':(AREA_BG[game.area]||'bg-cloud-gate');
   return AREA_BG[game.area]||'bg-whispering-woods';
 }
@@ -202,14 +203,18 @@ function enemyArtName(name,kind){
   return (inPeaks()&&PEAKS_KIND_ART[kind])||KIND_ART[kind]||null;
 }
 /** A friendly duel: the other player's own hero, standing in for a painted enemy. */
-function echoArt(scene,x,y,size){
-  const d=game.duel,s=Math.min(size,64),img=heroArt(scene,x,y,s,d.type,undefined,d.home);if(!img)return null;
+/** Whoever is fought like a hero: a friend's echo, or a duellist met on the road. */
+/** All a hero needs as an opponent: standing, striking, hurt. The other animations are never shown. */
+const duellistArt=d=>{const A=heroAnim(d.type,d.home);return [heroArtName(d.type,false,d.home),A.attack,A.hurt,heroReferenceName(d.type,d.home)].filter(Boolean);};
+const heroFoe=()=>game.duel?.on?game.duel:game.wild?.duellist||null;
+function echoArt(scene,x,y,size,d=heroFoe()){
+  const s=Math.min(size,64),img=heroArt(scene,x,y,s,d.type,undefined,d.home);if(!img)return null;
   const A=heroAnim(d.type,d.home),frames=[null,['attack',0],['attack',2],['hurt',0]];let shown=0;
   img.noWalk=true;img.stance='side';img.rest();img.animated=true;img.artName='hero';
   img.pose=i=>{if(i===shown||!img.active)return;shown=i;const f=frames[i];if(f&&artReady(scene,A[f[0]]))artPose(img,A[f[0]],f[1],img.artH,s/2);else img.rest();};
   return img;
 }
-const enemyArtAll=(name,kind)=>{if(game.duel?.on)return heroArtAll(game.duel.type,game.duel.home);const n=enemyArtName(name,kind);return n?[n,n+'-anim4']:[];};
+const enemyArtAll=(name,kind)=>{const d=heroFoe();if(d)return duellistArt(d);const n=enemyArtName(name,kind);return n?[n,n+'-anim4']:[];};
 // Painted enemies. With a 4-frame strip (idle, wind-up, strike, hurt) img.pose(0..3) shows a frame; strips face right.
 // Single pictures face left. Either way setFlipX(true) means "face left", as with the old tiles.
 function enemyArt(scene,x,y,n,size){
@@ -324,6 +329,7 @@ const townTileNames=()=>[...new Set(Object.values(TOWN_TILES).map(t=>t[0]))].fil
 const PORTRAITS=[[/Haneul/,'elder-haneul'],[/Yeon/,'senior-sister-yeon'],[/Sook/,'granny-sook'],[/Merchant Dal|\bDal\b/,'merchant-dal'],[/Porter Gu|\bGu\b/,'porter-gu'],[/Dok\b/,'little-dok'],
   [/Swordsman/,'swordsman'],[/Elin/,'captain-elin'],[/Tessa/,'tessa-reed'],[/Cedric/,'cedric-ashford'],[/Rowan/,'rowan-flint'],[/Monarch|the King\b|the Queen\b|Majesty/,'monarch']];
 function portraitFor(title,body){
+  if((game.scenes||[]).some(s=>s.title===title))return ''; // a scene on the road is told, not spoken: nobody's face belongs to it
   const t=String(title||''),b=String(body||'').slice(0,40);
   for(const [re,n] of PORTRAITS)if(re.test(t)||re.test(b.split(/[:‘']/)[0])){const loud=/!|\?‘|angry|furious|laugh/i.test(body||'');return 'portrait-'+n+(loud&&artOk('portrait-'+n+'-2')?'-2':'');}
   return null;

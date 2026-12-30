@@ -12,7 +12,7 @@ public enum RouteHazard {
     FLOOD("Rising water","The water rises every other round. You lose 1% of your maximum health per level, up to 4. Opening a sluice drains it. It also drains between fights.","Open a sluice",true),
     RITUAL("Ritual braziers","Braziers ward the enemy: it takes half damage until you douse one in that fight.","Douse a brazier",true),
     THIN_AIR("Thin air","You recover only half the usual resource between rounds up here. Defending recovers twice as much. Camp supplies restore 10 resource.","Share camp supplies",true),
-    SIEGE("Siege","Each stop is a wave of three weaker attackers. Bracing the barricade guards you for two rounds.","Brace the barricade",false),
+    SIEGE("Siege","At each stop three weaker attackers come at once. Bracing the barricade guards you for two rounds.","Brace the barricade",false),
     COMPANY("The company fights with you","Elin and Tessa strike every round. Each Heavy strike you do not dodge or Defend wounds one of them; after three wounds they fall back. Rallying heals a wound.","Rally the company",true);
 
     public final String title,rule,action;
@@ -21,6 +21,8 @@ public enum RouteHazard {
     RouteHazard(String title,String rule,String action,boolean onBoss){this.title=title;this.rule=rule;this.action=action;this.onBoss=onBoss;}
     /** The hazard a route names in its kingdom data file. */
     public static RouteHazard of(int route){return valueOf(KingdomData.routes().get(route).hazard());}
+    /** Whether foes may come together here. Not where the fight races a clock (convoy, lamps); a siege brings its own three (Pack.siege). */
+    boolean allowsPacks(){return this!=CONVOY&&this!=LAMPS&&this!=SIEGE;}
     public boolean active(boolean boss){return !boss||onBoss;}
     public boolean hasAction(){return !action.isEmpty();}
 
@@ -115,7 +117,7 @@ public enum RouteHazard {
             case FLOOD -> "Water level "+value(flags,"water",0)+"/4";
             case RITUAL -> value(flags,"worked",0)>0?"Ward broken":"Enemy warded: half damage";
             case THIN_AIR -> "Half resource between rounds";
-            case SIEGE -> "Wave "+value(flags,"wave",1)+"/3";
+            case SIEGE -> Pack.on(flags)?"Attackers left: "+(1+Pack.waiting(flags).size()):"Wave "+value(flags,"wave",1)+"/3";
             case COMPANY -> value(flags,"wounds",0)>=3?"The company has fallen back":"Company wounds "+value(flags,"wounds",0)+"/3";
         };
     }

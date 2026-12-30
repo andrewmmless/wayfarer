@@ -12,7 +12,8 @@ public class GameController {
     public record Registration(String username,String password) {}
     public record Creation(String name,String playerClass,Long generation,String homeland) {public Creation {if(generation==null)generation=0L;}}
     public record Beat(Long generation) {public Beat {if(generation==null)generation=0L;}}
-    public record Command(long version,String action,String value,Long generation) {public Command {if(generation==null)generation=0L;}}
+    /** brief: the page asks for the short answer to a move in a live fight. Pages from before it get the whole one. */
+    public record Command(long version,String action,String value,Long generation,Boolean brief) {public Command {if(generation==null)generation=0L;if(brief==null)brief=false;}}
     @GetMapping("/health") public Map<String,String> health() {return Map.of("status","ok");}
     @GetMapping("/api/csrf") public Map<String,String> csrf(CsrfToken token) {return Map.of("headerName",token.getHeaderName(),"token",token.getToken());}
     @GetMapping("/api/me") public Map<String,Object> me(Principal principal) {return principal==null?Map.of("signedIn",false):Map.of("signedIn",true,"username",principal.getName());}
@@ -21,7 +22,7 @@ public class GameController {
     @GetMapping("/api/game") public Map<String,Object> game(Principal principal) {return games.load(principal.getName());}
     @GetMapping("/api/journal") public List<Map<String,Object>> journal(Principal principal) {return games.journal(principal.getName());}
     @PostMapping("/api/character") public Map<String,Object> create(Principal principal,@RequestBody Creation body) {return games.create(principal.getName(),body.name(),body.playerClass(),body.generation(),body.homeland());}
-    @PostMapping("/api/command") public Map<String,Object> command(Principal principal,@RequestBody Command body) {return games.command(principal.getName(),body.version(),body.action(),body.value(),body.generation());}
+    @PostMapping("/api/command") public Map<String,Object> command(Principal principal,@RequestBody Command body) {return games.command(principal.getName(),body.version(),body.action(),body.value(),body.generation(),body.brief());}
     @PostMapping("/api/playtime") public Map<String,Object> playtime(Principal principal,@RequestBody Beat body) {return games.beat(principal.getName(),body.generation());}
     @GetMapping("/api/export") public ResponseEntity<String> export(Principal principal) {
         return ResponseEntity.ok().header(HttpHeaders.CONTENT_DISPOSITION,"attachment; filename=wayfarer-save.json").contentType(MediaType.APPLICATION_JSON).body(games.export(principal.getName()));

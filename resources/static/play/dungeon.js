@@ -12,7 +12,7 @@ class DungeonScene extends Phaser.Scene{
   preload(){
     kload(this);
     this.dk=party.enemy?enemyKind(party.enemy.name):'golem';
-    if(party.members)artNeed(this,[dungeonBg(),...party.members.flatMap(m=>heroArtAll(m.type,m.home)),...(party.enemy?enemyArtAll(party.enemy.name,this.dk):[]),...(party.supportEnemy?enemyArtAll(party.supportEnemy.name,'cultist'):[]),'fx-dodge-trail','fx-dust-step','ui-telegraph-ring','ui-damage-digits','enemy-elite-glow','ui-flow-pips']);
+    if(party.members)artNeed(this,[dungeonBg(),...party.members.flatMap(m=>heroArtAll(m.type,m.home)),...(party.enemy?enemyArtAll(party.enemy.name,this.dk):[]),...(party.supportEnemy?enemyArtAll(party.supportEnemy.name,secondKind()):[]),'fx-dodge-trail','fx-dust-step','ui-telegraph-ring','ui-damage-digits','enemy-elite-glow','ui-flow-pips']);
     if(this.dk==='dragon'&&!this.textures.exists('enemy-dragon'))this.load.svg('enemy-dragon','/play/art/enemy-dragon.svg',{width:600,height:340});
   }
   mv(action,value){
@@ -224,7 +224,7 @@ class DungeonScene extends Phaser.Scene{
     if(support.health===0)this.targetSlot='primary';
     this.enemyLabels={};
     for(const [slot,enemy,x,kind,size] of [
-      ['primary',primary,578,enemyKind(primary.name),155],['support',support,758,'cultist',125]
+      ['primary',primary,578,enemyKind(primary.name),155],['support',support,758,secondKind(),125]
     ]){
       const name=this.add.text(x,194,enemy.name,{fontFamily:UFONT,fontSize:'17px',color:'#f4d9b5',
         stroke:'#231a2b',strokeThickness:3}).setOrigin(.5).setDepth(30);
@@ -348,7 +348,7 @@ class DungeonScene extends Phaser.Scene{
           destination='pack';
         }
       }
-      this.scene.start(destination);
+      if(destination==='town')homeScene(this);else this.scene.start(destination); // home is wherever your homeland is, not the old capital screen
       return true;
     }catch(e){
       flash(e.message);
@@ -399,7 +399,7 @@ class DungeonScene extends Phaser.Scene{
           if(guild.placed?.wall!==id){
             guild=await api('/api/social',{version:guild.version,action:'place',value:id});
           }
-          this.registry.set('guildRoom',{guild,from:'town'});
+          this.registry.set('guildRoom',{guild,from:'map'});
           await this.leave('guild-room');
         }catch(e){
           flash(e.message);

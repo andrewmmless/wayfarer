@@ -145,6 +145,7 @@ class TownScene extends Phaser.Scene{
     this.cameras.main.fadeOut(220,0,0,0);this.cameras.main.once('camerafadeoutcomplete',()=>this.scene.start('map'));
   }
   openPack(){
+    if(MenuWindow.able()){this.openNow();showScreen(this,'gear');return;}
     this.registry.set('resume',{k:this.sys.settings.key,x:this.hero.x,y:this.hero.y});
     this.registry.set('packFrom',this.sys.settings.key);
     this.scene.start('pack');
@@ -380,13 +381,13 @@ class TownScene extends Phaser.Scene{
       html=head('Captain Elin Ward','frontier company',conv?esc(st.text):'Your orders are on the kingdom map. Go to the gate when you are ready.')+(conv?b('t-s',esc(st.button||'Speak'),!town):'');
       binds=[['t-s',()=>this.act('story',st.action,'You speak with the Captain.')]];
       if(town && timberline() && !timberlineRestored()){
-        html+='<p>Emberwick is waiting on its grain wagons. Find Elder Marl at the village green.</p>'+b('t-hearthglen','Mark Emberwick on the map',false,false);
+        html+='<p>Emberwick is waiting on its grain wagons. Find Elder Marl in Emberwick’s chapel.</p>'+b('t-hearthglen','Mark Emberwick on the map',false,false);
         binds.push(['t-hearthglen',()=>{
           this.registry.set('roadDestination','V_hearthglen');
           const gate=(this.places||[]).find(place=>place.id==='gate');
           this.game.events.emit('uiClose');
           if(gate){this.target={x:gate.x,y:gate.y+70};flash('Follow the avenue to King’s Gate.');}
-          else flash('Emberwick is marked on your map. Take the road east from the capital.');
+          else flash('Emberwick is marked on your map. Leave the keep and follow the marker.');
         }]);
       }
       }

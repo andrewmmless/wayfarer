@@ -8,14 +8,14 @@
     "Supabase (Postgres)",
     "Render"
   ],
-  "generated": "2026-12-27",
+  "generated": "2026-12-28",
   "stats": {
-    "commits": 639,
-    "activeDays": 15,
+    "commits": 710,
+    "activeDays": 16,
     "firstCommit": "2026-08-24",
-    "lastCommit": "2026-12-27",
-    "linesOfCode": 16921,
-    "testLines": 4947,
+    "lastCommit": "2026-12-28",
+    "linesOfCode": 18413,
+    "testLines": 5601,
     "regions": 4,
     "routes": 12,
     "classes": 4
@@ -1660,6 +1660,110 @@
       "date": "2026-12-26"
     },
     {
+      "title": "You stay where you were",
+      "commit": "00c0de0",
+      "tags": [
+        "interface",
+        "world"
+      ],
+      "text": "After a road, a duel or a trial you come back to the spot you left, not to your home town. Only a defeat still carries you home.",
+      "date": "2026-12-27"
+    },
+    {
+      "title": "More monsters, and sieges against several",
+      "commit": "34ad688",
+      "tags": [
+        "combat",
+        "world",
+        "new"
+      ],
+      "text": "More kinds of foe roam the open country, and some packs bring one of another kind: bandits an archer, pirates a harpooner, cultists an assassin. Sieges and held lines are now fought against three at once. Every co-op dungeon opens against two. And beasts and bandits are at each other on the roads: pick a side.",
+      "date": "2026-12-27"
+    },
+    {
+      "title": "Packs, duellists and quarrels",
+      "commit": "af88707",
+      "tags": [
+        "combat",
+        "world",
+        "new"
+      ],
+      "text": "Wolves, goblins and bandits now come at you two or three at once; a charged strike hits them all. Martial artists wait on the road for a real duel, with guards to break. And when two of them are already fighting, you choose whose side to take.",
+      "date": "2026-12-27"
+    },
+    {
+      "title": "Closer fights, Flow you can feel, and a proper handheld",
+      "commit": "c107c21",
+      "tags": [
+        "combat",
+        "phone",
+        "new"
+      ],
+      "text": "Fights are seen from closer up, foes move without jumping about, and guardians last long enough to learn. Every strike now sends a spark into your Flow; fill it, then let it go. On phones the buttons look and press like a real handheld, and the direction pad walks the map again.",
+      "date": "2026-12-27"
+    },
+    {
+      "title": "Vows, meridians and trouble on the road",
+      "commit": "63ce846",
+      "tags": [
+        "progression",
+        "world",
+        "new"
+      ],
+      "text": "In Cindergard, swear a vow at a lit shrine and be knighted for keeping your word. In the Nine Peaks, open your meridians before you face your Heart Demon. And keep your eyes open out there: robbed wagons, quiet towers and folded hands are waiting along the way.",
+      "date": "2026-12-27"
+    },
+    {
+      "title": "Two lands, two ways to grow",
+      "commit": "855dca1",
+      "tags": [
+        "world",
+        "progression",
+        "new"
+      ],
+      "text": "In the Nine Peaks, sit down in the open or at a spirit vein and guide your qi round your body. In Cindergard, win back dark shrines and answer their bells in prayer. And the open country is alive: beasts and bandits roam every region, and you fight them right where you stand.",
+      "date": "2026-12-27"
+    },
+    {
+      "title": "Fights can be paused",
+      "commit": "ab9ec92",
+      "tags": [
+        "combat",
+        "interface"
+      ],
+      "text": "Opening any menu in a solo fight now stops it, and it carries on exactly where it was. On a phone held sideways, menus opened in a fight used to stay invisible while the foe kept hitting you.",
+      "date": "2026-12-27"
+    },
+    {
+      "title": "People talk like people",
+      "commit": "3701543",
+      "tags": [
+        "interface",
+        "story"
+      ],
+      "text": "Conversations now show a large portrait and a name, with the words arriving a few sentences at a time and your replies after them, on computers and phones. Menus no longer cover the map, and leaving a dungeon party takes you home to your own land.",
+      "date": "2026-12-27"
+    },
+    {
+      "title": "Menus worth opening",
+      "commit": "f2a9818",
+      "tags": [
+        "interface"
+      ],
+      "text": "Every menu on a computer now opens in one clear window: your hero beside the main list, tabs for every page, and an equipment page with worn gear, a filtered bag and a straight comparison before you change anything.",
+      "date": "2026-12-27"
+    },
+    {
+      "title": "Duels worth winning",
+      "commit": "b469e01",
+      "tags": [
+        "combat",
+        "social"
+      ],
+      "text": "The other hero now fights like their class and raises a guard that turns plain strikes aside. Break it with a charged strike or a technique, dodge the heavy blows, and earn Flow by fighting well. Every fight also starts with enough Flow to use a first technique at once.",
+      "date": "2026-12-27"
+    },
+    {
       "title": "Secret realms",
       "commit": "2ec5470",
       "tags": [
@@ -1668,6 +1772,96 @@
       ],
       "text": "Six short trials hide behind the roads you have cleared: beat a burning candle, survive a house of glass, or choose which of three keepers to face first. Nothing is lost if you fall. Look under Menu, Adventure tools.",
       "date": "2026-12-27"
+    },
+    {
+      "title": "Clearer first steps in Cindergard",
+      "commit": "11b4df3",
+      "tags": [
+        "interface",
+        "story"
+      ],
+      "text": "Buying or accepting inside a building no longer errors, the message about Emberwick no longer sends you the wrong way, and the tracker changes once you are on the road.",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "Start the story starts the story",
+      "commit": "7850887",
+      "tags": [
+        "interface",
+        "story"
+      ],
+      "text": "On a new Cindergard hero the welcome sheet now closes when you choose Start the story, so you can walk to Captain Elin.",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "Your first fight shows you how to strike",
+      "commit": "bc0d6fc",
+      "tags": [
+        "combat",
+        "interface"
+      ],
+      "text": "A new hero is now told how to strike before anything cleverer. A heavy blow about to land still warns you to dodge first.",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "The long table",
+      "commit": "7255d5e",
+      "tags": [
+        "social",
+        "new"
+      ],
+      "text": "Guilds can lay a feast: bring cooked dishes to the long table in the guild menu, and when four are down every member may take a helping as their next meal.",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "Stone and wood books",
+      "commit": "b8505de",
+      "tags": [
+        "world",
+        "new"
+      ],
+      "text": "Mining and foraging now have their own finds in every season, like the fish book. Strike or cut on the cue to get them.",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "Pick up where you stood",
+      "commit": "8598c78",
+      "tags": [
+        "interface",
+        "world"
+      ],
+      "text": "Reload the page, or let your phone close it, and you come back to the same spot on the map.",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "Get up whenever you like",
+      "commit": "4ff33fb",
+      "tags": [
+        "interface",
+        "phone"
+      ],
+      "text": "On a phone, the Menu button now ends a cultivation or prayer sitting early.",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "The fish book",
+      "commit": "0d0c623",
+      "tags": [
+        "world",
+        "new"
+      ],
+      "text": "Each water now has its own fish in every season. Reel on the bite to land it: twelve to find over a year of seasons, with coins for each new one. No luck involved, and a season you miss comes round again.",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "Small snags on phones and hero slots",
+      "commit": "762457c",
+      "tags": [
+        "interface",
+        "phone"
+      ],
+      "text": "The direction pad no longer spills onto the Menu button when a fight has a lot to say, and the new-hero screen now shows the way back to your other heroes.",
+      "date": "2026-12-28"
     }
   ],
   "next": [
@@ -4874,6 +5068,361 @@
       "hash": "2ec5470",
       "date": "2026-12-27",
       "subject": "Secret realms: six short trials with one rule each; town fights no longer show the last road"
+    },
+    {
+      "hash": "df26dd1",
+      "date": "2026-12-27",
+      "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "8775285",
+      "date": "2026-12-27",
+      "subject": "Correct where the database is: unknown, not Ohio; first save backup [skip render]"
+    },
+    {
+      "hash": "c00ceb6",
+      "date": "2026-12-27",
+      "subject": "Go live: secret realms, creature journal, road guests, errands, duels, music and shared saves lock"
+    },
+    {
+      "hash": "c81b933",
+      "date": "2026-12-27",
+      "subject": "Queue four new requests, log the deploy, close the build chat [skip render]"
+    },
+    {
+      "hash": "d459980",
+      "date": "2026-12-27",
+      "subject": "Queue: note two old local commits [skip render]"
+    },
+    {
+      "hash": "b469e01",
+      "date": "2026-12-27",
+      "subject": "Duels reward skill: guards, class styles, earned Flow; ready first moves; no box over moves; M closes the World map"
+    },
+    {
+      "hash": "8653d79",
+      "date": "2026-12-27",
+      "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "f2a9818",
+      "date": "2026-12-27",
+      "subject": "Every menu on a computer in one window; hero, bag and details on the Equipment page; fairer Paper Pavilion"
+    },
+    {
+      "hash": "dff7662",
+      "date": "2026-12-27",
+      "subject": "History: hash"
+    },
+    {
+      "hash": "e80c8fd",
+      "date": "2026-12-27",
+      "subject": "Dialogue with portrait, name plate and typed lines; menus no longer overlap maps, reopen late or lead to the wrong town"
+    },
+    {
+      "hash": "3701543",
+      "date": "2026-12-27",
+      "subject": "Dialogue on phones: portrait, typed lines, replies after them"
+    },
+    {
+      "hash": "9c0be8a",
+      "date": "2026-12-27",
+      "subject": "History: link the dialogue entry"
+    },
+    {
+      "hash": "ab9ec92",
+      "date": "2026-12-27",
+      "subject": "Solo fights pause while a menu is open; menus show in a fight on a sideways phone"
+    },
+    {
+      "hash": "a1d8e4b",
+      "date": "2026-12-27",
+      "subject": "History: link the pause entry"
+    },
+    {
+      "hash": "914d9ac",
+      "date": "2026-12-27",
+      "subject": "Close the build chat: queue the next deploy, keep the menu testers"
+    },
+    {
+      "hash": "d6c1618",
+      "date": "2026-12-27",
+      "subject": "Queue: stay where you are after winning a battle"
+    },
+    {
+      "hash": "ced59fa",
+      "date": "2026-12-27",
+      "subject": "Queue: fights across the open world"
+    },
+    {
+      "hash": "f4af72e",
+      "date": "2026-12-27",
+      "subject": "Plan: each kingdom grows in its own way"
+    },
+    {
+      "hash": "334b7c3",
+      "date": "2026-12-27",
+      "subject": "Practice places, cultivation ring, bell prayer and open-country fights"
+    },
+    {
+      "hash": "855dca1",
+      "date": "2026-12-27",
+      "subject": "Foes across the open country, fought where you stand; veins and shrines on the maps"
+    },
+    {
+      "hash": "741b58f",
+      "date": "2026-12-27",
+      "subject": "Log cultivation, prayer and open-country fights [skip render]"
+    },
+    {
+      "hash": "5fcc796",
+      "date": "2026-12-27",
+      "subject": "Vows and knighting: Cindergard's ranks are earned"
+    },
+    {
+      "hash": "63ce846",
+      "date": "2026-12-27",
+      "subject": "Meridian opening, scenes on the open map, pace of both homelands tested"
+    },
+    {
+      "hash": "a74d183",
+      "date": "2026-12-27",
+      "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "52786d0",
+      "date": "2026-12-27",
+      "subject": "Fix: turning the screen as a fight ends no longer strands the hero on an empty road"
+    },
+    {
+      "hash": "e6dcc9c",
+      "date": "2026-12-27",
+      "subject": "Early road foes last long enough to strike back"
+    },
+    {
+      "hash": "97e7d5c",
+      "date": "2026-12-27",
+      "subject": "Combat review: no more snapping foes or jumping phone picture, closer fights, longer guardians, next foe walks in"
+    },
+    {
+      "hash": "9f05087",
+      "date": "2026-12-27",
+      "subject": "Momentum between fights; swift foes show their combo sooner"
+    },
+    {
+      "hash": "ab88e99",
+      "date": "2026-12-27",
+      "subject": "Work in progress: Flow you can see and hear, welcome screen offers cultivation and shrines"
+    },
+    {
+      "hash": "c107c21",
+      "date": "2026-12-27",
+      "subject": "Phones: the pad walks the map again and the deck looks like a handheld; Flow rings cut right; softer flashes"
+    },
+    {
+      "hash": "4ef2288",
+      "date": "2026-12-27",
+      "subject": "History: link the handheld entry"
+    },
+    {
+      "hash": "2e62ee3",
+      "date": "2026-12-27",
+      "subject": "Phones: the direction pad walks the map, towns and dungeons again"
+    },
+    {
+      "hash": "b39e084",
+      "date": "2026-12-27",
+      "subject": "Merge the live walking fix"
+    },
+    {
+      "hash": "6c90ee3",
+      "date": "2026-12-27",
+      "subject": "Group fights: monsters come in packs that take turns, and sweeping blows hit them all"
+    },
+    {
+      "hash": "af88707",
+      "date": "2026-12-27",
+      "subject": "Duellists on the road, and quarrels where you pick a side"
+    },
+    {
+      "hash": "34802de",
+      "date": "2026-12-27",
+      "subject": "History: link the packs entry"
+    },
+    {
+      "hash": "af2aff1",
+      "date": "2026-12-27",
+      "subject": "Packs on the named roads"
+    },
+    {
+      "hash": "7be586e",
+      "date": "2026-12-27",
+      "subject": "Ten more road scenes: gangs, duellists and quarrels; ground and duels load sooner"
+    },
+    {
+      "hash": "660f25a",
+      "date": "2026-12-27",
+      "subject": "Sieges and held lines are fought against several at once"
+    },
+    {
+      "hash": "75ffde6",
+      "date": "2026-12-27",
+      "subject": "Co-op: Flow rings are no longer hidden by the log, and the phone deck shows Flow"
+    },
+    {
+      "hash": "3d07553",
+      "date": "2026-12-27",
+      "subject": "The first fight in a country opens sooner: its pictures are fetched when a foe is in sight"
+    },
+    {
+      "hash": "34ad688",
+      "date": "2026-12-27",
+      "subject": "More kinds of foe in the open, packs of two kinds, and nobody off the edge of a phone"
+    },
+    {
+      "hash": "e0e08af",
+      "date": "2026-12-27",
+      "subject": "History: point the new entry at its commit"
+    },
+    {
+      "hash": "4a80050",
+      "date": "2026-12-27",
+      "subject": "Every co-op dungeon opens against two, and the second foe's blow can be read and dodged"
+    },
+    {
+      "hash": "a515ac9",
+      "date": "2026-12-27",
+      "subject": "Fights use a quarter of the data: a move no longer brings back what a blow cannot change"
+    },
+    {
+      "hash": "2dfc19f",
+      "date": "2026-12-27",
+      "subject": "Brawls on the road: beasts and bandits already at it, and you pick a side"
+    },
+    {
+      "hash": "74552ac",
+      "date": "2026-12-27",
+      "subject": "Whoever you side with fights beside you; close the building chat"
+    },
+    {
+      "hash": "2897c44",
+      "date": "2026-12-27",
+      "subject": "Merge the pause fix"
+    },
+    {
+      "hash": "00c0de0",
+      "date": "2026-12-27",
+      "subject": "You stay where you were after a fight"
+    },
+    {
+      "hash": "9e14f69",
+      "date": "2026-12-27",
+      "subject": "History: link the stay-put entry [skip render]"
+    },
+    {
+      "hash": "ee39e54",
+      "date": "2026-12-28",
+      "subject": "A way back to your other heroes from the new-hero screen"
+    },
+    {
+      "hash": "762457c",
+      "date": "2026-12-28",
+      "subject": "Phones: the direction pad stays clear of the Menu row"
+    },
+    {
+      "hash": "8938576",
+      "date": "2026-12-28",
+      "subject": "History: link the phone entry [skip render]"
+    },
+    {
+      "hash": "0d0c623",
+      "date": "2026-12-28",
+      "subject": "The fish book: each water has its own fish each season"
+    },
+    {
+      "hash": "4c34295",
+      "date": "2026-12-28",
+      "subject": "History: link the fish book entry [skip render]"
+    },
+    {
+      "hash": "4ff33fb",
+      "date": "2026-12-28",
+      "subject": "Phones: Menu gets you up from a sitting; random testers know the sitting screen"
+    },
+    {
+      "hash": "9bb3628",
+      "date": "2026-12-28",
+      "subject": "History: link the sitting entry [skip render]"
+    },
+    {
+      "hash": "cb65360",
+      "date": "2026-12-28",
+      "subject": "Release the 2026-12-28 batch"
+    },
+    {
+      "hash": "8598c78",
+      "date": "2026-12-28",
+      "subject": "The map remembers your spot across a reload"
+    },
+    {
+      "hash": "f04b7cd",
+      "date": "2026-12-28",
+      "subject": "History: link the reload entry"
+    },
+    {
+      "hash": "ea9c57b",
+      "date": "2026-12-28",
+      "subject": "The random-button test reaches the tower, bounties and gifts"
+    },
+    {
+      "hash": "7e211db",
+      "date": "2026-12-28",
+      "subject": "Queue: where non-stop building stands [skip render]"
+    },
+    {
+      "hash": "b8505de",
+      "date": "2026-12-28",
+      "subject": "Season finds for mining and foraging"
+    },
+    {
+      "hash": "a3785df",
+      "date": "2026-12-28",
+      "subject": "History: link Stone and wood books"
+    },
+    {
+      "hash": "7255d5e",
+      "date": "2026-12-28",
+      "subject": "A guild feast at the long table"
+    },
+    {
+      "hash": "ebf61a0",
+      "date": "2026-12-28",
+      "subject": "History: link The long table"
+    },
+    {
+      "hash": "bc0d6fc",
+      "date": "2026-12-28",
+      "subject": "A strike prompt for the very first fight"
+    },
+    {
+      "hash": "4f1f6ef",
+      "date": "2026-12-28",
+      "subject": "History: link Your first fight shows you how to strike"
+    },
+    {
+      "hash": "7850887",
+      "date": "2026-12-28",
+      "subject": "Start the story closes the welcome sheet"
+    },
+    {
+      "hash": "9abb6a0",
+      "date": "2026-12-28",
+      "subject": "History: link Start the story starts the story"
+    },
+    {
+      "hash": "11b4df3",
+      "date": "2026-12-28",
+      "subject": "First-session snags: building errors, Emberwick directions, road tracker"
     }
   ]
 }

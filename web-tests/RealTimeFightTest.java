@@ -53,7 +53,7 @@ class RealTimeFightTest {
     }
     @Test void aTwoHitComboNeedsTwoDodges(){
         Enemy e=new Enemy("Test Raider",10,400,12,2,1,2,10,10);
-        assertEquals(Enemy.Move.FRENZY,e.move(2),"plain foes past the first region mix in a combo");assertEquals(Enemy.Move.ATTACK,e.move(1));
+        assertEquals(Enemy.Move.FRENZY,e.move(1),"plain foes past the first region mix in a combo");assertEquals(Enemy.Move.ATTACK,e.move(2));
         Player p=new Warrior("Combo Tester");CombatEngine c=new CombatEngine(p,e,new Random(4));
         c.enemyBeat(false,false,0);c.enemyBeat(false,false,0); // rounds 0 and 1: plain attacks
         int hp=p.getHealth();CombatResult first=c.enemyFirstSwing(true);
@@ -83,7 +83,8 @@ class RealTimeFightTest {
     @Test void abilitiesUseSecondsAndClassicCommandsStillWork(){
         GameSession g=disciple(PlayerClass.MAGE,2);g.command("tutorial","");g.command("act","tick");
         Ability a=g.player().getAvailableAbilities().get(0);
-        assertThrows(IllegalArgumentException.class,()->g.command("act","ability:"+a.id()),"a technique needs Flow first");
+        g.command("act","charge");now+=RealTime.CHARGE_LOCK;
+        assertThrows(IllegalArgumentException.class,()->g.command("act","ability:"+a.id()),"a technique needs Flow, and the opening one is spent");
         g.command("act","swing");now+=RealTime.SWING;assertEquals(1,((Number)act(g).get("flow")).intValue(),"a landed swing builds one Flow");
         g.command("act","ability:"+a.id());assertEquals(0,((Number)act(g).get("flow")).intValue(),"the technique spent it");
         assertTrue(ms(act(g),"swingIn")>0);

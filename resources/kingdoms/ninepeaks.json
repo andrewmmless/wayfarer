@@ -22,6 +22,162 @@
     "resource": "Insight",
     "gather": "Win fights (+1), beat bosses (+3), meditate at the teahouse (+3 once per trip)."
   },
+  "practice": {
+    "kind": "qi",
+    "verb": "Cultivate",
+    "place": "spirit vein",
+    "anywhere": true,
+    "begin": "You sit, close your eyes and find the first thread of qi.",
+    "clear": "The qi runs clear.",
+    "steady": "The qi runs steady.",
+    "poor": "The qi scatters, and you gather what you can.",
+    "unsettled": "Your qi has not settled.",
+    "spent": "This vein is thin from last time. Sit somewhere else first.",
+    "ready": "Your qi has settled. You can cultivate again.",
+    "places": [
+      {
+        "id": "old-pine",
+        "name": "Old Pine Ledge",
+        "area": "CLOUDFOOT_VALLEY",
+        "at": [
+          472,
+          176
+        ],
+        "text": "The pine leans over nothing. Nine generations of disciples have worn a seat into its root."
+      },
+      {
+        "id": "mist-pool",
+        "name": "Mist Pool",
+        "area": "CLOUDFOOT_VALLEY",
+        "at": [
+          520,
+          140
+        ],
+        "text": "The mist here moves in when you breathe in, and out when you breathe out."
+      },
+      {
+        "id": "quiet-bamboo",
+        "name": "The Quiet Bamboo",
+        "area": "CLOUDFOOT_VALLEY",
+        "at": [
+          515,
+          85
+        ],
+        "text": "The whole grove sways. Not one leaf makes a sound."
+      },
+      {
+        "id": "green-stone",
+        "name": "Green Water Stone",
+        "area": "JADE_RIVER_GORGES",
+        "at": [
+          560,
+          185
+        ],
+        "text": "A flat stone, warm in winter. The river bends round it as if it were asked to."
+      },
+      {
+        "id": "echo-gorge",
+        "name": "Echo Gorge",
+        "area": "JADE_RIVER_GORGES",
+        "at": [
+          600,
+          85
+        ],
+        "text": "Your heartbeat comes back from the far wall, half a beat slower. It is right. You are not."
+      },
+      {
+        "id": "eel-rest",
+        "name": "Heron Shallows",
+        "area": "JADE_RIVER_GORGES",
+        "at": [
+          575,
+          235
+        ],
+        "text": "A heron has stood here since morning. It is better at this than you are."
+      },
+      {
+        "id": "sword-cliff",
+        "name": "The Cut Cliff",
+        "area": "SECT_PEAKS",
+        "at": [
+          640,
+          200
+        ],
+        "text": "One stroke, forty feet long, made by someone who was thinking of something else."
+      },
+      {
+        "id": "plum-terrace",
+        "name": "Snow Plum Terrace",
+        "area": "SECT_PEAKS",
+        "at": [
+          680,
+          90
+        ],
+        "text": "The plum flowers in snow. Nobody planted it."
+      },
+      {
+        "id": "under-bell",
+        "name": "Under the Bell Rock",
+        "area": "SECT_PEAKS",
+        "at": [
+          690,
+          215
+        ],
+        "text": "The great bell cannot be heard here, only felt, low in the ribs."
+      },
+      {
+        "id": "cloudbreak",
+        "name": "Cloudbreak Shelf",
+        "area": "HEAVENS_RIDGE",
+        "at": [
+          725,
+          165
+        ],
+        "text": "Above the last cloud. It is very hard to be angry up here."
+      },
+      {
+        "id": "lightning-tree",
+        "name": "The Lightning Tree",
+        "area": "HEAVENS_RIDGE",
+        "at": [
+          748,
+          75
+        ],
+        "text": "Struck a hundred times and still in leaf. The air tastes of iron."
+      },
+      {
+        "id": "first-seat",
+        "name": "The First Seat",
+        "area": "HEAVENS_RIDGE",
+        "at": [
+          742,
+          220
+        ],
+        "text": "Two hollows in the rock, knee and knee. The first cultivator sat here, before there was a word for it."
+      }
+    ]
+  },
+  "wild": [
+    {"id": "cloudfoot", "biome": "Cloudfoot Valley", "area": "CLOUDFOOT_VALLEY", "min": 1, "max": 15, "foes": ["Mountain Wolf", "Black Wind Bandit", "Bamboo Boar", "Fox Spirit", "Black Wind Archer", "Mountain Bear", "Cliff Spider", "Stone Guardian Lion"], "packs": {"Mountain Wolf": 3, "Black Wind Bandit": 3, "Black Wind Archer": 2, "Cliff Spider": 3}, "with": {"Black Wind Bandit": "Black Wind Archer"}},
+    {"id": "gorges", "biome": "Jade River Gorges", "area": "JADE_RIVER_GORGES", "min": 16, "max": 30, "foes": ["River Pirate", "Cliff Ape", "Marsh Toad", "Pirate Harpooner", "Jade Water Serpent", "Venom Moth Swarm"], "packs": {"River Pirate": 3, "Cliff Ape": 2, "Marsh Toad": 2, "Pirate Harpooner": 2, "Venom Moth Swarm": 3}, "with": {"River Pirate": "Pirate Harpooner"}},
+    {"id": "peaks", "biome": "The Sect Peaks", "area": "SECT_PEAKS", "min": 31, "max": 45, "foes": ["Ashen Moon Cultist", "Hungry Ghost", "Corrupted Monk", "Sword Puppet", "Moon Assassin", "Lotus Thrall"], "packs": {"Ashen Moon Cultist": 3, "Hungry Ghost": 3, "Corrupted Monk": 2, "Lotus Thrall": 3}, "with": {"Ashen Moon Cultist": "Moon Assassin"}},
+    {"id": "ridge", "biome": "Heaven’s Ridge", "area": "HEAVENS_RIDGE", "min": 46, "max": 60, "foes": ["Thunder Hawk", "Demon Tiger", "Ashen Moon Elite", "Cloud Spirit", "Elder Fox Spirit", "Palace Sentinel"], "packs": {"Thunder Hawk": 3, "Ashen Moon Elite": 2, "Cloud Spirit": 2, "Palace Sentinel": 2}}
+  ],
+  "scenes": [
+    {"id": "challenger", "title": "A Folded Pair of Hands", "where": ["cloudfoot", "gorges", "peaks", "ridge"], "art": "", "foes": ["Rogue Disciple"], "ways": ["ROGUE"], "text": "A disciple of no sect stands in the path, hands folded. “I have heard your name. I would like to hear your blade.”", "go": "Return the bow", "win": "They bow lower than they did before. “Now I have heard it.”", "helps": false},
+    {"id": "porter", "title": "The Spilled Rice", "where": ["cloudfoot", "gorges"], "art": "prop-peaks-cart", "foes": ["Black Wind Archer", "Black Wind Bandit"], "text": "A handcart stands alone, rice all over the road. The porter is up a tree. The bandits have not noticed.", "go": "Clear your throat", "win": "The porter climbs down and insists you take a rice cake. Then another.", "helps": true},
+    {"id": "pilgrim", "title": "The Pilgrim Who Does Not Look Up", "where": ["peaks", "ridge"], "art": "npc-pilgrim-ok", "foes": ["Ashen Moon Cultist", "Moon Assassin"], "text": "A pilgrim kneels by the road. Two shadows fall from them, and only one of them is kneeling.", "go": "Draw first", "win": "The robe is empty when it falls. Someone wanted you to stop here.", "helps": false},
+    {"id": "bridge", "title": "Two Sects, One Bridge", "where": ["cloudfoot", "gorges", "peaks", "ridge"], "art": "", "foes": ["Azure Crane Disciple", "Crimson Lotus Disciple"], "ways": ["WARRIOR", "ROGUE"], "text": "Two disciples have met on a bridge wide enough for ten, and neither will step aside. Their sects have not stepped aside in three hundred years. They notice you.", "go": "Step in", "sides": ["Stand with the Azure Crane", "Stand with the Crimson Lotus"], "win": "The bridge is empty.", "wins": ["The Crane disciple crosses first, slowly, enjoying it. “The Crane remembers.”", "The Lotus disciple crosses first and does not thank you. At the far end they look back once."], "helps": false},
+    {"id": "monk", "title": "The Monk Who Will Not Move", "where": ["gorges", "peaks", "ridge"], "art": "", "foes": ["Iron Bell Monk"], "ways": ["CLERIC"], "text": "A monk of the Iron Bell stands on the path with both eyes shut. “I have not been moved in nine years,” they say. “I am beginning to be bored.”", "go": "Move them", "win": "They sit down in the dust and laugh until they cough. “Nine years!”", "helps": false},
+    {"id": "ferry", "title": "The Ferry Toll", "where": ["gorges"], "art": "", "foes": ["River Pirate", "River Pirate", "River Pirate"], "text": "The ferryman is on the bank and the ferry is in the river, with three men on it who are not ferrymen. It is going in circles.", "go": "Wade out", "win": "The ferryman takes the pole back. “Nobody pays today,” he says. Then he thinks. “Nobody pays half.”", "helps": true},
+    {"id": "watchfire", "title": "Three Men and a Fire", "where": ["cloudfoot"], "art": "", "foes": ["Black Wind Bandit", "Black Wind Bandit", "Black Wind Bandit"], "text": "Three Black Wind men sit at a fire, telling each other how they beat you last week. You have never met. The story is getting very good.", "go": "Ask how it ends", "win": "They leave you the soup. It is not good soup.", "helps": false},
+    {"id": "unburied", "title": "The Unburied", "where": ["peaks", "ridge"], "art": "", "foes": ["Hungry Ghost", "Hungry Ghost", "Hungry Ghost"], "text": "Three bowls have been set out by the road, and all three are empty. The wind has been licking them.", "go": "Light the incense", "win": "The bowls are full in the morning, someone tells you later. Nobody filled them.", "helps": false},
+    {"id": "drunk", "title": "The Swordsman Under the Table", "where": ["cloudfoot", "gorges"], "art": "", "foes": ["Drunken Swordsman"], "ways": ["ROGUE"], "text": "Someone is asleep under a tea stall with one hand on a sword. The owner has written a sign: “Do not wake.” Under it, in another hand: “Unless you are good.”", "go": "Knock on the table", "win": "They win back their wine by paying for it. “Same time next year,” they say, already lying down.", "helps": false},
+    {"id": "runaway", "title": "The Runaway Disciple", "where": ["gorges", "peaks", "ridge"], "art": "", "foes": ["Senior Brother Tae", "Runaway Disciple Bora"], "ways": ["WARRIOR", "MAGE"], "text": "A young disciple has left the sect with one bag and one sword. The senior sent to fetch them back has caught up. “Tell them,” both of them say to you, at once.", "go": "Step in", "sides": ["Stand with the senior", "Stand with the runaway"], "win": "The road is quiet again.", "wins": ["Bora picks up the bag. Tae takes it from them and carries it. They walk back slowly.", "Tae watches Bora go. “I will say the fog was thick,” they decide. There is no fog."], "helps": false},
+    {"id": "cave", "title": "The Wrong Cave", "where": ["cloudfoot"], "art": "", "foes": ["Mountain Bear", "Black Wind Bandit"], "text": "Black Wind bandits picked a cave to hide in. It was taken.", "go": "Step in", "sides": ["Stand with the bear", "Stand with the bandits"], "win": "The cave is quiet.", "wins": ["The bear goes back to bed. There are eleven purses on the floor of its cave, and it wants none of them.", "The bandits bow, badly. “We will find another cave,” one says. “Any other cave.”"], "helps": false},
+    {"id": "line", "title": "Something on the Line", "where": ["gorges"], "art": "", "foes": ["Jade Water Serpent", "River Pirate"], "text": "The pirates have hooked something. It has hooked them back.", "go": "Step in", "sides": ["Stand with the serpent", "Stand with the pirates"], "win": "The river closes over.", "wins": ["The serpent slides under without a ripple. The river is quieter all day.", "The pirates cut the line and swear never to fish again. They will be back tomorrow."], "helps": false},
+    {"id": "gate", "title": "The Last Gate Guard", "where": ["peaks", "ridge"], "art": "", "foes": ["Sword Puppet", "Ashen Moon Cultist"], "text": "The sect behind this gate is two hundred years gone. Nobody has told its sword puppet, and the cultists want to get past.", "go": "Step in", "sides": ["Stand with the puppet", "Stand with the cultists"], "win": "The gate stays where it is.", "wins": ["The puppet goes back to its post and raises its sword to you. Behind the gate there is only grass.", "The cultists push the gate open. Behind it there is only grass. They look at you as if it were your idea."], "helps": false}
+  ],
   "regions": [
     {
       "area": "CLOUDFOOT_VALLEY",
@@ -294,7 +450,7 @@
       "hazard": "SIEGE",
       "hazardText": {
         "title": "Palace wards",
-        "rule": "Each stop is a wave of three weaker attackers. Bracing behind a pillar guards you for two rounds.",
+        "rule": "At each stop three weaker attackers come at once. Bracing behind a pillar guards you for two rounds.",
         "action": "Brace behind a pillar"
       }
     },

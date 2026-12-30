@@ -30,12 +30,29 @@ public final class KingdomData {
     public record Village(String id,String name,List<String> works){}
     public record Words(String follower,List<String> followers,String natal,List<String> charms,String pageText,String boardTag,List<String> boardOpponents,
                         String master,Map<String,String> dishes,Map<String,Person> townsfolk,List<Village> villages,Map<String,String> moveNames){}
-    public record Kingdom(String id,String kingdom,String about,boolean hidden,String hub,String unlockedBy,String harbour,Integer joinsRoute,Words words,Ascension ascension,List<Campaign.Region> regions,
+    public record Kingdom(String id,String kingdom,String about,boolean hidden,String hub,String unlockedBy,String harbour,Integer joinsRoute,Words words,Ascension ascension,Practice practice,List<Habitat> wild,List<Scene> scenes,List<Campaign.Region> regions,
                           List<Route> routes,List<Chapters.Chapter> chapters,List<Chapters.SideStory> sideStories,
                           List<BeatEntry> beats,List<PostGame.Bounty> bounties,List<String> bosses){
         public String name(){return kingdom;}
         /** The kingdom's home region: its first region. */
         public Area home(){return regions.get(0).area();}
+    }
+    /** A homeland's way to grow besides fighting (PathPractice): what it is called, its lines, and the marked places on the map. */
+    public record Practice(String kind,String verb,String place,boolean anywhere,String begin,String clear,String steady,String poor,String unsettled,String spent,String ready,List<Place> places){}
+    /** at: column and row on the map sketch. foes: what must be driven out before the place can be used, if anything. */
+    public record Place(String id,String name,Area area,List<Integer> at,String text,List<String> foes){}
+    /** What roams one kind of country on the open map (WildFight). biome is the client's name for that ground. */
+    public record Habitat(String id,String biome,Area area,int min,int max,List<String> foes,Map<String,Integer> packs,Map<String,String> with){
+        /** How many of a kind come together here; loners are not listed. */
+        int together(String foe){return packs==null?1:packs.getOrDefault(foe,1);}
+        /** The names in a pack of n: some kinds bring one of another kind along, who stands last. */
+        List<String> company(String foe,int n){List<String> all=new ArrayList<>(Collections.nCopies(n,foe));if(n>1&&with!=null&&with.containsKey(foe))all.set(n-1,with.get(foe));return all;}
+    }
+    /** Something met on the open map that suits its land: where (habitats), what stands there, who is fought in turn. helps: it saves a stranger. */
+    public record Scene(String id,String title,List<String> where,String art,List<String> foes,String text,String go,String win,boolean helps,List<String> ways,List<String> sides,List<String> wins){
+        /** ways: how each foe fights when they are a duellist (a hero class, see FriendlyDuel). sides: two duellists, or without ways two
+         *  bands of beasts or bandits, already at it, and the hero picks who to stand with; wins has a line for each choice. */
+        boolean pick(){return sides!=null;}
     }
     private record Index(String about,List<String> kingdoms){}
 
@@ -90,6 +107,9 @@ public final class KingdomData {
         }
         checkWords(path,k.words());
         if(k.ascension()!=null)check(k.ascension().tiers()!=null&&k.ascension().tiers().size()>=6&&k.ascension().trial()!=null,path+": ascension needs six tier names and a trial");
+        if(k.practice()!=null){Set<String> places=new HashSet<>();for(Place p:k.practice().places()){check(p.area()!=null&&p.name()!=null&&p.text()!=null&&p.at()!=null&&p.at().size()==2,path+": practice place "+p.id()+" needs a name, area, text and position");check(places.add(p.id()),path+": two practice places are called "+p.id());}}
+        if(k.scenes()!=null)for(Scene s:k.scenes())check(s.id()!=null&&s.title()!=null&&s.text()!=null&&s.go()!=null&&s.win()!=null&&s.art()!=null&&s.foes()!=null&&!s.foes().isEmpty()&&s.where()!=null&&k.wild()!=null&&k.wild().stream().map(Habitat::id).toList().containsAll(s.where()),path+": scene "+s.id()+" needs words, foes and habitats of its own land");
+        if(k.wild()!=null)for(Habitat h:k.wild())check(h.id()!=null&&h.biome()!=null&&h.area()!=null&&h.min()>=1&&h.min()<=h.max()&&h.max()<=Balance.MAX_LEVEL&&h.foes()!=null&&!h.foes().isEmpty(),path+": habitat "+h.id()+" needs a biome, an area, levels and foes");
         if(k.joinsRoute()!=null)check(k.joinsRoute()>=0,path+": joinsRoute must be a route index");
         return k;
     }

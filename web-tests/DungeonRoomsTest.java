@@ -10,7 +10,7 @@ class DungeonRoomsTest {
         p.start("a",0);return p;
     }
     private void bothChoose(CoopDungeon p,String a,String b){int r=p.round;p.choose("a",r,a,r+1,new Random(r));p.choose("b",r,b,r+1,new Random(r));}
-    private CoopDungeon atCrossroads(){CoopDungeon p=party();p.enemyHealth=1;bothChoose(p,"ATTACK","ATTACK");assertEquals("CHOICE",p.state);return p;}
+    private CoopDungeon atCrossroads(){CoopDungeon p=party();p.enemyHealth=1;p.supportHealth=0;bothChoose(p,"ATTACK","ATTACK");assertEquals("CHOICE",p.state);return p;}
     private CoopDungeon atHazard(String path){CoopDungeon p=atCrossroads();p.choosePath("a",path,10);assertEquals("HAZARD",p.state);return p;}
     private CoopDungeon atBoss(){CoopDungeon p=atHazard("shrine");bothChoose(p,"OBJECTIVE","OBJECTIVE");bothChoose(p,"OBJECTIVE","OBJECTIVE");assertEquals("BATTLE",p.state);assertEquals(3,p.room);return p;}
 

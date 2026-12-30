@@ -47,6 +47,7 @@ function homeScene(scene){
   // sideways, some screens share the width with a sheet: give it back first, or the map is built twice
   const root=document.documentElement;
   if(root.classList.contains('deck-side')){root.classList.remove('deck-side','deck-sheet');const n=calcCW();if(Math.abs(n-CW)>=40){canvasWidth(scene.game,n);scene.scene.get('ui')?.scene.restart();}}
+  if(wakeMap(scene))return;
   scene.scene.start('map');
 }
 function canvasWidth(g,n){
@@ -129,7 +130,7 @@ function storyQuest(){
   if(game.gearAdvice&&(game.player?.level||1)>=3)return {label:/Equip it/.test(game.gearAdvice)?'Equip your new gear':'Upgrade your gear',town:'capital',place:'forge',node:'CAPITAL',detail:game.gearAdvice};
   const route=game.routes?.find(r=>r.kingdom!=='ninepeaks'&&r.unlocked&&!r.complete);
   if(!route){const pg=game.postGame;if(pg?.unlocked&&pg.left>0&&[...(pg.bounties||[]),...(pg.rematches||[])].some(b=>!b.done))return {label:'Take a bounty at the Noticeboard',town:'capital',place:'board',node:'CAPITAL',detail:'Bounties and boss rematches for the Dragonbane.'};return null;}
-  if(route.index===0)return {label:'Find Elder Marl in Emberwick',town:'hearthglen',place:'velder',node:'V_hearthglen',detail:route.mission};
+  if(route.index===0)return {label:game.mode!=='TOWN'&&game.route?.name===route.name?'Clear '+route.name:'Find Elder Marl in Emberwick',town:'hearthglen',place:'velder',node:'V_hearthglen',detail:route.mission};
   return {label:route.name,node:route.area,detail:route.mission};
 }
 
@@ -226,7 +227,7 @@ const _enter=FX.enter;FX.enter=(s,k,a)=>{kfix(s);return _enter(s,k,a);};
 const heroFrame=type=>HERO_FRAME[type]||96;
 function heroImg(scene,x,y,size,type,home){const a=heroArt(scene,x,y,size,type,undefined,home);if(a)return a;if(type&&artOk(heroArtName(type,false,home)))artLoad(scene,heroArtAll(type,home));return scene.add.image(x,y,'kd',heroFrame(type||game.player.type)).setDisplaySize(size,size);}
 function enemyImg(scene,x,y,kind,size,name){
-  if(game.duel?.on){const a=echoArt(scene,x,y,size);if(a)return a;return scene.add.image(x,y,'kd',heroFrame(game.duel.type)).setDisplaySize(size,size);}
+  const hf=heroFoe();if(hf){const a=echoArt(scene,x,y,size);if(a)return a;return scene.add.image(x,y,'kd',heroFrame(hf.type)).setDisplaySize(size,size);}
   const an=enemyArtName(name,kind);
   if(an){const a=enemyArt(scene,x,y,an,size);if(a)return a;artLoad(scene,[an,an+'-anim4']);}
   if(kind==='mirror')return scene.add.image(x,y,'kd',heroFrame(game.player.type)).setDisplaySize(size,size).setTint(0xb03a5a).setFlipX(true); // the Heart Demon wears your face

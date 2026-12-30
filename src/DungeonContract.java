@@ -14,6 +14,9 @@ public record DungeonContract(String id,String name,String boss,Area area,int mi
   new DungeonContract("HOTSPRING","The Boiling Grotto","Grotto Salamander",Area.JADE_RIVER_GORGES,16,25,14,"Something has moved into the old bathhouse under the falls, and the river below it runs warm. Its bite is poison; share the watching and the mending.","River Pirate","Scalding Steam","Open the cold sluice","River water slows it. Three turns at the sluice stun and wound it. Protect whoever is at the wheel."),
   new DungeonContract("BELLCOURT","The Buried Bell Court","Bell Arhat",Area.SECT_PEAKS,31,40,17,"The monks buried this court with its guardian still at prayer. It raises a guard of stone, then strikes like a falling bell.","Sword Puppet","Swinging Bells","Muffle the great bell","The arhat moves to the bell. Three wraps of cloth stop it dead for a moment. Break its guard with damage while your partner works.")
  );
+ /** Who stands beside the guard in the first room. Bridgewatch has its Mistbinder instead, there and beside its captain. */
+ private static final Map<String,String> SECOND=Map.of("ROOTBOUND","Forest Wolf","FORGE","Orc Grunt","ARCHIVE","Skeleton Knight","FOXSHRINE","Fox Spirit","HOTSPRING","Marsh Toad","BELLCOURT","Corrupted Monk");
+ public String second(){return SECOND.getOrDefault(id,"Bandit");}
  public static DungeonContract get(String id){return ALL.stream().filter(c->c.id.equals(id==null?"ROOTBOUND":id)).findFirst().orElseThrow(()->new IllegalArgumentException("Choose a dungeon contract."));}
  public boolean unlocked(GameSave save){return requiredRoute<0||SubArea.get(requiredRoute).complete(save.claimed(),save.cleared());}
  /** Your homeland's dungeons, those open to everyone, and any other you have earned. */

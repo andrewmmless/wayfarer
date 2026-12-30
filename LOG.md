@@ -2,6 +2,292 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-28 · A new Cindergard hero's first road, played on a phone
+- **By:** Claude Code (non-stop building).
+- Every action taken inside a building threw an error after it went through (`refreshMarks`), so what should follow was skipped.
+- "Take the road east" pointed away from Emberwick, which is west; Elder Marl is in the chapel, not on the green; the tracker still said "Find Elder
+  Marl" while on Old Timberline.
+- **Checked:** commission, chapel, the whole first road and back on an emulated phone, full tests. Not a real phone. On `main`, not released yet.
+
+## 2026-12-28 · Start the story left new heroes stuck
+- **By:** Claude Code (non-stop building; playing a new hero on an emulated phone).
+- On Cindergard, "Start the story" showed its hint but left the welcome sheet open, so the hero could not walk until Close was pressed. It closes now.
+  Released the same day.
+- **Checked:** pressed it and walked to the keep in a browser, full tests. Not a real phone.
+
+## 2026-12-28 · The first fight says how to strike
+- **By:** Claude Code (non-stop building).
+- Playing a new hero on an emulated phone, the first words in the first fight could be "Hit it with CHARGE or a technique!", before anything said
+  how to strike. "Tap ⚔ to strike" now shows until you have struck three times; dodge, mark and parry warnings still come first.
+- **Checked:** the prompts read from a new hero's first fight in a browser, full tests. Not a real phone.
+
+## 2026-12-28 · The long table
+- **By:** Claude Code (non-stop building; task 65).
+- Members bring cooked dishes; four dishes of at least two kinds make a feast, and each member may take one helping as their next meal. The
+  helping is a small comfort, not coins or power.
+- **Checked:** server tests (guilds saved before this still open), full tests, and four browser players laying one feast. Not a real phone.
+
+## 2026-12-28 · Stone and wood books
+- **By:** Claude Code (non-stop building; task 66).
+- Mining and foraging have a named find at each site in each season, kept in their own books like the fish book, with deeds at 3, 6 and 12.
+- **Checked:** server tests including a real cut, full tests, the pages in a browser on a computer and an emulated phone. Not a real phone.
+
+## 2026-12-28 · Longer random play, wider reach
+- **By:** Claude Code (non-stop building).
+- `RandomButtonsTest` gives half its veterans a finished story and some meals, so late-game commands get pressed. Three runs of ten times the usual
+  length: no crashes, impossible amounts or saves that would not reload.
+- Still never accepted in some runs: furniture placing, hidden-place puzzles and a few others; they rest on their own tests.
+
+## 2026-12-28 · A reload no longer sends you home
+- **By:** Claude Code (non-stop building; the rest of "don't move you back to the town").
+- The spot is kept in the browser, per hero and kingdom, and read when the page first opens the map. A defeat clears it; a new hero never takes an old
+  one's spot; arriving by sea in a session still lands you as before. Another device still starts at home.
+- **Checked:** reload in both lands in a browser, full tests. Not a real phone.
+
+## 2026-12-28 · The waiting batch sent live
+- **By:** Claude Code.
+- Pushed `main` to `rework`: group fights, duels, brawls, the two ways to grow, staying put after a fight, the pause fix, the fish book and the
+  phone fixes. A first push ended on a `[skip render]` commit, so Render built nothing; this commit releases it.
+- **Checked before:** full tests. The live site is checked after the build.
+
+## 2026-12-28 · Random testers run again; a sitting can be left on a phone
+- **By:** Claude Code (non-stop building).
+- Seven random runs on computer and phone. Every "frozen" flag was the cultivation sitting running normally; the testers now know it, and reruns
+  were clean.
+- On a phone there was no way to leave a cultivation or prayer sitting early. Menu now does it.
+- **Checked:** both sittings on an emulated phone, full tests. Not a real phone.
+
+## 2026-12-28 · The fish book
+- **By:** Claude Code (non-stop building; task 70 of `docs/NEW_AREAS.md`).
+- Each of the three waters has a named fish in each of the four seasons. A reel on the bite lands it the first time (20 to 50 coins, a place in the
+  book, and a new deed at 3, 6 and 12). Missed seasons come round again; nothing depends on luck.
+- **Checked:** server tests including a real cast and reel, full tests; the fishing page and book in a browser on a computer and an emulated phone.
+  Not checked: a real catch by hand, a real phone.
+
+## 2026-12-28 · Co-op played through; the phone pad no longer spills onto Menu
+- **By:** Claude Code (non-stop building).
+- Two browsers cleared The Rootbound Gate together, once with one on an emulated phone; both came back to the map spot they left. No freezes or page
+  errors (the refused moves a mashing bot causes show as 400s).
+- In an upright co-op fight the extra lines squeezed the direction pad over the Menu button. The pad's rows now shrink to fit.
+- **Checked:** pad and button positions measured on three emulated phone sizes, solo and co-op. Not a real phone.
+
+## 2026-12-28 · Menu testing: heroes
+- **By:** Claude Code (non-stop building).
+- Making, switching and deleting heroes work in a browser. Deleting the hero in play (or opening an empty slot) led to the new-hero screen with no
+  visible way back; it now has "Your other heroes" when you have any.
+- **Checked:** computer and emulated phone. Not a real phone.
+
+## 2026-12-27 · You stay where you were after a fight
+- **By:** Claude Code, for Andrew's "when beating a battle don't move you back to the town". Also merged the pause fix into `main`.
+- The map remembered your spot only for some fights; after a road or most others it put you at your home town. Now it remembers it every time
+  you leave the map. A defeat still carries you home, and so does crossing to another kingdom (the spot is per kingdom).
+- If the page is reloaded mid-fight, you still start at home.
+- **Checked:** full tests; in a browser in both lands, leaving a road returns you to the spot and a defeat sends you home. A won fight uses
+  the same path but was not played through; other kinds of fight and a real phone were not checked.
+
+## 2026-12-27 · Whoever you side with fights beside you
+- **By:** Claude Code, last step of the non-stop build.
+- In quarrels and brawls the side you picked now stands at your back and steps in with a light blow (4% of the foe's health) each time the foe attacks.
+- **Checked:** server test, all classes in every quarrel and brawl, seen in a browser in both lands. Not checked: a phone.
+- Also checked today: saves made by the live version (mid-road, in town, mid-dungeon) open unchanged in this one and play on.
+
+## 2026-12-27 · Brawls on the road: beasts against bandits
+- **By:** Claude Code, for Andrew's "the only manhwa where there aren't a lot of monsters is when they're fighting eachother".
+- Six new meetings, three in each land: wolves and bandits over a deer, a bear whose cave was picked by bandits, and so on. They trade blows on the map until you choose a side or leave them to it. What is left of the other side then comes two at once (one at a time for a new hero). Each choice has its own ending.
+- They are data in the kingdom files: a scene with `sides` and no `ways`.
+- **Checked:** every class wins every one in every place it can appear; seen in a browser in both lands. Not checked: a real phone.
+
+## 2026-12-27 · Fights use a quarter of the data
+- **By:** Claude Code (non-stop building; performance and usage come first).
+- Every move in a live fight used to bring back the whole game (recipes, roads, regions). Now the server leaves out what a blow cannot change and names it, and the page keeps its own copy. 13 KB a move became 3 KB, and the server's time for one fell from about 13 to 7 ms on the test machine. Fights end with the whole answer; pages opened before this still get it every time.
+- A siege stop led by an elite now says its three come one at a time, which is what they do.
+- **Checked:** new server test; a minute of random play in both homelands with reloads and menus mid-fight, no errors.
+
+## 2026-12-27 · Every co-op dungeon opens against two
+- **By:** Claude Code, for Andrew's "I feel like not every fight should be 1:1".
+- The first room of all co-op dungeons now has a guard and a partner of its own (a wolf with the sentinel, a fox spirit with the boar, and so on). Both must fall. Each has less health, so the room is only slightly longer. Bosses stay as they were.
+- The second foe's blow is now shown with a ring and can be dodged, in Bridgewatch too; before, it could not be avoided. A Warrior's floating swords help against whichever foe is left, and the phone's foe bar follows the one you aim at.
+- **Checked:** bots clear all dungeons with every class pair as before; two real players' screens in a browser, both homelands, one of them phone sized. Not checked: a real phone.
+
+## 2026-12-27 · More kinds of foe in the open, and packs of two kinds
+- **By:** Claude Code, for Andrew's "there aren't a lot of monsters".
+- Foes that only stood on named roads now also roam their country: cave spiders and rats on the coast, stone golems in the fens and heath, mountain bears and stone lions round Cloud Gate, lotus thralls in the sect peaks, and more.
+- Some packs bring one of another kind, who stands last: bandits an archer, pirates a harpooner, cultists an assassin.
+- On a phone the foe behind you is no longer cut off by the edge, and a foe stops talking when a fight word appears.
+- **Checked:** bots win every country with all four classes; three-foe fights in both homelands in a browser. Not checked: a real phone.
+
+## 2026-12-27 · The first fight in a country opens sooner
+- **By:** Claude Code (non-stop building).
+- The map fetches a fight's backdrop, ground and markers as soon as a foe of that country is in sight. On a slowed phone-like connection the first fight opened in about 1.4 s instead of 4 s.
+- **Checked:** measured before and after in a browser. Not checked: a real phone.
+
+## 2026-12-27 · Flow can be seen in co-op
+- **By:** Claude Code, follow-up to Andrew's "make flow system feel nice".
+- The battle log lay on top of the Flow rings in co-op fights; it now keeps two lines and sits below them. On phones the co-op deck shows the Flow row, and its gem lights up when it is full.
+- **Checked:** a two-player fight in a browser, on a computer and phone sized. Not checked: a real phone.
+
+## 2026-12-27 · Sieges and held lines are fought against several at once
+- **By:** Claude Code, asked by Andrew ("I feel like not every fight should be 1:1").
+- **Siege roads:** the three attackers of each stop now climb together instead of one after another (`Pack.siege`). Elites and the Second Circuit keep the waves.
+- **Holding the line:** packs come here too. Convoy and lamp roads stay as they were: there the fight races a clock.
+- **Checked:** `PackTest` (both siege roads, all classes), `RouteHazardTest`, `PacingTest`, pay per minute.
+
+## 2026-12-27 · Ten more things happening on the road
+- **By:** Claude Code, asked by Andrew (more monsters, and more fighters against each other).
+- **Cindergard:** the goblin toll, wolves round a lambing field, diggers who dig from below, an old champion to duel, a sister and a mage arguing over a miracle.
+- **Nine Peaks:** pirates on a ferry, three bandits telling tales, three empty bowls, a swordsman asleep under a tea stall, a runaway disciple and the senior sent after them.
+- The map shows everyone in a scene, not only its leader.
+- **Ground:** a map square still waiting for its picture no longer holds back squares that are ready.
+- **Duels open sooner:** only the opponent's four pictures that are shown get loaded, for friendly duels too.
+- **Checked:** a minute of random play in each land with reloads and screen turns mid-fight, no errors;
+  every scene won by all four classes in every country it can appear in; six of them seen on the map in a browser. Not checked: a real phone.
+
+## 2026-12-27 · Packs on the named roads
+- **By:** Claude Code, asked by Andrew ("I feel like not every fight should be 1:1").
+- The second fight of a road and the last one before its guardian are now against two or three, where the foes are the kind that keep company (`Pack.company`). Not on roads that race a
+  clock or already come in waves (convoy, lamps, holding the line, siege), nor for elites or the Second Circuit. Pays half as much again as one foe, shared out.
+- The old turn-based fallback on the server, which no screen uses, keeps one foe at a time.
+- **Checked:** `PackTest` (both lands, saved mid-fight), `PacingTest`, pay per minute against the open country; played in a browser in both lands, one phone sized. Not checked: a real phone.
+
+## 2026-12-27 · Duellists on the road, and quarrels where you pick a side
+- **By:** Claude Code, asked by Andrew (more fighters against each other: "we don't rly have a whole lot on our game for either").
+- **Duellists:** the challenger, a knight with no banner and a monk who will not move fight like a hero: raised guards, gathered blows, quick chains, opening Flow for you.
+  From level 4; below that they are plain strong foes. Same rules as friendly duels (`FriendlyDuel`), health and force in `WildFight.DUEL_HEALTH` and `DUEL_ATTACK`.
+- **Quarrels:** two disciples on a bridge (Nine Peaks) and two knights over a road (Cindergard) spar on the map. Stand with one, fight the other; each choice has its own ending.
+  Scene data: `ways`, `sides`, `wins` in the kingdom files. Pay is that of any scene.
+- **Phone:** road scenes no longer show the King's face because their text mentions him.
+- **Checked:** `DuellistTest` (sides, saved fight, fairness for all classes at levels 4 to 54, no blow above 45% of full health); both quarrels played in a browser at level 1, one phone sized.
+  Not checked: the raised guard on screen in these fights (it is the friendly duel's own), a real phone.
+
+## 2026-12-27 · Group fights: monsters come in packs
+- **By:** Claude Code, asked by Andrew ("I feel like not every fight should be 1:1").
+- **Rules** (`src/Pack.java`): wolves, goblins, bandits, cultists and the like come two or three at once in the open country; boars, serpents and other loners stay alone.
+  Pairs from level 3, threes from level 6. One attacks at a time and they swap after each blow. Strikes hit the one in front; the last blow of a chain, a charged strike and
+  techniques also hit the others for 60%. A pack pays half as much again as one foe, shared out. Which foes come together is `packs` in each kingdom file.
+- **Scenes** with as many foes as your level allows (wagons and the like) now meet you all at once instead of one after another.
+- **Screen:** everyone is shown, some at your back, each with a small health bar; packs roam the map together.
+- **Checked:** `PackTest` (turns, wounds kept, sweep, saved fight, fleeing); a skilled bot wins 6 of 6 with all four classes at levels 6 to 50, in 7 to 13 s. Pay is level with the roads.
+  Browser: one pack fight in each land, one of them phone sized. Not checked: a real phone.
+
+## 2026-12-27 · Phones: the pad walks again, looks like a console, and Flow makes itself felt
+- **By:** Claude Code, asked by Andrew ("make the ds guy look more like a ds", in the game's own colours; "a way to make flow system feel nice").
+- **Bug:** holding the phone's direction pad never walked the map, towns or dungeons (they name their keys in lower case, the pad looked for upper case). Confirmed on a
+  copy of the live version; fixed in `touch.js`. Sent live by itself (2e62ee3), a fourth deploy that day, as a broken-game fix. The rest is not live yet.
+- **Phone deck:** moulded shell, raised buttons with dark rims, a one-piece cross. Same places, sizes and colours as before; the cross is a little shorter on the smallest phones.
+- **Flow** (`flow.js`, solo and co-op): strikes send a spark into a jade ring under the hero, one note higher each; a full row glows, lights Charge and the shell's gem;
+  spending it throws the rings at the foe. Short lines teach it until you have used it three times. The painted rings had been cut in the wrong place and are now whole.
+- **Flashes:** full-screen flashes blanked the whole picture for a moment; they now tint it at 40% at most (10% with the calm setting on).
+- **Welcome screen and Journal** offer each land's own way to grow: sit and cultivate, or win back a dark shrine.
+- **Checked:** phone emulation (small, normal, sideways). Not checked: a real phone, and the new Flow look in a co-op fight.
+
+## 2026-12-27 · Combat review: teleporting gone, fights closer, guardians worth learning
+- **By:** Claude Code, asked by Andrew ("look for any weird gui teleporting ... why it might be fun or not fun ... use that plan to make it fun").
+  The findings, comparisons and plan are at the end of `docs/COMBAT.md`. On `main`, **not live yet**.
+- **Teleporting:** foes snapped 35 to 190 px in nearly every recorded fight, because two movements fought over them; they now have one motion model. The
+  phone picture dropped about 127 px and jumped back at scene changes, because the buttons vanished for a moment; they now stay.
+- **Seeing the fight:** the camera is 1.5 to 1.7 times closer and frames both fighters; words stack; the map stays in view until the fight is ready;
+  freezes take 10% of a fight, was up to 22%.
+- **Guardians** have 25 to 60% more health in real time: 13 to 23 s for a good player from level 20.
+- **One against many:** the next foe walks in without a reload and Flow carries over (scenes, shrines, sieges).
+- **Momentum:** the Flow you win with carries into the next fight within 30 s. Swift foes from level 8 use their two-hit combo on the second blow, not the third.
+- **Checked:** `StylePaysTest` (four ways to play, both homelands, levels 6 to 50), 60-a-second recordings, computer and phone emulation. Not checked: a real phone.
+
+## 2026-12-27 · Early road foes strike back
+- **By:** Claude Code. On `main` after the next full suite, **not live yet**.
+- On the first roads an ordinary foe fell in 1 to 3 seconds, and 72 to 97% never struck once. They now have up to 1.9 times the health (2.2 in the Nine Peaks),
+  fading to normal by level 17 (23 in the Nine Peaks): about 4 s a fight and 0 to 20% that never strike. Guardians, damage and pay are unchanged.
+- **Checked** (`RoadPaceTest`): 16 of 16 careful bots clear each of these roads. Attack-only bots do too, except where they already lost some
+  (Entrance Tunnels 8, Venom Marsh 13) and the Rope Bridges (12, was 16).
+
+## 2026-12-27 · Stuck on an empty road after a fight, fixed
+- **By:** Claude Code, found by random play in a browser. On `main` after the next full suite, **not live yet**.
+- Turning the phone or resizing within a second of a fight's end left the hero on an empty road for good. The road scene now goes home when the hero is already home.
+- Leaving a fight is timed by the real clock: on a slow screen it once took 5.7 s, now 1 to 2.2 s.
+- **Checked:** stuck on the first try before the fix; 13 of 13 exits fine after it, computer and phone emulation. No automatic test covers this.
+
+## 2026-12-27 · Meridians, scenes on the map, and both homelands balanced
+- **By:** Claude Code. The rest of step 3, and steps 5 and 6, of the plan in `docs/POWER_SYSTEM.md`. On `main`, **not live yet**.
+- **Open your meridians** (Path page, when ready to break through): six quick circuits that make the Heart Demon up to 20% weaker, once. Optional; a bad round never harms.
+- **Scenes:** a challenger, a robbed porter, a false pilgrim (Nine Peaks); a robbed wagon, a haunted tower, a black banner (Cindergard). Read it, then
+  step in or walk on. +3 Insight or Faith, then five wins before the next. Saving someone counts for the Vow of the Open Hand.
+- **Balance** (`PathBalanceTest`, steady bots, walking times estimated): the homelands level within 15% of each other at levels 8 to 52, and
+  roads pay 98 to 135% of what the open country does, so neither is a farm.
+- **Checked:** every class wins every scene in every region it appears in. Scenes and meridians seen in a computer browser, the meridian round with
+  stand-in data. Not checked: scenes on a phone, a real phone, and a whole breakthrough played by hand.
+
+## 2026-12-27 · Vows and knighting for Cindergard
+- **By:** Claude Code. Step 4 of the plan in `docs/POWER_SYSTEM.md`. On `main`, **not live yet**.
+- **Vows** (`Vows.java`): once a shrine is lit, swear one of three offered, at a shrine you cannot pray at right now or on the Path page. Five in all: no potion for three
+  wins, three wins above half health, tend the shrines, help two strangers, fell an elite or guardian. Letting one go costs nothing.
+- **Ranks are given at a knighting:** level, kept vows (1, 3, 5, 8) and Faith (10 to 25); Saint also needs the Vigil. Ranks already held stay.
+  The potions and coins that came with a rank's level still come at that level, knighted or not.
+- **Checked:** all test classes pass. Newcomer bots who only swing and drink win the first shrines 10 of 10. Shrine and Path page seen in a browser.
+  Not checked: the knighting button in a browser, and vows on a phone.
+
+## 2026-12-27 · Cultivation, prayer, and foes across the open country
+- **By:** Claude Code. Steps 1 to 3 of the plan at the top of `docs/POWER_SYSTEM.md`, without step 3's set pieces. On `main`, **not live yet**:
+  the day's three deploys were used.
+- **Nine Peaks, cultivate:** stand still outside a town, or at one of 12 spirit veins, and follow the qi round four circuits (`practice.js`).
+- **Cindergard, pray:** 12 dark shrines, each won back in a chain of fights and then lit for good. Four bells ring a phrase to ring back.
+- **Both:** three won fights before the next round, and never the same place twice running. "Calm cultivation and prayer" in Settings plays it for you.
+  Marks on the minimap and area map; the Path page walks you to the nearest place that suits you.
+- **Foes in the open** (`WildFight.java`, `roam.js`): something to meet in every region of both lands. They come at you if near your
+  strength, can be outrun, and you return to the same spot. A loss costs half health and 5% of coins. 80% of road pay, no Insight or Faith.
+- **Checked:** all 117 test classes pass. Bots of every class won all 32 fights in each of 12 regions, 2 to 12 seconds each; careless play lost
+  0 to 26% health a fight. Browser runs in both homelands (computer: fights, shrine, bells, qi; emulated phone: looks only, both ways up).
+  Not checked: a real phone, and how fast the two homelands level side by side.
+- **Noticed:** ordinary road foes often fall before they strike once, even against a hero without gear. Queued.
+## 2026-12-27 · Fights pause when a menu is open; menus tapped at random on phones
+- **By:** Claude Code
+- **Dialogue and menu fixes went live** 2026-12-27 08:33 UTC (`9c0be8a`), third and last deploy of the day; started without errors.
+- **Bug:** opening the menu or journal in a fight did not stop it, and on a phone held sideways nothing appeared at all while the hero was being hit.
+- **Now:** Esc, Menu, Journal, Help, Settings or leaving the tab pauses a solo fight: keep fighting, how to play, sound and keys, leave. The server
+  (`RealTime.pause`) moves every timer on by the time paused, so a pause neither costs nor dodges a blow. A candle realm's candle still burns, and says so.
+  Co-op fights cannot pause.
+- **Checked:** `PauseTest`; pausing on a computer and an emulated phone upright and sideways, both homelands; a random tapper on phones (8 runs, both
+  homelands, both ways up, from the map and roads) looking for freezes, cut-off or tiny buttons, odd text and errors. Not a real phone.
+
+## 2026-12-27 · Every menu hammered for bugs; dialogue like a proper RPG
+- **By:** Claude Code
+- **Duels and menus went live** 2026-12-27 08:07 UTC (`dff7662`), second deploy of the day; started without errors.
+- **Dialogue on computers:** big portrait, gold name plate, words that type out a few sentences at a time, then the replies. Enter, Space or a
+  click finishes the line, then moves on. Townsfolk without a portrait use it too. No typing when the device asks for less motion.
+- **Dialogue on phones:** the same portrait, typed words and late replies; tap to move on. Sideways it is a strip along the bottom, not the whole screen.
+- **Bugs found and fixed:** a menu page could lie over the area map; a late answer from the server could pull you back to a page you had left, or
+  open a menu while walking; leaving a co-op dungeon put everyone in the old capital screen, Nine Peaks heroes included.
+- **Checked:** a random tester pressing buttons and keys: 17 full runs of 40 seconds, about 12,000 presses, both homelands, level 1 and level 60,
+  from the map, shops and a road. It looks for freezes, overlaps, odd text, things off screen and page errors. All 13 runs after the first fixes were
+  clean. Leaving co-op checked in both homelands. Phone dialogue seen upright and sideways in an
+  emulated phone. Not covered: fights, random presses on a phone, a real phone, making, switching or deleting heroes.
+
+## 2026-12-27 · Every menu on a computer in one proper window
+- **By:** Claude Code
+- **Menus** (Andrew: "every menu in this game ... more like a polished game"): one window for all of them (`menu-window.js`), drawn sharp in HTML.
+  Quests, Path, Equipment, Stats, Guild, Adventure, Pastimes and Hero are tabs, one press apart. Every choice says what it is for,
+  prices and counts line up on the right, and long lists scroll instead of paging.
+- **Format borrowed from good RPGs** (Andrew: "go steal menus and gui from a better game ... just how they format it"): the main menu shows
+  your hero standing beside one plain list. Equipment has the hero with worn gear and stats on the left, the bag with filters in the middle, and
+  details on the right: better or worse than what you wear, and wear, improve, protect or sell. All art is our own.
+  Opening it no longer leaves the place you are in. **Path** shows the whole ladder of ranks or realms.
+- **Also in the window:** signing in, making a hero, shops and inns, talk (along the bottom, with a portrait), maps, co-op menu and lobby.
+- **Keys:** arrows go to the nearest choice, Tab and Shift+Tab change page, Backspace goes back, Escape closes. The mouse works everywhere.
+- **Paper Pavilion:** foes hit a little less hard. A Rogue playing steadily won only about half its runs, right at the limit of the test.
+- **Checked:** full suite (one failure, the Pavilion, fixed and run again); all 41 screens in both homelands, ten shops and counters, buying to selling,
+  sign-up, small window and landscape tablet, no page errors. Phones, upright and sideways, never build the window and keep their own sheet.
+  The road's menu and guild pages open too. Not checked: the guild room itself, stops along a road, a real computer or tablet, a person playing.
+
+## 2026-12-27 · Duels you have to think about, no black boxes, M on the World map
+- **By:** Claude Code
+- **Duels** (Andrew: "just spam attacks no difficulty at all"): the other hero now fights by class with its own six moves, and raises a guard.
+  A plain strike into a raised guard is turned aside, costs Flow and is answered; a charged strike or a technique breaks it. Your own
+  gear is weighed too, so strong gear no longer makes it a walkover. Flow comes from finishing a chain, countering, perfect dodges and
+  breaking guards, not from single strikes (`src/FriendlyDuel.java`).
+- **Moves at once:** every solo fight opens with 1 Flow (duels 2), so a first technique needs no strike before it.
+- **Black boxes:** a technique that is not ready darkens its own picture instead of getting a box over it (`hud.js`).
+- **World map:** M closes it; it no longer opens the area map underneath.
+- **Checked:** full suite, two tests changed for the opening Flow and run again; `FriendlyDuelTest` with five kinds of bot: strikes only 0 wins
+  and pressing everything 0 wins in every class, homeland and level, good play 9 to 12 of 12, sharp play 12 of 12. Guard seen on desktop and an emulated sideways phone. Not tried by a person or on a real phone.
+
 ## 2026-12-27 · Big update live; Wilds heroes and companions saved; chat closed
 - **By:** Claude Code (art by Codex)
 - **Live** 2026-12-27 07:03 UTC (`c00ceb6`), first deploy of the day: secret realms, creature journal, road guests, errands, duels, music and the

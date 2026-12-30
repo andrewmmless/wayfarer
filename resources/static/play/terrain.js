@@ -172,7 +172,7 @@ class PaintedGround{
     const keep=new Set();let built=0,missing=false;
     for(let cy=y0;cy<=y1;cy++)for(let cx=x0;cx<=x1;cx++){
       const k=cx+','+cy;keep.add(k);
-      if(!this.chunks.has(k)){if(built<2){const rt=this.make(cx,cy);if(rt!==undefined)this.chunks.set(k,rt);else missing=true;built++;}else missing=true;}}
+      if(!this.chunks.has(k)){if(built<2){const rt=this.make(cx,cy);if(rt!==undefined){this.chunks.set(k,rt);built++;}else missing=true;}else missing=true;}}
     this.doneAt=missing?'':at;
     for(const [k,rt] of this.chunks)if(!keep.has(k)){rt&&rt.destroy();this.chunks.delete(k);}
   }

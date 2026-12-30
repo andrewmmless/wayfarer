@@ -4,6 +4,214 @@
   "about": "Story data for the first kingdom: its twelve routes, four chapters, side stories, waystation and guardian scenes, and post-game bounties. Game rules stay in Java; a new kingdom adds a file like this one.",
   "unlockedBy": null,
   "harbour": "Ships for Cindergard leave from Saltreach harbour.",
+  "practice": {
+    "kind": "bells",
+    "verb": "Pray",
+    "place": "lit shrine",
+    "anywhere": false,
+    "begin": "You kneel. Somewhere above you, small bells begin.",
+    "clear": "Every bell answers you.",
+    "steady": "The bells answer, most of them.",
+    "poor": "You lose the tune, but you were heard.",
+    "unsettled": "You have said your prayer. Now go and mean it.",
+    "spent": "You prayed here last time. Carry the light to another shrine.",
+    "ready": "Your heart is ready for another prayer.",
+    "places": [
+      {
+        "id": "woodcutters",
+        "name": "Woodcutters' Shrine",
+        "area": "WHISPERING_WOODS",
+        "at": [
+          62,
+          95
+        ],
+        "text": "Every axe in the forest was blessed here once. The candle takes at the first try.",
+        "foes": [
+          "Rat",
+          "Goblin"
+        ]
+      },
+      {
+        "id": "edda",
+        "name": "Saint Edda's Candle",
+        "area": "WHISPERING_WOODS",
+        "at": [
+          118,
+          112
+        ],
+        "text": "Edda Vane walked ahead of the Watch with this lamp. Now it is lit again.",
+        "foes": [
+          "Bandit Scout",
+          "Forest Wolf"
+        ]
+      },
+      {
+        "id": "ploughman",
+        "name": "The Ploughman's Light",
+        "area": "WHISPERING_WOODS",
+        "at": [
+          165,
+          185
+        ],
+        "text": "Farmers three fields away stop and take off their hats.",
+        "foes": [
+          "Goblin",
+          "Wild Boar"
+        ]
+      },
+      {
+        "id": "miners-lamp",
+        "name": "The Miners' Lamp",
+        "area": "STONEFANG_CAVES",
+        "at": [
+          185,
+          42
+        ],
+        "text": "So the night shift can find the way home. Tonight they will.",
+        "foes": [
+          "Cave Spider",
+          "Skeleton"
+        ]
+      },
+      {
+        "id": "pass-shrine",
+        "name": "The Pass Shrine",
+        "area": "STONEFANG_CAVES",
+        "at": [
+          250,
+          58
+        ],
+        "text": "A carter sees the light from the far side of the pass and sings the whole way over.",
+        "foes": [
+          "Orc Grunt",
+          "Bandit"
+        ]
+      },
+      {
+        "id": "sailors",
+        "name": "The Sailors' Light",
+        "area": "STONEFANG_CAVES",
+        "at": [
+          92,
+          238
+        ],
+        "text": "Out past the bar, a boat turns for home.",
+        "foes": [
+          "Bandit",
+          "Skeleton"
+        ]
+      },
+      {
+        "id": "roofless",
+        "name": "The Roofless Chapel",
+        "area": "FORGOTTEN_RUINS",
+        "at": [
+          275,
+          92
+        ],
+        "text": "Rain falls on the altar, and the flame does not mind.",
+        "foes": [
+          "Wraith",
+          "Skeleton Knight"
+        ]
+      },
+      {
+        "id": "ropeless",
+        "name": "The Bell with No Rope",
+        "area": "FORGOTTEN_RUINS",
+        "at": [
+          232,
+          150
+        ],
+        "text": "It rings once, by itself, very softly.",
+        "foes": [
+          "Gargoyle",
+          "Dark Cultist"
+        ]
+      },
+      {
+        "id": "fen-light",
+        "name": "The Fen Light",
+        "area": "FORGOTTEN_RUINS",
+        "at": [
+          262,
+          240
+        ],
+        "text": "For years a false light led travellers into the reeds. This is the true one.",
+        "foes": [
+          "Wraith",
+          "Dark Cultist"
+        ]
+      },
+      {
+        "id": "ash-shrine",
+        "name": "The Ash Shrine",
+        "area": "DRAGONS_SPIRE",
+        "at": [
+          322,
+          130
+        ],
+        "text": "You brush the ash away and find the stone still warm beneath.",
+        "foes": [
+          "Shadow Knight",
+          "Frost Elemental"
+        ]
+      },
+      {
+        "id": "last-watch",
+        "name": "The Last Watch",
+        "area": "DRAGONS_SPIRE",
+        "at": [
+          338,
+          190
+        ],
+        "text": "Eleven names are cut here. You say each one aloud.",
+        "foes": [
+          "Shadow Knight",
+          "Ancient Guardian"
+        ]
+      },
+      {
+        "id": "burned-altar",
+        "name": "The Burned Altar",
+        "area": "DRAGONS_SPIRE",
+        "at": [
+          300,
+          240
+        ],
+        "text": "Ashwing burned it on the first day of the war. It took you to light it on this one.",
+        "foes": [
+          "Wyvern",
+          "Storm Harpy"
+        ]
+      }
+    ]
+  },
+  "wild": [
+    {"id": "forest", "biome": "The King’s Forest", "area": "WHISPERING_WOODS", "min": 1, "max": 15, "foes": ["Forest Wolf", "Goblin", "Wild Boar", "Bandit Scout", "Rat"], "packs": {"Forest Wolf": 3, "Goblin": 3, "Bandit Scout": 2, "Rat": 3}},
+    {"id": "estates", "biome": "The Crown Estates", "area": "WHISPERING_WOODS", "min": 1, "max": 12, "foes": ["Rat", "Wild Boar", "Goblin", "Bandit Scout"], "packs": {"Rat": 3, "Goblin": 3, "Bandit Scout": 2}},
+    {"id": "coast", "biome": "Saltreach Coast", "area": "STONEFANG_CAVES", "min": 10, "max": 24, "foes": ["Bandit", "Orc Grunt", "Skeleton", "Cave Spider", "Rat"], "packs": {"Bandit": 3, "Orc Grunt": 2, "Skeleton": 3, "Cave Spider": 3, "Rat": 3}},
+    {"id": "highlands", "biome": "Stonefang Highlands", "area": "STONEFANG_CAVES", "min": 16, "max": 30, "foes": ["Orc Grunt", "Cave Spider", "Cave Troll", "Bandit", "Skeleton"], "packs": {"Orc Grunt": 2, "Cave Spider": 3, "Bandit": 3, "Skeleton": 3}},
+    {"id": "fens", "biome": "The Reedwater Fens", "area": "FORGOTTEN_RUINS", "min": 24, "max": 38, "foes": ["Wraith", "Skeleton Knight", "Dark Cultist", "Stone Golem", "Skeleton"], "packs": {"Wraith": 2, "Skeleton Knight": 2, "Dark Cultist": 3, "Skeleton": 3}, "with": {"Skeleton": "Skeleton Knight"}},
+    {"id": "heath", "biome": "Lanternfall Heath", "area": "FORGOTTEN_RUINS", "min": 31, "max": 45, "foes": ["Skeleton Knight", "Wraith", "Dark Cultist", "Gargoyle", "Stone Golem"], "packs": {"Skeleton Knight": 2, "Wraith": 2, "Dark Cultist": 3, "Gargoyle": 2}, "with": {"Dark Cultist": "Shadow Knight"}},
+    {"id": "ash", "biome": "Ashwatch Barrens", "area": "DRAGONS_SPIRE", "min": 46, "max": 60, "foes": ["Shadow Knight", "Storm Harpy", "Wyvern", "Frost Elemental", "Ancient Guardian", "Gargoyle"], "packs": {"Shadow Knight": 2, "Storm Harpy": 3, "Gargoyle": 2}},
+    {"id": "march", "biome": "Wayfarers’ March", "area": "WHISPERING_WOODS", "min": 6, "max": 20, "foes": ["Bandit", "Forest Wolf", "Bandit Scout", "Wild Boar", "Goblin"], "packs": {"Bandit": 3, "Forest Wolf": 3, "Bandit Scout": 2, "Goblin": 3}, "with": {"Bandit": "Bandit Scout"}}
+  ],
+  "scenes": [
+    {"id": "wagon", "title": "The Robbed Wagon", "where": ["forest", "estates", "coast", "march"], "art": "prop-cind-cart", "foes": ["Bandit Scout", "Bandit"], "text": "A trader has crawled under the cart with only a broom. Two men are laughing at the broom.", "go": "Stand beside them", "win": "The trader lowers the broom. “I nearly had them,” they say. You agree.", "helps": true},
+    {"id": "tower", "title": "The Quiet Tower", "where": ["fens", "heath"], "art": "landmark-watchtower-ruin", "foes": ["Skeleton Knight", "Wraith"], "text": "No bird sits on this tower. A lamp goes up the stairs, floor by floor, and nobody is carrying it.", "go": "Go in after it", "win": "You set the lamp in the top window. By evening there are birds.", "helps": false},
+    {"id": "banner", "title": "The Black Banner", "where": ["highlands", "ash"], "art": "landmark-bandit-camp", "foes": ["Dark Cultist", "Shadow Knight"], "text": "Somebody has raised a banner with the old enemy’s mark, here, on the King’s own ground.", "go": "Take it down", "win": "You burn the banner. It takes longer than cloth should.", "helps": false},
+    {"id": "nobanner", "title": "The Knight With No Banner", "where": ["forest", "estates", "coast", "march", "highlands"], "art": "", "foes": ["Unsworn Knight"], "ways": ["WARRIOR"], "text": "A knight sits by the road with a bare shield. “I swore to nobody and I have never lost. One of those bothers me. Will you help me with either?”", "go": "Draw", "win": "The knight looks at the sky for a while. “So that is what it is like,” they say, and they sound pleased.", "helps": false},
+    {"id": "orders", "title": "A Question of Honour", "where": ["estates", "march", "fens", "heath", "highlands", "ash"], "art": "", "foes": ["Shield Knight Osric", "Lance Knight Maren"], "ways": ["CLERIC", "WARRIOR"], "text": "Two knights of the King’s orders have been fighting since noon over which of them guards this road. Both turn to you.", "go": "Step in", "sides": ["Stand with Osric of the Shield", "Stand with Maren of the Lance"], "win": "The road has its guard.", "wins": ["Osric plants the shield in the middle of the road. Maren bows, badly.", "Maren takes the road at a walk, lance up. Osric is already laughing about it."], "helps": false},
+    {"id": "toll", "title": "The Goblin Toll", "where": ["forest", "estates"], "art": "", "foes": ["Goblin", "Goblin", "Goblin"], "text": "Three goblins have pulled a gate across the road. The gate is not attached to anything. “Toll,” says the tallest, and holds out a helmet with a coin in it, so you know how it is done.", "go": "Walk round the gate", "win": "You leave the coin in the helmet. It was theirs.", "helps": false},
+    {"id": "lambs", "title": "The Lambing Field", "where": ["forest", "estates", "march"], "art": "", "foes": ["Forest Wolf", "Forest Wolf", "Forest Wolf"], "text": "A shepherd stands in the middle of a field with a lantern, turning slowly. The dark at the edge of the light is turning the other way.", "go": "Stand back to back", "win": "The shepherd counts the lambs twice, then counts you. “All here,” they say.", "helps": true},
+    {"id": "gravediggers", "title": "The Early Shift", "where": ["fens", "heath"], "art": "", "foes": ["Skeleton", "Skeleton", "Skeleton"], "text": "Three spades stand in fresh earth. The diggers are nowhere to be seen. The digging goes on, from below.", "go": "Wait for them", "win": "You fill it in again. It takes until the light goes.", "helps": false},
+    {"id": "champion", "title": "The Last Champion of Saltreach", "where": ["coast", "march"], "art": "", "foes": ["Old Champion Brannoc"], "ways": ["WARRIOR"], "text": "An old champion eats an apple on a milestone. “They stopped holding the tourney,” they say. “Nobody told my arm.” They finish the apple first.", "go": "Bow and begin", "win": "They keep the apple core. “For the trophy shelf,” they say.", "helps": false},
+    {"id": "candles", "title": "Whose Miracle", "where": ["coast", "fens", "heath"], "art": "", "foes": ["Dawn Sister Ysolde", "Court Mage Fennick"], "ways": ["CLERIC", "MAGE"], "text": "A dead oak has flowered overnight. A sister of the Dawn calls it a miracle. A court mage calls it Tuesday’s homework. The tree is losing petals to the argument.", "go": "Step in", "sides": ["Stand with Sister Ysolde", "Stand with Fennick"], "win": "The oak stands as it was.", "wins": ["Fennick takes one petal, for study. Ysolde lets him. The oak keeps the rest.", "Ysolde looks at the tree a long time. “Then it was well done homework,” she says."], "helps": false},
+    {"id": "supper", "title": "Whose Supper", "where": ["forest", "estates", "march"], "art": "", "foes": ["Forest Wolf", "Bandit"], "text": "A deer lies in the road, with wolves on one side of it and bandits on the other. Nobody is giving way, and now there is you.", "go": "Step in", "sides": ["Stand with the wolves", "Stand with the bandits"], "win": "The road is empty.", "wins": ["The wolves eat. One of them looks at you for a while and decides you are weather.", "The bandits cut you a haunch. “You were never here,” they say. Neither was the deer."], "helps": false},
+    {"id": "helmet", "title": "Finders, Keepers", "where": ["coast", "highlands"], "art": "", "foes": ["Orc Grunt", "Skeleton"], "text": "An orc has found a good helmet. The skeleton wearing it has not finished with it.", "go": "Step in", "sides": ["Stand with the orc", "Stand with the skeleton"], "win": "It goes quiet.", "wins": ["The orc tries the helmet on. It is far too small. The orc is delighted.", "The skeleton puts its head on straight and walks off the way it came."], "helps": false},
+    {"id": "barrow", "title": "The Knight Was Up Already", "where": ["fens", "heath"], "art": "", "foes": ["Skeleton Knight", "Dark Cultist"], "text": "Cultists have come to a barrow to wake its knight. The knight was awake already, and does not care for the singing.", "go": "Step in", "sides": ["Stand with the dead knight", "Stand with the cultists"], "win": "The barrow is quiet.", "wins": ["The knight salutes you with two fingers, which is all it has left, and lies back down.", "The cultists thank you and write your name in their book. You take the page with you."], "helps": false}
+  ],
   "regions": [
     {
       "area": "WHISPERING_WOODS",

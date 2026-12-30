@@ -208,14 +208,14 @@ Cooking, gathering, crafting, mounts, townsfolk bonds and a guild house already 
 first. Everything here is optional, pays in looks, comfort or story (not required power), and uses the same coins.
 
 **Deepen what exists**
-65. (M) Cooking: recipes found in the world, favourite dishes of townsfolk, a feast for the guild house.
-66. (M) Gathering: each region has rare finds with their own timing trick.
+65. (M) Cooking: recipes found in the world, favourite dishes of townsfolk, a feast for the guild house. *All three built (the feast on 2026-12-28).*
+66. (M) Gathering: each region has rare finds with their own timing trick. *Season finds built 2026-12-28: twelve per trade, got on the cue.*
 67. (M) Crafting: make looks and furnishings; dyes for clothes.
 68. (L) Bonds: each main townsperson gets a short story that opens in steps and changes their town.
 
 **Explore**
 69. (M) Treasure maps and riddles that point to places already on the map.
-70. (M) Fishing, with a different catch for water, season and time.
+70. (M) Fishing, with a different catch for water, season and time. *Water and season built 2026-12-28 (the fish book); time of day left: the server does not know the player's clock.*
 71. (M) Mount races on the roads, with best times.
 
 **Build something of your own**

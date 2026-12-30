@@ -57,6 +57,8 @@ final class RealTime {
     }
     /** Flow: strikes build up to FLOW_MAX pips; techniques spend them. A perfect dodge and a counter give extra. An ultimate takes a full bar and can be used once per fight. */
     static final int FLOW_MAX=3;
+    /** Every fight opens with this much, so a first technique is ready at once; the bigger ones are built up to. */
+    static final int OPENING_FLOW=1;
     /** A charged strike: costs 1 Flow, hits three times as hard as a swing, and locks you a little longer. */
     static final double CHARGE_SCALE=.2*3;static final long CHARGE_LOCK=900;
     /** Boss spiritual shield: this share of max health must be broken first; finishers and ultimates break it twice as fast; it never regenerates. */
@@ -64,6 +66,13 @@ final class RealTime {
     static int shield(Set<String> flags){return (int)get(flags,"shield");}
     static int flow(Set<String> flags){return (int)get(flags,"flow");}
     static void addFlow(Set<String> flags,int n){set(flags,"flow",Math.max(0,Math.min(FLOW_MAX,flow(flags)+n)));}
+    /** Momentum: the Flow you win with is still yours in the next fight on the road or in the open, if it comes within this long. */
+    static final long MOMENTUM=30_000;
+    static void keepMomentum(Set<String> flags,long now){flags.removeIf(f->f.startsWith("flow:kept:"));if(flow(flags)>OPENING_FLOW)flags.add("flow:kept:"+flow(flags)+":"+now);}
+    static int momentum(Set<String> flags,long now){
+        int n=0;for(String f:flags)if(f.startsWith("flow:kept:")){String[] w=f.split(":");if(now-Long.parseLong(w[3])<=MOMENTUM)n=Integer.parseInt(w[2]);}
+        flags.removeIf(f->f.startsWith("flow:kept:"));return n;
+    }
     static long beat(Enemy e){return e.isBoss()?BOSS_BEAT:BEAT;}
     /** Enemy attacks have their own rhythm: a quick jab comes sooner with a short wind-up, a heavy blow or a charge
      *  takes longer to come and is telegraphed for longer. Moves that deal no damage keep the plain beat. */
@@ -99,6 +108,15 @@ final class RealTime {
     /** A fight left alone restarts its timers, but keeps what the player earned or spent: Flow, the boss shield and the used ultimate. */
     private static final List<String> KEEP=List.of("rt:flow:","rt:shield:","rt:shieldInit:","rt:ult:","rt:art","rt:brk","rt:cin","rt:wild");
     static void restartClock(Set<String> flags){flags.removeIf(f->f.startsWith("rt:")&&KEEP.stream().noneMatch(f::startsWith));}
+    /** The player opened a menu: the fight holds its breath. Whatever comes next moves every waiting moment on by exactly the time that
+     *  passed, so a pause neither costs a blow nor dodges one. (Counts are small; only moments in time have seven digits or more.) */
+    private static final java.util.regex.Pattern MOMENT=java.util.regex.Pattern.compile("(?<![0-9])[0-9]{7,}");
+    static void pause(Set<String> flags,long now){set(flags,"paused",now);}
+    static void resume(Set<String> flags,long now){
+        long since=get(flags,"paused");if(since==0)return;long gone=Math.max(0,now-since);
+        List<String> timed=flags.stream().filter(f->f.startsWith("rt:")).toList();flags.removeAll(timed);
+        for(String f:timed)if(!f.startsWith("rt:paused:"))flags.add(MOMENT.matcher(f).replaceAll(m->String.valueOf(Long.parseLong(m.group())+gone)));
+    }
     private static long left(Set<String> flags,String key,long plus,long now){long t=get(flags,key);return t==0?0:Math.max(0,t+plus-now);}
 
     /** Nine Peaks class mechanics (docs/NINE_PEAKS_CLASSES.md). Passive and simple: they only add to plain strike-and-dodge play.
@@ -164,6 +182,7 @@ final class RealTime {
         for(Ability a:abilities)cd.put(a.id(),left(flags,"cd:"+a.id(),0,now));
         v.put("cooldowns",cd);
         v.put("counter",flags.contains("rt:open"));
+        if(FriendlyDuel.echo(enemy)){v.put("guardUp",FriendlyDuel.GUARD_UP);v.put("guard",next==Enemy.Move.GUARD&&!flags.contains("rt:grd")&&!BreakSystem.down(flags));}
         v.put("window",rule(area).window());v.put("rule",rule(area).text());
         v.put("working",flags.contains("rt:work"));
         v.put("wave",RouteHazard.value(flags,"wave",0));

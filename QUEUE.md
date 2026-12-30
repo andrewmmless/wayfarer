@@ -2,19 +2,21 @@
 
 Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 
-## New requests (Andrew, 2026-12-27; none started)
-- **"fix world map when map is open then world map you can click m again to open map"**: with the map open and then the world map,
-  pressing M opens the map again. Not reproduced yet. The key is "map" in `keys.js`; the map screens are in `world.js`.
-- **"pvp is terrible and the moves on my magic profile show a black box around them does not look or feel refined etc"**: two parts.
-  (1) The black box around move pictures: find which screen and which pictures first (ask Andrew for a screenshot if it can't be
-  reproduced). (2) Rework how duels feel; ask what feels worst before building.
-- **"menu rework not just main menu but every menu in this game how they look function whats available etc make it more like a polished
-  game"**: list every menu first, then one shared look and layout, then menu by menu, keyboard and phone. Mostly `menus.js`.
+## New requests (Andrew, 2026-12-27)
+- **Each kingdom should play differently, and fights in more places** (Andrew, 2026-12-27; Claude, same branch): all six steps of the plan at the
+  top of `docs/POWER_SYSTEM.md` are built, tested and on `main`. **Sent live 2026-12-28.** **Left:** Andrew plays it on a phone and says how cultivating, praying, group fights and the open country feel.
+- **Menu testing, not covered yet:** a real phone.
 
 ## In progress
+- **finish wilds** (Codex, art/outlined-pixel-hero-test). Starting D8, then D6, D9 and D10. Verify in hidden preview before any release.
 - **finish everything for tyhe wilds** (Codex, art/outlined-pixel-hero-test). D1 to D5 are saved here; the last D1 and D2 checks are listed under "The Wilds is built" below. Then D7 D8 D6 D9 D10. Keep Wilds hidden.
 - **Wilds art** (Andrew). Follow the order in docs/art-packs/ORDER.md.
 - **can you finish the rest of p12** (Codex, art/outlined-pixel-hero-test). Paused after terrain exports. Map integration and full map check open. Andrew: finish it in full and write me all the parts we need to finish (Codex, art/outlined-pixel-hero-test). F and A3, B icons, G3-4, I5-6 and H UI exported. Open A1-2, B effects, C, D, E, G1-2, H effects, I1-4. Integration and browser check pending. Finish remaining sections. Keep scenes calm and readable, light martial arts influence, fewer pagodas, lanterns, red and gold accents or ornaments.
+- **"continuously build"** (Andrew, 2026-12-28; Claude, `claude/vigilant-ride-h6ekcf`): running, without asking. Season finds (66), the guild feast
+  (65) and a first-fight strike prompt done. Rivers (14) skipped: Andrew said no more scenery polish, and water can block
+  paths. First-hour play as a new hero found and fixed a stuck Cindergard welcome sheet. Three deploys used on 2026-12-28;
+  push nothing more to `rework` until the 29th. Since then on `main`: building errors, Emberwick
+  directions and the road tracker.
 - **"start continuous building while chatgpt does art"** (Andrew, 2026-12-26; Claude, `claude/continuous-build-1226`). Work that
   needs no art or decision. Done, sent live on 2026-12-27: Ten Bells, seasons, comfort settings, tests on every push, friendly duels,
   own keys, colour-blind cues, music and place sounds, six more hidden places, road summary, three Nine Peaks co-op dungeons, a faster first visit, road events for each homeland, the creature journal for every homeland, guests at the middle stop of each road, lines for foes who can talk, errands for followers, players no longer queueing behind each other, secret realms. Every
@@ -133,7 +135,8 @@ with the Taoist's Seals). The live site was not checked after the last pushes.
   `world-art.js` need their life art at create). Animal strips moved after the world on 2026-12-25 (about 0.6 s faster in a throttled test). Measured 2026-12-26: a first visit is about 3.6 MB; village buildings draw at once, so deferring far villages means
   reordering world building (not done). Done later that day: far towns and landmarks no longer hold up the first view (5.6 s to 4.0 s on a slowed connection). The bigger wait was the server waking: about 60 s on Render, cut to roughly a third on 2026-12-26 (check the live logs). A return visit is mostly painting the ground canvas in `world.js` and
   uploading pictures, not downloading. Also check the live server's wake-up time. Failed: running the boot API calls in
-  parallel caused 401 errors on the signed-out title screen (reverted).
+  parallel caused 401 errors on the signed-out title screen (reverted). Measured 2026-12-28 (returning hero, empty cache, 10 Mbps, local server):
+  map in 3.5 s, 152 files, 1.8 MB, the engine the only big one. Not worth more work unless it still feels slow on a phone.
 - **A map that makes sense** (Andrew, 2026-12-25): a real continent, big mountains on the edges, water and so on, like a real
   world. Plan at the top of `docs/KINGDOM_MAP.md`; approved by "never ask" (2026-12-25), tasks 13 to 16 of the long build.
 - **Nine Peaks looks bad** (Andrew, 2026-12-25). Main cause fixed (towns sat under exploration fog). Waiting on Andrew to say
@@ -161,6 +164,8 @@ The Rootbound Warden needs its own picture (a stone golem stands in). Academy st
 open: the city outside the hall (art), and a market between players (rules against abuse first).
 
 ## Waiting on Andrew
+- **New menus and dialogue** (2026-12-27): use them on your own computer and phone and say what still feels wrong. Phones keep their own menu sheet.
+- **Try the new duels** (built 2026-12-27): is losing to a raised guard clear, and is it too hard or still too easy? Bots only so far.
 - **Check your hero after the 2026-12-27 update:** sign in, check level, coins and gear, win one fight. The backup from just before is in
   `wayfarer-backups` in your user folder.
 - **First find out where the live database is** (2026-12-27). It was called "in Ohio" by mistake: the Supabase project the AI can see is
@@ -187,6 +192,8 @@ open: the city outside the hall (art), and a market between players (rules again
 - **Handheld mode:** play it upright on your phone and say what feels too small or in the way (sent live 2026-12-25).
 - **Look at the live site on your phone** (sent 2026-12-25): green theme, brighter towns, and the co-op return to town.
 - **Speed pass check:** on the live site, see if fights feel quicker, and open co-op help on a phone (sent live 2026-12-25).
+- **Old commits only on Andrew's PC:** `c9de936` (bigger capital) and merge `deca471` on local branch `claude/amazing-cannon-q0p743`. Compare
+  with `main` before removing that branch.
 - **Old files on Andrew's PC:** two git stashes from the old work branch (local edits, and copies of `ground-v3` art). `main` already has
   files with those art names. Don't `stash pop`; look inside before dropping them.
 - **Try a road race** (board outside each big town): are gold times fair on a phone and a computer?

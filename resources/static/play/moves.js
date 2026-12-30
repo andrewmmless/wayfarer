@@ -4,8 +4,9 @@
 // fight already feels right and the art can drop in later. Part of the 2D client: plain scripts sharing globals.
 const MOVE_COL={slash:0xffe6a0,bash:0xffc060,fire:0xff7a3a,ice:0x9ad8ff,sky:0xff9a4a,pillar:0xfff0b0,blades:0xcfe8ff,heal:0x8affb0,guard:0x9ad7ff,focus:0xb89aff,stealth:0xaaaacc,poison:0x8adf4a};
 /** Brief freeze-frame on a heavy hit: slows the whole scene for a moment. */
-function hitStop(s,ms){if(!s.time||s.__stop)return;s.__stop=true;const ts=s.time.timeScale;s.time.timeScale=.05;s.tweens.timeScale=.05;
-  setTimeout(()=>{s.time.timeScale=1;s.tweens.timeScale=1;s.__stop=false;},ms);}
+function hitStop(s,ms,to=.05){ // one at a time: a second hit inside a freeze never makes it longer or leaves the scene slow
+  if(!s.time||s.__stop)return;s.__stop=true;s.time.timeScale=s.tweens.timeScale=to;
+  setTimeout(()=>{s.__stop=false;if(s.sys&&s.time&&s.tweens)s.time.timeScale=s.tweens.timeScale=1;},ms);}
 // The painted ultimates are filed under Cindergard's names; the Nine Peaks names for the same moves share them.
 const PEAKS_ULTS={'heaven-splitting-sword':'mountain-falls','heavenly-tribulation':'heavens-ruin','hundred-fist-storm':'dawn-verdict','hundred-shadows':'unseen-hundred'};
 function ultSlug(name){const s=(name||'').toLowerCase().replace(/['’]/g,'').replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');return PEAKS_ULTS[s]||s;}

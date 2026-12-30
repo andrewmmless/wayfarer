@@ -12,6 +12,8 @@ public class Enemy extends Character {
     public Enemy circuit(double health,double attack,double pay){maxHealth=(int)(maxHealth*health);this.health=maxHealth;attackPower=(int)Math.round(attackPower*attack);rewardScale*=pay;return this;}
     public void circuitPay(double pay){rewardScale*=pay;}
     public boolean isBoss() { return boss; }
+    /** An unhurt foe with a different full health. */
+    void resize(int full){maxHealth=full;health=full;}
     public void restoreHealth(int value) { if(value < 0 || value > maxHealth) throw new IllegalArgumentException(); health=value; }
     public enum Move { ATTACK, CHARGE, HEAVY, GUARD, POISON, DRAIN, SAP, RECOVER, HOWL, FRENZY, TAKEOFF, DIVE }
     private boolean signature;
@@ -21,6 +23,10 @@ public class Enemy extends Character {
     private double frenzyScale(){return boss?0.75:0.55;}
     public void frenzySwing(Player target,java.util.Random random,java.util.List<String> events){int a=target.receiveDamage((int)Math.round(rollDamage(random,-1,1)*damageScale*hazardScale*frenzyScale()),DamageType.PHYSICAL);events.add(name+" lunges for "+a+". A second swing follows!");halfFrenzy=true;}
     public void cancelHalfFrenzy(){halfFrenzy=true;}
+    /** A martial artist who fights like a hero of this class: raised guards, gathered blows, quick chains. Null for everyone else. */
+    private String way;
+    Enemy duellist(String way){this.way=way;return this;}
+    String way(){return way;}
     /** Solo story guardians fight with their own pattern; co-op keeps the shared boss cycle. */
     public Enemy signatureFight(){signature=true;return this;}
     public boolean signatureFightOn(){return signature;}
@@ -35,6 +41,7 @@ public class Enemy extends Character {
     }
     public String phase(){return !boss?"":health*2<=maxHealth?"Desperate phase":"Opening phase";}
     public Move move(int round) {
+        if(FriendlyDuel.echo(this))return FriendlyDuel.move(way,round);
         if(name.equals("Stray Wolf"))return switch(round%3){case 0->Move.ATTACK;case 1->Move.CHARGE;default->Move.HEAVY;};
         if(name.startsWith("Cedric Ashford"))return switch(round%4){case 0->Move.ATTACK;case 1->Move.GUARD;case 2->Move.CHARGE;default->Move.HEAVY;};
         if(boss && BossPattern.regional(name))return BossPattern.move(signature?name:BossPattern.shared(name),round,health*2<=maxHealth);
@@ -52,7 +59,7 @@ public class Enemy extends Character {
             default -> level<6?Move.ATTACK:switch(Families.of(name)){
                 case "armoured" -> round%4==0?Move.CHARGE:round%4==1?Move.HEAVY:Move.ATTACK; // gathers, then one big blow
                 case "caster" -> round%5==0?Move.CHARGE:round%5==1?Move.HEAVY:round%5==3?Move.DRAIN:Move.ATTACK; // interrupt it, or it feeds on you
-                default -> level>=8&&round%4==2?Move.FRENZY:Move.ATTACK; // a two-hit combo (in real time each hit is dodged on its own)
+                default -> level>=8&&round%4==1?Move.FRENZY:Move.ATTACK; // a two-hit combo (in real time each hit is dodged on its own)
             };
         };
     }
@@ -100,6 +107,7 @@ public class Enemy extends Character {
         if(next==Move.DIVE){removeStatus("airborne");boolean guarded=target.hasStatus(StatusEffect.Kind.GUARD);int dealt=target.receiveDamage((int)Math.round(rollDamage(random,-1,1)*damageScale*hazardScale*2.2),DamageType.PHYSICAL);events.add(name+" dives from the sky for "+dealt+" damage.");
             if(!guarded&&!target.isDead()){target.applyStatus(new StatusEffect("burn",StatusEffect.Kind.DAMAGE_OVER_TIME,Math.max(3,level/3),2));events.add("Dragonfire burns you for two turns.");}return;}
         if(next==Move.CHARGE) {events.add(name+" gathers strength.");return;}
+        if(next==Move.GUARD&&FriendlyDuel.echo(this)){events.add(name+" lowers its guard.");return;} // its guard is up before the beat, not after
         if(next==Move.GUARD) {
             applyStatus(new StatusEffect("guard",StatusEffect.Kind.GUARD,0,2));
             events.add(name+" guards. Use this opening to recover or prepare.");return;

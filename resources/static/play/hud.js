@@ -58,7 +58,7 @@ class Hud{
       return {e,i,base,key:e.el.dataset.coKey||(/\(E\)/.test(e.label)?'E':''),cd:cd?+cd[1]:0};});
   }
   drawTech(list){
-    const s=this.s,sig=list.map(t=>t.base+t.e.disabled+t.key).join('|');
+    const s=this.s,sig=list.map(t=>t.base+t.key).join('|');
     {const miss=[...new Set(list.map(t=>(techIcon(t.base)||'').split('#')[0]).filter(n=>n&&artOk(n)&&!artReady(s,n)))]; // every missing icon in one request
      if(miss.length&&!this.iw){this.iw=true;artLoad(s,miss,()=>{this.iw=false;this.tsig='';});}}
     if(sig!==this.tsig){this.tsig=sig;this.tb&&this.tb.destroy(true);
@@ -74,11 +74,16 @@ class Hud{
         }
         const lab=s.add.text(x+sw/2,y0+sh+2,t.base+(()=>{const a=(game.abilities||[]).find(x=>x.name===t.base);return a&&a.flowCost?' '+'◆'.repeat(a.flowCost):'';})(),{fontFamily:UFONT,fontSize:'11px',fontStyle:'bold',color:'#eef2ea',stroke:'#000',strokeThickness:3,align:'center',wordWrap:{width:sw+gap-2,useAdvancedWrap:true},maxLines:2}).setOrigin(.5,0).setLineSpacing(-3);
         const badge=t.key?[s.add.circle(x+9,y0+9,8,0x1c120c).setStrokeStyle(1.5,0x9fc7a8),s.add.text(x+9,y0+9,t.key,{fontFamily:UFONT,fontSize:'11px',fontStyle:'bold',color:'#ffe9b0'}).setOrigin(.5)]:[];
-        const dim=s.add.rectangle(x+sw/2,y0+sh/2,sw-8,sh-8,0x000000,.55).setVisible(false),cdT=s.add.text(x+sw/2,y0+sh/2,'',{fontFamily:UFONT,fontSize:'14px',fontStyle:'bold',color:'#fff',stroke:'#000',strokeThickness:4}).setOrigin(.5);
+        const art=parts.slice(),cdT=s.add.text(x+sw/2,y0+sh/2,'',{fontFamily:UFONT,fontSize:'14px',fontStyle:'bold',color:'#fff',stroke:'#000',strokeThickness:4}).setOrigin(.5);
         const z=s.add.zone(x,y0,sw,sh+14).setOrigin(0).setInteractive({useHandCursor:true});z.on('pointerdown',()=>s.choose(t.i));
-        this.tb.add(parts.concat([lab],badge,[dim,cdT,z]));this.cds.push({dim,cdT,t});});
+        this.tb.add(parts.concat([lab],badge,[cdT,z]));this.cds.push({art,lab,cdT,t});});
       this.c.add(this.tb);}
-    list.forEach((t,i)=>{const c=this.cds[i];if(!c)return;const off=t.e.disabled;if(c.wasOff&&!off){c.flash=performance.now()+260;c.dim.setFillStyle(0xffe08a,.6);}const fl=performance.now()<(c.flash||0);if(!fl&&c.dim.fillColor!==0)c.dim.setFillStyle(0x000000,.55);c.dim.setVisible(off||fl);c.wasOff=off;c.cdT.setText(t.cd>0?t.cd.toFixed(1):'');}); // a gold flash when it comes ready
+    // Not ready: the button's own art goes dark (no box over it), and it glows for a moment when it comes ready.
+    list.forEach((t,i)=>{const c=this.cds[i];if(!c)return;const off=t.e.disabled;if(c.off&&!off)c.flash=performance.now()+260;
+      const look=off?'off':performance.now()<(c.flash||0)?'glow':'on';if(look!==c.look){c.look=look;
+        c.art.forEach(o=>{if(!o.setTintFill)return;if(look==='off')o.setTint(0x5c5a66);else if(look==='glow')o.setTint(0xffe9a8);else o.clearTint();o.setAlpha(look==='off'?.8:1);});
+        c.lab.setAlpha(look==='off'?.6:1);}
+      c.off=off;c.cdT.setText(t.cd>0?t.cd.toFixed(1):'');});
   }
   setFill(im,ratio){const r=Math.max(0,Math.min(1,ratio));im.setCrop(im._cx,im._cy,im._cw*r,im._ch);im.setVisible(r>0.002);}
   tick(){

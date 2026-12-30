@@ -65,5 +65,27 @@ public enum Gathering {
 
         return "Gathered "+amount+" "+materials[tier]+". "+(before<10?"+"+(survey?35:25)+" profession XP.":"Profession mastered.")+(level(flags)>before?" Profession level "+level(flags)+"!":"")+discovery;
     }
+    /** Each site has its own find in each season, got by acting on the cue. Never by luck; a missed season comes round again. */
+    private static final String[][][] SEASON_FINDS={ // by trade (foraging, mining, fishing), then season (spring to winter), then site
+        {{"Birch sap","Willow bark","Cherry burl"},{"Wild honeycomb","Cedar resin","Lotus root"},{"Walnut burl","Red maple heart","Grey truffle"},{"Pine knot","Frost fungus","Ironwood root"}},
+        {{"Rain agate","Red ochre","Moss jade"},{"Sun flint","Bog iron","Fire opal"},{"Amber nodule","Banded copper","Smoke quartz"},{"Frost crystal","Black silver","Moonstone"}},
+        {{"Speckled dace","Reed bream","Pale eel"},{"Sunperch","Marsh catfish","Striped sturgeon"},{"Red char","Broadback carp","Old grayling"},{"Ice smelt","Blackwater burbot","Lantern pike"}}};
+    String seasonFind(Seasons season,int tier){return SEASON_FINDS[ordinal()][season.ordinal()][tier];}
+    private String findKey(Seasons season,int tier){return (this==FISHING?"fish:":this==MINING?"ore:":"wood:")+season.name()+":"+tier;}
+    private String bookStat(){return this==FISHING?"fishbook":this==MINING?"orebook":"woodbook";}
+    int findsMade(Set<String> flags){return (int)Arrays.stream(Seasons.values()).mapToLong(s->java.util.stream.IntStream.range(0,3).filter(i->flags.contains(findKey(s,i))).count()).sum();}
+    /** A clean reel or strike: the season's find for this site, the first time only. */
+    String seasonCatch(int tier,Player p,Set<String> flags,Seasons season){
+        if(!flags.add(findKey(season,tier)))return "";
+        int coins=20+15*tier;p.addCoins(coins);HeroStats.add(flags,bookStat(),1);
+        return (this==FISHING?" You land a ":" You find ")+seasonFind(season,tier)+", new to your "+bookName().toLowerCase(Locale.ROOT)+" ("+findsMade(flags)+" of 12): +"+coins+" coins.";
+    }
+    String bookName(){return this==FISHING?"Fish book":this==MINING?"Stone book":"Wood book";}
+    /** One trade's book: all twelve, what you have found, and which three are out now. */
+    Map<String,Object> book(Set<String> flags,Seasons now){
+        List<Map<String,Object>> list=new ArrayList<>();
+        for(Seasons s:Seasons.values())for(int i=0;i<3;i++)list.add(Map.of("name",seasonFind(s,i),"season",s.title,"site",sites[i],"found",flags.contains(findKey(s,i)),"now",s==now));
+        return Map.of("title",bookName(),"found",findsMade(flags),"list",list);
+    }
     public String sell(int tier,Player p,Set<String> flags,Seasons season){CoopDungeon.require(tier>=0&&tier<3,"Choose a material.");int owned=number(flags,"item"+tier);CoopDungeon.require(owned>=5,"You need five materials to sell a bundle.");int value=season.price(tier);p.addCoins(value);put(flags,"item"+tier,owned-5);return "Sold five "+materials[tier]+" for "+value+" coins.";}
 }

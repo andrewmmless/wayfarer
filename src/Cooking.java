@@ -72,7 +72,9 @@ public enum Cooking {
         p.setHealth(Math.min(p.getMaxHealth(),before+heal));
         return Optional.of("The warm meal steadies you: +"+(p.getHealth()-before)+" health.");
     }
-    private static Cooking parse(String id){try{return valueOf(id);}catch(Exception e){throw new IllegalArgumentException("Unknown dish.");}}
+    /** A helping taken straight from a shared table: it waits as your next meal, like one eaten from your pack. */
+    static String serve(Cooking c,Set<String> flags){for(Cooking o:values())flags.remove("meal:"+o.name());flags.add("meal:"+c.name());return c.name(flags);}
+    static Cooking parse(String id){try{return valueOf(id);}catch(Exception e){throw new IllegalArgumentException("Unknown dish.");}}
 
     static Map<String,Object> view(Player p,Set<String> flags){
         List<Map<String,Object>> list=new ArrayList<>();
@@ -82,7 +84,7 @@ public enum Cooking {
             for(int[] g:c.ingredients)ing.add(Map.of("name",prof(g[0]).materials[g[1]],"amount",g[2],"owned",prof(g[0]).owned(flags,g[1])));
             list.add(Map.of("id",c.name(),"name",c.name(flags),"effect",c.effect,"coins",c.free(flags)?0:Bonds.ingredientPrice(flags,c.coins),"free",c.free(flags),"have",c.haveIngredients(flags),"dishes",dishes(flags,c),"ingredients",ing));
         }
-        Map<String,Object> v=new LinkedHashMap<>();v.put("recipes",list);
+        Map<String,Object> v=new LinkedHashMap<>();v.put("recipes",list);v.put("names",Arrays.stream(values()).collect(java.util.stream.Collectors.toMap(Enum::name,c->c.name(flags))));
         v.put("meal",waiting(flags).map(c->c.name(flags)).orElse(""));v.put("fed",active(flags).map(c->c.name(flags)).orElse(""));
         v.put("fedEffect",active(flags).map(c->c.effect).orElse(""));
         return v;

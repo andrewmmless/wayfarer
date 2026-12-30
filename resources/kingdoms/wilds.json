@@ -149,6 +149,12 @@
     "resource": "Kinship",
     "gather": "Win hunts (+1), face down great beasts (+3), sit by the fire (+3 once per trip)."
   },
+  "wild": [
+    {"id": "mossfall", "biome": "Mossfall Wood", "area": "MOSSFALL_WOOD", "min": 1, "max": 15, "foes": ["Blighted Boar", "Bramble Wolf", "Rot Spider", "Iron Snare Poacher"], "packs": {"Bramble Wolf": 3, "Rot Spider": 3, "Iron Snare Poacher": 2}},
+    {"id": "windsea", "biome": "Windsea Plains", "area": "WINDSEA_PLAINS", "min": 16, "max": 30, "foes": ["Plains Raider", "Steppe Boar", "Grass Viper", "Stormhawk"], "packs": {"Plains Raider": 3, "Grass Viper": 2, "Stormhawk": 2}},
+    {"id": "whitepine", "biome": "Whitepine Taiga", "area": "WHITEPINE_TAIGA", "min": 31, "max": 45, "foes": ["Snow Wolf", "Bull Moose", "Rime Bear", "Iron Snare Trapper"], "packs": {"Snow Wolf": 3, "Iron Snare Trapper": 2}},
+    {"id": "heartwood", "biome": "The Heartwood", "area": "HEARTWOOD", "min": 46, "max": 60, "foes": ["Rot Hound", "Rot Treant", "Spore Crawler", "Root Horror"], "packs": {"Rot Hound": 3, "Spore Crawler": 3, "Root Horror": 2}}
+  ],
   "regions": [
     {
       "area": "MOSSFALL_WOOD",
@@ -435,7 +441,7 @@
       "hazard": "SIEGE",
       "hazardText": {
         "title": "The waking roots",
-        "rule": "Each stop on the way down is a wave of three. Brace to guard yourself for two rounds.",
+        "rule": "At each stop on the way down three come at once. Brace to guard yourself for two rounds.",
         "action": "Brace"
       }
     }

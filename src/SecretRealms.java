@@ -35,7 +35,7 @@ final class SecretRealms {
             "Three thrones face each other in the dark. Each keeper guards one gift and will not share it.","Three empty thrones, and nobody left to argue over them."),
         new Realm("incense","The Hall of One Incense Stick",14,Kind.CANDLE,3.4,3,List.of("Black Wind Archer","Bamboo Boar","Stone Guardian Lion"),
             "A test the valley elders used to set: finish before the incense does. A stick is already smoking.","The last of the ash falls as you bow. An elder would have grumbled, and passed you."),
-        new Realm("paper","The Paper Pavilion",18,Kind.GLASS,1.8,2.2,List.of("Moon Assassin","Lotus Thrall","Sword Puppet"),
+        new Realm("paper","The Paper Pavilion",18,Kind.GLASS,1.8,1.8,List.of("Moon Assassin","Lotus Thrall","Sword Puppet"),
             "Walls of paper, floors of paper. Step inside and your own arm looks folded.","The pavilion folds itself flat behind you, small enough for a sleeve."),
         new Realm("seats","The Seats of Three Masters",22,Kind.THRONES,3.2,3.7,List.of("Cloud Spirit","Palace Sentinel","Demon Tiger"),
             "Three stone seats, worn smooth. Each master left a keeper, and each keeper one gift.","The three seats are only stone now. You sit in one for a while.")

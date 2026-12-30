@@ -30,7 +30,9 @@ class UIScene extends Phaser.Scene{
     const p=$('panel'),clone=p.cloneNode(true),entries=[];
     p.querySelectorAll('button,input').forEach(el=>{
       if(el.tagName==='BUTTON')entries.push({type:'btn',el,label:el.textContent.replace(/\s+/g,' ').trim(),disabled:el.disabled,desc:el.getAttribute('data-desc')||'',plain:el.hasAttribute('data-plain')});
-      else entries.push({type:'field',el,label:el.getAttribute('data-label')||'Code'});});
+      else entries.push({type:'field',el,label:el.getAttribute('data-label')||'Code'});
+      const over=el.previousElementSibling; // a line between two groups of choices belongs to the group under it
+      if(entries.length>1&&over&&over.tagName==='P')entries[entries.length-1].group=over.textContent.replace(/\s+/g,' ').trim();});
     clone.querySelectorAll('button,input').forEach(e=>e.remove());
     const h=clone.querySelector('h2,h3');let title='';if(h){title=h.textContent.replace(/\s+/g,' ').trim();h.remove();}
     clone.querySelectorAll('br,p,div,li').forEach(e=>e.insertAdjacentText('beforebegin','\n'));
@@ -46,7 +48,7 @@ class UIScene extends Phaser.Scene{
   }
   rebuild(force){
     const m=this.read();
-    if(this.registry.get('closable')&&(m.entries.length||m.title||m.body))m.entries.push({type:'close',label:'Close',disabled:false});
+    if(this.registry.get('closable')&&(m.entries.length||m.title||m.body)){const word=this.registry.get('closable');if(word===true)m.entries.push({type:'close',label:'Close',disabled:false});else m.entries.unshift({type:'close',label:word,disabled:false});}
     const sig=m.title+'|'+m.body+'|'+m.entries.map(e=>e.label+e.disabled).join(',')+'|'+(this.registry.get('hint')||'')+'|'+(this.typing?'T':'');
     if(!force&&sig===this.sig)return;this.sig=sig;
     const sameMenu=m.title===this.title && m.entries[0]?.el?.id===this.entries[0]?.el?.id;
@@ -59,6 +61,9 @@ class UIScene extends Phaser.Scene{
   draw(){
     this.layer.removeAll(true);
     if(Handheld.on()||Handheld.covering()){(this.corner||[]).forEach(c=>c.setVisible(false));this.wasDeck=true;return;} // the deck under the canvas shows menus and hints
+    if(MenuWindow.on(this)){(this.corner||[]).forEach(c=>c.setVisible(false));this.wasDeck=true;MenuWindow.draw(this);
+      this.layer.add(this.add.graphics().fillGradientStyle(0x090d0b,0x090d0b,0x121a15,0x121a15,1).fillRect(-OFFX,H,CW,DOCK));return;} // the window (menu-window.js) shows it
+    MenuWindow.hide();if(!this.entries.length&&!this.registry.get('closable'))MenuWindow.leave();
     if(this.wasDeck){this.wasDeck=false;this.corner.forEach((c,i)=>c.setVisible(i?true:!!this.registry.get('menuOK')));}
     const y0=H+6,h=DOCK-12,L=this.layer,add=o=>{L.add(o);return o;};
     // keep the corner buttons above an open menu instead of on top of its buttons
@@ -187,6 +192,7 @@ class UIScene extends Phaser.Scene{
     this.draw();
   }
   layout(){
+    if(MenuWindow.on(this)){const cols=MenuWindow.cols(this);return {cols,x0:312,paged:false,rows:Math.ceil(this.entries.length/cols),pageSize:Math.max(1,this.entries.length)};}
     if(this.entries.length&&this.entries.length<=3&&(this.body||'').length>120&&this.entries.every(e=>e.type!=='field'))return {cols:1,x0:560,paged:false,rows:4,pageSize:4}; // mostly text: give it the room
     const short=this.entries.every(entry=>entry.type!=='field'&&entry.label.length<=24);
     const cols=short&&this.entries.length>8?3:2;
@@ -198,13 +204,14 @@ class UIScene extends Phaser.Scene{
     if(e.disabled){FX.sfx('deny');return;}
     if(e.type==='close'){FX.sfx('click');this.game.events.emit('uiClose');return;}
     if(e.type==='field'){this.cursor=i;this.draw();return;}
-    FX.sfx('click');e.el.click();
+    FX.sfx('click');MenuWindow.pick(e.el.id);e.el.click();
   }
   toggleFull(){try{const d=document,el=d.documentElement,on=d.fullscreenElement||d.webkitFullscreenElement;
     // whole page goes fullscreen (works in Safari too); the header hides and the game refits to the real area
     if(on)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else(el.requestFullscreen||el.webkitRequestFullscreen).call(el);}catch(e){flash('Full screen is not available in this browser.');}}
   showHelp(){
     if(this.help){this.help.destroy();this.help=null;return;}
+    const lf=this.scene.manager.getScenes(true).find(x=>x.live&&!x.live.over)?.live;if(lf){lf.pause();showScreen(lf.s,'help');return;}
     if(onPhone()&&!this.hud?.techOn){const sc=this.scene.manager.getScenes(true).find(x=>x.sys.settings.key!=='ui'&&x.openNow);if(sc){sc.openNow();showScreen(sc,'help');return;}}
     const c=this.help=this.add.container(OFFX,0).setDepth(2000),g=this.add.graphics();
     g.fillStyle(0x000000,.72).fillRect(-OFFX,0,CW,H+DOCK).fillStyle(0x1f3327,1).fillRoundedRect(70,40,W-140,H+DOCK-80,14).fillStyle(0xf1f5ee,1).fillRoundedRect(76,46,W-152,H+DOCK-92,11);
@@ -220,6 +227,7 @@ class UIScene extends Phaser.Scene{
   onKey(ev){
     const k=ev.key;
     if(this.help){this.showHelp();return;}
+    if(this.atlas){if(!ev.repeat&&/^[mM]$/.test(k))closeAtlas(this);return;} // the World map covers everything: M puts it away (Esc is its own), nothing reaches the map below
     const fe=this.entries[this.cursor];
     // a held key must not keep firing actions (it made fights auto-swing); only text fields and menu navigation may repeat
     if(ev.repeat&&!(fe&&fe.type==='field')&&!/^(Arrow|[wasdWASD]$)/.test(k))return;
@@ -243,6 +251,7 @@ class UIScene extends Phaser.Scene{
     }
     if(k==='f'||k==='F'){this.toggleFull();return;}
     if(k==='h'||k==='H'||k==='?'){this.showHelp();return;}
+    if(k==='Escape'&&this.registry.get('coHotbar')){this.game.events.emit('uiMenu');return;}
     if(/^[1-9]$/.test(k) && this.registry.get('coHotbar')){
       const button=$('panel').querySelector('[data-co-key="'+k+'"]');
       if(button && !button.disabled){FX.sfx('click');button.click();}
@@ -251,12 +260,17 @@ class UIScene extends Phaser.Scene{
     const noNav=this.registry.get('noNav'),has=this.entries.length>0;
     if(has){
       const cols=this.layout().cols,n=this.entries.length;
+      const way={ArrowDown:[0,1],s:[0,1],S:[0,1],ArrowUp:[0,-1],w:[0,-1],W:[0,-1],ArrowRight:[1,0],d:[1,0],D:[1,0],ArrowLeft:[-1,0],a:[-1,0],A:[-1,0]}[k];
+      if(way&&!noNav&&MenuWindow.on(this)){this.cursor=MenuWindow.near(this,way[0],way[1]);this.draw();return;}
       if(!noNav){
         if(k==='ArrowDown'||k==='s'||k==='S'){this.cursor=Math.min(n-1,this.cursor+cols);this.draw();return;}
         if(k==='ArrowUp'||k==='w'||k==='W'){this.cursor=Math.max(0,this.cursor-cols);this.draw();return;}
         if(k==='ArrowRight'||k==='d'||k==='D'){this.cursor=Math.min(n-1,this.cursor+1);this.draw();return;}
         if(k==='ArrowLeft'||k==='a'||k==='A'){this.cursor=Math.max(0,this.cursor-1);this.draw();return;}
       }
+      if(k==='Tab'&&MenuWindow.on(this)&&MenuWindow.step(ev.shiftKey?-1:1)){ev.preventDefault();return;}
+      if(k==='Backspace'&&!noNav){const bi=this.entries.findIndex(e=>e.type==='btn'&&/^(‹|←|Back\b)/.test(e.label));if(bi>=0)this.choose(bi);return;}
+      if(MenuWindow.on(this)&&MenuWindow.now==='talk'&&/^(Enter| |z|Z|[1-9])$/.test(k)&&(ev.repeat||MenuWindow.advance()))return; // hear them out before answering
       if(k==='Enter'||(k===' '&&!noNav)||k==='z'||k==='Z'){this.choose(this.cursor);return;}
       if(/^[1-9]$/.test(k)){
         const size=this.layout().pageSize,offset=+k-1;
@@ -279,10 +293,11 @@ function setupInteract(scene,onOpen,onMenu){
   $('panel').innerHTML='';scene.open=false;scene.registry.set('menuOK',true);scene.registry.set('noNav',false);scene.registry.set('closable',false);scene.registry.set('hint','');
   const ev=scene.game.events;
   const interact=()=>{if(scene.open||!scene.scene.isActive())return;onOpen();};
-  const menu=()=>{if(scene.open||!scene.scene.isActive())return;scene.open=true;scene.registry.set('closable',true);onMenu();};
-  const close=()=>{if(!scene.scene.isActive())return;scene.open=false;scene.registry.set('closable',false);$('panel').innerHTML='';scene.refreshHint&&scene.refreshHint();};
+  const fighting=()=>{if(!scene.live||scene.live.over)return false;scene.live.pause();return true;}; // in a fight every menu is the pause menu
+  const menu=()=>{if(scene.open||!scene.scene.isActive()||fighting())return;scene.open=true;scene.registry.set('closable',true);onMenu();};
+  const close=()=>{if(!scene.scene.isActive())return;scene.open=false;scene.screenRefresh=null;scene.registry.set('closable',false);$('panel').innerHTML='';scene.live?.paused?scene.live.resume():scene.refreshHint&&scene.refreshHint();};
   ev.on('uiInteract',interact);ev.on('uiMenu',menu);ev.on('uiClose',close);
-  const journal=()=>{if(scene.scene.isActive()&&!scene.open){scene.openNow();showScreen(scene,'journal');}};
+  const journal=()=>{if(scene.scene.isActive()&&!scene.open&&!fighting()){scene.openNow();showScreen(scene,'journal');}};
   ev.on('uiJournal',journal);
   scene.events.once('shutdown',()=>ev.off('uiJournal',journal));
   scene.events.once('shutdown',()=>{ev.off('uiInteract',interact);ev.off('uiMenu',menu);ev.off('uiClose',close);scene.registry.set('hint','');scene.registry.set('closable',false);scene.registry.set('noNav',false);scene.registry.set('menuOK',false);$('panel').innerHTML='';});

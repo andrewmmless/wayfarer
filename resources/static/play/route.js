@@ -45,6 +45,7 @@ async function run(scene,action,value){
       beastNote({name:scene.registry.get('prevCombat')?.name||''},true);FX.sfx('victory');FX.burst(scene,scene.enemySprite.x,scene.enemySprite.y,0xffd24a,40,380);
       scene.tweens.add({targets:scene.enemySprite,alpha:0,scale:scene.enemySprite.scale*.4,angle:25,duration:800,onComplete:()=>go(scene)});return;
     }
+    if(action==='recover'){scene.registry.remove('resume');forgetSpot(game.player.name);} // a defeat is the one thing that carries you home
     go(scene);
   }
   catch(e){
@@ -82,7 +83,7 @@ function stageArt(area){
 function stageRoad(scene,area,top,bottom,WW,WH,seed,stops){
   const [gn,on,sn]=stageArt(area);if(!gn||!artReady(scene,gn)||!artReady(scene,on)||!artReady(scene,sn))return false;
   const rnd=new Phaser.Math.RandomDataGenerator(['stage'+seed]);
-  scene.add.tileSprite(0,top-4,WW,WH-top+4,artKey(gn)).setOrigin(0).setDepth(.5);
+  scene.add.tileSprite(0,top-4,WW,WH-top+64,artKey(gn)).setOrigin(0).setDepth(.5);
   const key='stage-path-'+area,pw=512,ph=bottom-top+40;
   if(!scene.textures.exists(key)){
     const c=scene.textures.createCanvas(key,pw,ph),x=c.getContext(),col=Phaser.Display.Color.IntegerToColor(WILD_STAGE[area]?.[1]??STAGE[area][3]),rgb=col.red+','+col.green+','+col.blue;
@@ -115,6 +116,8 @@ function stageRoad(scene,area,top,bottom,WW,WH,seed,stops){
 }
 
 // Expedition road: a walkable scrolling route. Encounters are visible on the road; walking into one starts the fight.
+/** A fight is seen closer than the walk to it, or the fighters are lost under the scenery. Handheld.hook keeps pinned writing its own size. */
+const FIGHT_ZOOM=()=>Handheld.portrait()?1.7:1.5,FIGHT_LIFT=20;
 class RouteScene extends Phaser.Scene{
   constructor(){super('route');}
   preload(){kload(this);artLater(this,[...fxNames(),'fx-dust-step','fx-dodge-trail','fx-perfect-dodge','fx-counter','fx-enemy-windup']);artNeed(this,[...stageArt(game.area||(inPeaks()?'CLOUDFOOT_VALLEY':'WHISPERING_WOODS')),backdropName(),...(game.enemy&&game.mode==='COMBAT'?enemyArtAll(game.enemy.name,enemyKind(game.enemy.name)):[]),...(game.nextEnemy?enemyArtAll(game.nextEnemy,enemyKind(game.nextEnemy)):[]),...(game.route?.guardian?enemyArtAll(game.route.guardian,enemyKind(game.route.guardian)):[]),...(game.enemy?.elite?['enemy-elite-glow']:[]),...(game.action?['ui-telegraph-ring','ui-damage-digits','ui-flow-pips']:[]),...routeTileNames()]);if(!this.textures.exists('cloud'))this.load.svg('cloud','/play/art/cloud.svg',{width:320,height:120});}
@@ -131,20 +134,22 @@ class RouteScene extends Phaser.Scene{
   paintGround(top,bottom,WW,WH){
     const [gs,gc,rs,rc]=ROUTE_TILES[routeTileKey()],gk=tileTexture(this,gs,gc,4,4,128),rk=tileTexture(this,rs,rc,4,2,(bottom-top)/2);
     if(!gk||!rk)return false;
-    this.add.tileSprite(0,bottom,WW,WH-bottom,gk).setOrigin(0).setDepth(.5);
+    this.add.tileSprite(0,bottom,WW,WH-bottom+60,gk).setOrigin(0).setDepth(.5);
     this.add.tileSprite(0,top,WW,bottom-top,rk).setOrigin(0).setDepth(.6);
     const g=this.add.graphics().setDepth(.7);g.fillStyle(0x000000,.28).fillRect(0,bottom,WW,6).fillStyle(0x000000,.12).fillRect(0,bottom+6,WW,10);
     return true;
   }
   create(){
-    const route=game.route||{},room=Math.min(game.room||0,4),live=game.mode==='COMBAT'&&!!game.action,area=live&&!game.route?.name&&inPeaks()&&!game.realm?.on?'CLOUDFOOT_VALLEY':game.area||(inPeaks()?'CLOUDFOOT_VALLEY':'WHISPERING_WOODS'),shrine=['SHRINE','OBJECTIVE','COMPLETE','DEFEAT'].includes(game.mode),mo=game.missionObjective;
+    const route=game.route||{},room=Math.min(game.room||0,4),live=game.mode==='COMBAT'&&!!game.action,area=live&&!game.route?.name&&inPeaks()&&!game.realm?.on&&!game.wild?'CLOUDFOOT_VALLEY':game.area||(inPeaks()?'CLOUDFOOT_VALLEY':'WHISPERING_WOODS'),shrine=['SHRINE','OBJECTIVE','COMPLETE','DEFEAT'].includes(game.mode),mo=game.missionObjective;
     const S=48,COLS=90,WW=COLS*S,WH=H,xs=[820,1580,2340,3100,3880],ROAD0=8,ROAD1=10;
     this.WW=WW;this.xs=xs;this.room=room;this.shrine=shrine;this.trig=false;this.puff=0;
     this.walk = new WalkSpace(60, ROAD0*S+30, xs[room]-70, (ROAD1+1)*S+50);
     this.foe = null;
     this.live = null; // a restarted scene keeps its fields: drop the finished fight, or update() keeps feeding it and the hero cannot move
     this.open = false;
-    FX.enter(this,'route',null);
+    // the screen was turned just as a fight ended, and this scene was rebuilt with no road left to walk
+    if(game.mode==='TOWN'){this.trig=true;homeScene(this);return;}
+    FX.enter(this,'route',null);if(live)this.cameras.main.fadeIn(140,10,6,12);
     const rnd=new Phaser.Math.RandomDataGenerator(['road'+(route.name||area)]);
     const BIOME={WHISPERING_WOODS:{tint:0xffffff,ov:0x0c1a0c,oa:.08,spark:0xcfe88a,kind:'wolf'},STONEFANG_CAVES:{tint:0x9a98b4,ov:0x120c1c,oa:.3,spark:0xffb870,kind:'spider'},FORGOTTEN_RUINS:{tint:0xb4b8a4,ov:0x0c1620,oa:.28,spark:0x9ad8ff,kind:'skeleton'},DRAGONS_SPIRE:{tint:0xc29a9a,ov:0x240c10,oa:.34,spark:0xff9a4a,kind:'winged'},CLOUDFOOT_VALLEY:{tint:0xc8dcd0,ov:0x1c2a3a,oa:.12,spark:0xffffff,kind:'wolf'}}[area]||{tint:0xffffff,ov:0,oa:0,spark:0xffffff,kind:'wolf'};
     this.biome=BIOME;
@@ -218,14 +223,15 @@ class RouteScene extends Phaser.Scene{
     if(game.companion)petFollower(this,this.hero,26); // the beast walks the road and stands by in fights
     const prev=this.registry.get('prevRoom');this.registry.set('prevRoom',room);
     this.keys=this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT');
-    const cam=this.cameras.main;cam.setBackgroundColor('#14100e');cam.setSize(CW,H);cam.setBounds(0,0,WW,WH);cam.startFollow(this.hero,true,.12,.12,-60,0);cam.setRoundPixels(true);
+    const cam=this.cameras.main;cam.setBackgroundColor('#14100e');cam.setSize(CW,H);cam.setBounds(0,0,WW,WH);if(live)cam.setZoom(FIGHT_ZOOM());cam.startFollow(this.hero,true,.12,.12,live?-85:-60,live?FIGHT_LIFT:0);cam.setRoundPixels(true);
     this.target=null;
     this.input.on('pointerdown',p=>{if(this.open||this.shrine||this.trig||this.live||p.y>H)return;this.target={x:Phaser.Math.Clamp(p.worldX,60,this.walk.bounds.right),y:Phaser.Math.Clamp(p.worldY,ROAD0*S+30,(ROAD1+1)*S+50)};});
     // HUD
     const hudW=Math.max(320,Math.min(460,(CW-560)/2+40)),hudBg=this.add.rectangle(6,120,hudW,56,0x0c0806,.62).setOrigin(0,0).setStrokeStyle(1,0xc8a050,.35).setScrollFactor(0).setDepth(59);
     const hud=this.add.text(14,128,live&&!route.name?(game.ascension?.inTrial?'Your '+(game.ascension.trial||'trial')+' · inner duel':game.tutorial?'Training at the gate':game.realm?.on?game.realm.name:game.enemy.name):(route.name||'Expedition')+'  ·  Stop '+(room+1)+' of 5: '+names[room],{fontFamily:UFONT,fontSize:'18px',color:'#ffe08a',stroke:'#000',strokeThickness:5}).setScrollFactor(0).setDepth(60);
-    this.add.text(14,152,live?(TouchPad.supported()?'⚔ strike · DODGE as the ring closes · pad to move':KEYS.name('strike')+' strike · '+KEYS.name('dodge')+' dodge as the ring closes · '+['up','left','down','right'].map(KEYS.name).join('')+' move · number keys for techniques'):room===4?(route.guardianScene||'The guardian waits beyond the gate. Watch for heavy strikes.'):room===2?'Reach the waystation to rest and choose supplies.':'Walk east to meet what is ahead. Esc for the menu.',{fontFamily:UFONT,fontSize:'14px',color:'#f3e6d3',stroke:'#000',strokeThickness:4}).setScrollFactor(0).setDepth(60);
+    if(!live)this.add.text(14,152,room===4?(route.guardianScene||'The guardian waits beyond the gate. Watch for heavy strikes.'):room===2?'Reach the waystation to rest and choose supplies.':'Walk east to meet what is ahead. Esc for the menu.',{fontFamily:UFONT,fontSize:'14px',color:'#f3e6d3',stroke:'#000',strokeThickness:4}).setScrollFactor(0).setDepth(60);
     if(game.routeHazard&&!inPeaks())this.add.text(14,174,'⚑ '+game.routeHazard.title+': '+game.routeHazard.rule,{fontFamily:UFONT,fontSize:'14px',color:'#ffd24a',stroke:'#000',strokeThickness:4,wordWrap:{width:hudW-20}}).setScrollFactor(0).setDepth(60);
+    if(live&&!route.name&&!game.ascension?.inTrial&&!game.tutorial&&!game.realm?.on){hud.setVisible(false);hudBg.setVisible(false);}
     {const kids=this.children.list.filter(o=>o.depth===60&&o.scrollFactorX===0&&o.type==='Text');const bottom=Math.max(...kids.map(o=>o.y+o.height),40);const right=Math.max(...kids.map(o=>o.x+o.width),hudW);hudBg.setSize(Math.min(right+12,CW-20),bottom+8-120);}
     if(prev!==room&&!(live&&!route.name))FX.banner('Stop '+(room+1)+': '+names[room],room===0?shortLine(route.opening||'',100):room===4?shortLine(route.guardian||'',120):room===2&&route.waystation?route.waystation:shortLine(route.mission||'',120));
     if(shrine){

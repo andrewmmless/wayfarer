@@ -35,22 +35,23 @@ const Handheld={
       // on an upright phone the writing pinned to the top of the canvas is a few pixels tall: the status card says it instead
       if(this.covering())for(const s of game.scene.getScenes(true)){if(!this.SCENES.includes(s.sys.settings.key))continue;
         for(const o of s.children.list)if(o.visible&&o.scrollFactorX===0&&(o.type==='Text'||o.type==='Rectangle')&&o.depth>=50&&o.depth<200&&(o.y<230||o.y>H-130)){o.visible=false;unseen.push(o);}}
-      const map=game.scene.getScene('map');if(!map||!map.sys.isVisible())return;
-      const c=map.cameras.main,z=c.zoom;if(z===1)return;const cx=c.width/2,cy=c.height/2;
-      for(const o of map.children.list)if(o.scrollFactorX===0&&o.visible&&o.setScale){
-        moved.push([o,o.x,o.y,o.scaleX,o.scaleY]);o.x=cx+(o.x-cx)/z;o.y=cy+(o.y-cy)/z;o.scaleX/=z;o.scaleY/=z;}
+      for(const s of game.scene.getScenes(true)){if(!['map','route'].includes(s.sys.settings.key)||!s.sys.isVisible())continue;
+        const c=s.cameras.main,z=c.zoom;if(z===1)continue;const cx=c.width/2,cy=c.height/2;
+        for(const o of s.children.list)if(o.scrollFactorX===0&&o.visible&&o.setScale){
+          moved.push([o,o.x,o.y,o.scaleX,o.scaleY]);o.x=cx+(o.x-cx)/z;o.y=cy+(o.y-cy)/z;o.scaleX/=z;o.scaleY/=z;}}
     });
     game.events.on('postrender',()=>{for(const o of unseen)o.visible=true;unseen.length=0;for(const [o,x,y,sx,sy] of moved){o.x=x;o.y=y;o.scaleX=sx;o.scaleY=sy;}moved.length=0;});
   },
   build(){
     const d=this.deck=document.createElement('div');d.id='deck';d.hidden=true;
-    d.innerHTML='<div id="deck-menu"><button type="button" class="info" hidden aria-pressed="false">Details</button><h2></h2><p></p><div class="list"></div></div>'
+    d.innerHTML='<div id="deck-menu"><button type="button" class="info" hidden aria-pressed="false">Details</button><img class="por" alt="" hidden><h2></h2><p></p><div class="list"></div></div>'
       +'<div id="deck-play"><div class="stat"><div class="who"><b></b><span></span></div>'
       +['hp','rs','xp','foe'].map(k=>'<div class="bar '+k+'"><i></i><em></em></div>').join('')+'<div class="goal"></div></div><div class="hint"></div><div class="techs"></div>'
       +'<div class="pad"><div class="cross">'+[['UP','▲'],['LEFT','◀'],['RIGHT','▶'],['DOWN','▼']].map(([k,t])=>'<button data-dir="'+k+'" aria-label="'+k.toLowerCase()+'">'+t+'</button>').join('')+'</div>'
       +'<div class="keys"><button data-act="uiInteract" class="a">A</button><button data-act="touchStrike" class="strike">⚔</button><button data-act="touchDodge" class="dodge">Dodge</button><button data-act="touchCharge" class="charge">Charge</button></div></div>'
       +'<div class="foot"><button data-act="uiMenu">☰ Menu</button><button data-act="map" class="map">Map</button><button data-act="uiJournal">Journal</button><button data-act="help">?</button></div></div>';
     document.getElementById('wrap').appendChild(d);
+    const say=d.querySelector('#deck-menu>p');this.voice=new Speech(say,()=>say.parentNode.classList.toggle('busy',this.voice.busy()));say.addEventListener('click',()=>this.voice.text!==null&&this.voice.advance());
     for(const b of d.querySelectorAll('[data-dir]')){const set=v=>{const p=window.__touchPad;if(p)p.dir[b.dataset.dir]=v;};
       b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);set(1);});
       for(const up of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(up,()=>set(0));}
@@ -82,16 +83,18 @@ const Handheld={
       if(e.firstChild.style.width!==w)e.firstChild.style.width=w;if(e.lastChild.textContent!==label)e.lastChild.textContent=label;};
     // in a two-player dungeon the numbers are the party's, not the hero who stayed at home
     const team=typeof party!=='undefined'&&party.joined&&this.world()?.sys.settings.key==='dungeon'?party.members||[]:[],me=team.find(m=>m.you);
-    if(me){const mate=team.find(m=>!m.you),foe=party.enemy;
-      set('.who b',me.name+' · Lv '+me.level);set('.who span',(me.art?me.art+' · ':'')+me.potions+' potion'+(me.potions===1?'':'s'));box.classList.add('fighting');
+    if(me){const mate=team.find(m=>!m.you),two=party.supportEnemy,foe=two&&two.health>0&&(!(party.enemy?.health>0)||this.world()?.live?.target==='support')?two:party.enemy; // the one you are aiming at
+      set('.who b',me.name+' · Lv '+me.level);const l=party.state==='BATTLE'&&party.live,top=l&&l.flowMax||3;box.classList.toggle('flowing',!!l&&l.flow>=top);
+      set('.who span',(me.art?me.art+' · ':'')+(l?flowText(l.flow||0,top)+' · ':'')+me.potions+' potion'+(me.potions===1?'':'s'));box.classList.add('fighting');
       bar('hp',me.health,me.maxHealth,'Health '+me.health+' / '+me.maxHealth);bar('rs',me.resource,me.maxResource,me.resource+' / '+me.maxResource);bar('xp',0,0,'');
       bar('foe',foe&&foe.health>0?foe.health:0,foe&&foe.health>0?foe.maxHealth:0,foe?foe.name+' · '+foe.health+' / '+foe.maxHealth:'');
       set('.goal',mate?mate.name+' · health '+mate.health+' / '+mate.maxHealth:'Waiting for your partner');return;}
-    set('.who b',p.name+' · Lv '+p.level);set('.who span',p.coins+' coins · '+p.potions+' potion'+(p.potions===1?'':'s'));
+    set('.who b',p.name+' · Lv '+p.level);{const a=game.action||{};box.classList.toggle('flowing',game.mode==='COMBAT'&&a.flow>=(a.flowMax||3));}
+    set('.who span',(game.mode==='COMBAT'&&game.action?.flowMax?flowText(game.action.flow||0,game.action.flowMax):p.coins+' coins')+' · '+p.potions+' potion'+(p.potions===1?'':'s'));
     bar('hp',p.health,p.maxHealth,'Health '+p.health+' / '+p.maxHealth);bar('rs',p.resource,p.maxResource,p.resource+' / '+p.maxResource);
     box.classList.toggle('fighting',game.mode==='COMBAT');
     if(a&&a.atWall)bar('xp',a.insight,a.need,'Insight '+a.insight+' / '+a.need);else bar('xp',p.xp,p.nextXp,'XP '+p.xp+' / '+p.nextXp);
-    const e=game.mode==='COMBAT'&&game.enemy;bar('foe',e?e.health:0,e?e.maxHealth:0,e?e.name+' · Lv '+e.level+' · '+e.health+' / '+e.maxHealth:'');
+    const e=game.mode==='COMBAT'&&game.enemy;bar('foe',e?e.health:0,e?e.maxHealth:0,e?e.name+(game.action?.pack?.others.length?' +'+game.action.pack.others.length:'')+' · Lv '+e.level+' · '+e.health+' / '+e.maxHealth:'');
     let goal='';
     if(e){const hz=game.hazard,log=game.log||[];fuse=this.world()?.live?.fuse?.();goal=fuse?fuse+' · foe '+game.realm.step+' of '+game.realm.rounds:hz&&hz.active&&hz.status?hz.status:log[log.length-1]||'';}
     else try{const q=nextQuest();goal=q&&q.label?'◆ '+q.label:'';}catch(x){}
@@ -99,9 +102,11 @@ const Handheld={
   },
   tick(){
     if(!this.hooked&&window.__wf)this.hook(window.__wf);
+    // between two scenes there is nothing to ask: keep the buttons as they are, or the picture grows, drops and jumps back
+    if(window.__wf?.scene&&!window.__wf.scene.getScenes(true).some(s=>s.sys.settings.key!=='ui'))return;
     const on=this.on(),d=this.deck,root=document.documentElement,was=root.classList.contains('handheld');
     // any full-screen overlay drawn by the game (help) needs the whole canvas
-    const u=this.ui(),covered=!!(u&&(u.help||u.pathLayer||u.atlas));
+    const u=this.ui(),covered=!!(u&&(u.help||u.atlas));
     // the co-op lobby and its end screens have buttons of their own, which the floating walk controls cannot show
     const party=!!u&&!u.hud.techOn&&u.entries.length>0&&['dungeon','pack','guild-room'].includes(this.world()?.sys.settings.key);
     const sheet=!covered&&this.sideways()&&!!u&&(party||!!this.story()||!this.world()?._gp&&!u.hud.techOn&&u.entries.length>0&&(this.signup()||!!this.world()?.open||!!this.world()?.shrine)); // a road stop (waystation, task, end of the road) waits for a choice without a menu being open
@@ -119,7 +124,7 @@ const Handheld={
       d.style.setProperty('--dock',Math.max(0,innerHeight-c.bottom+c.height*(view-H)/view)+'px');}
     if(!on&&!sheet&&!wide)return;
     const tale=this.story();
-    if(tale){const t=tale.deckStory(),m=d.querySelector('#deck-menu');m.hidden=false;d.querySelector('#deck-play').hidden=true;
+    if(tale){this.voice.stop();d.querySelector('#deck-menu').classList.remove('talk','busy');d.querySelector('#deck-menu .por').hidden=true;const t=tale.deckStory(),m=d.querySelector('#deck-menu');m.hidden=false;d.querySelector('#deck-play').hidden=true;
       const h=m.querySelector('h2'),p=m.querySelector('p');if(h.textContent!==t.who)h.textContent=t.who;if(p.textContent!==t.line)p.textContent=t.line;
       m.classList.add('tale');m.classList.remove('details');m.querySelector('.info').hidden=true;this.fill(m.querySelector('.list'),t.buttons.map(([label,go])=>({label,off:false,go})));return;}
     d.querySelector('#deck-menu').classList.remove('tale');
@@ -127,10 +132,12 @@ const Handheld={
     const fight=!!u.hud.techOn&&!this.world()?.open,menu=!wide&&!fight&&u.entries.length>0;
     const m=d.querySelector('#deck-menu'),play=d.querySelector('#deck-play');
     m.hidden=!menu;play.hidden=menu;
+    const talk=menu&&!!this.world()&&MenuWindow.shape(u)==='talk',por=m.querySelector('.por'),face=talk&&ART_FILES[portraitFor(u.title,u.body)]?.src;
+    m.classList.toggle('talk',talk);por.hidden=!face;if(face&&por.getAttribute('src')!==face)por.src=face;if(!talk){this.voice.stop();m.classList.remove('busy');}
     if(menu){
       const h=m.querySelector('h2'),p=m.querySelector('p');
       if(h.textContent!==(u.title||''))h.textContent=u.title||'';
-      if(p.textContent!==(u.body||''))p.textContent=u.body||'';
+      if(talk)this.voice.say(u.body||'');else if(p.textContent!==(u.body||''))p.textContent=u.body||'';
       const list=m.querySelector('.list'),info=m.querySelector('.info'),any=u.entries.some(e=>e.desc),more=any&&!!this.details;
       info.hidden=!any;info.setAttribute('aria-pressed',String(more));m.classList.toggle('details',more);
       const words=more?'Hide details':'Details';if(info.textContent!==words)info.textContent=words;

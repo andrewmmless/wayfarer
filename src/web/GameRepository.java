@@ -55,8 +55,9 @@ public class GameRepository {
         try {return json.writeValueAsString(game.snapshot());}
         catch(Exception e){throw new IllegalStateException("Could not prepare save.",e);}
     }
-    private Map<String,Object> response(Account account,GameSession game,long version) {
-        Map<String,Object> result=new LinkedHashMap<>(game.view());result.put("coopActive",account.coop());result.put("version",version);result.put("generation",account.generation());return result;
+    private Map<String,Object> response(Account account,GameSession game,long version) {return response(account,game,version,false);}
+    private Map<String,Object> response(Account account,GameSession game,long version,boolean brief) {
+        Map<String,Object> result=new LinkedHashMap<>(game.view(brief));result.put("coopActive",account.coop());result.put("version",version);result.put("generation",account.generation());return result;
     }
     public Map<String,Object> load(String user) {
         return transactions.execute(status->{SocialStore.share(jdbc);Account a=account(user);return a.row()==null?Map.of("needsCharacter",true,"generation",a.generation()):response(a,decode(a.row().payload()),a.row().version());});
@@ -81,15 +82,16 @@ public class GameRepository {
             return response(account(user),game,0);
         });
     }
-    public Map<String,Object> command(String user,long expectedVersion,String action,String value,long generation) {
-        return change(user,expectedVersion,generation,game->game.command(action,value));
+    public Map<String,Object> command(String user,long expectedVersion,String action,String value,long generation) {return command(user,expectedVersion,action,value,generation,false);}
+    public Map<String,Object> command(String user,long expectedVersion,String action,String value,long generation,boolean brief) {
+        return change(user,expectedVersion,generation,brief,game->game.command(action,value));
     }
     /** A duel with a copy of another player's hero. */
     public Map<String,Object> duel(String user,String other,long expectedVersion,long generation) {
         if(user.equals(other))throw new IllegalArgumentException("You cannot duel yourself.");
-        return change(user,expectedVersion,generation,game->{Row r=row(other);if(r==null)throw new IllegalArgumentException("That adventurer is no longer nearby.");game.duel(decode(r.payload()));});
+        return change(user,expectedVersion,generation,false,game->{Row r=row(other);if(r==null)throw new IllegalArgumentException("That adventurer is no longer nearby.");game.duel(decode(r.payload()));});
     }
-    private Map<String,Object> change(String user,long expectedVersion,long generation,java.util.function.Consumer<GameSession> step) {
+    private Map<String,Object> change(String user,long expectedVersion,long generation,boolean brief,java.util.function.Consumer<GameSession> step) {
         return transactions.execute(status -> {
             SocialStore.share(jdbc);Account account=account(user);
             if(account.generation()!=generation)throw new StaleGameException();
@@ -101,7 +103,7 @@ public class GameRepository {
             int updated=jdbc.update("UPDATE hearthglen.rpg_saves SET payload=?,version=version+1 WHERE username=? AND version=?",encode(game),user,expectedVersion);
             if(updated!=1)throw new StaleGameException();
             if(!ranking.equals(ranking(game)))scores(user,game,null); // most strikes change nothing on the leaderboard
-            return response(account,game,expectedVersion+1);
+            return response(account,game,expectedVersion+1,brief);
         });
     }
     /** Adds time played. The save version is left alone, so a heartbeat never makes an open tab stale. */

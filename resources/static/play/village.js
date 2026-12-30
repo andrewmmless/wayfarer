@@ -13,7 +13,7 @@ class VillageScene extends TownScene{
       f.mark=this.add.text(f.x,f.y-(f.texture.key.startsWith('art:')?f.displayHeight+6:50),ready?'?':'!',{fontFamily:'Georgia',fontSize:'28px',fontStyle:'bold',color:ready?'#7bff9a':'#ffd24a',stroke:'#000',strokeThickness:6}).setOrigin(.5).setDepth(12);
       this.tweens.add({targets:f.mark,scale:1.15,yoyo:true,repeat:-1,duration:500});});
   }
-  async act(action,value,msg){await super.act(action,value,msg);if(action==='travel'&&game.mode==='TOWN'){this.registry.remove('village');homeScene(this);return;}if(this.sys.isActive())this.refreshMarks();}
+  async act(action,value,msg){await super.act(action,value,msg);if(action==='travel'&&game.mode==='TOWN'){this.registry.remove('village');homeScene(this);return;}if(this.sys.isActive())this.refreshMarks?.();} // buildings on the map borrow this and have no marks
   markVisited(){try{const k='wf-villages-'+(game.player.name||'x'),s=new Set(JSON.parse(localStorage.getItem(k)||'[]'));if(!s.has(this.vid)){s.add(this.vid);localStorage.setItem(k,JSON.stringify([...s]));}}catch(e){}}
   talk(f){const q=this.sideFor(f);if(q&&!(q.complete&&echoLines(this.vid,f.nm).length&&f.talk%2)){if(q.complete)f.talk++;this.sideTalk(f,q);return;}const all=[...echoLines(this.vid,f.nm),...f.lines],line=all[f.talk++%all.length];FX.sfx('coin');$('panel').innerHTML='<h2>'+esc(f.nm)+'</h2><p>“'+esc(line)+'”</p>';this.registry.set('closable',true);}
   sideTalk(f,q){
@@ -51,7 +51,7 @@ class VillageScene extends TownScene{
       (L.tasks||[]).forEach((x,i)=>{html+=b('t-task'+i,esc(x.name)+' · '+x.merit+' merit, '+x.coins+' coins',!!t||!x.open||!town,false).replace('<button ','<button data-desc="'+esc(x.open?x.text:'Clear the road before it first.')+'" ');binds.push(['t-task'+i,()=>this.act('sect_task',x.id,'Mission accepted: '+x.name+'.')]);});
       html+=b('t-back','← Sect Hall',false,false);binds.push(['t-back',()=>this.showPanel('velder')]);}
     else if(id==='vtreasury'){const L=C.life||{};
-      html=head('Sect treasury','Steward Oh','Merit, not coin. Merit: '+(L.merit||0)+'. '+(onPhone()?'Tap Details to read each.':'Highlight an item to read it.'));
+      html=head('Sect treasury','Steward Oh','Merit, not coin. Merit: '+(L.merit||0)+'. '+(onPhone()?'Tap Details to read each.':''));
       (L.wares||[]).forEach((x,i)=>{html+=b('t-w'+i,esc(x.name)+' · '+x.merit+(x.owned?' · ✓':''),x.owned||(L.merit||0)<x.merit||!town,false).replace('<button ','<button data-desc="'+esc(x.text)+'" ');binds.push(['t-w'+i,()=>this.act('treasury',x.id,x.name+'.')]);});
       html+=b('t-back','← Sect Hall',false,false);binds.push(['t-back',()=>this.showPanel('velder')]);}
     else if(id==='vyard'){const D=(C.life||{}).ladder||{};
@@ -82,7 +82,7 @@ class VillageScene extends TownScene{
       binds=[['t-p',()=>this.act('buy_potion','','Potion bought.')],['t-w',()=>this.act('buy_gear','WEAPON','Weapon bought. Equip it in the pack.')],['t-a',()=>this.act('buy_gear','ARMOUR','Armour bought. Equip it in the pack.')],['t-pk',()=>this.openPack()]];}
     else if(id==='velder' && this.vid==='hearthglen' && timberline() && !timberlineRestored()){
       const route=timberline();
-      html=head('Elder Marl','village green','The grain wagons are stranded on Old Timberline. Clear the road and bring them home.');
+      html=head('Elder Marl','the chapel','The grain wagons are stranded on Old Timberline. Clear the road and bring them home.');
       if(route.unlocked){
         html+=b('t-timberline','Set out for Old Timberline',!town);
         binds.push(['t-timberline',()=>{

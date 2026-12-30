@@ -1,62 +1,62 @@
 [
  {
-  "title": "Secret realms",
-  "text": "Six short trials hide behind the roads you have cleared: beat a burning candle, survive a house of glass, or choose which of three keepers to face first. Nothing is lost if you fall. Look under Menu, Adventure tools.",
+  "title": "Clearer first steps in Cindergard",
+  "text": "Buying or accepting inside a building no longer errors, the message about Emberwick no longer sends you the wrong way, and the tracker changes once you are on the road.",
+  "date": "2026-12-28"
+ },
+ {
+  "title": "Start the story starts the story",
+  "text": "On a new Cindergard hero the welcome sheet now closes when you choose Start the story, so you can walk to Captain Elin.",
+  "date": "2026-12-28"
+ },
+ {
+  "title": "Your first fight shows you how to strike",
+  "text": "A new hero is now told how to strike before anything cleverer. A heavy blow about to land still warns you to dodge first.",
+  "date": "2026-12-28"
+ },
+ {
+  "title": "The long table",
+  "text": "Guilds can lay a feast: bring cooked dishes to the long table in the guild menu, and when four are down every member may take a helping as their next meal.",
+  "date": "2026-12-28"
+ },
+ {
+  "title": "Stone and wood books",
+  "text": "Mining and foraging now have their own finds in every season, like the fish book. Strike or cut on the cue to get them.",
+  "date": "2026-12-28"
+ },
+ {
+  "title": "Pick up where you stood",
+  "text": "Reload the page, or let your phone close it, and you come back to the same spot on the map.",
+  "date": "2026-12-28"
+ },
+ {
+  "title": "Get up whenever you like",
+  "text": "On a phone, the Menu button now ends a cultivation or prayer sitting early.",
+  "date": "2026-12-28"
+ },
+ {
+  "title": "The fish book",
+  "text": "Each water now has its own fish in every season. Reel on the bite to land it: twelve to find over a year of seasons, with coins for each new one. No luck involved, and a season you miss comes round again.",
+  "date": "2026-12-28"
+ },
+ {
+  "title": "Small snags on phones and hero slots",
+  "text": "The direction pad no longer spills onto the Menu button when a fight has a lot to say, and the new-hero screen now shows the way back to your other heroes.",
+  "date": "2026-12-28"
+ },
+ {
+  "title": "You stay where you were",
+  "text": "After a road, a duel or a trial you come back to the spot you left, not to your home town. Only a defeat still carries you home.",
   "date": "2026-12-27"
  },
  {
-  "title": "Quicker when friends are on",
-  "text": "When several people play at once, your strikes and choices no longer wait for everyone else's to finish first.",
-  "date": "2026-12-26"
+  "title": "More monsters, and sieges against several",
+  "text": "More kinds of foe roam the open country, and some packs bring one of another kind: bandits an archer, pirates a harpooner, cultists an assassin. Sieges and held lines are now fought against three at once. Every co-op dungeon opens against two. And beasts and bandits are at each other on the roads: pick a side.",
+  "date": "2026-12-27"
  },
  {
-  "title": "Send someone",
-  "text": "Your squires, disciples and trackers can now go on errands: scout an old road, sell at the market, or lend a hand in a village. They come back with a story and a little something, and slowly become who you ask them to be.",
-  "date": "2026-12-26"
- },
- {
-  "title": "Words between blows",
-  "text": "Bandits, pirates, cultists, raiders and the great villains now have something to say when a fight starts and when it turns against them. Beasts still let their teeth do the talking.",
-  "date": "2026-12-26"
- },
- {
-  "title": "Someone at the fire",
-  "text": "The middle stop of a road is no longer the same every time. A healer, a smith, a cook, an old soldier, a storyteller or a forager may be resting there, different people in every kingdom, each with something to offer in place of the spring or the supplies.",
-  "date": "2026-12-26"
- },
- {
-  "title": "A journal for every land",
-  "text": "The creature journal now covers every region of every kingdom you know: what each foe fears, which weapon fitting bites it, how its boss fights, and how often you have beaten it. It is saved with your hero, so it follows you to any device.",
-  "date": "2026-12-26"
- },
- {
-  "title": "New faces on the road",
-  "text": "Fifteen new meetings on the open road. Pump the bellows for a stranded smith in Cindergard, race a porter up the stair in the Nine Peaks, or sit with the monk who sweeps the mountain.",
-  "date": "2026-12-26"
- },
- {
-  "title": "Into the world sooner",
-  "text": "A first visit opens about a second and a half sooner on a slower connection. Far-off towns and landmarks now arrive after you are already walking.",
-  "date": "2026-12-26"
- },
- {
-  "title": "Three dungeons for the Nine Peaks",
-  "text": "The Nine Peaks now has its own two-player dungeons: the Fox Shrine for new heroes, the Boiling Grotto under the falls, and the Buried Bell Court, where a stone monk strikes like a falling bell.",
-  "date": "2026-12-26"
- },
- {
-  "title": "What the road gave you",
-  "text": "Finishing a road now lists the XP, coins, gear and trophies you earned, and points out gear stronger than yours.",
-  "date": "2026-12-26"
- },
- {
-  "title": "Music for every place",
-  "text": "Each homeland now has its own instrument and tunes for towns, roads, fights and bosses, with wind, birds and dripping caves around you.",
-  "date": "2026-12-26"
- },
- {
-  "title": "Six more hidden places",
-  "text": "Weigh out an exact toll, slide across frozen pools and turn mirrors onto crystals. Look for the glint off the roads in both homelands.",
-  "date": "2026-12-26"
+  "title": "Packs, duellists and quarrels",
+  "text": "Wolves, goblins and bandits now come at you two or three at once; a charged strike hits them all. Martial artists wait on the road for a real duel, with guards to break. And when two of them are already fighting, you choose whose side to take.",
+  "date": "2026-12-27"
  }
 ]
