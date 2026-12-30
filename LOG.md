@@ -2,6 +2,10 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## Part 12 G · Home rooms, furniture and keepsakes (Codex)
+
+Two 1024x768 rooms, fourteen furnishings per kingdom, six keepsakes and six dishes. Connected owned rooms and compatible furniture IDs, retained existing shop inventory. Both formats and dimensions checked. Client syntax and 10 regression tests passed.
+
 ## Part 12 E · Record older art for the Part 13 review (Codex)
 
 Sampled the older spell and control graphics at small scale. Listed five candidates in the pack, verified the player roster no longer selects palm and kept archived sources.

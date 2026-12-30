@@ -10,7 +10,14 @@ const homeOwned=()=>!!(game.home&&game.home.size);
 const homeIs=d=>homeOwned()&&game.home.door===d.id;
 /** A plain house nobody works in. */
 const homeForSale=d=>!!d.id&&!d.svc&&/^A (house|cottage|terrace house)$/i.test(d.name||'')&&!homeIs(d);
-const homeArt=()=>['border-flowerbed-cind','border-garden-peaks','prop-crates',...new Set(((game.home||{}).catalog||[]).filter(c=>c.owned).map(c=>(HOME_ART[c.id]||[])[0]).filter(Boolean))];
+const homeStyle=()=>(game.homeland||game.kingdom)==='ninepeaks'?'peaks':'cind';
+const homeRoomArt=()=>'home-room-'+homeStyle();
+function homePiece(id){
+  const name={lamp:'lantern','peaks-lantern':'lantern',rack:'weapon-rack',flowerpots:'plant'}[id]||id;
+  const image='furn-'+name+(homeStyle()==='peaks'?'-peaks':'');
+  return artOk(image)?[image,HOME_ART[id]?.[1]||96]:HOME_ART[id];
+}
+const homeArt=()=>[homeRoomArt(),'border-flowerbed-cind','border-garden-peaks','prop-crates',...new Set(((game.home||{}).catalog||[]).filter(c=>c.owned).map(c=>(homePiece(c.id)||[])[0]).filter(Boolean))];
 /** What the map says at a house door: yours, or one you could buy. */
 function homeDoorLabel(d){
   if(homeIs(d))return 'Go home';
@@ -48,7 +55,7 @@ class HomeRoom{
   home(){return this.guest||game.home||{};}
   at(p){const f=this.s.floor;return {x:f.x0+(f.x1-f.x0)*p.x/100,y:f.y0+(f.y1-f.y0)*p.y/100+22};}
   sprite(id,x,y,turned){
-    const s=this.s,c=s.add.container(x,y),a=HOME_ART[id],cat=(this.home().catalog||[]).find(q=>q.id===id)||{};
+    const s=this.s,c=s.add.container(x,y),a=homePiece(id),cat=(this.home().catalog||[]).find(q=>q.id===id)||{};
     c.add(s.add.ellipse(0,-2,a?a[1]*.8:46,12,0x000000,.3));
     if(a)artLoad(s,[a[0]],()=>{if(c.active)c.add(artFit(s.add.image(0,0,artKey(a[0])).setOrigin(.5,1).setFlipX(!!turned),a[0],a[1],230));});
     else{ // a trophy: the beaten guardian, small and in bronze, on a stand

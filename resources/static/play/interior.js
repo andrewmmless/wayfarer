@@ -45,7 +45,8 @@ class InteriorScene extends Phaser.Scene{
     for(const m of ['act','showPanel','peaksPanel','openPack','leaveVillage'])if(!this[m]&&(VillageScene.prototype[m]||TownScene.prototype[m]))this[m]=VillageScene.prototype[m]||TownScene.prototype[m];
     const d=this.d=this.registry.get('door')||{},cam=this.cameras.main;
     this.floor={x0:70,x1:W-70,y0:Math.round(H*.58),y1:H-26};
-    const bg=d.int&&artReady(this,d.int)?artCover(this,d.int,0,0,W,H,{depth:-6}):null;
+    const room=homeIs(d)&&artReady(this,homeRoomArt())?homeRoomArt():d.int;
+    const bg=room&&artReady(this,room)?artCover(this,room,0,0,W,H,{depth:-6}):null;
     if(!bg){this.add.rectangle(W/2,H/2,W,H,0x2a2018).setDepth(-6);this.add.rectangle(W/2,H*.8,W-140,H*.4,0x5a4330).setDepth(-5);}
     this.add.rectangle(W/2,H-4,120,8,0xffe08a,.5).setDepth(1); // the doorway
     this.add.text(W/2,H-20,'▼ Leave',{fontFamily:UFONT,fontSize:'13px',fontStyle:'bold',color:'#ffe9b0',stroke:'#000',strokeThickness:3}).setOrigin(.5).setDepth(1);
