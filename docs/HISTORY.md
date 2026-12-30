@@ -6,18 +6,19 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 710
-- activeDays: 16
+- commits: 747
+- activeDays: 17
 - firstCommit: 2026-08-24
-- lastCommit: 2026-12-28
-- linesOfCode: 18413
-- testLines: 5601
+- lastCommit: 2026-12-30
+- linesOfCode: 18587
+- testLines: 5623
 - regions: 4
 - routes: 12
 - classes: 4
 
 ## Highlights
 
+- ****: Wider scenery behind your fights. Six places now have a new wide painting behind their roads and fights, so the view no longer repeats as mirrored copies: the woods, the caves, the ruins, Cloud Gate, the Misty Stair and Reedwater.
 - ****: Chapter I: The Eastern Road is complete. The Whispering Woods is now a finished chapter: three Hearthglen side stories (the lost patrol, wolves at the fold, the glowing feather) with markers on the villagers, companion scenes at each waystation and guardian, a chapter checklist in the journal, and a chapter reward and epilogue that remembers who you helped when you report to Captain Elin.
 - **2026-09-14**: Console game becomes a web RPG. Started as a Java console warrior game with shop and combat; became a Spring Boot service with accounts, saves and a combat engine.
 - **2026-09-15**: Classes, story, crafting, gathering, guilds. Four classes with abilities and builds, a 12-route campaign across four regions with bosses, crafting, gathering, rivals, NPC quests and private guild halls.
@@ -226,6 +227,31 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `ffffd94` 2026-12-30 The finished Wilds art joins the game, still hidden
+- `5231e73` 2026-12-30 Part 12 A: Taoist and Nine Peaks effects
+- `1c5c5c5` 2026-12-30 Complete Wilds enemy, character, move and icon art in hidden preview
+- `9a6228d` 2026-12-30 Sync latest game scripts and notes into the isolated Wilds trial
+- `d45b960` 2026-12-28 Wilds D7: add rot-shaman still and four combat poses
+- `a1c8393` 2026-12-28 Wilds D7: add root-horror still and four combat poses
+- `3b0f36e` 2026-12-28 Wilds D7: add spore-crawler still and four combat poses
+- `1ff9079` 2026-12-28 Wilds D7: add rot-hound still and four combat poses
+- `5941ce2` 2026-12-28 Wilds D7: add rot-treant still and four combat poses
+- `448fcac` 2026-12-28 Wilds D7: add iron-snare-trapper still and four combat poses
+- `1464383` 2026-12-28 Wilds D7: add ice-wisp still and four combat poses
+- `1f16a66` 2026-12-28 Wilds D7: add rime-bear still and four combat poses
+- `2715c40` 2026-12-28 Wilds D7: add bull-moose still and four combat poses
+- `080fe04` 2026-12-28 Wilds D7: add snow-wolf still and four combat poses
+- `66bf5e6` 2026-12-28 Wilds D7: add raider-archer still and four combat poses
+- `b681b36` 2026-12-28 Wilds D7: add grass-viper still and four combat poses
+- `f395c2d` 2026-12-28 Wilds D7: add steppe-boar still and four combat poses
+- `5fe0151` 2026-12-28 Wilds D7: add stormhawk still and four combat poses
+- `32263a2` 2026-12-28 Wilds D7: add plains-raider still and four combat poses
+- `1412809` 2026-12-28 Wilds D7: add iron-snare-poacher still and four combat poses
+- `db37f83` 2026-12-28 Wilds D7: add bramble-wolf still and four combat poses
+- `d100843` 2026-12-28 Wilds D7: add rot-spider still and four combat poses
+- `b539549` 2026-12-28 Wilds D7: add thorn-sprite still and four combat poses
+- `3b683d6` 2026-12-28 Wilds D7: add blighted-boar still and four combat poses
+- `d4cf42b` 2026-12-28 History: link Clearer first steps in Cindergard
 - `11b4df3` 2026-12-28 First-session snags: building errors, Emberwick directions, road tracker
 - `9abb6a0` 2026-12-28 History: link Start the story starts the story
 - `7850887` 2026-12-28 Start the story closes the welcome sheet
@@ -293,11 +319,18 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 - `8653d79` 2026-12-27 History: hash [skip render]
 - `b469e01` 2026-12-27 Duels reward skill: guards, class styles, earned Flow; ready first moves; no box over moves; M closes the World map
 - `d459980` 2026-12-27 Queue: note two old local commits [skip render]
+- `54686dd` 2026-12-27 Bring the updated queue and log into the Wilds art branch [skip render]
 - `c81b933` 2026-12-27 Queue four new requests, log the deploy, close the build chat [skip render]
+- `9c79f65` 2026-12-27 Bring the latest game into the Wilds art branch; version tags for the new art
+- `57e8bb9` 2026-12-27 Add the four Wilds heroes and three companions, connected to the game
 - `c00ceb6` 2026-12-27 Go live: secret realms, creature journal, road guests, errands, duels, music and shared saves lock
 - `8775285` 2026-12-27 Correct where the database is: unknown, not Ohio; first save backup [skip render]
+- `ea09350` 2026-12-27 Furnish Elderlodge and the three regional camps
+- `e6ee328` 2026-12-27 Paint the four Wilds roads and Elderlodge at dusk
 - `df26dd1` 2026-12-27 History: hash [skip render]
 - `2ec5470` 2026-12-27 Secret realms: six short trials with one rule each; town fights no longer show the last road
+- `c5cd965` 2026-12-27 Use Wilds scenery on roads and show Elderlodge on the area map
+- `c3f8f88` 2026-12-27 Sync the hidden Wilds map and latest game checks into the art trial
 - `bc577e7` 2026-12-26 Ohio server created; what is left to connect it [skip render]
 - `3daaaab` 2026-12-26 History: hash [skip render]
 - `48487b1` 2026-12-26 Log the shared lock and its load test
@@ -327,10 +360,15 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 - `75082f1` 2026-12-26 CLEAR sign in blue, area tip clear of the foe's name, notes [skip render]
 - `6fceabe` 2026-12-26 History: hash [skip render]
 - `2f9cf8b` 2026-12-26 Friendly duels, your own keys and clearer signs
+- `3bed205` 2026-12-26 Save Wilds ground, decals, scenery and Elderlodge marker
+- `94a1363` 2026-12-26 Save Part 12 icons, frames and fight ground sources
 - `60a6eaa` 2026-12-26 History: hash [skip render]
 - `053273d` 2026-12-26 Seasons: a turning year with favoured trades and wanderers on cleared roads
+- `913709c` 2026-12-26 Complete six wide F4 source backdrops
 - `3a118c1` 2026-12-26 Comfort settings, what's new, and tests on every push
+- `ace475a` 2026-12-26 Save Cloud Gate mountain terrace for review
 - `2005caf` 2026-12-26 Ten Bells: a weekly climb of ten foes
+- `36310cb` 2026-12-26 Save green Whispering Woods backdrop for review
 - `92b3c19` 2026-12-26 Update the art order and close the build chat [skip render]
 - `66d6a26` 2026-12-26 Queue: the build is live; what is left waits for Andrew or art [skip render]
 - `bc18d24` 2026-12-26 History: hash

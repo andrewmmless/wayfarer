@@ -86,6 +86,8 @@ function artFit(img,n,h,maxW){const f=ART_FILES[n];let w=h*f.w/f.h;if(maxW&&w>ma
 // ----- scene backdrops -----
 const ROUTE_BG={'The Rope Bridges':'bg-rope-bridges','Venom Marsh':'bg-venom-marsh','Dragon Gate Falls':'bg-dragon-gate-falls','Thousand Sword Forest':'bg-thousand-sword-forest','The Bell Tower Stair':'bg-bell-tower-stair','Crimson Lotus Temple':'bg-crimson-lotus-temple','Cloudsea Ridge':'bg-cloudsea-ridge','The Ruined Immortal Palace':'bg-immortal-palace','Heaven\u2019s Pillar':'bg-heavens-pillar','The Misty Stair':'bg-misty-stair','The Bamboo Sea':'bg-bamboo-sea','Black Wind Pass':'bg-black-wind-pass','Blighted Grove':'bg-blighted-grove','The Drowned Archive':'bg-drowned-archive',"The Wyrm's Hollow":'bg-wyrms-hollow'};
 const AREA_BG={WHISPERING_WOODS:'bg-whispering-woods',STONEFANG_CAVES:'bg-stonefang-caves',FORGOTTEN_RUINS:'bg-forgotten-ruins',DRAGONS_SPIRE:'bg-dragons-spire',CLOUDFOOT_VALLEY:'bg-cloud-gate',JADE_RIVER_GORGES:'bg-reedwater',SECT_PEAKS:'bg-bellrest',HEAVENS_RIDGE:'bg-skyrest',MOSSFALL_WOOD:'bg-mossfall-wood',WINDSEA_PLAINS:'bg-windsea-plains',WHITEPINE_TAIGA:'bg-whitepine-taiga',HEARTWOOD:'bg-heartwood'};
+/** A road or a fight takes the wide painting of its region where there is one: it rarely has to repeat. */
+const wideBackdrop=()=>{const n=backdropName();return ART_FILES[n+'-wide']?n+'-wide':n;};
 function backdropName(){
   if(game.yard||game.bells?.on||game.duel?.on)return 'bg-training-yard';
   const e=game.enemy||{},r=game.route||{};

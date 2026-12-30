@@ -149,7 +149,8 @@ with the Taoist's Seals). The live site was not checked after the last pushes.
 ## Waiting on art (order: `docs/art-packs/ORDER.md`)
 - Part 13 (in parts 13A to 13F): weapons, crafts, fishing and gathering, foe badges, running, guide icons. Nothing waits on it.
 - Section F: wide backdrops, lighter HUD and map markers are left; roads, borders, town ground and scatter are done.
-- Wide fight backdrops; today they repeat as mirrored copies.
+- Wide fight backdrops: the six F4 scenes are live (2026-12-30). Left: their fight ground (I6, saved in `docs/art-packs/I/tiles`), then
+  the lighter frames and markers (F5, F6) and fight warnings (I1 to I5); the art is saved, not connected.
 - A home to furnish (section G).
 
 ## Phone screen sweep, left to open

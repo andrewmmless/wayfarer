@@ -2,6 +2,13 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-30 · The six wide backdrops are in
+- **By:** Claude Code (keep building; art by ChatGPT, F4).
+- Roads and fights in six places use the new wide paintings, shrunk to 1440x480 (120 to 230 KB each). The older pictures stay for menus and stories.
+- A first try reused a name the page already had, which stopped the game loading; the browser check caught it before release, and
+  `ScriptNamesTest` now fails on that.
+- **Checked:** full tests; roads and fights in both lands on a computer and an emulated phone. Not a real phone.
+
 ## 2026-12-30 · The Wilds on main, hidden
 - **By:** Claude Code.
 - Fast-forwarded `main` to ChatGPT's finished Wilds art (D1 to D10). Players see nothing new: the Wilds opens only at `/play/?wilds`.

@@ -120,12 +120,12 @@ function stageRoad(scene,area,top,bottom,WW,WH,seed,stops){
 const FIGHT_ZOOM=()=>Handheld.portrait()?1.7:1.5,FIGHT_LIFT=20;
 class RouteScene extends Phaser.Scene{
   constructor(){super('route');}
-  preload(){kload(this);artLater(this,[...fxNames(),'fx-dust-step','fx-dodge-trail','fx-perfect-dodge','fx-counter','fx-enemy-windup']);artNeed(this,[...stageArt(game.area||(inPeaks()?'CLOUDFOOT_VALLEY':'WHISPERING_WOODS')),backdropName(),...(game.enemy&&game.mode==='COMBAT'?enemyArtAll(game.enemy.name,enemyKind(game.enemy.name)):[]),...(game.nextEnemy?enemyArtAll(game.nextEnemy,enemyKind(game.nextEnemy)):[]),...(game.route?.guardian?enemyArtAll(game.route.guardian,enemyKind(game.route.guardian)):[]),...(game.enemy?.elite?['enemy-elite-glow']:[]),...(game.action?['ui-telegraph-ring','ui-damage-digits','ui-flow-pips']:[]),...routeTileNames()]);if(!this.textures.exists('cloud'))this.load.svg('cloud','/play/art/cloud.svg',{width:320,height:120});}
+  preload(){kload(this);artLater(this,[...fxNames(),'fx-dust-step','fx-dodge-trail','fx-perfect-dodge','fx-counter','fx-enemy-windup']);artNeed(this,[...stageArt(game.area||(inPeaks()?'CLOUDFOOT_VALLEY':'WHISPERING_WOODS')),wideBackdrop(),...(game.enemy&&game.mode==='COMBAT'?enemyArtAll(game.enemy.name,enemyKind(game.enemy.name)):[]),...(game.nextEnemy?enemyArtAll(game.nextEnemy,enemyKind(game.nextEnemy)):[]),...(game.route?.guardian?enemyArtAll(game.route.guardian,enemyKind(game.route.guardian)):[]),...(game.enemy?.elite?['enemy-elite-glow']:[]),...(game.action?['ui-telegraph-ring','ui-damage-digits','ui-flow-pips']:[]),...routeTileNames()]);if(!this.textures.exists('cloud'))this.load.svg('cloud','/play/art/cloud.svg',{width:320,height:120});}
   // the painted region behind the road: mirrored copies side by side, scrolling slower than the road
   paintSky(bottom,WW){
-    const n=backdropName();if(!artReady(this,n))return false;
+    const n=wideBackdrop(),wide=n.endsWith('-wide');if(!artReady(this,n))return false;
     const f=ART_FILES[n],sc=bottom/f.h,tw=f.w*sc,par=.35,need=(WW-CW)*par+CW;
-    for(let i=0,x=0;x<need;i++,x+=tw)this.add.image(x,bottom,artKey(n)).setOrigin(0,1).setScale(sc).setFlipX(i%2===1).setScrollFactor(par,1).setDepth(1);
+    for(let i=0,x=0;x<need;i++,x+=tw)this.add.image(x,bottom,artKey(n)).setOrigin(0,1).setScale(sc).setFlipX(!wide&&i%2===1).setScrollFactor(par,1).setDepth(1);
     const key='rt-fade-'+CW;if(!this.textures.exists(key)){const c=this.textures.createCanvas(key,CW,60),x=c.getContext(),g=x.createLinearGradient(0,0,0,60);g.addColorStop(0,'rgba(20,16,14,0)');g.addColorStop(1,'rgba(20,16,14,.55)');x.fillStyle=g;x.fillRect(0,0,CW,60);c.refresh();}
     this.add.image(0,bottom-60,key).setOrigin(0).setScrollFactor(0,1).setDepth(1);
     return true;

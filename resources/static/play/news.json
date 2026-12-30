@@ -1,5 +1,9 @@
 [
  {
+  "title": "Wider scenery behind your fights",
+  "text": "Six places now have a new wide painting behind their roads and fights, so the view no longer repeats as mirrored copies: the woods, the caves, the ruins, Cloud Gate, the Misty Stair and Reedwater."
+ },
+ {
   "title": "Clearer first steps in Cindergard",
   "text": "Buying or accepting inside a building no longer errors, the message about Emberwick no longer sends you the wrong way, and the tracker changes once you are on the road.",
   "date": "2026-12-28"
@@ -52,11 +56,6 @@
  {
   "title": "More monsters, and sieges against several",
   "text": "More kinds of foe roam the open country, and some packs bring one of another kind: bandits an archer, pirates a harpooner, cultists an assassin. Sieges and held lines are now fought against three at once. Every co-op dungeon opens against two. And beasts and bandits are at each other on the roads: pick a side.",
-  "date": "2026-12-27"
- },
- {
-  "title": "Packs, duellists and quarrels",
-  "text": "Wolves, goblins and bandits now come at you two or three at once; a charged strike hits them all. Martial artists wait on the road for a real duel, with guards to break. And when two of them are already fighting, you choose whose side to take.",
   "date": "2026-12-27"
  }
 ]

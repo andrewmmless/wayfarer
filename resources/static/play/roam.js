@@ -33,7 +33,7 @@ function roamSpawn(scene){
 function roamStage(scene,h){
   const seen=scene.staged||(scene.staged=new Set());if(!h.area||seen.has(h.area))return;seen.add(h.area);
   const was=[game.area,game.wild];game.area=h.area;game.wild=game.wild||{on:true};let all=[]; // the names depend on where the fight is
-  try{all=[...stageArt(h.area),backdropName(),...routeTileNames()];}finally{[game.area,game.wild]=was;}
+  try{all=[...stageArt(h.area),wideBackdrop(),...routeTileNames()];}finally{[game.area,game.wild]=was;}
   artLoad(scene,[...all,'ui-telegraph-ring','ui-damage-digits','ui-flow-pips']);
 }
 function roamDraw(scene,f){

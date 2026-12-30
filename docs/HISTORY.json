@@ -8,19 +8,28 @@
     "Supabase (Postgres)",
     "Render"
   ],
-  "generated": "2026-12-28",
+  "generated": "2026-12-30",
   "stats": {
-    "commits": 710,
-    "activeDays": 16,
+    "commits": 747,
+    "activeDays": 17,
     "firstCommit": "2026-08-24",
-    "lastCommit": "2026-12-28",
-    "linesOfCode": 18413,
-    "testLines": 5601,
+    "lastCommit": "2026-12-30",
+    "linesOfCode": 18587,
+    "testLines": 5623,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
+    {
+      "title": "Wider scenery behind your fights",
+      "commit": "HEAD",
+      "tags": [
+        "world",
+        "interface"
+      ],
+      "text": "Six places now have a new wide painting behind their roads and fights, so the view no longer repeats as mirrored copies: the woods, the caves, the ruins, Cloud Gate, the Misty Stair and Reedwater."
+    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -4900,14 +4909,29 @@
       "subject": "Update the art order and close the build chat [skip render]"
     },
     {
+      "hash": "36310cb",
+      "date": "2026-12-26",
+      "subject": "Save green Whispering Woods backdrop for review"
+    },
+    {
       "hash": "2005caf",
       "date": "2026-12-26",
       "subject": "Ten Bells: a weekly climb of ten foes"
     },
     {
+      "hash": "ace475a",
+      "date": "2026-12-26",
+      "subject": "Save Cloud Gate mountain terrace for review"
+    },
+    {
       "hash": "3a118c1",
       "date": "2026-12-26",
       "subject": "Comfort settings, what's new, and tests on every push"
+    },
+    {
+      "hash": "913709c",
+      "date": "2026-12-26",
+      "subject": "Complete six wide F4 source backdrops"
     },
     {
       "hash": "053273d",
@@ -4918,6 +4942,16 @@
       "hash": "60a6eaa",
       "date": "2026-12-26",
       "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "94a1363",
+      "date": "2026-12-26",
+      "subject": "Save Part 12 icons, frames and fight ground sources"
+    },
+    {
+      "hash": "3bed205",
+      "date": "2026-12-26",
+      "subject": "Save Wilds ground, decals, scenery and Elderlodge marker"
     },
     {
       "hash": "2f9cf8b",
@@ -5065,6 +5099,16 @@
       "subject": "Ohio server created; what is left to connect it [skip render]"
     },
     {
+      "hash": "c3f8f88",
+      "date": "2026-12-27",
+      "subject": "Sync the hidden Wilds map and latest game checks into the art trial"
+    },
+    {
+      "hash": "c5cd965",
+      "date": "2026-12-27",
+      "subject": "Use Wilds scenery on roads and show Elderlodge on the area map"
+    },
+    {
       "hash": "2ec5470",
       "date": "2026-12-27",
       "subject": "Secret realms: six short trials with one rule each; town fights no longer show the last road"
@@ -5073,6 +5117,16 @@
       "hash": "df26dd1",
       "date": "2026-12-27",
       "subject": "History: hash [skip render]"
+    },
+    {
+      "hash": "e6ee328",
+      "date": "2026-12-27",
+      "subject": "Paint the four Wilds roads and Elderlodge at dusk"
+    },
+    {
+      "hash": "ea09350",
+      "date": "2026-12-27",
+      "subject": "Furnish Elderlodge and the three regional camps"
     },
     {
       "hash": "8775285",
@@ -5085,9 +5139,24 @@
       "subject": "Go live: secret realms, creature journal, road guests, errands, duels, music and shared saves lock"
     },
     {
+      "hash": "57e8bb9",
+      "date": "2026-12-27",
+      "subject": "Add the four Wilds heroes and three companions, connected to the game"
+    },
+    {
+      "hash": "9c79f65",
+      "date": "2026-12-27",
+      "subject": "Bring the latest game into the Wilds art branch; version tags for the new art"
+    },
+    {
       "hash": "c81b933",
       "date": "2026-12-27",
       "subject": "Queue four new requests, log the deploy, close the build chat [skip render]"
+    },
+    {
+      "hash": "54686dd",
+      "date": "2026-12-27",
+      "subject": "Bring the updated queue and log into the Wilds art branch [skip render]"
     },
     {
       "hash": "d459980",
@@ -5423,6 +5492,131 @@
       "hash": "11b4df3",
       "date": "2026-12-28",
       "subject": "First-session snags: building errors, Emberwick directions, road tracker"
+    },
+    {
+      "hash": "d4cf42b",
+      "date": "2026-12-28",
+      "subject": "History: link Clearer first steps in Cindergard"
+    },
+    {
+      "hash": "3b683d6",
+      "date": "2026-12-28",
+      "subject": "Wilds D7: add blighted-boar still and four combat poses"
+    },
+    {
+      "hash": "b539549",
+      "date": "2026-12-28",
+      "subject": "Wilds D7: add thorn-sprite still and four combat poses"
+    },
+    {
+      "hash": "d100843",
+      "date": "2026-12-28",
+      "subject": "Wilds D7: add rot-spider still and four combat poses"
+    },
+    {
+      "hash": "db37f83",
+      "date": "2026-12-28",
+      "subject": "Wilds D7: add bramble-wolf still and four combat poses"
+    },
+    {
+      "hash": "1412809",
+      "date": "2026-12-28",
+      "subject": "Wilds D7: add iron-snare-poacher still and four combat poses"
+    },
+    {
+      "hash": "32263a2",
+      "date": "2026-12-28",
+      "subject": "Wilds D7: add plains-raider still and four combat poses"
+    },
+    {
+      "hash": "5fe0151",
+      "date": "2026-12-28",
+      "subject": "Wilds D7: add stormhawk still and four combat poses"
+    },
+    {
+      "hash": "f395c2d",
+      "date": "2026-12-28",
+      "subject": "Wilds D7: add steppe-boar still and four combat poses"
+    },
+    {
+      "hash": "b681b36",
+      "date": "2026-12-28",
+      "subject": "Wilds D7: add grass-viper still and four combat poses"
+    },
+    {
+      "hash": "66bf5e6",
+      "date": "2026-12-28",
+      "subject": "Wilds D7: add raider-archer still and four combat poses"
+    },
+    {
+      "hash": "080fe04",
+      "date": "2026-12-28",
+      "subject": "Wilds D7: add snow-wolf still and four combat poses"
+    },
+    {
+      "hash": "2715c40",
+      "date": "2026-12-28",
+      "subject": "Wilds D7: add bull-moose still and four combat poses"
+    },
+    {
+      "hash": "1f16a66",
+      "date": "2026-12-28",
+      "subject": "Wilds D7: add rime-bear still and four combat poses"
+    },
+    {
+      "hash": "1464383",
+      "date": "2026-12-28",
+      "subject": "Wilds D7: add ice-wisp still and four combat poses"
+    },
+    {
+      "hash": "448fcac",
+      "date": "2026-12-28",
+      "subject": "Wilds D7: add iron-snare-trapper still and four combat poses"
+    },
+    {
+      "hash": "5941ce2",
+      "date": "2026-12-28",
+      "subject": "Wilds D7: add rot-treant still and four combat poses"
+    },
+    {
+      "hash": "1ff9079",
+      "date": "2026-12-28",
+      "subject": "Wilds D7: add rot-hound still and four combat poses"
+    },
+    {
+      "hash": "3b0f36e",
+      "date": "2026-12-28",
+      "subject": "Wilds D7: add spore-crawler still and four combat poses"
+    },
+    {
+      "hash": "a1c8393",
+      "date": "2026-12-28",
+      "subject": "Wilds D7: add root-horror still and four combat poses"
+    },
+    {
+      "hash": "d45b960",
+      "date": "2026-12-28",
+      "subject": "Wilds D7: add rot-shaman still and four combat poses"
+    },
+    {
+      "hash": "9a6228d",
+      "date": "2026-12-30",
+      "subject": "Sync latest game scripts and notes into the isolated Wilds trial"
+    },
+    {
+      "hash": "1c5c5c5",
+      "date": "2026-12-30",
+      "subject": "Complete Wilds enemy, character, move and icon art in hidden preview"
+    },
+    {
+      "hash": "5231e73",
+      "date": "2026-12-30",
+      "subject": "Part 12 A: Taoist and Nine Peaks effects"
+    },
+    {
+      "hash": "ffffd94",
+      "date": "2026-12-30",
+      "subject": "The finished Wilds art joins the game, still hidden"
     }
   ]
 }
