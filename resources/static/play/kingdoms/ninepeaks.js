@@ -60,7 +60,7 @@ KINGDOM_UI.ninepeaks={
   card:{tag:'Martial cultivation',desc:'Train through realms, break through walls, join a sect, master manuals.',colour:0x7fd6c4},
   classes:{WARRIOR:'Swordsman',MAGE:'Taoist',CLERIC:'Monk',ROGUE:'Assassin'},
   pathText:{WARRIOR:'Sword qi and flying swords.',MAGE:'Talismans, seals and thunder.',CLERIC:'Iron body, palm and breath.',ROGUE:'Shadow steps, needles and poison.'},
-  heroes:{WARRIOR:'saber',MAGE:'palm',CLERIC:'monk',ROGUE:'hidden'},
+  heroes:{WARRIOR:'saber',MAGE:'taoist',CLERIC:'monk',ROGUE:'hidden'},
   intro:{bg:'bg-cloud-gate',npc:'npc-elder-haneul',portrait:'portrait-elder-haneul',speaker:'Elder Haneul',loud:['portrait-elder-haneul-2'],
     lines:n=>['The Nine Peaks. Nine sects on nine mountains, and a valley of people who carry their rice.',
       'Haneul: ‘You are '+n+'? No talent, they told me. No family name, no manual, no master.’',

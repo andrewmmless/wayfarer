@@ -2,6 +2,9 @@
 
 Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 
+## In progress on the art branch
+- do a then push then b then push etc (Codex, art branch). Checking A, then B, C, E, G, H and I.
+
 ## New requests (Andrew, 2026-12-27)
 - **Each kingdom should play differently, and fights in more places** (Andrew, 2026-12-27; Claude, same branch): all six steps of the plan at the
   top of `docs/POWER_SYSTEM.md` are built, tested and on `main`. **Sent live 2026-12-28.** **Left:** Andrew plays it on a phone and says how cultivating, praying, group fights and the open country feel.

@@ -8,7 +8,8 @@ function hitStop(s,ms,to=.05){ // one at a time: a second hit inside a freeze ne
   if(!s.time||s.__stop)return;s.__stop=true;s.time.timeScale=s.tweens.timeScale=to;
   setTimeout(()=>{s.__stop=false;if(s.sys&&s.time&&s.tweens)s.time.timeScale=s.tweens.timeScale=1;},ms);}
 // The painted ultimates are filed under Cindergard's names; the Nine Peaks names for the same moves share them.
-const PEAKS_ULTS={'heaven-splitting-sword':'mountain-falls','heavenly-tribulation':'heavens-ruin','hundred-fist-storm':'dawn-verdict','hundred-shadows':'unseen-hundred'};
+const PEAKS_ULTS={'heaven-splitting-sword':'heaven-sword','heavenly-tribulation':'tribulation','hundred-fist-storm':'hundred-fists','hundred-shadows':'hundred-shadows'};
+const PEAKS_EFFECTS=["fx-sword-intent", "fx-flying-sword", "fx-sword-ring", "fx-golden-bell", "fx-shockwave-ring", "fx-talisman", "fx-binding-field", "fx-five-element-array", "fx-lightning-strike", "fx-vanish-smoke", "fx-needle-fan", "fx-shadow-double"];
 function ultSlug(name){const s=(name||'').toLowerCase().replace(/['’]/g,'').replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');return PEAKS_ULTS[s]||s;}
 function moveFx(s,hero,foe,kind,role,name){
   if(!s||!hero||!foe)return;
@@ -65,6 +66,7 @@ function moveFx(s,hero,foe,kind,role,name){
 /** Names of the painted effect art a fight may need (loaded with the scene, so the first technique already looks right). */
 function fxNames(){
   const out=['fx-hit-sparks','fx-hit-crit','fx-shield-break','fx-charge-ring','ui-flow-pips'];
+  if(game.kingdom==='ninepeaks')out.push(...PEAKS_EFFECTS);
   for(const a of (game.abilities||[])){const wild=wildsMove(a.name)?.[1];if(wild)out.push(wild);
     const k=a.kind||'slash';out.push('fx-move-'+k);
     if(a.role==='finisher'||a.role==='ultimate'){if(k==='slash')out.push('fx-move-slash-heavy');}

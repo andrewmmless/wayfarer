@@ -140,7 +140,7 @@ class LiveFight{
       if(/Perfect dodge/.test(l)){hitStop(s,120,.35);this.pop(this.hero.x,this.hero.y-70,'PERFECT DODGE','#9ad8ff',22);FX.sfx('crit');artPuff(s,'fx-perfect-dodge',this.hero.x,this.hero.y,120,44,55,{add:true});}
       else if(/^Counter!/.test(l)){this.pop(this.foe.x,this.foe.y-90,'COUNTER!','#ffd24a',24);s.cameras.main.shake(120,.008);artPuff(s,'fx-counter',this.foe.x,this.foe.y-20,150,44,55,{add:true});artPuff(s,'fx-hit-crit',this.foe.x,this.foe.y-30,120,45,50,{add:true});}
       else if(/Spirit shield broken/.test(l)){artPuff(s,'fx-shield-break',this.foe.x,this.foe.y-30,170,46,60,{add:true});s.cameras.main.shake(180,.01);}
-      else if(/^Sword Intent!/.test(l)){this.pop(this.foe.x,this.foe.y-90,'SWORD INTENT','#dff6ff',22);artPuff(s,'fx-move-slash',this.foe.x,this.foe.y-20,150,44,55,{add:true});}
+      else if(/^Sword Intent!/.test(l)){this.pop(this.foe.x,this.foe.y-90,'SWORD INTENT','#dff6ff',22);artPuff(s,artReady(s,'fx-sword-intent')?'fx-sword-intent':'fx-move-slash',this.foe.x,this.foe.y-20,150,44,55,{add:true});}
       else if(/^From the shadows!/.test(l)){this.pop(this.foe.x,this.foe.y-90,'FROM THE SHADOWS','#c9a8ff',20);artPuff(s,'fx-hit-crit',this.foe.x,this.foe.y-30,120,45,50,{add:true});}
       else if(/^You vanish/.test(l)){this.pop(this.hero.x,this.hero.y-90,'VANISH','#c9a8ff',18);artPuff(s,'fx-move-stealth',this.hero.x,this.hero.y,120,44,55,{add:true});}
       else if(/^Iron Body/.test(l))this.pop(this.hero.x,this.hero.y-90,'IRON BODY +1','#ffd98a',16);
@@ -356,6 +356,17 @@ class LiveFight{
   artFx(a){
     const tier=game.artTier||0,art={ko_slash:'sword',evo_rending:'sword',smite:'palm',evo_lance:'palm',fireball:'thunder',evo_cinderstorm:'thunder',backstab:'shadow',evo_fangs:'shadow'}[a.id];
     if(tier<1||!art)return;
+    if(game.kingdom==='ninepeaks'){
+      const effects={sword:[1,2],palm:[4,5],thunder:[8,6],shadow:[9,10]};
+      const pair=effects[art]||effects.shadow;
+      const painted=PEAKS_EFFECTS[pair[tier>=2?1:0]];
+      if(artReady(this.s,painted)){
+        if(tier>=2&&art==='thunder')artPuff(this.s,'fx-five-element-array',this.foe.x,this.foe.y,120,45,70);
+        if(tier>=2&&art==='shadow')artPuff(this.s,'fx-shadow-double',this.hero.x,this.hero.y-25,96,45,65,{flip:this.hero.x>this.foe.x});
+        artPuff(this.s,painted,this.foe.x,this.foe.y-20,138,46,64,{flip:this.hero.x>this.foe.x});
+        return;
+      }
+    }
     const g=this.s.add.graphics().setDepth(46),x=this.foe.x,y=this.foe.y-20,side=this.hero.x<x?1:-1;
     if(art==='sword'){g.lineStyle(5,0xbfe3ff,.95).lineBetween(x-34,y+26,x+34,y-26).lineBetween(x-34,y-26,x+34,y+26);
       if(tier>=2)g.lineStyle(3,0xffffff,.9).lineBetween(this.hero.x,y,x+side*170,y);}
@@ -409,6 +420,8 @@ class LiveFight{
     {const o=s.cameras.main.followOffset;o.x+=(Phaser.Math.Clamp((this.hero.x-this.foe.x)/2,-150,150)-o.x)*Math.min(1,dt/350);}
     // Taoist: waiting talismans hang above the foe, paper slips with a red mark.
     {const n=game.action?.seals||0,g=this.sealG.clear(),top=this.foe.y-this.foe.displayHeight*.55-30;
+      if(n>0&&n!==this.lastSealCount)artPuff(this.s,'fx-talisman',this.foe.x,top,46,47,50);
+      this.lastSealCount=n;
       for(let i=0;i<n;i++){const x=this.foe.x+(i-(n-1)/2)*20,y=top+Math.sin(now/220+i*2)*3;
         g.fillStyle(0xf4e3a1,1).fillRect(x-7,y-13,14,26).lineStyle(2,0x6b4a1c,1).strokeRect(x-7,y-13,14,26).fillStyle(0xc0392b,1).fillRect(x-2,y-8,4,16).fillRect(x-5,y-2,10,3);}}
     // Cindergard: embers on a kindled foe, marks of the pyre over it, the Priest's light beside them.
