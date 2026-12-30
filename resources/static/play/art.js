@@ -175,10 +175,34 @@ function artPuff(scene,n,x,y,h,depth,ms=60,opt={}){
 
 // ----- enemies and bosses: by name first, then by kind -----
 const ENEMY_ART=[[/^Wooden Post/,'bldg-training-post'],[/^Sparring Partner/,'enemy-rogue-disciple'],
-  // Wilds stand-ins
-  [/Old Mossback/i,'enemy-mountain-bear'],[/Pale Stag/i,'enemy-demon-tiger'],[/Thorn Sprite/i,'enemy-fox-spirit'],[/Poacher|Trapper|Raider Chief|Garrick|Warden Ulf|Drumcaller/i,'enemy-bandit'],[/Plains Raider/i,'enemy-black-wind-bandit'],
-  [/Stormhawk/i,'enemy-thunder-hawk'],[/Grass Viper/i,'enemy-jade-serpent'],[/Thunder Elk/i,'boss-thunder-roc'],[/White Lynx/i,'enemy-demon-tiger'],[/Rootwyrm/i,'boss-old-jade-carp'],
-  [/Moose|Rime Bear/i,'enemy-mountain-bear'],[/Ice Wisp/i,'enemy-cloud-spirit'],[/Treant|Root Horror|Rootbound Warden/i,'enemy-stone-golem'],[/Spore|Mother of Spores/i,'enemy-venom-moths'],[/Rot Hound/i,'enemy-mountain-wolf'],[/Rot Shaman/i,'enemy-dark-cultist'],
+  // Wilds areas, before broader matches like Boar and Wolf.
+  [/Old Mossback/i,'boss-old-mossback'],
+  [/Thunder Elk/i,'boss-thunder-elk'],
+  [/White Lynx/i,'boss-white-lynx'],
+  [/Rootwyrm/i,'boss-rootwyrm'],
+  [/Blighted Boar/i,'enemy-blighted-boar'],
+  [/Thorn Sprite/i,'enemy-thorn-sprite'],
+  [/Rot Spider/i,'enemy-rot-spider'],
+  [/Bramble Wolf/i,'enemy-bramble-wolf'],
+  [/Iron Snare Poacher/i,'enemy-iron-snare-poacher'],
+  [/Plains Raider/i,'enemy-plains-raider'],
+  [/Stormhawk/i,'enemy-stormhawk'],
+  [/Steppe Boar/i,'enemy-steppe-boar'],
+  [/Grass Viper/i,'enemy-grass-viper'],
+  [/Raider Archer/i,'enemy-raider-archer'],
+  [/Snow Wolf/i,'enemy-snow-wolf'],
+  [/Bull Moose/i,'enemy-bull-moose'],
+  [/Rime Bear/i,'enemy-rime-bear'],
+  [/Ice Wisp/i,'enemy-ice-wisp'],
+  [/Iron Snare Trapper/i,'enemy-iron-snare-trapper'],
+  [/Rot Treant/i,'enemy-rot-treant'],
+  [/Rot Hound/i,'enemy-rot-hound'],
+  [/Spore Crawler/i,'enemy-spore-crawler'],
+  [/Root Horror/i,'enemy-root-horror'],
+  [/Rot Shaman/i,'enemy-rot-shaman'],
+  [/Garrick/i,'npc-garrick-iron-snare'],
+  [/Pale Stag/i,'enemy-demon-tiger'],[/Raider Chief|Warden Ulf|Drumcaller/i,'enemy-bandit'],
+  [/Rootbound Warden/i,'enemy-stone-golem'],[/Mother of Spores/i,'enemy-venom-moths'],
   [/Mistbinder/i,'enemy-dark-cultist'],
   [/Salamander/i,'boss-cave-salamander'],
   [/Admiral Mok/i,'boss-admiral-mok'],[/Cliff Ape Matriarch/i,'boss-cliff-ape-matriarch'],[/Marsh Toad Elder/i,'boss-marsh-toad-elder'],[/Sword Puppet General/i,'boss-sword-puppet-general'],[/Fallen Abbot/i,'boss-fallen-abbot'],
@@ -252,7 +276,13 @@ function buildingArtName(town,service,grand,w,x,y){
 }
 const PEAKS_FOLK=['npc-porter-gu','npc-swordsman','npc-little-dok','npc-granny-sook','npc-merchant-dal','npc-senior-sister-yeon'];
 const CINDER_FOLK=['villager-farmer','villager-merchant','villager-old-woman','villager-guard','villager-baker','villager-child','villager-blacksmith','villager-priestess'];
-const NAMED_FOLK=[[/Swordsman/,'npc-swordsman'],[/Sook/,'npc-granny-sook'],[/Dok/,'npc-little-dok'],[/Dal\b/,'npc-merchant-dal'],[/Gu\b/,'npc-porter-gu'],[/Yeon/,'npc-senior-sister-yeon'],[/Haneul/,'npc-elder-haneul'],[/Rowan/,'npc-rowan-flint'],[/Tessa/,'npc-tessa-reed'],[/Elin/,'npc-captain-elin'],[/Sister|Oona/,'villager-priestess'],[/Wick|Granny|Old /,'villager-old-woman'],[/Pell|Pip|Kid|boy|girl/i,'villager-child']];
+const NAMED_FOLK=[
+  [/\bWren\b/i,'npc-lodge-mother-wren'],
+  [/\bRook\b/i,'npc-tracker-rook'],
+  [/\bFen\b/i,'npc-herbalist-fen'],
+  [/\bBram\b/i,'npc-old-hunter-bram'],
+  [/\bGarrick\b/i,'npc-garrick-iron-snare'],
+[/Swordsman/,'npc-swordsman'],[/Sook/,'npc-granny-sook'],[/Dok/,'npc-little-dok'],[/Dal\b/,'npc-merchant-dal'],[/Gu\b/,'npc-porter-gu'],[/Yeon/,'npc-senior-sister-yeon'],[/Haneul/,'npc-elder-haneul'],[/Rowan/,'npc-rowan-flint'],[/Tessa/,'npc-tessa-reed'],[/Elin/,'npc-captain-elin'],[/Sister|Oona/,'villager-priestess'],[/Wick|Granny|Old /,'villager-old-woman'],[/Pell|Pip|Kid|boy|girl/i,'villager-child']];
 function folkArtName(i,name){
   for(const [re,n] of NAMED_FOLK)if(name&&re.test(name)&&artOk(n))return n;
   const list=inPeaks()?PEAKS_FOLK:CINDER_FOLK;return list[i%list.length];
@@ -280,10 +310,76 @@ const KIND_ICON={slash:'icon-warrior-cleave',bash:'icon-warrior-shield-bash',fir
 function techIcon(name){const n=iconFor(name);if(n)return n;const a=(game.abilities||[]).find(x=>x.name===name);if(!a)return null;
   return a.kind==='slash'&&a.role!=='opener'?'icon-warrior-execute':KIND_ICON[a.kind]||null;}
 const iconCache={};
+// The Wilds uses kingdom-specific names for shared moves. Keep the icon and effect together.
+const WILDS_MOVES={
+  'long-shot':['long-shot','fx-arrow-shot'],
+  'flank-shot':['long-shot','fx-arrow-shot'],
+  'kill-shot':['long-shot','fx-arrow-shot'],
+  'final-arrow':['long-shot','fx-arrow-shot'],
+  'nightshade-arrow':['long-shot','fx-arrow-shot'],
+  'arrow-fan':['arrow-fan','fx-arrow-fan'],
+  'twin-arrows':['arrow-fan','fx-arrow-fan'],
+  'snare':['snare','fx-snare-trap'],
+  'dust-kick':['snare','fx-snare-trap'],
+  'blinding-dust':['snare','fx-snare-trap'],
+  'root-line':['root-line','fx-root-line'],
+  'cleaving-root':['root-line','fx-root-line'],
+  'splitting-root':['root-line','fx-root-line'],
+  'thorn-ring':['thorn-ring','fx-thorn-ring'],
+  'ironwood-break':['thorn-ring','fx-thorn-ring'],
+  'falling-tree':['falling-tree','fx-falling-tree'],
+  'felling-blow':['falling-tree','fx-falling-tree'],
+  'great-felling':['falling-tree','fx-falling-tree'],
+  'falling-oak':['falling-tree','fx-falling-tree'],
+  'healing-totem':['healing-totem','fx-healing-totem'],
+  'totem-drum':['healing-totem','fx-healing-totem'],
+  'green-blessing':['healing-totem','fx-healing-totem'],
+  'spring-rain':['healing-totem','fx-healing-totem'],
+  'gust':['gust','fx-gust'],
+  'spirit-bolt':['gust','fx-gust'],
+  'slowing-rain':['slowing-rain','fx-slowing-rain'],
+  'kind-rain':['slowing-rain','fx-slowing-rain'],
+  'still-water':['slowing-rain','fx-slowing-rain'],
+  'lunge':['lunge','fx-companion-lunge'],
+  'stag-charge':['lunge','fx-companion-lunge'],
+  'trampling-charge':['lunge','fx-companion-lunge'],
+  'pack-howl':['pack-howl','fx-pack-howl'],
+  'frost-howl':['pack-howl','fx-pack-howl'],
+  'winter-howl':['pack-howl','fx-pack-howl'],
+  'hunters-moon':['hunters-moon','fx-ult-hunters-moon'],
+  'unseen-hunt':['hunters-moon','fx-ult-hunters-moon'],
+  'grove-of-thorns':['grove-of-thorns','fx-ult-grove-of-thorns'],
+  'spirit-storm':['spirit-storm','fx-ult-spirit-storm'],
+  'storm-call':['spirit-storm','fx-ult-spirit-storm'],
+  'wild-storm':['spirit-storm','fx-ult-spirit-storm'],
+  'sky-fall':['spirit-storm','fx-ult-spirit-storm'],
+  'ancestors-storm':['spirit-storm','fx-ult-spirit-storm'],
+  'skys-verdict':['spirit-storm','fx-ult-spirit-storm'],
+  'call-of-the-wild':['call-of-the-wild','fx-ult-call-of-the-wild'],
+  'spirit-stampede':['call-of-the-wild','fx-ult-call-of-the-wild'],
+  'second-breath':['bark-skin',null],
+  'saps-return':['bark-skin',null],
+  'oak-stance':['bark-skin',null],
+  'hide-ward':['spirit-ward',null],
+  'deep-listening':['spirit-ward',null],
+  'thunder-word':['spirit-storm',null],
+  'lightning-spear':['spirit-storm',null],
+  'leaf-cover':['weak-spot',null],
+  'hamstring-cut':['weak-spot',null],
+  'black-nightshade':['weak-spot',null]
+};
+function wildsMove(label){
+  if(typeof game==='undefined'||game?.kingdom!=='wilds')return null;
+  const slug=String(label||'').toLowerCase().replace(/['’]/g,'').replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
+  return WILDS_MOVES[slug]||null;
+}
 function iconFor(label){
   if(typeof ART_FILES==='undefined')return null;
   const t=String(label||'').split('·')[0].replace(/\b\d+[a-z]*\b/gi,' ').replace(/[^a-z ]/gi,' ').trim().replace(/\s+/g,' ').toLowerCase();if(!t)return null;
   if(['wolf','hawk','bear'].includes(t)&&artOk('icon-wilds-'+t))return 'icon-wilds-'+t;
+  const wild=wildsMove(String(label).split('·')[0].trim());
+  const icon='icon-wilds-'+(wild?.[0]||t.replace(/ /g,'-'));
+  if(typeof game!=='undefined'&&game?.kingdom==='wilds'&&artOk(icon))return icon;
   if(t in iconCache)return iconCache[t];
   const slug=t.replace(/\s+/g,'-');let n=Object.keys(ART_FILES).find(k=>/^icon-(warrior|mage|cleric|rogue|cultivation)-/.test(k)&&k.endsWith('-'+slug))||null;
   if(!n)for(const [re,k] of ICON_ALIAS){const base=k.split('#')[0];if(re.test(t)&&artOk(base)){n=k.endsWith('#')?k+([...t].reduce((a,c)=>a+c.charCodeAt(0),0)%8):k;break;}}
@@ -326,7 +422,13 @@ const TOWN_TILES={capital:['tiles-capital',[12]],cloudgate:['tiles-cloudfoot',[0
 const townTileNames=()=>[...new Set(Object.values(TOWN_TILES).map(t=>t[0]))].filter(n=>inPeaks()?/cloudfoot/.test(n):!/cloudfoot/.test(n));
 
 // ----- dialogue portraits: by a name in the menu title or the first words of the text -----
-const PORTRAITS=[[/Haneul/,'elder-haneul'],[/Yeon/,'senior-sister-yeon'],[/Sook/,'granny-sook'],[/Merchant Dal|\bDal\b/,'merchant-dal'],[/Porter Gu|\bGu\b/,'porter-gu'],[/Dok\b/,'little-dok'],
+const PORTRAITS=[
+  [/\bWren\b/i,'lodge-mother-wren'],
+  [/\bRook\b/i,'tracker-rook'],
+  [/\bFen\b/i,'herbalist-fen'],
+  [/\bBram\b/i,'old-hunter-bram'],
+  [/\bGarrick\b/i,'garrick-iron-snare'],
+[/Haneul/,'elder-haneul'],[/Yeon/,'senior-sister-yeon'],[/Sook/,'granny-sook'],[/Merchant Dal|\bDal\b/,'merchant-dal'],[/Porter Gu|\bGu\b/,'porter-gu'],[/Dok\b/,'little-dok'],
   [/Swordsman/,'swordsman'],[/Elin/,'captain-elin'],[/Tessa/,'tessa-reed'],[/Cedric/,'cedric-ashford'],[/Rowan/,'rowan-flint'],[/Monarch|the King\b|the Queen\b|Majesty/,'monarch']];
 function portraitFor(title,body){
   if((game.scenes||[]).some(s=>s.title===title))return ''; // a scene on the road is told, not spoken: nobody's face belongs to it

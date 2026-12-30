@@ -2,6 +2,10 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## Wilds Part 12 D1–D10 art (Codex, art/outlined-pixel-hero-test, 2026-12-30)
+
+Connected D7 and added D8 four great beasts, D6 five people with portraits, D9 fifteen effects and D10 twenty-three icons. Matched kingdom move names, updated hub paving and yard art and trimmed detached fragments on six animation sheets. Kept the preview hidden. Maven suite passed, 10 browser logic tests passed, scripts syntax checked, asset stamps found zero missing files. Touch browser at 390 and 844 px opened Elderlodge with no page errors or missing art. Phaser preview checked four classes, twelve companion stages, 24 enemies, all Wilds icons and effect frames in both orientations. Physical phone review pending.
+
 ## 2026-12-28 · A new Cindergard hero's first road, played on a phone
 - **By:** Claude Code (non-stop building).
 - Every action taken inside a building threw an error after it went through (`refreshMarks`), so what should follow was skipped.

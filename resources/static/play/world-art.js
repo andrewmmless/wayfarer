@@ -330,7 +330,7 @@ function wardenArt(scene) {
 const paveArt=(n,old)=>typeof artOk==='function'&&artOk('ground-v3-town-'+n)?'ground-v3-town-'+n:old;
 const PAVE={get cap(){return paveArt('cind','tiles-plaza-cind');},get cind(){return paveArt('cind','tiles-road-cind-cobble');},get peaks(){return paveArt('peaks','tiles-plaza-peaks');}};
 function paveTown(scene,n,base,g){
-  const peaks=PEAKS_VIDS.includes(n.vid),src=n.kind==='capital'?PAVE.cap:peaks?PAVE.peaks:PAVE.cind;
+  const peaks=PEAKS_VIDS.includes(n.vid),src=n.vid==='elderlodge'?v2('mossfall',PAVE.cind):n.kind==='capital'?PAVE.cap:peaks?PAVE.peaks:PAVE.cind;
   if(!g||!artReady(scene,src))return;
   const seamless=/^ground-v3-/.test(src),key=seamless?artKey(src):'pave-'+src;
   if(!seamless&&!scene.textures.exists(key)){ // the top row of each sheet is four seamless fill tiles
@@ -457,7 +457,7 @@ const CAPITAL_STREET=['prop-cind-stall','prop-cind-stall','prop-cind-lamppost','
 const OUTSKIRT_YARD={cind:['prop-cind-well','prop-cind-cart','prop-barrels','prop-crates','prop-flowerpots','prop-cind-bench'],peaks:['prop-peaks-well','prop-peaks-cart','prop-peaks-laundry','prop-flowerpots','prop-peaks-bench','prop-peaks-lantern']};
 function townOutskirts(scene,n,base,{S,road,water,inEstate}){
   const peaks=PEAKS_VIDS.includes(n.vid),K=VILLAGE_SCALE,cap=n.kind==='capital';
-  const homes=(n.vid==='elderlodge'?['bldg-wilds-lodge-a','bldg-wilds-lodge-b']:cap?CAPITAL_DISTRICT:OUTSKIRT_HOMES[peaks?'peaks':'cind']).filter(a=>artReady(scene,a)),yard=(cap?CAPITAL_STREET:OUTSKIRT_YARD[peaks?'peaks':'cind']).filter(a=>artReady(scene,a));
+  const homes=(n.vid==='elderlodge'?['bldg-wilds-lodge-a','bldg-wilds-lodge-b']:cap?CAPITAL_DISTRICT:OUTSKIRT_HOMES[peaks?'peaks':'cind']).filter(a=>artReady(scene,a)),yard=(n.vid==='elderlodge'?['bldg-wilds-totem']:cap?CAPITAL_STREET:OUTSKIRT_YARD[peaks?'peaks':'cind']).filter(a=>artReady(scene,a));
   if(!homes.length)return;
   const plan=townPlan(n),hw=plan?plan.hw+60:610*K,depth=plan?plan.dep-plan.oy+60:750*K,band=cap?3400:900,stepX=cap?350:330,stepY=cap?450:300; // the capital sprawls: a city of districts, villages a ring of homes
   const rnd=new Phaser.Math.RandomDataGenerator(['outskirts',n.id]);

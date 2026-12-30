@@ -91,6 +91,8 @@ STRIPS.update({'fx-move-slash': 6, 'fx-move-slash-heavy': 8, 'fx-move-bash': 6, 
                'fx-ult-mountain-falls': 10, 'fx-ult-heavens-ruin': 10, 'fx-ult-dawn-verdict': 10, 'fx-ult-unseen-hundred': 10,
                'fx-hit-sparks': 5, 'fx-hit-crit': 6, 'fx-shield-break': 8, 'fx-charge-ring': 6,
                'natal-blade': 4, 'natal-staff': 4, 'natal-mace': 4, 'natal-daggers': 4, 'ui-flow-pips': 2})
+STRIPS.update({'fx-arrow-shot': 6, 'fx-arrow-fan': 6, 'fx-snare-trap': 6, 'fx-root-line': 6, 'fx-thorn-ring': 6, 'fx-falling-tree': 6, 'fx-healing-totem': 6, 'fx-gust': 6, 'fx-slowing-rain': 6, 'fx-companion-lunge': 6, 'fx-pack-howl': 6, 'fx-ult-hunters-moon': 12, 'fx-ult-grove-of-thorns': 12, 'fx-ult-spirit-storm': 12, 'fx-ult-call-of-the-wild': 12})
+
 def strip_frames(name):
     if name.startswith('companion-'):
         return 4

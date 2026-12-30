@@ -8,10 +8,7 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 - **Menu testing, not covered yet:** a real phone.
 
 ## In progress
-- **finish wilds** (Codex, art/outlined-pixel-hero-test). Starting D8, then D6, D9 and D10. Verify in hidden preview before any release.
-- **finish everything for tyhe wilds** (Codex, art/outlined-pixel-hero-test). D1 to D5 are saved here; the last D1 and D2 checks are listed under "The Wilds is built" below. Then D7 D8 D6 D9 D10. Keep Wilds hidden.
-- **Wilds art** (Andrew). Follow the order in docs/art-packs/ORDER.md.
-- **can you finish the rest of p12** (Codex, art/outlined-pixel-hero-test). Paused after terrain exports. Map integration and full map check open. Andrew: finish it in full and write me all the parts we need to finish (Codex, art/outlined-pixel-hero-test). F and A3, B icons, G3-4, I5-6 and H UI exported. Open A1-2, B effects, C, D, E, G1-2, H effects, I1-4. Integration and browser check pending. Finish remaining sections. Keep scenes calm and readable, light martial arts influence, fewer pagodas, lanterns, red and gold accents or ornaments.
+- **can you finish the rest of p12** (Codex, art/outlined-pixel-hero-test). Paused after terrain exports. Map integration and full map check open. Andrew: finish it in full and write me all the parts we need to finish (Codex, art/outlined-pixel-hero-test). F and A3, B icons, G3-4, I5-6 and H UI exported. Open A1-2, B effects, C, E, G1-2, H effects, I1-4. Integration and browser check pending. Finish remaining sections. Keep scenes calm and readable, light martial arts influence, fewer pagodas, lanterns, red and gold accents or ornaments.
 - **"continuously build"** (Andrew, 2026-12-28; Claude, `claude/vigilant-ride-h6ekcf`): running, without asking. Season finds (66), the guild feast
   (65) and a first-fight strike prompt done. Rivers (14) skipped: Andrew said no more scenery polish, and water can block
   paths. First-hour play as a new hero found and fixed a stuck Cindergard welcome sheet. Three deploys used on 2026-12-28;
@@ -28,14 +25,8 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
   Sonnet agents do the test runs and bug checks while the main chat builds.
   - **Works:** kingdoms mostly as data; the bigger continent (1292 x 399); the Wilds hidden behind `/play/?wilds`: four
     regions, twelve roads, four great beasts, companion, Great Hunt, Elderlodge. `WildsTest` covers all four classes.
-  - **The Wilds is built, waiting on art** (`docs/art-packs/PART-12.md` section D; point the stand-ins in `art.js`,
-    `route.js`, `wilds.js` at it). All of it is on branch `art/outlined-pixel-hero-test`, not on `main`: D4, D3, D5, D1 and D2
-    are drawn and connected (latest `main` merged in, all tests pass, 2026-12-27). **Left on D1 and D2:** hero playback on an upright
-    phone, companion behaviour in the game, and stray pixels to clean: beastmaster heavy4 (frames 1, 2), hurt-death4 (3), ult6 (5);
-    warden ult6 (3); shaman hurt-death4 (3); hawk-4 (3). `python scripts/find_specks.py` on that branch lists them (the hunter's hits
-    look like the bow and arrow, not strays). Then ChatGPT draws D7, D8, D6, D9, D10, in that order. For new ground sheets: no shading at cell edges. Unhide only when it looks right.
+  - Wilds D1–D10 is on `art/outlined-pixel-hero-test`. Review the hidden /play/?wilds preview on a real phone before enabling it.
   - (3) townsfolk, life and crafts, (4) combat, classes and balance, (5) map, Academy and small items: built.
-  - Town paving and outskirts (`world-art.js` `paveTown`, `OUTSKIRT_*`) only know two kingdom styles; add the Wilds with its art.
 - **A bigger continent** (Andrew, 2026-12-26). Ground, wayside spots and quick travel (map and waystones) are in. Left: a few
   more small sights in the emptiest stretches, best done with the new art.
 - **Part 12 art, the rest** (started by Codex): terrain is live, not seen on a real phone. F4
@@ -121,7 +112,6 @@ story and cave tests, Heaven's Ladder.
 4. Cindergard classes: items 4 and 12.
 5. The Academy: Party Board and Teachers' Court.
 6. Make room in the code: describe kingdoms by data instead of two-kingdom checks.
-7. Wilds art: Part 12 section D (Andrew runs it in ChatGPT).
 8. The Wilds, first slice: homeland, classes, companion, Elderlodge, Mossfall Wood, first Great Hunt.
 9. The Wilds, the other three regions.
 
@@ -188,7 +178,6 @@ open: the city outside the hall (art), and a market between players (rules again
   "Read, Break, Finish" at the end of `docs/COMBAT.md`: build it in stages with a switch back, before task 11. Andrew
   judges it when there is time. Long-play plan:
   section 11 of `docs/NEW_AREAS.md`.
-- **Wilds art:** after the phone animation test passes, run Part 12 section D in ChatGPT (Andrew: can from about 6 pm on 2026-12-26). Needed from task 44 only.
 - **Handheld mode:** play it upright on your phone and say what feels too small or in the way (sent live 2026-12-25).
 - **Look at the live site on your phone** (sent 2026-12-25): green theme, brighter towns, and the co-op return to town.
 - **Speed pass check:** on the live site, see if fights feel quicker, and open co-op help on a phone (sent live 2026-12-25).

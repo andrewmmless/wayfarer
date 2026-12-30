@@ -14,15 +14,16 @@ function moveFx(s,hero,foe,kind,role,name){
   if(!s||!hero||!foe)return;
   const col=MOVE_COL[kind]||0xffe6a0,ult=role==='ultimate',fin=role==='finisher'||ult,K=ult?2:fin?1.4:1;
   const slug=ultSlug(name);
-  const art=ult&&ART_FILES['fx-ult-'+slug]?'fx-ult-'+slug:fin&&kind==='slash'&&ART_FILES['fx-move-slash-heavy']?'fx-move-slash-heavy':'fx-move-'+kind;
-  const selfKind=kind==='heal'||kind==='guard'||kind==='focus'||kind==='stealth';
+  const wild=wildsMove(name)?.[1];
+  const art=wild|| (ult&&ART_FILES['fx-ult-'+slug]?'fx-ult-'+slug:fin&&kind==='slash'&&ART_FILES['fx-move-slash-heavy']?'fx-move-slash-heavy':'fx-move-'+kind);
+  const selfKind=wild?['fx-healing-totem','fx-pack-howl'].includes(wild):kind==='heal'||kind==='guard'||kind==='focus'||kind==='stealth';
   const gfx=()=>s.add.graphics().setDepth(45);
   const fade=(o,ms,extra={})=>s.tweens.add({targets:o,alpha:0,duration:ms,onComplete:()=>o.destroy(),...extra});
   const hit=(x,y)=>{FX.burst(s,x,y,col,Math.round(9*K),220*K);if(fin){s.cameras.main.shake(ult?260:140,ult?.006:.0035);hitStop(s,ult?90:50);}};
   const dir=foe.x>=hero.x?1:-1;
   const ready=n=>typeof artReady==='function'&&ART_FILES[n]&&artReady(s,n);
   if(ready(art)){
-    const tx=selfKind?hero.x:foe.x,ty=(selfKind?hero.y:foe.y)-20,H=ult?230:140*K,impact=()=>{artPuff(s,art,tx,ty,H,46,ult?70:55,{add:true,flip:dir<0&&!selfKind});hit(tx,ty);};
+    const tx=selfKind?hero.x:foe.x,ty=(selfKind?hero.y:foe.y)-20,H=ult?230:140*K,impact=()=>{artPuff(s,art,tx,ty,H,46,ult?70:55,{add:!wild,flip:dir<0&&!selfKind});hit(tx,ty);};
     const proj=art+'-projectile';
     if((kind==='fire'||kind==='ice')&&!fin&&ready(proj)){ // a flying bolt first, then the burst
       const f=ART_FILES[proj],b=s.add.image(hero.x+dir*30,hero.y-34,artKey(proj),0).setScale(70/f.fh).setDepth(45).setBlendMode(Phaser.BlendModes.ADD).setFlipX(dir<0);let i=0;
@@ -64,7 +65,8 @@ function moveFx(s,hero,foe,kind,role,name){
 /** Names of the painted effect art a fight may need (loaded with the scene, so the first technique already looks right). */
 function fxNames(){
   const out=['fx-hit-sparks','fx-hit-crit','fx-shield-break','fx-charge-ring','ui-flow-pips'];
-  for(const a of (game.abilities||[])){const k=a.kind||'slash';out.push('fx-move-'+k);
+  for(const a of (game.abilities||[])){const wild=wildsMove(a.name)?.[1];if(wild)out.push(wild);
+    const k=a.kind||'slash';out.push('fx-move-'+k);
     if(a.role==='finisher'||a.role==='ultimate'){if(k==='slash')out.push('fx-move-slash-heavy');}
     if(a.role==='opener'&&(k==='fire'||k==='ice'))out.push('fx-move-'+k+'-projectile');
     if(a.role==='ultimate')out.push('fx-ult-'+ultSlug(a.name));}

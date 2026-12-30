@@ -1,12 +1,11 @@
 // The Wilds (third kingdom). Hidden from players while it is built: its homeland card shows only on /play/?wilds.
-// Every picture here is a stand-in borrowed from the other kingdoms until the Wilds has its own art.
 KINGDOM_UI.wilds={
   hidden:true, name:'The Wilds', arrive:'Elderlodge', enter:'Walk to Elderlodge →', village:'elderlodge',
   card:{tag:'Hunters and beasts',desc:'A companion at your side, great hunts, and a Rot in the old forest.',colour:0xb6c77a},
   classes:{WARRIOR:'Warden',MAGE:'Beastmaster',CLERIC:'Shaman',ROGUE:'Hunter'},
   pathText:{WARRIOR:'Staff, roots and thorns.',MAGE:'Fights as one with the beast.',CLERIC:'Spirits and storm.',ROGUE:'Bow, knife and weak spots.'},
   heroes:{WARRIOR:'warden',MAGE:'beastmaster',CLERIC:'shaman',ROGUE:'hunter'},
-  intro:{bg:'bg-elderlodge',npc:'villager-old-woman',portrait:'villager-old-woman',speaker:'Lodge Mother Wren',loud:[],
+  intro:{bg:'bg-elderlodge',npc:'npc-lodge-mother-wren',portrait:'portrait-lodge-mother-wren',speaker:'Lodge Mother Wren',loud:[],
     lines:n=>['The Wilds. Lodges under old trees, and beasts that used to keep to themselves.',
       'Wren: ‘'+n+', is it? Sit a moment. The fire is for everyone.’',
       'Wren: ‘Something is wrong in the old forest. Beasts come to our doors with black on their mouths.’',

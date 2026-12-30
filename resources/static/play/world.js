@@ -200,7 +200,7 @@ class MapScene extends Phaser.Scene{
       }).setOrigin(.5,0).setDepth(6);
     });
     // outskirts: lanes of homes, gardens and yards spread out from every town core, so a town sits on the land like a real settlement
-    artLoad(this,[...Object.values(PAVE),...CAPITAL_DISTRICT,...CAPITAL_STREET,...OUTSKIRT_HOMES.cind,...OUTSKIRT_HOMES.peaks,...OUTSKIRT_YARD.cind,...OUTSKIRT_YARD.peaks],()=>{ // after the first frame, so the map never waits on them
+    artLoad(this,[...Object.values(PAVE),...(game.kingdom==='wilds'?['ground-v2-mossfall','bldg-wilds-totem']:[]),...CAPITAL_DISTRICT,...CAPITAL_STREET,...OUTSKIRT_HOMES.cind,...OUTSKIRT_HOMES.peaks,...OUTSKIRT_YARD.cind,...OUTSKIRT_YARD.peaks],()=>{ // after the first frame, so the map never waits on them
       wn.filter(n=>n._g).forEach(n=>paveTown(this,n,Math.floor(n.y/S)*S,n._g));
       wn.filter(n=>n.kind==='capital'||n.kind==='village').forEach(n=>townOutskirts(this,n,Math.floor(n.y/S)*S,{S,road,water,inEstate}));for(const l of this.propCells.values())for(const im of l)im.setVisible?.(false);this.propShown.clear();this.propAt='';});
     // drifting clouds
