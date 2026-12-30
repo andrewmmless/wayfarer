@@ -354,6 +354,10 @@ class LiveFight{
   }
   // Class arts from Adept up: crossing arcs, a shockwave ring, chained lightning or a puff of smoke and needles.
   artFx(a){
+    if(game.kingdom==='cindergard'){
+      if(a.id==='shield_bash')artPuff(this.s,'fx-oath-seal',this.hero.x,this.hero.y,94,45,65);
+      if(a.id==='frostbolt')artPuff(this.s,'fx-pale-shatter',this.foe.x,this.foe.y-20,112,47,60);
+    }
     const tier=game.artTier||0,art={ko_slash:'sword',evo_rending:'sword',smite:'palm',evo_lance:'palm',fireball:'thunder',evo_cinderstorm:'thunder',backstab:'shadow',evo_fangs:'shadow'}[a.id];
     if(tier<1||!art)return;
     if(game.kingdom==='ninepeaks'){
@@ -426,6 +430,13 @@ class LiveFight{
         g.fillStyle(0xf4e3a1,1).fillRect(x-7,y-13,14,26).lineStyle(2,0x6b4a1c,1).strokeRect(x-7,y-13,14,26).fillStyle(0xc0392b,1).fillRect(x-2,y-8,4,16).fillRect(x-5,y-2,10,3);}}
     // Cindergard: embers on a kindled foe, marks of the pyre over it, the Priest's light beside them.
     {const a=game.action||{},g=this.sealG,top=this.foe.y-this.foe.displayHeight*.55-26,n=a.embers||0,m=a.marks||0,l=a.light||0;
+      if(game.kingdom==='cindergard'){
+        const prev=this.flameCounts||{embers:0,marks:0,light:0};
+        if(n>prev.embers)artPuff(this.s,'fx-kindle-embers',this.foe.x,this.foe.y-25,80,45,70);
+        if(m!==prev.marks)artPuff(this.s,'fx-pyre-mark',this.foe.x,top,54,45,70);
+        if(l>prev.light)artPuff(this.s,'fx-sanctity-fill',this.hero.x-24,this.hero.y-44,38,45,70);
+        this.flameCounts={embers:n,marks:m,light:l};
+      }
       for(let i=0;i<n;i++){const x=this.foe.x+(i-(n-1)/2)*18,y=top+Math.sin(now/160+i*2)*3;g.fillStyle(0xff7a2a,.95).fillCircle(x,y,6).fillStyle(0xffe08a,1).fillCircle(x,y-1,3);}
       for(let i=0;i<m;i++){const x=this.foe.x+(i-(m-1)/2)*11;g.lineStyle(3,0xc9a8ff,1).lineBetween(x-3,top+6,x+3,top-8);}
       for(let i=0;i<l;i++){g.fillStyle(0xfff2c0,.35).fillCircle(this.hero.x-24+i*48,this.hero.y-44,l>=2?12:8).fillStyle(0xffffff,.95).fillCircle(this.hero.x-24+i*48,this.hero.y-44,4);}}

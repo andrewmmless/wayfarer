@@ -2,6 +2,10 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## Part 12 B · Cindergard class animations (Codex)
+
+Five six-cell effects and four twelve-cell ultimates. Connected counters, Oath Shield and Pale Flame. Verified PNG and WebP frames, client syntax, versioning and 10 regression checks.
+
 ## Part 12 A · Taoist and Nine Peaks effects (Codex)
 
 13 hero and portrait assets, 16 effects. Switched the Nine Peaks mage and the four ultimate aliases, connected class effects. Validated all frames and both formats, client syntax and 10 regression checks. Combat timing still needs visual review.

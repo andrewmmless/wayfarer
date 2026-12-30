@@ -95,6 +95,8 @@ STRIPS.update({'fx-arrow-shot': 6, 'fx-arrow-fan': 6, 'fx-snare-trap': 6, 'fx-ro
 
 STRIPS.update({'fx-sword-intent': 6, 'fx-flying-sword': 6, 'fx-sword-ring': 6, 'fx-ult-heaven-sword': 12, 'fx-golden-bell': 6, 'fx-shockwave-ring': 6, 'fx-ult-hundred-fists': 10, 'fx-talisman': 6, 'fx-binding-field': 6, 'fx-five-element-array': 6, 'fx-lightning-strike': 6, 'fx-ult-tribulation': 12, 'fx-vanish-smoke': 6, 'fx-needle-fan': 6, 'fx-shadow-double': 6, 'fx-ult-hundred-shadows': 12})
 
+STRIPS.update({'fx-oath-seal': 6, 'fx-kindle-embers': 6, 'fx-pale-shatter': 6, 'fx-sanctity-fill': 6, 'fx-pyre-mark': 6, 'fx-ult-sacred-flame-sword': 12, 'fx-ult-heavens-pyre': 12, 'fx-ult-day-of-reckoning': 12, 'fx-ult-ashfall-dance': 12})
+
 def strip_frames(name):
     if name.startswith('companion-'):
         return 4
