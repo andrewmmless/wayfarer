@@ -2,6 +2,10 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## Part 12 E · Record older art for the Part 13 review (Codex)
+
+Sampled the older spell and control graphics at small scale. Listed five candidates in the pack, verified the player roster no longer selects palm and kept archived sources.
+
 ## Part 12 C · Academy city and staff (Codex)
 
 29 indexed assets, including three rooms and ten buildings. Great Library and four staff connected to the existing walk-in hall. Additional exterior and room art is staged for the town layout. Verified both formats, client syntax and regression suite.
