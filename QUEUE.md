@@ -28,7 +28,7 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
   Sonnet agents do the test runs and bug checks while the main chat builds.
   - **Works:** kingdoms mostly as data; the bigger continent (1292 x 399); the Wilds hidden behind `/play/?wilds`: four
     regions, twelve roads, four great beasts, companion, Great Hunt, Elderlodge. `WildsTest` covers all four classes.
-  - Wilds D1–D10 is on `art/outlined-pixel-hero-test`. Review the hidden /play/?wilds preview on a real phone before enabling it.
+  - Wilds D1–D10 is on `main` and released 2026-12-30, still hidden. **Andrew:** try it at `/play/?wilds` on a real phone, then say whether to show it.
   - (3) townsfolk, life and crafts, (4) combat, classes and balance, (5) map, Academy and small items: built.
 - **A bigger continent** (Andrew, 2026-12-26). Ground, wayside spots and quick travel (map and waystones) are in. Left: a few
   more small sights in the emptiest stretches, best done with the new art.

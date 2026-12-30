@@ -2,6 +2,12 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2026-12-30 · The Wilds on main, hidden
+- **By:** Claude Code.
+- Fast-forwarded `main` to ChatGPT's finished Wilds art (D1 to D10). Players see nothing new: the Wilds opens only at `/play/?wilds`.
+- **Checked:** full tests on that tree; Elderlodge, a road and a fight on an emulated phone with no missing art; a hero of each other land loads.
+  Not a real phone.
+
 ## Part 12 A · Taoist and Nine Peaks effects (Codex)
 
 13 hero and portrait assets, 16 effects. Switched the Nine Peaks mage and the four ultimate aliases, connected class effects. Validated all frames and both formats, client syntax and 10 regression checks. Combat timing still needs visual review.
