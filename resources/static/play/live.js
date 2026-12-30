@@ -358,6 +358,11 @@ class LiveFight{
       if(a.id==='shield_bash')artPuff(this.s,'fx-oath-seal',this.hero.x,this.hero.y,94,45,65);
       if(a.id==='frostbolt')artPuff(this.s,'fx-pale-shatter',this.foe.x,this.foe.y-20,112,47,60);
     }
+    if(game.kingdom==='ninepeaks'){
+      if(a.id==='smite')artPuff(this.s,'fx-qi-palm',this.foe.x,this.foe.y-28,105,46,68,{flip:this.hero.x>this.foe.x});
+      if(a.id==='venom')artPuff(this.s,'fx-needles',this.foe.x,this.foe.y-28,88,46,60,{flip:this.hero.x>this.foe.x});
+      if(/Heart Demon/i.test(game.enemy?.name||''))artPuff(this.s,'fx-heart-demon',this.foe.x,this.foe.y-40,134,43,90);
+    }
     const tier=game.artTier||0,art={ko_slash:'sword',evo_rending:'sword',smite:'palm',evo_lance:'palm',fireball:'thunder',evo_cinderstorm:'thunder',backstab:'shadow',evo_fangs:'shadow'}[a.id];
     if(tier<1||!art)return;
     if(game.kingdom==='ninepeaks'){

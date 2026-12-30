@@ -97,6 +97,8 @@ STRIPS.update({'fx-sword-intent': 6, 'fx-flying-sword': 6, 'fx-sword-ring': 6, '
 
 STRIPS.update({'fx-oath-seal': 6, 'fx-kindle-embers': 6, 'fx-pale-shatter': 6, 'fx-sanctity-fill': 6, 'fx-pyre-mark': 6, 'fx-ult-sacred-flame-sword': 12, 'fx-ult-heavens-pyre': 12, 'fx-ult-day-of-reckoning': 12, 'fx-ult-ashfall-dance': 12})
 
+STRIPS.update({'fx-levelup': 4, 'fx-qi-palm': 4, 'fx-needles': 4, 'fx-heart-demon': 4, 'ui-button': 4})
+
 def strip_frames(name):
     if name.startswith('companion-'):
         return 4

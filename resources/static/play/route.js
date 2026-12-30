@@ -13,7 +13,10 @@ function tripSummary(){
 const TRAIL_MODES=['TRAIL','SHRINE','COMPLETE','DEFEAT','OBJECTIVE'];
 let lastLevel=1; // set by boot.js
 function go(scene){
-  if(game.player.level>lastLevel){FX.sfx('level');FX.banner('LEVEL UP!','You reached level '+game.player.level);}
+  if(game.player.level>lastLevel){
+    const hero=scene.hero;
+    if(hero?.active&&artReady(scene,'fx-levelup'))artPuff(scene,'fx-levelup',hero.x,hero.y,130,52,95);
+    FX.sfx('level');FX.banner('LEVEL UP!','You reached level '+game.player.level);}
   lastLevel=game.player.level;
   if(game.mode==='TOWN')homeScene(scene);
   else if(game.mode==='COMBAT')scene.scene.start(game.action?'route':'combat'); // real-time fights happen on the road itself

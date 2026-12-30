@@ -2,6 +2,10 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## Part 12 H · Four legacy techniques and wood UI assets (Codex)
+
+Connected hero level, qi palm, needle and heart demon strips. Panel and four button states indexed for later UI use. Verified 6 assets in PNG and WebP, client syntax and 10 tests.
+
 ## Part 12 G · Home rooms, furniture and keepsakes (Codex)
 
 Two 1024x768 rooms, fourteen furnishings per kingdom, six keepsakes and six dishes. Connected owned rooms and compatible furniture IDs, retained existing shop inventory. Both formats and dimensions checked. Client syntax and 10 regression tests passed.
