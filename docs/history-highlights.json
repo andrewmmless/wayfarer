@@ -9,7 +9,7 @@
     "Render"
   ],
   "highlights": [
-  {"title": "Wider scenery behind your fights", "commit": "HEAD", "tags": ["world", "interface"], "text": "Six places now have a new wide painting behind their roads and fights, so the view no longer repeats as mirrored copies: the woods, the caves, the ruins, Cloud Gate, the Misty Stair and Reedwater."},
+  {"title": "Wider scenery behind your fights", "commit": "31ac50e", "tags": ["world", "interface"], "text": "Six places now have a new wide painting behind their roads and fights, so the view no longer repeats as mirrored copies: the woods, the caves, the ruins, Cloud Gate, the Misty Stair and Reedwater."},
   {"title": "Clearer first steps in Cindergard", "commit": "11b4df3", "tags": ["interface", "story"], "text": "Buying or accepting inside a building no longer errors, the message about Emberwick no longer sends you the wrong way, and the tracker changes once you are on the road."},
   {"title": "Start the story starts the story", "commit": "7850887", "tags": ["interface", "story"], "text": "On a new Cindergard hero the welcome sheet now closes when you choose Start the story, so you can walk to Captain Elin."},
   {"title": "Your first fight shows you how to strike", "commit": "bc0d6fc", "tags": ["combat", "interface"], "text": "A new hero is now told how to strike before anything cleverer. A heavy blow about to land still warns you to dodge first."},

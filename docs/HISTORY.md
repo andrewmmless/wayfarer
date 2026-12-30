@@ -6,7 +6,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 747
+- commits: 748
 - activeDays: 17
 - firstCommit: 2026-08-24
 - lastCommit: 2026-12-30
@@ -18,7 +18,6 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Highlights
 
-- ****: Wider scenery behind your fights. Six places now have a new wide painting behind their roads and fights, so the view no longer repeats as mirrored copies: the woods, the caves, the ruins, Cloud Gate, the Misty Stair and Reedwater.
 - ****: Chapter I: The Eastern Road is complete. The Whispering Woods is now a finished chapter: three Hearthglen side stories (the lost patrol, wolves at the fold, the glowing feather) with markers on the villagers, companion scenes at each waystation and guardian, a chapter checklist in the journal, and a chapter reward and epilogue that remembers who you helped when you report to Captain Elin.
 - **2026-09-14**: Console game becomes a web RPG. Started as a Java console warrior game with shop and combat; became a Spring Boot service with accounts, saves and a combat engine.
 - **2026-09-15**: Classes, story, crafting, gathering, guilds. Four classes with abilities and builds, a 12-route campaign across four regions with bosses, crafting, gathering, rivals, NPC quests and private guild halls.
@@ -214,6 +213,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 - **2026-12-28**: Get up whenever you like. On a phone, the Menu button now ends a cultivation or prayer sitting early.
 - **2026-12-28**: The fish book. Each water now has its own fish in every season. Reel on the bite to land it: twelve to find over a year of seasons, with coins for each new one. No luck involved, and a season you miss comes round again.
 - **2026-12-28**: Small snags on phones and hero slots. The direction pad no longer spills onto the Menu button when a fight has a lot to say, and the new-hero screen now shows the way back to your other heroes.
+- **2026-12-30**: Wider scenery behind your fights. Six places now have a new wide painting behind their roads and fights, so the view no longer repeats as mirrored copies: the woods, the caves, the ruins, Cloud Gate, the Misty Stair and Reedwater.
 
 ## Up next
 
@@ -227,6 +227,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `31ac50e` 2026-12-30 Wide painted backdrops behind roads and fights
 - `ffffd94` 2026-12-30 The finished Wilds art joins the game, still hidden
 - `5231e73` 2026-12-30 Part 12 A: Taoist and Nine Peaks effects
 - `1c5c5c5` 2026-12-30 Complete Wilds enemy, character, move and icon art in hidden preview

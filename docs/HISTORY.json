@@ -10,7 +10,7 @@
   ],
   "generated": "2026-12-30",
   "stats": {
-    "commits": 747,
+    "commits": 748,
     "activeDays": 17,
     "firstCommit": "2026-08-24",
     "lastCommit": "2026-12-30",
@@ -21,15 +21,6 @@
     "classes": 4
   },
   "highlights": [
-    {
-      "title": "Wider scenery behind your fights",
-      "commit": "HEAD",
-      "tags": [
-        "world",
-        "interface"
-      ],
-      "text": "Six places now have a new wide painting behind their roads and fights, so the view no longer repeats as mirrored copies: the woods, the caves, the ruins, Cloud Gate, the Misty Stair and Reedwater."
-    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -1871,6 +1862,16 @@
       ],
       "text": "The direction pad no longer spills onto the Menu button when a fight has a lot to say, and the new-hero screen now shows the way back to your other heroes.",
       "date": "2026-12-28"
+    },
+    {
+      "title": "Wider scenery behind your fights",
+      "commit": "31ac50e",
+      "tags": [
+        "world",
+        "interface"
+      ],
+      "text": "Six places now have a new wide painting behind their roads and fights, so the view no longer repeats as mirrored copies: the woods, the caves, the ruins, Cloud Gate, the Misty Stair and Reedwater.",
+      "date": "2026-12-30"
     }
   ],
   "next": [
@@ -5617,6 +5618,11 @@
       "hash": "ffffd94",
       "date": "2026-12-30",
       "subject": "The finished Wilds art joins the game, still hidden"
+    },
+    {
+      "hash": "31ac50e",
+      "date": "2026-12-30",
+      "subject": "Wide painted backdrops behind roads and fights"
     }
   ]
 }
