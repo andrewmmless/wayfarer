@@ -154,6 +154,11 @@ clean and well made. Ground, wide backdrops and the lighter HUD are in F; class-
 - The palm hero (`hero-palm-*`) is retired as a player class; it can become the Nine Peaks master NPC at the Academy.
 - Anything drawn before Part 11 that still looks glossy after Part 11 is in: list it for Part 13, same rules.
 
+Part 13 review after the new icons (art branch, sampled at phone size). Revisit the reflective bead highlights on
+`icon-cultivation-spirit-pill`, the white halo on `icon-warrior-whirlwind`, and the luminous centres on
+`fx-move-fire`, `fx-move-ice` and `fx-move-heal`. Use the restrained palette above. Keep the palm set archived.
+The Academy sword teacher already has a dedicated standing sprite and portrait.
+
 ## H. Left over from the first packs (optional, last)
 Never made; the game draws these in code or does without. Redraw them in the house style above.
 - **`ui/`:** ui-panel (empty dark-wood panel frame), ui-button (4 empty button states: normal, hover, pressed, disabled).
