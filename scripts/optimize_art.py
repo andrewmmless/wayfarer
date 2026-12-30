@@ -15,7 +15,7 @@ from PIL import Image
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', 'resources', 'static', 'play')
 ART = os.path.join(ROOT, 'art')
-FOLDERS = ['ninepeaks', 'cindergard', 'ui', 'world', 'combat', 'anim', 'tiles', 'portraits', 'wilds']
+FOLDERS = ['ninepeaks', 'cindergard', 'ui', 'world', 'combat', 'anim', 'tiles', 'portraits', 'wilds', 'academy']
 SCENE = ('bg-', 'title-', 'loading-', 'map-')
 
 

@@ -2,6 +2,10 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## Part 12 C · Academy city and staff (Codex)
+
+29 indexed assets, including three rooms and ten buildings. Great Library and four staff connected to the existing walk-in hall. Additional exterior and room art is staged for the town layout. Verified both formats, client syntax and regression suite.
+
 ## Part 12 B · Cindergard class animations (Codex)
 
 Five six-cell effects and four twelve-cell ultimates. Connected counters, Oath Shield and Pale Flame. Verified PNG and WebP frames, client syntax, versioning and 10 regression checks.

@@ -39,7 +39,7 @@ const CAPITAL_DOOR_NAME={'bldg-cind-royal-stable':'the royal stable','bldg-cind-
 const doorLabel=(art,cap)=>(cap&&CAPITAL_DOOR_NAME[art])||DOOR_NAME[art]||'a house';
 class InteriorScene extends Phaser.Scene{
   constructor(){super('interior');}
-  preload(){kload(this);const d=this.registry.get('door')||{};if(d.int)artNeed(this,[d.int]);if(homeIs(d))artNeed(this,homeArt());}
+  preload(){kload(this);const d=this.registry.get('door')||{};if(d.int)artNeed(this,[d.int]);if(d.academy)artNeed(this,Object.values(ACADEMY_STAFF));if(homeIs(d))artNeed(this,homeArt());}
   create(){
     // borrow the village panel code so a building can run its own inn / shop / elder menu
     for(const m of ['act','showPanel','peaksPanel','openPack','leaveVillage'])if(!this[m]&&(VillageScene.prototype[m]||TownScene.prototype[m]))this[m]=VillageScene.prototype[m]||TownScene.prototype[m];
@@ -62,8 +62,13 @@ class InteriorScene extends Phaser.Scene{
     if(d.academy)this.counters.push(...ACADEMY_HALL.map(([x,screen,who,verb])=>({svc:'academy-'+screen,screen,x:W*x,y:this.floor.y0+16,who,verb})));
     this.home=d.visit||homeIs(d)||homeForSale(d)?new HomeRoom(this):null;
     this.counters.forEach(c=>{
+      const staff=d.academy&&ACADEMY_STAFF[c.screen];
+      if(staff&&artReady(this,staff)){
+        const f=ART_FILES[staff];
+        this.add.image(c.x,c.y+9,artKey(staff)).setOrigin(.5,1).setScale(62/f.h).setDepth(2.5);
+      }
       c.glow=this.add.ellipse(c.x,c.y+8,90,22,0xffe08a,.35).setDepth(2);this.tweens.add({targets:c.glow,alpha:.12,yoyo:true,repeat:-1,duration:700});
-      this.add.text(c.x,c.y-34,'✦ '+c.who,{fontFamily:UFONT,fontSize:'14px',fontStyle:'bold',color:'#ffe9b0',stroke:'#000',strokeThickness:4}).setOrigin(.5).setDepth(3);});
+      this.add.text(c.x,c.y-(staff?66:34),'✦ '+c.who,{fontFamily:UFONT,fontSize:'14px',fontStyle:'bold',color:'#ffe9b0',stroke:'#000',strokeThickness:4}).setOrigin(.5).setDepth(3);});
     setupInteract(this,()=>{const c=this.nearCounter();if(this.home?.carry){this.home.use();return;}if(c?.screen){this.openNow();showScreen(this,c.screen);}else if(c?.svc.startsWith('home-')){this.openNow();this.near=c.svc;this.home.reading=null;this.home.panel(c.svc);}else if(this.home?.near()&&!this.atDoor()){this.home.use();}else if(c){this.openNow();this.near=c.svc;this.showPanel(c.svc);}else if(this.nearDoor())this.leave();},()=>this.leave());
     this.refreshHint=()=>this.registry.set('hint',this.home?.carry?this.home.hint():this.nearCounter()?this.nearCounter().verb||'Talk to '+this.nearCounter().who:this.home?.hint()&&!this.atDoor()?this.home.hint():this.nearDoor()?'Leave':'');
     cam.fadeIn(250,0,0,0);
