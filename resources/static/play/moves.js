@@ -64,8 +64,17 @@ function moveFx(s,hero,foe,kind,role,name){
 }
 
 /** Names of the painted effect art a fight may need (loaded with the scene, so the first technique already looks right). */
+function classFinisher(){
+  const type=game.player?.type;
+  const names=game.kingdom==='ninepeaks'
+    ?{WARRIOR:'swordsman',CLERIC:'monk',MAGE:'taoist',ROGUE:'assassin'}
+    :{WARRIOR:'warrior',MAGE:'mage',CLERIC:'cleric',ROGUE:'rogue'};
+  return 'fx-finisher-'+names[type];
+}
 function fxNames(){
   const out=["fx-levelup", "fx-qi-palm", "fx-needles", "fx-heart-demon",'fx-hit-sparks','fx-hit-crit','fx-shield-break','fx-charge-ring','ui-flow-pips'];
+  out.push(...["fx-tell-quick", "fx-tell-heavy", "fx-tell-charge", "fx-ground-warning", "fx-parry", "fx-break", "ui-bar-break"]);
+  if(game.player?.type)out.push(classFinisher());
   if(game.kingdom==='cindergard')out.push(...["fx-oath-seal", "fx-kindle-embers", "fx-pale-shatter", "fx-sanctity-fill", "fx-pyre-mark"]);
   if(game.kingdom==='ninepeaks')out.push(...PEAKS_EFFECTS);
   for(const a of (game.abilities||[])){const wild=wildsMove(a.name)?.[1];if(wild)out.push(wild);

@@ -2,6 +2,10 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## Part 12 I · Combat cues, eight class finishers and six fight grounds (Codex)
+
+Added six warning and impact strips and eight ten-frame class finishers. Connected ground textures for all six F4 backdrops, guard meter, three technique states from H and combat cues. Verified 22 Section I files in both formats, all frame dimensions, all client syntax, 10 client regressions and 22 focused server tests. Phaser loaded 182 textures at 390 and 844 widths and played all eight finishers. Full map, live combat and physical phone review remain open.
+
 ## Part 12 H · Four legacy techniques and wood UI assets (Codex)
 
 Connected hero level, qi palm, needle and heart demon strips. Panel and four button states indexed for later UI use. Verified 6 assets in PNG and WebP, client syntax and 10 tests.

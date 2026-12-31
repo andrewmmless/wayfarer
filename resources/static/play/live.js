@@ -55,9 +55,17 @@ class LiveFight{
     this.ready=s.add.text(0,0,'',txt(14,'#ffd24a')).setOrigin(.5).setDepth(43);
     this.sealG=s.add.graphics().setDepth(44);
     this.markG=s.add.graphics().setDepth(s.hshadow.depth); // marked ground lies under the fighters
+    this.tellArt=s.add.image(0,0,artKey('fx-tell-quick'),0).setDepth(41).setVisible(false);
+    this.floorTell=s.add.image(0,0,artKey('fx-ground-warning'),0).setDepth(4).setAlpha(.42).setVisible(false);
     this.tellG=s.add.graphics().setDepth(40); // tell shapes (diamond, hexagon), so the answer reads without colour
-    this.brkBg=s.add.rectangle(0,0,FOE_BAR+4,5,0x1a1410,.6).setDepth(41).setVisible(false);
-    this.brkBar=s.add.rectangle(0,0,FOE_BAR,2,0xe8e2d0).setOrigin(0,.5).setDepth(42).setVisible(false);
+    this.hasBreakArt=artReady(s,'ui-bar-break');
+    if(this.hasBreakArt){
+      this.brkBg=s.add.image(0,0,artKey('ui-bar-break'),0).setDisplaySize(FOE_BAR,6).setDepth(41).setVisible(false);
+      this.brkBar=s.add.image(0,0,artKey('ui-bar-break'),1).setDisplaySize(FOE_BAR,6).setOrigin(0,.5).setDepth(42).setVisible(false);
+    }else{
+      this.brkBg=s.add.rectangle(0,0,FOE_BAR+4,5,0x1a1410,.6).setDepth(41).setVisible(false);
+      this.brkBar=s.add.rectangle(0,0,FOE_BAR,2,0xe8e2d0).setOrigin(0,.5).setDepth(42).setVisible(false);
+    }
     this.finTxt=s.add.text(0,0,'',txt(20,'#fff2a0')).setOrigin(.5).setDepth(44);
     this.teach=s.add.text(0,0,'',txt(17,'#ffffff')).setOrigin(.5).setDepth(45);
     this.flow=new FlowLook(s);this.mates=new Map();this.slot=game.action?.pack?.front;this.bringAlly();
@@ -164,6 +172,8 @@ class LiveFight{
   /** A parry, break or interrupt: its own word, sound, spark, short freeze and shake. */
   clash(word,color,sound,x,y){this.talkTill=0;
     const s=this.s;this.pop(x,y-50,word,color,24);FX.sfx(sound);s.cameras.main.shake(120,.008);this.freeze(70);
+    const clashArt=sound==='break'?'fx-break':sound==='parry'?'fx-parry':null;
+    if(clashArt&&artPuff(s,clashArt,x,y,128,46,50))return;
     artPuff(s,sound==='break'?'fx-shield-break':'fx-hit-sparks',x,y,sound==='break'?170:110,46,55,{add:true});
   }
   freeze(ms){hitStop(this.s,ms,.1);}
@@ -173,7 +183,7 @@ class LiveFight{
     const g=s.add.graphics().setDepth(46);g.lineStyle(14,col,.9).lineBetween(x-dir*80,y+55,x+dir*80,y-55);g.lineStyle(5,0xffffff,1).lineBetween(x-dir*92,y+63,x+dir*92,y-63);
     s.tweens.add({targets:g,alpha:0,duration:320,delay:90,onComplete:()=>g.destroy()});
     FX.sfx('finish');s.cameras.main.shake(220,.014);s.cameras.main.flash(120,255,240,200);this.freeze(110);
-    artPuff(s,'fx-hit-crit',x,y,190,47,55,{add:true});
+    if(!artPuff(s,classFinisher(),x,y,166,47,48,{flip:dir<0}))artPuff(s,'fx-hit-crit',x,y,190,47,55,{add:true});
   }
   num(x,y,n,tint,color){if(!digitPop(this.s,x,y,n,tint))this.pop(x,y,(color==='#ff6b6b'?'-':'')+n,color);}
   /** A short line over the foe. It steps aside while a blow is coming, so the tell is never covered. */
@@ -468,6 +478,12 @@ class LiveFight{
     // Marked ground: the blow falls where the hero stood when it was called, so walking out of the ring is an answer too.
     const marked=tellOn&&!!game.action?.marked;
     if(marked&&this.markAt!==this.strikeAt&&!(this.mark&&Math.abs(this.markAt-this.strikeAt)<400)){this.mark={x:this.hero.x,y:this.hero.y+26};this.outSent=0;FX.sfx('spell');}
+    const cue=this.next==='CHARGE'?'fx-tell-charge':heavyHit?'fx-tell-heavy':'fx-tell-quick';
+    const phase=Math.max(0,Math.min(5,Math.floor(6*(1-until/Math.max(1,tellTime)))));
+    const cueOn=(tellOn||this.next==='CHARGE'&&until>0&&until<1400)&&!game.action?.down;
+    this.tellArt.setVisible(cueOn&&artReady(this.s,cue));
+    if(this.tellArt.visible)this.tellArt.setTexture(artKey(cue),phase).setDisplaySize(40,40)
+      .setPosition(this.foe.x,this.foe.y-this.foe.displayHeight-21);
     if(marked)this.markAt=this.strikeAt;else if(!tellOn)this.mark=null;
     if(marked&&until<=130&&this.outOfMark()&&now-this.outSent>400){this.outSent=now;this.send('out');}
     this.ring.setVisible(tellOn&&!marked&&!this.ringArt);if(this.ringArt)this.ringArt.setVisible(tellOn&&!marked);
@@ -490,7 +506,9 @@ class LiveFight{
     this.name.setPosition(this.foe.x,top-12);this.barBg.setPosition(this.foe.x,top);this.bar.setPosition(this.foe.x-FOE_BAR/2,top);
     this.shadow.setPosition(this.foe.x,this.foe.y+40);
     {const bm=game.action?.brkMax||0,down=!!game.action?.down,b=bm?Math.min(1,(game.action?.brk||0)/bm):0;
-      this.brkBg.setVisible(!!bm).setPosition(this.foe.x,top+7);this.brkBar.setVisible(!!bm&&b>0).setPosition(this.foe.x-FOE_BAR/2,top+7);this.brkBar.width=FOE_BAR*b;
+      this.brkBg.setVisible(!!bm).setPosition(this.foe.x,top+7);this.brkBar.setVisible(!!bm&&b>0).setPosition(this.foe.x-FOE_BAR/2,top+7);
+      if(this.hasBreakArt)this.brkBar.setCrop(0,0,Math.round(512*b),26);
+      else this.brkBar.width=FOE_BAR*b;
       this.brkBar.setFillStyle(down?0xffd24a:0xe8e2d0);
       this.finTxt.setText(down?'▼ STRIKE ▼':'').setPosition(this.foe.x,top-34+Math.sin(now/110)*3);
       if(down!==!!this.wasDown){this.wasDown=down;this.foe.setAngle(down?(this.foe.flipX?-14:14):0);}
@@ -511,8 +529,10 @@ class LiveFight{
       if(!t&&!tellOn&&!guard&&!a.down)t=this.flow.lesson(a.flow||0,a.flowMax||3,touch,this.abil.some(x=>x.flowCost),this.mates.size>0);
       if(this.teach.text!==t)this.teach.setText(t);this.teach.setPosition(this.hero.x,this.hero.y-86);}
     // shapes: a quick blow is the closing circle alone (strike or dodge), a heavy one adds a diamond (dodge), gathering power a blue hexagon (interrupt)
+    this.floorTell.setVisible(!!(marked&&this.mark)&&!this.outOfMark()&&artReady(this.s,'fx-ground-warning'));
+    if(this.floorTell.visible)this.floorTell.setFrame(phase).setDisplaySize(MARK_R*2,MARK_R*2).setPosition(this.mark.x,this.mark.y);
     {const mg=this.markG.clear(),g=this.tellG.clear(),reading=!!game.action?.brkMax&&!game.action?.down&&until>0;
-      if(marked&&this.mark){const m=this.mark,f=1-until/tellTime,safe=this.outOfMark(),col=safe?0x9fd8ff:0xff4a2a; // fills from the middle; lands when full
+      if(marked&&this.mark){const m=this.mark,f=1-until/Math.max(1,tellTime),safe=this.outOfMark(),col=safe?0x9fd8ff:0xff4a2a; // fills from the middle; lands when full
         mg.fillStyle(col,.16).fillEllipse(m.x,m.y,MARK_R*2,MARK_R).fillStyle(col,.34).fillEllipse(m.x,m.y,MARK_R*2*f,MARK_R*f).lineStyle(5,col,.95).strokeEllipse(m.x,m.y,MARK_R*2,MARK_R);
         for(let i=0;i<8;i++){const t=i*Math.PI/4,c=Math.cos(t),q=Math.sin(t)*.5;mg.lineStyle(4,col,.95).lineBetween(m.x+c*MARK_R*.86,m.y+q*MARK_R*.86,m.x+c*MARK_R*1.12,m.y+q*MARK_R*1.12);}}
       else if(reading&&tellOn&&heavyHit){const r=38+70*until/tellTime;g.lineStyle(4,0xff3a2a,.9).strokePoints([{x:this.hero.x,y:this.hero.y-r},{x:this.hero.x+r,y:this.hero.y},{x:this.hero.x,y:this.hero.y+r},{x:this.hero.x-r,y:this.hero.y}],true,true);}
@@ -534,7 +554,7 @@ class LiveFight{
     for(const m of this.mates.values()){for(const o of [m.shadow,m.bg,m.bar])o.destroy();}if(this.ally)this.ally.sp.pose&&this.ally.sp.pose(0);
     // real time, not the scene's: its timers count capped frames, so a slow phone waited seconds here after every fight
     const leave=()=>setTimeout(()=>{if(this.s.live===this&&this.s.sys.isActive())go(this.s);},750);
-    this.over=true;this.talk.setVisible(false);this.tellG.clear();this.markG.clear();this.brkBg.setVisible(false);this.brkBar.setVisible(false);this.finTxt.setText('');this.teach.setText('');this.foe.setAngle(0);this.vig&&this.vig.setVisible(false);this.sealG&&this.sealG.clear();this.flow.hide();const s=this.s;this.hz.setVisible(false);this.ring.setVisible(false);this.ringArt&&this.ringArt.setVisible(false);this.foe.pose&&this.foe.pose(0);this.heavy.setText('');this.tell.setText('');this.ready.setText('');
+    this.over=true;this.talk.setVisible(false);this.tellArt.setVisible(false);this.floorTell.setVisible(false);this.tellG.clear();this.markG.clear();this.brkBg.setVisible(false);this.brkBar.setVisible(false);this.finTxt.setText('');this.teach.setText('');this.foe.setAngle(0);this.vig&&this.vig.setVisible(false);this.sealG&&this.sealG.clear();this.flow.hide();const s=this.s;this.hz.setVisible(false);this.ring.setVisible(false);this.ringArt&&this.ringArt.setVisible(false);this.foe.pose&&this.foe.pose(0);this.heavy.setText('');this.tell.setText('');this.ready.setText('');
     $('panel').innerHTML='';s.registry.set('coHotbar',false);
     if(game.mode==='DEFEAT'||game.player.health<=0&&game.mode!=='TOWN'){FX.sfx('defeat');if(this.hero.play&&artReady(s,heroAnim(game.player.type).hurt))this.hero.play('death');else s.tweens.add({targets:this.hero,angle:90,alpha:.4,duration:600});leave();return;}
     FX.sfx('victory');FX.burst(s,this.foe.x,this.foe.y,0xffd24a,40,380);this.foe.pose&&this.foe.pose(3);this.hero.stance='front';

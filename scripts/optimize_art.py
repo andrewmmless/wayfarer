@@ -99,6 +99,8 @@ STRIPS.update({'fx-oath-seal': 6, 'fx-kindle-embers': 6, 'fx-pale-shatter': 6, '
 
 STRIPS.update({'fx-levelup': 4, 'fx-qi-palm': 4, 'fx-needles': 4, 'fx-heart-demon': 4, 'ui-button': 4})
 
+STRIPS.update({'fx-tell-quick': 6, 'fx-tell-heavy': 6, 'fx-tell-charge': 6, 'fx-ground-warning': 6, 'fx-parry': 6, 'fx-break': 6, 'fx-finisher-swordsman': 10, 'fx-finisher-monk': 10, 'fx-finisher-taoist': 10, 'fx-finisher-assassin': 10, 'fx-finisher-warrior': 10, 'fx-finisher-mage': 10, 'fx-finisher-cleric': 10, 'fx-finisher-rogue': 10, 'ui-bar-break': 2, 'ui-technique-slot': 3})
+
 def strip_frames(name):
     if name.startswith('companion-'):
         return 4
@@ -200,7 +202,7 @@ def main():
             elif strip_frames(name):
                 n = strip_frames(name)
                 # Part 11 and later effects come on an exact grid (192 px cells, 384 px for ultimates): cut them by that grid
-                gw = 384 if name.startswith('fx-ult-') else 192
+                gw = 384 if name.startswith(('fx-ult-', 'fx-finisher-')) else 192
                 if name.startswith('fx-') and im.size[1] == 192 and im.size[0] % gw == 0 and fn not in (json.load(open(os.path.join(d, '.strips.json'))) if os.path.exists(os.path.join(d, '.strips.json')) else {}):
                     n = im.size[0] // gw
                 meta_path = os.path.join(d, '.strips.json')

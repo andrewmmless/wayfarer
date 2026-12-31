@@ -55,7 +55,8 @@ class CombatScene extends Phaser.Scene{
     if(this.kind==='dragon'&&!this.textures.exists('enemy-dragon'))this.load.svg('enemy-dragon','/play/art/enemy-dragon.svg',{width:600,height:340});
     if(!this.textures.exists('land'))this.load.svg('land','/landscape.svg',{width:1200,height:640});
     kload(this);
-    artNeed(this,[...fxNames(),backdropName(),...enemyArtAll(game.enemy.name,this.kind),'fx-counter',...(game.enemy.elite?['enemy-elite-glow']:[])]);
+    const backdrop=backdropName();
+    artNeed(this,[...fxNames(),backdrop,backdrop?.replace(/^bg-/,'fight-ground-'),...enemyArtAll(game.enemy.name,this.kind),'fx-counter',...(game.enemy.elite?['enemy-elite-glow']:[])]);
   }
   float(x,y,text,color){
     const t=this.add.text(x,y,text,{fontFamily:'Georgia',fontSize:'34px',fontStyle:'bold',color,stroke:'#000',strokeThickness:6}).setOrigin(.5).setDepth(20);
@@ -73,6 +74,10 @@ class CombatScene extends Phaser.Scene{
   // the painted place behind the fight, darkened at the edges so the fighters read first
   paintedBackdrop(){
     const n=backdropName(),bg=artCover(this,n,-OFFX,0,W+OFFX,H,{depth:-6});if(!bg)return false;
+    const floor=n.replace(/^bg-/,'fight-ground-');
+    if(artReady(this,floor)){
+      this.add.image(-OFFX,H,artKey(floor)).setOrigin(0,1).setDisplaySize(W+2*OFFX,H*.225).setAlpha(.78).setDepth(-5.8);
+    }
     const key='cb-shade-'+CW;if(!this.textures.exists(key)){const c=this.textures.createCanvas(key,CW,H),x=c.getContext(),g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(0,0,0,.25)');g.addColorStop(.45,'rgba(0,0,0,0)');g.addColorStop(.8,'rgba(0,0,0,.12)');g.addColorStop(1,'rgba(0,0,0,.55)');x.fillStyle=g;x.fillRect(0,0,CW,H);c.refresh();}
     this.add.image(-OFFX,0,key).setOrigin(0).setDepth(-5);
     return true;

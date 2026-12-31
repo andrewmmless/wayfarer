@@ -2,16 +2,13 @@
 
 Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 
-## In progress on the art branch
-- do a then push then b then push etc (Codex, art branch). Checking A, then B, C, E, G, H and I.
-
 ## New requests (Andrew, 2026-12-27)
 - **Each kingdom should play differently, and fights in more places** (Andrew, 2026-12-27; Claude, same branch): all six steps of the plan at the
   top of `docs/POWER_SYSTEM.md` are built, tested and on `main`. **Sent live 2026-12-28.** **Left:** Andrew plays it on a phone and says how cultivating, praying, group fights and the open country feel.
 - **Menu testing, not covered yet:** a real phone.
 
 ## In progress
-- **can you finish the rest of p12** (Codex, art/outlined-pixel-hero-test). Paused after terrain exports. Map integration and full map check open. Andrew: finish it in full and write me all the parts we need to finish (Codex, art/outlined-pixel-hero-test). F and A3, B icons, G3-4, I5-6 and H UI exported. Open A1-2, B effects, C, E, G1-2, H effects, I1-4. Integration and browser check pending. Finish remaining sections. Keep scenes calm and readable, light martial arts influence, fewer pagodas, lanterns, red and gold accents or ornaments.
+- **can you finish the rest of p12** (Codex, art/outlined-pixel-hero-test). All Part 12 art sections exported on this branch. Open: full map and combat play-through, phone review, check remaining art placement and any unused originals before release.
 - **"continuously build"** (Andrew, 2026-12-28; Claude, `claude/vigilant-ride-h6ekcf`): running, without asking. Season finds (66), the guild feast
   (65) and a first-fight strike prompt done. Rivers (14) skipped: Andrew said no more scenery polish, and water can block
   paths. First-hour play as a new hero found and fixed a stuck Cindergard welcome sheet. Three deploys used on 2026-12-28;
@@ -32,9 +29,6 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
   - (3) townsfolk, life and crafts, (4) combat, classes and balance, (5) map, Academy and small items: built.
 - **A bigger continent** (Andrew, 2026-12-26). Ground, wayside spots and quick travel (map and waystones) are in. Left: a few
   more small sights in the emptiest stretches, best done with the new art.
-- **Part 12 art, the rest** (started by Codex): terrain is live, not seen on a real phone. F4
-  backdrops and the remaining sections need ChatGPT. Keep scenes calm, light martial-arts flavour, fewer pagodas,
-  lanterns, red and gold.
 - **Phone terrain check** (2026-12-26): passed in an emulated iPhone, both kingdoms, no console errors. Cosmetic only, left
   for the rework: the welcome panel is see-through over the map; far-road fog has a hard edge.
 

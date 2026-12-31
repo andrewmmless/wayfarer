@@ -65,7 +65,7 @@ class Hud{
       const n=list.length,gap=10,touch=TouchPad.supported(),room=touch?Math.min(W-260,2*(234+TouchPad.shift())):W-260,sw=Math.min(84,Math.floor(room/n)-gap),sh=50,tot=n*sw+(n-1)*gap,x0=W/2-tot/2,y0=H-sh-34;
       this.tb=s.add.container(0,0);this.cds=[];
       list.forEach((t,i)=>{const x=x0+i*(sw+gap),sel=false;
-        const fr=s.add.image(x,y0,artKey('ui-technique-slot')).setOrigin(0).setCrop(0,0,216,165).setScale(sw/216,sh/165);fr.setPosition(x,y0);
+        const fr=s.add.image(x,y0,artKey('ui-technique-slot')).setOrigin(0).setDisplaySize(sw,sh);fr.setPosition(x,y0);
         const icon=(techIcon(t.base)||'').split('#')[0],fi=(techIcon(t.base)||'').split('#')[1];
         const parts=[fr];
         if(icon&&artReady(s,icon))parts.push(s.add.image(x+sw/2,y0+sh/2,artKey(icon),fi!==undefined?+fi:undefined).setDisplaySize(30,30));
@@ -81,6 +81,7 @@ class Hud{
     // Not ready: the button's own art goes dark (no box over it), and it glows for a moment when it comes ready.
     list.forEach((t,i)=>{const c=this.cds[i];if(!c)return;const off=t.e.disabled;if(c.off&&!off)c.flash=performance.now()+260;
       const look=off?'off':performance.now()<(c.flash||0)?'glow':'on';if(look!==c.look){c.look=look;
+        c.art[0].setFrame(look==='off'?2:look==='glow'?1:0);
         c.art.forEach(o=>{if(!o.setTintFill)return;if(look==='off')o.setTint(0x5c5a66);else if(look==='glow')o.setTint(0xffe9a8);else o.clearTint();o.setAlpha(look==='off'?.8:1);});
         c.lab.setAlpha(look==='off'?.6:1);}
       c.off=off;c.cdT.setText(t.cd>0?t.cd.toFixed(1):'');});
