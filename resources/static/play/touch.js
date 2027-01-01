@@ -21,7 +21,7 @@ class TouchPad{
       const [p1,p2,p3]=[pt(a,0),pt(-a*.7,a*.85),pt(-a*.7,-a*.85)];g.fillStyle(0xffffff,.95).fillTriangle(p1[0],p1[1],p2[0],p2[1],p3[0],p3[1]);this.c.add(g);};
     const d=R*1.65;arrow(px-d,py,-1,0,'LEFT');arrow(px+d,py,1,0,'RIGHT');arrow(px,py-d,0,-1,'UP');arrow(px,py+d,0,1,'DOWN');
     const rx=W-90+out;
-    this.strikeB=mk(rx,H-110,38,'⚔',0xb5532a,on=>{if(on)ui.game.events.emit('touchStrike');});
+    this.strikeB=mk(rx,H-110,38,'⚔',0xb5532a,on=>{window.__strikeHeld=!!on;if(on)ui.game.events.emit('touchStrike');});
     this.dodgeB=mk(rx-92,H-70,30,'DODGE',0x2f6f8f,on=>{if(on)ui.game.events.emit('touchDodge');});
     this.chargeB=mk(rx-100,H-152,25,'CHARGE',0x8a5a1a,on=>{if(on)ui.game.events.emit('touchCharge');});
     this.actB=mk(rx-8,H-200,28,'A',0x3b7a4a,on=>{if(on)ui.game.events.emit('uiInteract');});

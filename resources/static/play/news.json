@@ -1,5 +1,9 @@
 [
  {
+  "title": "Hold to strike, if you like",
+  "text": "Settings now has Hold to strike. Turn it on and your blows keep coming while you hold Strike; let go to set up a parry."
+ },
+ {
   "title": "Parry, then cut straight back",
   "text": "A parry now strikes the foe back at once and adds to your Flow.",
   "date": "2027-01-01"
@@ -52,11 +56,6 @@
  {
   "title": "Get up whenever you like",
   "text": "On a phone, the Menu button now ends a cultivation or prayer sitting early.",
-  "date": "2026-12-28"
- },
- {
-  "title": "The fish book",
-  "text": "Each water now has its own fish in every season. Reel on the bite to land it: twelve to find over a year of seasons, with coins for each new one. No luck involved, and a season you miss comes round again.",
   "date": "2026-12-28"
  }
 ]

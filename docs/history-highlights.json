@@ -9,6 +9,7 @@
     "Render"
   ],
   "highlights": [
+  {"title": "Hold to strike, if you like", "commit": "HEAD", "tags": ["combat", "interface"], "text": "Settings now has Hold to strike. Turn it on and your blows keep coming while you hold Strike; let go to set up a parry."},
   {"title": "Parry, then cut straight back", "commit": "d1b41f4", "tags": ["combat"], "text": "A parry now strikes the foe back at once and adds to your Flow."},
   {"title": "Nine Peaks guardians hit harder", "commit": "4cda169", "tags": ["combat"], "text": "Guardians of the Nine Peaks now hit as their size suggests: from level 8 up, attack alone is no longer enough against them. Well-timed dodging keeps you just as safe as before."},
   {"title": "Dodging takes timing", "commit": "47a35b8", "tags": ["combat"], "text": "Tapping Dodge on a rhythm no longer avoids everything: one mistimed dodge is forgiven, a second in a row takes longer to recover. A well-timed dodge is as quick as ever, and dodging no longer walks your foe out of sight."},

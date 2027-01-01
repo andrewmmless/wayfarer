@@ -346,6 +346,7 @@ function hub(scene,section='main'){
       (game.player.type==='WARRIOR'&&(game.kingdom||'cindergard')==='cindergard'?BTN('h-oath','Oath · '+OATHS[oathNow()][0],{dis:!town,desc:OATHS[oathNow()][1]}):'')+
       BTN('h-fit','Weapon fit · '+(FITS[game.fit]||FITS.keen)[0],{dis:!town,desc:(FITS[game.fit]||FITS.keen)[1]})+
       BTN('h-fights','Fights · '+((game.claimed||[]).includes('fight:plain')?'plain':'parry & break'),{dis:!town})+
+      BTN('h-hold','Hold to strike · '+(holdStrike()?'on':'off'),{desc:'On: keep Strike held and your blows keep coming. Let go to set up a parry.'})+
       BTN('h-snd',FX.muted?'Sound: off':'Sound: on')+BTN('h-back','‹ Main menu')
   };
   $('panel').innerHTML='<h2>'+heading+'</h2><p>'+esc(pl.name)+' · Lv '+pl.level+
@@ -385,7 +386,7 @@ function hub(scene,section='main'){
   on('h-oath',async()=>{const here=stillHere(scene),k=Object.keys(OATHS),n=k[(k.indexOf(oathNow())+1)%k.length];try{game=await api('/api/command',{version:game.version,action:'oath',value:n});flash(OATHS[n][1]);}catch(e){flash(e.message);}if(here())hub(scene,'settings');});
   on('h-fit',async()=>{const here=stillHere(scene),k=Object.keys(FITS),n=k[(k.indexOf(game.fit)+1)%k.length];try{game=await api('/api/command',{version:game.version,action:'fit',value:n});flash(FITS[n][1]);}catch(e){flash(e.message);}if(here())hub(scene,'settings');});
   on('h-fights',async()=>{const here=stillHere(scene),n=(game.claimed||[]).includes('fight:plain')?'full':'plain';try{game=await api('/api/command',{version:game.version,action:'fight_style',value:n});flash(n==='plain'?'Plain fights: just strike and dodge.':'Parry, break and finish.');}catch(e){flash(e.message);}if(here())hub(scene,'settings');});
-  on('h-guild',()=>{scene._social=null;scene.guildTab='main';showScreen(scene,'guild');});on('h-snd',()=>{FX.toggleMute&&FX.toggleMute();hub(scene,'settings');});
+  on('h-guild',()=>{scene._social=null;scene.guildTab='main';showScreen(scene,'guild');});on('h-snd',()=>{FX.toggleMute&&FX.toggleMute();hub(scene,'settings');});on('h-hold',()=>{try{localStorage.setItem('wf-hold',holdStrike()?'0':'1');}catch(e){}hub(scene,'settings');});
 }
 /** Delete a hero: pick one, then confirm. The server also requires confirmed:true and no co-op party. */
 function deleteHeroes(scene,v){

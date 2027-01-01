@@ -8,6 +8,8 @@ const MOVE_TELL={CHARGE:'Gathering strength…',GUARD:'Guarding',RECOVER:'Healin
 /** "· armoured", with a star when your fitting suits it: the choice is taught on the foe itself. */
 function familyTag(f){return f?' · '+f+({keen:'swift',heavy:'armoured',needle:'caster'}[game.fit]===f?' ✦':''):'';}
 const LEARNED=3;
+/** Off unless chosen in Settings: holding Strike keeps the chain going, so a thumb is free for everything else. */
+const holdStrike=()=>{try{return localStorage.getItem('wf-hold')==='1';}catch(e){return false;}};
 const learn={count(k){try{return +(JSON.parse(localStorage.getItem('wf-learn')||'{}')[k])||0;}catch(e){return 0;}},
   did(k){try{const o=JSON.parse(localStorage.getItem('wf-learn')||'{}');o[k]=(o[k]||0)+1;localStorage.setItem('wf-learn',JSON.stringify(o));}catch(e){}},
   knows(k){return this.count(k)>=LEARNED;}};
@@ -70,7 +72,7 @@ class LiveFight{
     this.foeKey=LiveFight.key();this.isRanged=this.ranged();
     this.hz=s.add.text(s.cameras.main.width-14,136,'',{align:'right',fontFamily:UFONT,fontSize:'14px',color:'#f3e6d3',backgroundColor:'#1a120cdd',padding:{x:10,y:6},stroke:'#000',strokeThickness:2,lineSpacing:3}).setOrigin(1,0).setScrollFactor(0).setDepth(60);
     const kb=s.input.keyboard;
-    kb.on('keydown-SPACE',()=>this.strike());kb.on('keydown-C',()=>this.charge());kb.on('keydown-SHIFT',()=>this.dodge());kb.on('keydown-K',()=>this.dodge());kb.on('keydown-E',()=>this.work());
+    kb.on('keydown-SPACE',()=>this.strike());this.strikeKey=kb.addKey('SPACE');window.__strikeHeld=false;kb.on('keydown-C',()=>this.charge());kb.on('keydown-SHIFT',()=>this.dodge());kb.on('keydown-K',()=>this.dodge());kb.on('keydown-E',()=>this.work());
     const ts=()=>this.strike(),td=()=>this.dodge(),tc=()=>this.charge();s.game.events.on('touchStrike',ts);s.game.events.on('touchDodge',td);s.game.events.on('touchCharge',tc);s.events.once('shutdown',()=>{s.game.events.off('touchCharge',tc);s.game.events.off('touchStrike',ts);s.game.events.off('touchDodge',td);});
     const hold=()=>this.pause(),away=()=>{if(document.hidden)this.pause();};$('cog').addEventListener('click',hold);document.addEventListener('visibilitychange',away);
     s.events.once('shutdown',()=>{$('cog').removeEventListener('click',hold);document.removeEventListener('visibilitychange',away);});
@@ -416,6 +418,7 @@ class LiveFight{
   update(time,dt){
     if(this.over||this.paused)return;
     const s=this.s,k=s.keys,now=performance.now();
+    if(now>=this.swingAt&&(this.strikeKey.isDown||window.__strikeHeld)&&holdStrike())this.strike();
     const dx=(k.RIGHT.isDown||k.D.isDown)-(k.LEFT.isDown||k.A.isDown),dy=(k.DOWN.isDown||k.S.isDown)-(k.UP.isDown||k.W.isDown);
     // A lunge or dodge owns x until it finishes. Vertical steering stays available.
     if((dx&&!this.htw)||dy)s.walk.advance(s,this.htw?0:dx,dy,260*dt/1000);

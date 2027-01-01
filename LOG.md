@@ -2,6 +2,11 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2027-01-01 · Hold to strike
+- **By:** Claude Code (second recommendation of the combat report).
+- A setting, off by default (held keys still do not auto-attack unless you choose it). Solo fights only, not co-op.
+- **Checked:** phone and keyboard in a browser, on and off; full tests. Not a real phone. Not released yet.
+
 ## 2027-01-01 · Less traffic
 - **By:** Claude Code (reduce limits; optimisation).
 - A player on the map reported their position every second even when nobody else was online. Alone, it is now every 5 s (2 requests in 20 s instead of
