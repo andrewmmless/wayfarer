@@ -6,7 +6,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 761
+- commits: 762
 - activeDays: 18
 - firstCommit: 2026-08-24
 - lastCommit: 2027-01-01
@@ -18,7 +18,6 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Highlights
 
-- ****: The Blighted Watchhound has its own tricks. This guardian now bites twice before it gathers itself to pounce, and once hurt its bites come in pairs.
 - ****: Chapter I: The Eastern Road is complete. The Whispering Woods is now a finished chapter: three Hearthglen side stories (the lost patrol, wolves at the fold, the glowing feather) with markers on the villagers, companion scenes at each waystation and guardian, a chapter checklist in the journal, and a chapter reward and epilogue that remembers who you helped when you report to Captain Elin.
 - **2026-09-14**: Console game becomes a web RPG. Started as a Java console warrior game with shop and combat; became a Spring Boot service with accounts, saves and a combat engine.
 - **2026-09-15**: Classes, story, crafting, gathering, guilds. Four classes with abilities and builds, a 12-route campaign across four regions with bosses, crafting, gathering, rivals, NPC quests and private guild halls.
@@ -215,6 +214,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 - **2026-12-28**: The fish book. Each water now has its own fish in every season. Reel on the bite to land it: twelve to find over a year of seasons, with coins for each new one. No luck involved, and a season you miss comes round again.
 - **2026-12-28**: Small snags on phones and hero slots. The direction pad no longer spills onto the Menu button when a fight has a lot to say, and the new-hero screen now shows the way back to your other heroes.
 - **2026-12-30**: Wider scenery behind your fights. Six places now have a new wide painting behind their roads and fights, so the view no longer repeats as mirrored copies: the woods, the caves, the ruins, Cloud Gate, the Misty Stair and Reedwater.
+- **2027-01-01**: The Blighted Watchhound has its own tricks. This guardian now bites twice before it gathers itself to pounce, and once hurt its bites come in pairs.
 - **2027-01-01**: Hold to strike, if you like. Settings now has Hold to strike. Turn it on and your blows keep coming while you hold Strike; let go to set up a parry.
 - **2027-01-01**: Parry, then cut straight back. A parry now strikes the foe back at once and adds to your Flow.
 - **2027-01-01**: Nine Peaks guardians hit harder. Guardians of the Nine Peaks now hit as their size suggests: from level 8 up, attack alone is no longer enough against them. Well-timed dodging keeps you just as safe as before.
@@ -232,6 +232,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `4f61110` 2027-01-01 The Blighted Watchhound gets its own fight
 - `dcd8430` 2027-01-01 History: link Hold to strike, if you like
 - `e272f65` 2027-01-01 Hold to strike, as a setting
 - `15b81ca` 2027-01-01 Fewer requests when you are alone; the leaderboard stops at 100
