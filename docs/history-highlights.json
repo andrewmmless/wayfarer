@@ -9,7 +9,7 @@
     "Render"
   ],
   "highlights": [
-  {"title": "Dodging takes timing", "commit": "HEAD", "tags": ["combat"], "text": "Tapping Dodge on a rhythm no longer avoids everything: one mistimed dodge is forgiven, a second in a row takes longer to recover. A well-timed dodge is as quick as ever, and dodging no longer walks your foe out of sight."},
+  {"title": "Dodging takes timing", "commit": "47a35b8", "tags": ["combat"], "text": "Tapping Dodge on a rhythm no longer avoids everything: one mistimed dodge is forgiven, a second in a row takes longer to recover. A well-timed dodge is as quick as ever, and dodging no longer walks your foe out of sight."},
   {"title": "Wider scenery behind your fights", "commit": "31ac50e", "tags": ["world", "interface"], "text": "Six places now have a new wide painting behind their roads and fights, so the view no longer repeats as mirrored copies: the woods, the caves, the ruins, Cloud Gate, the Misty Stair and Reedwater."},
   {"title": "Clearer first steps in Cindergard", "commit": "11b4df3", "tags": ["interface", "story"], "text": "Buying or accepting inside a building no longer errors, the message about Emberwick no longer sends you the wrong way, and the tracker changes once you are on the road."},
   {"title": "Start the story starts the story", "commit": "7850887", "tags": ["interface", "story"], "text": "On a new Cindergard hero the welcome sheet now closes when you choose Start the story, so you can walk to Captain Elin."},
