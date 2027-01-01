@@ -10,7 +10,7 @@
   ],
   "generated": "2027-01-01",
   "stats": {
-    "commits": 755,
+    "commits": 756,
     "activeDays": 18,
     "firstCommit": "2026-08-24",
     "lastCommit": "2027-01-01",
@@ -21,14 +21,6 @@
     "classes": 4
   },
   "highlights": [
-    {
-      "title": "Parry, then cut straight back",
-      "commit": "HEAD",
-      "tags": [
-        "combat"
-      ],
-      "text": "A parry now strikes the foe back at once and adds to your Flow."
-    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -1880,6 +1872,15 @@
       ],
       "text": "Six places now have a new wide painting behind their roads and fights, so the view no longer repeats as mirrored copies: the woods, the caves, the ruins, Cloud Gate, the Misty Stair and Reedwater.",
       "date": "2026-12-30"
+    },
+    {
+      "title": "Parry, then cut straight back",
+      "commit": "d1b41f4",
+      "tags": [
+        "combat"
+      ],
+      "text": "A parry now strikes the foe back at once and adds to your Flow.",
+      "date": "2027-01-01"
     },
     {
       "title": "Nine Peaks guardians hit harder",
@@ -5684,6 +5685,11 @@
       "hash": "c793883",
       "date": "2027-01-01",
       "subject": "History: link Nine Peaks guardians hit harder"
+    },
+    {
+      "hash": "d1b41f4",
+      "date": "2027-01-01",
+      "subject": "A parry strikes back"
     }
   ]
 }
