@@ -10,7 +10,7 @@
   ],
   "generated": "2027-01-01",
   "stats": {
-    "commits": 764,
+    "commits": 765,
     "activeDays": 18,
     "firstCommit": "2026-08-24",
     "lastCommit": "2027-01-01",
@@ -21,15 +21,6 @@
     "classes": 4
   },
   "highlights": [
-    {
-      "title": "A grade after each guardian",
-      "commit": "HEAD",
-      "tags": [
-        "combat",
-        "new"
-      ],
-      "text": "Beat a guardian and see how you did: time, blows taken and parries. Your best time is kept in the creature journal, with a mark if you ever got through untouched."
-    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -1881,6 +1872,16 @@
       ],
       "text": "Six places now have a new wide painting behind their roads and fights, so the view no longer repeats as mirrored copies: the woods, the caves, the ruins, Cloud Gate, the Misty Stair and Reedwater.",
       "date": "2026-12-30"
+    },
+    {
+      "title": "A grade after each guardian",
+      "commit": "b518bb1",
+      "tags": [
+        "combat",
+        "new"
+      ],
+      "text": "Beat a guardian and see how you did: time, blows taken and parries. Your best time is kept in the creature journal, with a mark if you ever got through untouched.",
+      "date": "2027-01-01"
     },
     {
       "title": "The Blighted Watchhound has its own tricks",
@@ -5759,6 +5760,11 @@
       "hash": "c34a64c",
       "date": "2027-01-01",
       "subject": "Queue: where the audit stands [skip render]"
+    },
+    {
+      "hash": "b518bb1",
+      "date": "2027-01-01",
+      "subject": "A grade after each guardian, with best times in the journal"
     }
   ]
 }

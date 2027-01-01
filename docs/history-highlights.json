@@ -9,7 +9,7 @@
     "Render"
   ],
   "highlights": [
-  {"title": "A grade after each guardian", "commit": "HEAD", "tags": ["combat", "new"], "text": "Beat a guardian and see how you did: time, blows taken and parries. Your best time is kept in the creature journal, with a mark if you ever got through untouched."},
+  {"title": "A grade after each guardian", "commit": "b518bb1", "tags": ["combat", "new"], "text": "Beat a guardian and see how you did: time, blows taken and parries. Your best time is kept in the creature journal, with a mark if you ever got through untouched."},
   {"title": "The Blighted Watchhound has its own tricks", "commit": "4f61110", "tags": ["combat", "new"], "text": "This guardian now bites twice before it gathers itself to pounce, and once hurt its bites come in pairs."},
   {"title": "Hold to strike, if you like", "commit": "e272f65", "tags": ["combat", "interface"], "text": "Settings now has Hold to strike. Turn it on and your blows keep coming while you hold Strike; let go to set up a parry."},
   {"title": "Parry, then cut straight back", "commit": "d1b41f4", "tags": ["combat"], "text": "A parry now strikes the foe back at once and adds to your Flow."},
