@@ -1,9 +1,11 @@
 FROM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /app
 COPY pom.xml .
+# Its own step so the host can cache it: dependencies are downloaded again only when pom.xml changes.
+RUN mvn -B dependency:go-offline
 COPY src ./src
 COPY resources ./resources
-# One step, tests neither compiled nor run: they run before anything is pushed, and every build minute counts on the free plan.
+# Tests are neither compiled nor run here: they run before anything is pushed, and every build minute counts on the free plan.
 RUN mvn -B package -Dmaven.test.skip=true
 FROM eclipse-temurin:21-jre
 WORKDIR /app
