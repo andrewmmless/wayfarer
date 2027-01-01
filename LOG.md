@@ -2,6 +2,13 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2027-01-01 · Cheaper builds; server input fuzzed
+- **By:** Claude Code (Andrew: reduce Render and Cloudflare limits so nothing is charged).
+- The Docker build now receives 91 MB instead of the whole repo (art source PNGs, docs and tests left out) and skips compiling tests. The jar's
+  contents are identical.
+- Usage: about 250 of 500 build minutes in December (deploy time, so an upper bound); bandwidth well under 1 GB; Wayfarer uses nothing on Cloudflare.
+- 2,360 malformed and hostile requests against every server endpoint: no server errors, no files exposed.
+
 ## 2026-12-30 · The six wide backdrops are in
 - **By:** Claude Code (keep building; art by ChatGPT, F4).
 - Roads and fights in six places use the new wide paintings, shrunk to 1440x480 (120 to 230 KB each). The older pictures stay for menus and stories.

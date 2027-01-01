@@ -6,3 +6,18 @@ data
 saves
 saves-v4
 .env
+docs
+tests
+web-tests
+scripts
+# The art source PNGs never reach the jar (see pom.xml): leaving them out of the build makes every deploy shorter.
+resources/static/play/art/**/*.png
+!resources/static/play/art/kenney/*.png
+!resources/static/play/art/ui/cursor-*.png
+*.md
+out
+render.yaml
+test.sh
+start-web.command
+mvnw
+mvnw.cmd

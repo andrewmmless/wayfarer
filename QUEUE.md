@@ -11,6 +11,11 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 - **Menu testing, not covered yet:** a real phone.
 
 ## In progress
+- **"Try to reduce render and cloudfare limits as possible to not get charged as well"** (Andrew, 2027-01-01; Claude, same branch).
+- **"Play through the game as well and work out combat system create a big detailed slow report on how it plays and what would make it feel like a
+  real good game and change"** (Andrew, 2027-01-01; Claude, same branch). Report: https://claude.ai/artifact/GGAMHxErbufYozr3DWsLMF
+- **"Keep building continuously and look for bugs loopholes issues etc optimizations, don't ask me for anything and don't stop working"** (Andrew,
+  2027-01-01; Claude, `claude/vigilant-ride-h6ekcf`): server audit (bad input, cheating, security), then speed. Art stays with ChatGPT's branch.
 - **can you finish the rest of p12** (Codex, art/outlined-pixel-hero-test). Paused after terrain exports. Map integration and full map check open. Andrew: finish it in full and write me all the parts we need to finish (Codex, art/outlined-pixel-hero-test). F and A3, B icons, G3-4, I5-6 and H UI exported. Open A1-2, B effects, C, E, G1-2, H effects, I1-4. Integration and browser check pending. Finish remaining sections. Keep scenes calm and readable, light martial arts influence, fewer pagodas, lanterns, red and gold accents or ornaments.
 - **"continuously build"** (Andrew, 2026-12-28; Claude, `claude/vigilant-ride-h6ekcf`): running, without asking. Season finds (66), the guild feast
   (65) and a first-fight strike prompt done. Rivers (14) skipped: Andrew said no more scenery polish, and water can block
