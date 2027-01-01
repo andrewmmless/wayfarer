@@ -54,18 +54,30 @@ public class WebSecurity {
         http.addFilterBefore(new AuthThrottle(),UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }
-    /** Bounded per-address authentication throttling. Persistent distributed limiting can replace this for multiple replicas. */
-    private static final class AuthThrottle extends OncePerRequestFilter {
+    /**
+     * Bounded authentication throttling, per account name first. Behind the host's proxy many visitors can share one address, so a small
+     * per-address limit would let anyone lock everyone out; the address limit is a wide backstop against trying many names. The forwarding
+     * header is only a hint (it may be forged), which is why guessing one account is bounded whatever it says.
+     */
+    static final class AuthThrottle extends OncePerRequestFilter {
+        static final int PER_NAME=30,PER_ADDRESS=200,PER_ADDRESS_SIGNUPS=30;
         private record Window(long since,int count) {}
         private final Map<String,Window> windows=new LinkedHashMap<>();
-        private synchronized boolean allowed(String address) {
-            long now=System.currentTimeMillis();windows.entrySet().removeIf(e->now-e.getValue().since()>600_000);
-            Window old=windows.get(address);
-            if(old==null) {if(windows.size()>=10_000)return false;windows.put(address,new Window(now,1));return true;}
-            if(old.count()>=30)return false;windows.put(address,new Window(old.since(),old.count()+1));return true;
+        synchronized boolean allowed(String key,int limit,long now) {
+            windows.entrySet().removeIf(e->now-e.getValue().since()>600_000);
+            Window old=windows.get(key);
+            if(old==null) {if(windows.size()>=20_000)return false;windows.put(key,new Window(now,1));return true;}
+            if(old.count()>=limit)return false;windows.put(key,new Window(old.since(),old.count()+1));return true;
+        }
+        boolean allowed(HttpServletRequest req,long now) {
+            String forwarded=req.getHeader("CF-Connecting-IP"),address=forwarded!=null&&forwarded.matches("[0-9a-fA-F:.]{2,45}")?forwarded:req.getRemoteAddr();
+            if(req.getRequestURI().equals("/api/register"))return allowed("r:"+address,PER_ADDRESS_SIGNUPS,now);
+            String name=Objects.toString(req.getParameter("username"),"").toLowerCase(Locale.ROOT);
+            if(name.length()>24)name=name.substring(0,24);
+            return allowed("u:"+name,PER_NAME,now)&&allowed("a:"+address,PER_ADDRESS,now); // a blocked name does not use up the address
         }
         @Override protected void doFilterInternal(HttpServletRequest req,HttpServletResponse res,FilterChain chain)throws ServletException,IOException {
-            if(req.getMethod().equals("POST") && Set.of("/api/login","/api/register").contains(req.getRequestURI()) && !allowed(req.getRemoteAddr())) {
+            if(req.getMethod().equals("POST") && Set.of("/api/login","/api/register").contains(req.getRequestURI()) && !allowed(req,System.currentTimeMillis())) {
                 res.setStatus(429);res.setContentType("application/json");res.getWriter().write("{\"error\":\"Too many sign-in attempts. Try again in ten minutes.\"}");return;
             }
             chain.doFilter(req,res);

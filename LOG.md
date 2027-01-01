@@ -2,6 +2,14 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2027-01-01 · Sign-in limit can no longer lock everyone out
+- **By:** Claude Code (security pass).
+- The limit counted tries per connection address. Behind the host's proxy that may be one address for everybody, so 30 tries by anyone would block all
+  sign-ins for ten minutes. Now 30 per account name, with 200 per address (30 for new accounts); a forged forwarding header does not buy more guesses
+  at one account.
+- Whether Render really shares one address could not be confirmed.
+- **Checked:** `AuthThrottleTest`, full tests. Not released yet.
+
 ## 2027-01-01 · The parry strikes back
 - **By:** Claude Code (first recommendation of the combat report).
 - A parried blow is answered at once with a counter-sized cut and one Flow pip, on top of the break bar and counter it already gave (solo fights).
