@@ -2,6 +2,13 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2027-01-01 · Dodge spam closed
+- **By:** Claude Code (Andrew: look for loopholes, play the combat).
+- Bots showed that tapping dodge on a rhythm while mashing strike took no damage at all up to level-50 bosses. One wasted dodge is forgiven; a second
+  in a row takes 1.8 s to recover. The same in co-op. Timed dodges are unchanged. After: rhythm tapping loses 54% to 165% of a health bar per boss.
+- Repeated dodges walked the foe off an upright phone's screen; a dodge now stops short of that.
+- **Checked:** `DodgeRhythmTest`, full tests, bot fights in both lands at four levels, an emulated phone. Not a real phone or hand.
+
 ## 2027-01-01 · Cheaper builds; server input fuzzed
 - **By:** Claude Code (Andrew: reduce Render and Cloudflare limits so nothing is charged).
 - The Docker build now receives 91 MB instead of the whole repo (art source PNGs, docs and tests left out) and skips compiling tests. The jar's

@@ -6,18 +6,19 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 748
-- activeDays: 17
+- commits: 751
+- activeDays: 18
 - firstCommit: 2026-08-24
-- lastCommit: 2026-12-30
-- linesOfCode: 18587
-- testLines: 5623
+- lastCommit: 2027-01-01
+- linesOfCode: 18608
+- testLines: 5651
 - regions: 4
 - routes: 12
 - classes: 4
 
 ## Highlights
 
+- ****: Dodging takes timing. Tapping Dodge on a rhythm no longer avoids everything: one mistimed dodge is forgiven, a second in a row takes longer to recover. A well-timed dodge is as quick as ever, and dodging no longer walks your foe out of sight.
 - ****: Chapter I: The Eastern Road is complete. The Whispering Woods is now a finished chapter: three Hearthglen side stories (the lost patrol, wolves at the fold, the glowing feather) with markers on the villagers, companion scenes at each waystation and guardian, a chapter checklist in the journal, and a chapter reward and epilogue that remembers who you helped when you report to Captain Elin.
 - **2026-09-14**: Console game becomes a web RPG. Started as a Java console warrior game with shop and combat; became a Spring Boot service with accounts, saves and a combat engine.
 - **2026-09-15**: Classes, story, crafting, gathering, guilds. Four classes with abilities and builds, a 12-route campaign across four regions with bosses, crafting, gathering, rivals, NPC quests and private guild halls.
@@ -227,6 +228,9 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `27f7da9` 2027-01-01 Docker build: keep dependencies in their own cached step
+- `3607199` 2027-01-01 Cheaper Render builds: send only what the jar needs, and do not compile tests
+- `b9a9808` 2026-12-30 History: link Wider scenery behind your fights
 - `31ac50e` 2026-12-30 Wide painted backdrops behind roads and fights
 - `ffffd94` 2026-12-30 The finished Wilds art joins the game, still hidden
 - `5231e73` 2026-12-30 Part 12 A: Taoist and Nine Peaks effects

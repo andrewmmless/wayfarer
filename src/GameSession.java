@@ -633,7 +633,8 @@ public final class GameSession {
         long now=clock.getAsLong(),strike=RealTime.get(claimed,"strike");
         if(SecretRealms.burnt(claimed,now))value="flee"; // the candle is out: whatever was pressed, the realm is over
         if(strike==0||strike<now-RealTime.STALE){RealTime.restartClock(claimed);RealTime.set(claimed,"strike",now+RealTime.FIRST);}
-        if(value.equals("dodge")){long d=RealTime.get(claimed,"dodge");require(d==0||now>=d+RealTime.DODGE_COOLDOWN,"Still recovering from the last dodge.");RealTime.set(claimed,"dodge",now);}
+        if(value.equals("dodge")){long d=RealTime.get(claimed,"dodge");require(d==0||now>=dodgeFreeAt(d),"Still recovering from the last dodge.");
+            RealTime.set(claimed,"whiff",d==0||dodgeUseful(d)?0:RealTime.get(claimed,"whiff")+1);RealTime.set(claimed,"dodge",now);}
         if(value.equals("out"))RealTime.set(claimed,"out",now);
         if(enemy.isBoss()&&RealTime.get(claimed,"shieldInit")==0){RealTime.set(claimed,"shieldInit",1);RealTime.set(claimed,"shield",Math.max(1,enemy.getMaxHealth()*RealTime.SHIELD_PERCENT/100));}
         if(beats(now))return;
@@ -834,8 +835,9 @@ public final class GameSession {
         RouteHazard hz=hazard();
         for(int i=0;i<6&&strike+RealTime.GRACE<=now&&combat.getOutcome()==CombatResult.Outcome.ACTIVE;i++){
             long d=RealTime.get(claimed,"dodge");
-            boolean evaded=d>0&&d>=strike-RealTime.rule(area).window()-("swift".equals(Ranks.origin(claimed))?80:0)-Cooking.dodgeBonus(claimed)&&d<=strike+RealTime.GRACE||BreakSystem.out(claimed,combat.getRound(),strike);
+            boolean evaded=d>0&&d>=strike-dodgeWindow()&&d<=strike+RealTime.GRACE||BreakSystem.out(claimed,combat.getRound(),strike);
             boolean marked=BreakSystem.marked(claimed,combat.getRound());
+            if(evaded&&d>0&&CombatEngine.damaging(enemy.move(combat.getRound())))RealTime.set(claimed,"used",d); // this dodge was not wasted
             Enemy.Move planned=enemy.move(combat.getRound());
             if(CombatEngine.damaging(planned)&&burstSeals())return true; // talismans go off as the foe attacks
             if(CombatEngine.damaging(planned)&&spiritStrike(ArtTiers.swordStrike(claimed),player.getPlayerClass()==PlayerClass.MAGE?"The array flashes for ":"The floating sword strikes for "))return true;
@@ -1014,9 +1016,18 @@ public final class GameSession {
         return game;
     }
     /** The real-time fight alone: the part of the view that changes every moment. */
+    /** Did this dodge avoid a blow, or is it about to? */
+    private boolean dodgeUseful(long d){
+        if(RealTime.get(claimed,"used")==d)return true;
+        long strike=RealTime.get(claimed,"strike");
+        return strike>0&&CombatEngine.damaging(enemy.move(combat.getRound()))&&d>=strike-dodgeWindow()&&d<=strike+RealTime.GRACE;
+    }
+    private long dodgeWindow(){return RealTime.rule(area).window()+("swift".equals(Ranks.origin(claimed))?80:0)+Cooking.dodgeBonus(claimed);}
+    private long dodgeFreeAt(long d){return d+(RealTime.get(claimed,"whiff")==0||dodgeUseful(d)?RealTime.DODGE_COOLDOWN:RealTime.DODGE_WHIFF);}
     Map<String,Object> fightView(){
         if(!actionFight())return null;
         Map<String,Object> fight=RealTime.view(claimed,enemy,combat.getRound(),player.getAvailableAbilities(),clock.getAsLong(),area);
+        {long d=RealTime.get(claimed,"dodge");fight.put("dodgeIn",d==0?0:Math.max(0,dodgeFreeAt(d)-clock.getAsLong()));}
         if(Pack.on(claimed))fight.put("pack",Pack.view(claimed));
         if(WildArts.on(claimed)){fight.put("beast",!enemy.isBoss()&&WildHunt.beast(enemy.getName()));fight.put("canCalm",WildHunt.canCalm(claimed,enemy)&&!WildHunt.calming(claimed));fight.put("calming",WildHunt.calming(claimed));}
         return fight;

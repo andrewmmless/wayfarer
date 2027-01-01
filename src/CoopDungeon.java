@@ -418,7 +418,8 @@ public class CoopDungeon {
         require(fighting(),"There is no fight right now.");
         Member m=member(user);int i=members.indexOf(m);value=value==null?"":value;
         if(strikeAt==0||strikeAt<now-STALE)strikeAt=now+FIRST;
-        if(value.equals("dodge")){require(m.health>0,"You are down.");require(now>=m.dodgeAt+DODGE_COOLDOWN,"Still recovering from the last dodge.");m.dodgeAt=now;}
+        if(value.equals("dodge")){require(m.health>0,"You are down.");require(now>=dodgeFreeAt(m),"Still recovering from the last dodge.");
+            m.timers.put("whiff",m.dodgeAt==0||dodgeUseful(m)?0L:timer(m,"whiff")+1);m.dodgeAt=now;}
         if(beats(now,random)||value.equals("tick")||value.equals("dodge"))return;
         if(value.startsWith("high:")){m.high=value.equals("high:1");return;}
         require(m.health>0,"You are down.");
@@ -477,11 +478,14 @@ public class CoopDungeon {
         if(support!=null){supportHealth=support.getHealth();supportStatuses=support.snapshotStatuses();}
         for(int k=0;k<2;k++)members.get(k).store(players[k]);
     }
+    /** As in a solo fight: one dodge that avoids nothing is forgiven, a second in a row takes longer to recover. */
+    private boolean dodgeUseful(Member m){return timer(m,"used")==m.dodgeAt||strikeAt>0&&m.dodgeAt>=strikeAt-WINDOW&&m.dodgeAt<=strikeAt+GRACE;}
+    private long dodgeFreeAt(Member m){return m.dodgeAt+(timer(m,"whiff")==0||dodgeUseful(m)?DODGE_COOLDOWN:RealTime.DODGE_WHIFF);}
     /** Resolve every strike that has landed. True when the fight moved on (new room, stage, rescue or an ending). */
     private boolean beats(long now,Random random){
         String st=state;int rm=room,sg=stage;
         for(int k=0;k<6&&fighting()&&strikeAt+GRACE<=now;k++){
-            for(Member m:members){m.action=m.health>0&&m.stance!=null?m.stance:"WAIT";m.dodge=m.health>0&&m.dodgeAt>0&&m.dodgeAt>=strikeAt-WINDOW&&m.dodgeAt<=strikeAt+GRACE;}
+            for(Member m:members){m.action=m.health>0&&m.stance!=null?m.stance:"WAIT";m.dodge=m.health>0&&m.dodgeAt>0&&m.dodgeAt>=strikeAt-WINDOW&&m.dodgeAt<=strikeAt+GRACE;if(m.dodge)m.timers.put("used",m.dodgeAt);}
             int fill=0;boolean quick=quickBlow(),real=state.equals("BATTLE")&&enemyHealth>0&&!foe(1).hasStatus(StatusEffect.Kind.STUN)&&(!regionalBoss()||CombatEngine.damaging(foe(1).move(round)));
             if(real)for(int t:targets()){Member m=members.get(t);if(m.health<=0||!reads(m))continue;
                 if(m.dodge)fill+=PAIR_DODGE;else if(quick&&parried(m)&&!"PROTECT".equals(members.get(1-t).stance)){m.dodge=true;fill+=BreakSystem.PARRIED;say("Parry! "+m.original.player().name()+" turns the blow aside.");}}
@@ -509,7 +513,7 @@ public class CoopDungeon {
             else{targets.add(round%2);heavy=round%3==2;next=heavy?"HEAVY":"ATTACK";}}
         v.put("targets",targets);v.put("second",secondAims());v.put("heavy",heavy);v.put("tell",heavy?900:650);v.put("dangerous",danger);v.put("next",next);v.put("quick",quickBlow());v.put("brk",brk);v.put("brkMax",brkMax());v.put("down",isDown(now));v.put("downIn",Math.max(0,downUntil-now));v.put("finished",finished.contains(user)); // co-op keeps a steady beat (two players share it); solo fights have the varied rhythm
         Member me=members.stream().filter(m->m.username.equals(user)).findFirst().orElse(null);
-        if(me!=null){v.put("you",members.indexOf(me));v.put("swingIn",Math.max(0,timer(me,"swing")-now));v.put("dodgeIn",Math.max(0,me.dodgeAt+DODGE_COOLDOWN-now));v.put("potionIn",Math.max(0,timer(me,"potion")-now));
+        if(me!=null){v.put("you",members.indexOf(me));v.put("swingIn",Math.max(0,timer(me,"swing")-now));v.put("dodgeIn",me.dodgeAt==0?0:Math.max(0,dodgeFreeAt(me)-now));v.put("potionIn",Math.max(0,timer(me,"potion")-now));
             Map<String,Long> cd=new LinkedHashMap<>();for(Ability a:me.player().getAvailableAbilities())cd.put(a.id(),Math.max(0,timer(me,"cd:"+a.id())-now));v.put("cooldowns",cd);v.put("flow",flow(me));v.put("flowMax",RealTime.FLOW_MAX);}
         v.put("stances",members.stream().map(m->m.stance==null?"":m.stance).toList());
         v.put("high",members.stream().map(m->m.high).toList());

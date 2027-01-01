@@ -8,19 +8,27 @@
     "Supabase (Postgres)",
     "Render"
   ],
-  "generated": "2026-12-30",
+  "generated": "2027-01-01",
   "stats": {
-    "commits": 748,
-    "activeDays": 17,
+    "commits": 751,
+    "activeDays": 18,
     "firstCommit": "2026-08-24",
-    "lastCommit": "2026-12-30",
-    "linesOfCode": 18587,
-    "testLines": 5623,
+    "lastCommit": "2027-01-01",
+    "linesOfCode": 18608,
+    "testLines": 5651,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
+    {
+      "title": "Dodging takes timing",
+      "commit": "HEAD",
+      "tags": [
+        "combat"
+      ],
+      "text": "Tapping Dodge on a rhythm no longer avoids everything: one mistimed dodge is forgiven, a second in a row takes longer to recover. A well-timed dodge is as quick as ever, and dodging no longer walks your foe out of sight."
+    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -5623,6 +5631,21 @@
       "hash": "31ac50e",
       "date": "2026-12-30",
       "subject": "Wide painted backdrops behind roads and fights"
+    },
+    {
+      "hash": "b9a9808",
+      "date": "2026-12-30",
+      "subject": "History: link Wider scenery behind your fights"
+    },
+    {
+      "hash": "3607199",
+      "date": "2027-01-01",
+      "subject": "Cheaper Render builds: send only what the jar needs, and do not compile tests"
+    },
+    {
+      "hash": "27f7da9",
+      "date": "2027-01-01",
+      "subject": "Docker build: keep dependencies in their own cached step"
     }
   ]
 }

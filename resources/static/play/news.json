@@ -1,5 +1,9 @@
 [
  {
+  "title": "Dodging takes timing",
+  "text": "Tapping Dodge on a rhythm no longer avoids everything: one mistimed dodge is forgiven, a second in a row takes longer to recover. A well-timed dodge is as quick as ever, and dodging no longer walks your foe out of sight."
+ },
+ {
   "title": "Wider scenery behind your fights",
   "text": "Six places now have a new wide painting behind their roads and fights, so the view no longer repeats as mirrored copies: the woods, the caves, the ruins, Cloud Gate, the Misty Stair and Reedwater.",
   "date": "2026-12-30"
@@ -52,11 +56,6 @@
  {
   "title": "You stay where you were",
   "text": "After a road, a duel or a trial you come back to the spot you left, not to your home town. Only a defeat still carries you home.",
-  "date": "2026-12-27"
- },
- {
-  "title": "More monsters, and sieges against several",
-  "text": "More kinds of foe roam the open country, and some packs bring one of another kind: bandits an archer, pirates a harpooner, cultists an assassin. Sieges and held lines are now fought against three at once. Every co-op dungeon opens against two. And beasts and bandits are at each other on the roads: pick a side.",
   "date": "2026-12-27"
  }
 ]

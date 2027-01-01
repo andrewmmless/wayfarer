@@ -311,12 +311,15 @@ class LiveFight{
   /** Slide the hero along x. Only one slide runs at a time, so a lunge can never snap a dodge back (that looked like teleporting). */
   slide(x,ms,back){if(this.htw){this.htw.stop();this.htw=null;}this.htw=this.s.tweens.add({targets:this.hero,x,duration:ms,yoyo:back,ease:back?'Linear':'Quad.easeOut',onComplete:()=>{this.htw=null;}});}
   dodge(){
-    if(this.over)return;const now=performance.now();if(now<this.dodgeAt)return;this.dodgeAt=now+650;
+    if(this.over)return;const now=performance.now();if(now<this.dodgeAt){if(this.dodgeAt-now>650&&now-(this.saidRecover||0)>700){this.saidRecover=now;this.pop(this.hero.x,this.hero.y-70,'Recovering…','#b8b0a0');}return;}this.dodgeAt=now+650;
     if(this.stepTw){this.stepTw.stop();this.stepTw=null;this.stepping=false;} // a dodge cancels a dash-in
     const k=this.s.keys,held=(k.RIGHT.isDown||k.D.isDown)-(k.LEFT.isDown||k.A.isDown),away=this.foe.x>this.hero.x?-1:1;
     const dir=held||away,through=held&&held===-away&&Math.abs(this.foe.x-this.hero.x)<this.gap()+60,b=this.s.walk.bounds;
     const dist=through?Math.abs(this.foe.x-this.hero.x)+this.gap()*.8:110;
-    this.slide(Phaser.Math.Clamp(this.hero.x+dir*dist,b.left,b.right),through?230:170,false);
+    let to=this.hero.x+dir*dist;
+    // stepping away never carries you so far that the foe leaves an upright phone's picture
+    if(!through){const far=this.gap()+60;to=dir<0?Math.max(to,Math.min(this.hero.x,this.foe.x-far)):Math.min(to,Math.max(this.hero.x,this.foe.x+far));}
+    this.slide(Phaser.Math.Clamp(to,b.left,b.right),through?230:170,false);
     this.hero.setAlpha(.55);this.s.time.delayedCall(240,()=>this.hero.active&&this.hero.setAlpha(1)); // the brief moment you can't be touched
     if(this.hero.play&&artReady(this.s,'fx-dodge-trail')){this.hero.play('dodge');artPuff(this.s,'fx-dodge-trail',this.hero.x,this.hero.y,this.hero.displayHeight*.9,this.hero.depth-.01,50,{flip:dir<0,tint:0x9ad8ff,alpha:.55});}
     FX.sfx('step');this.send('dodge');

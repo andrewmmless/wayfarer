@@ -106,3 +106,9 @@ answered at once and early presses are remembered; classes strike to their own b
 | Nothing carries from one fight to the next | Hades, Vampire Survivors: a run builds up | Momentum: the Flow you win with is still yours if the next fight comes within 30 s | done |
 | Ordinary foes show only two or three blows | Hollow Knight: each small foe has one trick | Swift foes, the most common, now show their two-hit combo on the second blow; it was the third, after most fights had ended. Foes under level 6 stay simple | done |
 | Still only one foe on screen at a time | Murim stories: one against a gang | Packs of two or three that take turns; charged strikes and techniques sweep through them (`src/Pack.java`) | done |
+
+## A rhythm is not a defence (2027-01-01)
+
+Measured with bots: tapping dodge every 650 ms while mashing strike took **no damage at all** on Cindergard, up to level-50 bosses, because the
+dodge window plus the lag allowance (630 to 770 ms) is longer than the cooldown. One wasted dodge is still forgiven; a second in a row now takes 1.8 s
+to recover (`RealTime.DODGE_WHIFF`, solo and co-op). Timed dodges are unchanged. `DodgeRhythmTest` guards it.

@@ -131,7 +131,7 @@ class CoopLive{
     this.send('swing'+(this.target==='support'?'@support':''));
   }
   dodge(){
-    if(this.over)return;const now=performance.now();if(now<this.dodgeAt||this.you().health<=0)return;this.dodgeAt=now+650;
+    if(this.over)return;const now=performance.now();if(this.you().health<=0)return;if(now<this.dodgeAt){if(this.dodgeAt-now>650&&now-(this.saidRecover||0)>700){this.saidRecover=now;this.pop(this.me.img.x,this.me.img.y-70,'Recovering…','#b8b0a0');}return;}this.dodgeAt=now+650;
     const h=this.me.img,sv=this.s.sv,k=this.s.keys||{},held=k.right?((k.right.isDown||k.d?.isDown)-(k.left.isDown||k.a?.isDown)):0,dir=held||((this.foes.primary?.f.x??W)>h.x?-1:1);sv.x=Phaser.Math.Clamp(sv.x+dir*90,40,W-40); // hold a direction to dodge that way
     if(h.play&&artReady(this.s,'fx-dodge-trail')){h.play('dodge');artPuff(this.s,'fx-dodge-trail',h.x,h.y,h.displayHeight*.9,h.depth-.01,50,{flip:dir<0,tint:0x9ad8ff,alpha:.55});}
     FX.sfx('step');this.send('dodge');
