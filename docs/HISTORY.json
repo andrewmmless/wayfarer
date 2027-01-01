@@ -10,7 +10,7 @@
   ],
   "generated": "2027-01-01",
   "stats": {
-    "commits": 759,
+    "commits": 760,
     "activeDays": 18,
     "firstCommit": "2026-08-24",
     "lastCommit": "2027-01-01",
@@ -21,15 +21,6 @@
     "classes": 4
   },
   "highlights": [
-    {
-      "title": "Hold to strike, if you like",
-      "commit": "HEAD",
-      "tags": [
-        "combat",
-        "interface"
-      ],
-      "text": "Settings now has Hold to strike. Turn it on and your blows keep coming while you hold Strike; let go to set up a parry."
-    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -1881,6 +1872,16 @@
       ],
       "text": "Six places now have a new wide painting behind their roads and fights, so the view no longer repeats as mirrored copies: the woods, the caves, the ruins, Cloud Gate, the Misty Stair and Reedwater.",
       "date": "2026-12-30"
+    },
+    {
+      "title": "Hold to strike, if you like",
+      "commit": "e272f65",
+      "tags": [
+        "combat",
+        "interface"
+      ],
+      "text": "Settings now has Hold to strike. Turn it on and your blows keep coming while you hold Strike; let go to set up a parry.",
+      "date": "2027-01-01"
     },
     {
       "title": "Parry, then cut straight back",
@@ -5714,6 +5715,11 @@
       "hash": "15b81ca",
       "date": "2027-01-01",
       "subject": "Fewer requests when you are alone; the leaderboard stops at 100"
+    },
+    {
+      "hash": "e272f65",
+      "date": "2027-01-01",
+      "subject": "Hold to strike, as a setting"
     }
   ]
 }
