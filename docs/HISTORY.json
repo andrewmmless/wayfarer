@@ -10,7 +10,7 @@
   ],
   "generated": "2027-01-01",
   "stats": {
-    "commits": 753,
+    "commits": 754,
     "activeDays": 18,
     "firstCommit": "2026-08-24",
     "lastCommit": "2027-01-01",
@@ -21,14 +21,6 @@
     "classes": 4
   },
   "highlights": [
-    {
-      "title": "Nine Peaks guardians hit harder",
-      "commit": "HEAD",
-      "tags": [
-        "combat"
-      ],
-      "text": "Guardians of the Nine Peaks now hit as their size suggests: from level 8 up, attack alone is no longer enough against them. Well-timed dodging keeps you just as safe as before."
-    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -1880,6 +1872,15 @@
       ],
       "text": "Six places now have a new wide painting behind their roads and fights, so the view no longer repeats as mirrored copies: the woods, the caves, the ruins, Cloud Gate, the Misty Stair and Reedwater.",
       "date": "2026-12-30"
+    },
+    {
+      "title": "Nine Peaks guardians hit harder",
+      "commit": "4cda169",
+      "tags": [
+        "combat"
+      ],
+      "text": "Guardians of the Nine Peaks now hit as their size suggests: from level 8 up, attack alone is no longer enough against them. Well-timed dodging keeps you just as safe as before.",
+      "date": "2027-01-01"
     },
     {
       "title": "Dodging takes timing",
@@ -5665,6 +5666,11 @@
       "hash": "11a28dd",
       "date": "2027-01-01",
       "subject": "History: link the dodge entry"
+    },
+    {
+      "hash": "4cda169",
+      "date": "2027-01-01",
+      "subject": "Nine Peaks guardians cannot be beaten by attacking alone"
     }
   ]
 }
