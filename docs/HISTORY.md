@@ -6,11 +6,11 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 752
+- commits: 753
 - activeDays: 18
 - firstCommit: 2026-08-24
 - lastCommit: 2027-01-01
-- linesOfCode: 18608
+- linesOfCode: 18611
 - testLines: 5651
 - regions: 4
 - routes: 12
@@ -18,6 +18,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Highlights
 
+- ****: Nine Peaks guardians hit harder. Guardians of the Nine Peaks now hit as their size suggests: from level 8 up, attack alone is no longer enough against them. Well-timed dodging keeps you just as safe as before.
 - ****: Chapter I: The Eastern Road is complete. The Whispering Woods is now a finished chapter: three Hearthglen side stories (the lost patrol, wolves at the fold, the glowing feather) with markers on the villagers, companion scenes at each waystation and guardian, a chapter checklist in the journal, and a chapter reward and epilogue that remembers who you helped when you report to Captain Elin.
 - **2026-09-14**: Console game becomes a web RPG. Started as a Java console warrior game with shop and combat; became a Spring Boot service with accounts, saves and a combat engine.
 - **2026-09-15**: Classes, story, crafting, gathering, guilds. Four classes with abilities and builds, a 12-route campaign across four regions with bosses, crafting, gathering, rivals, NPC quests and private guild halls.
@@ -228,6 +229,7 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `11a28dd` 2027-01-01 History: link the dodge entry
 - `47a35b8` 2027-01-01 A dodge rhythm is no longer a defence; dodging keeps the foe in view
 - `27f7da9` 2027-01-01 Docker build: keep dependencies in their own cached step
 - `3607199` 2027-01-01 Cheaper Render builds: send only what the jar needs, and do not compile tests

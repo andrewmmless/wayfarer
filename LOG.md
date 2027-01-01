@@ -2,6 +2,13 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2027-01-01 · Nine Peaks guardians hit harder
+- **By:** Claude Code (Andrew: play the combat and change what is wrong).
+- With the usual 3 potions, an attack-only bot beat every Nine Peaks boss at every level, against the rule in `AGENTS.md`. Boss damage there now ramps
+  up to 30% higher from level 8. At level 20 attack-only wins 0% (was 100%), at 35 50%, at 50 25%; timed play takes the same damage as before.
+- `StylePaysTest` now compares fight length only when the attack-only player wins: losing made its fight shorter.
+- **Checked:** full tests, bot fights. Not played by hand. To undo: `PEAKS_BOSS` in `GameSession.java`.
+
 ## 2027-01-01 · Dodge spam closed
 - **By:** Claude Code (Andrew: look for loopholes, play the combat).
 - Bots showed that tapping dodge on a rhythm while mashing strike took no damage at all up to level-50 bosses. One wasted dodge is forgiven; a second

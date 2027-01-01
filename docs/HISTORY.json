@@ -10,17 +10,25 @@
   ],
   "generated": "2027-01-01",
   "stats": {
-    "commits": 752,
+    "commits": 753,
     "activeDays": 18,
     "firstCommit": "2026-08-24",
     "lastCommit": "2027-01-01",
-    "linesOfCode": 18608,
+    "linesOfCode": 18611,
     "testLines": 5651,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
+    {
+      "title": "Nine Peaks guardians hit harder",
+      "commit": "HEAD",
+      "tags": [
+        "combat"
+      ],
+      "text": "Guardians of the Nine Peaks now hit as their size suggests: from level 8 up, attack alone is no longer enough against them. Well-timed dodging keeps you just as safe as before."
+    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -5652,6 +5660,11 @@
       "hash": "47a35b8",
       "date": "2027-01-01",
       "subject": "A dodge rhythm is no longer a defence; dodging keeps the foe in view"
+    },
+    {
+      "hash": "11a28dd",
+      "date": "2027-01-01",
+      "subject": "History: link the dodge entry"
     }
   ]
 }
