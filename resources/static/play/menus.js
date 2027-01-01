@@ -969,9 +969,11 @@ function installPresence(scene,key){
     note=scene.add.text(12,world?166:12,'',{fontFamily:'Georgia',fontSize:'15px',color:'#bfe9ff',stroke:'#000',strokeThickness:4}).setDepth(60);
   note.setScrollFactor(0).setDepth(960);
   scene.ghosts=ghosts;
-  let busy=false,stopped=false;
+  let busy=false,stopped=false,rest=0;
   const tick=async()=>{
-    if(busy||stopped||document.hidden||!scene.scene.isActive()||!scene.hero)return;busy=true;
+    if(busy||stopped||document.hidden||!scene.scene.isActive()||!scene.hero)return;
+    if(rest>0){rest--;return;} // alone in the world: every fifth second is plenty, and the server keeps you in sight for eight
+    busy=true;
     try{
       const r=await api('/api/presence',{scene:key,x:Math.round(scene.hero.x),y:Math.round(scene.hero.y-north),cls:String(game.player.type||'WARRIOR').toUpperCase(),home:game.origin,flip:!!scene.hero.flipX,name:game.player.name});
       if(stopped||!scene.scene.isActive()){busy=false;return;}
@@ -992,7 +994,7 @@ function installPresence(scene,key){
         $('panel').innerHTML=`<h2>${esc(inv.from)} invites you</h2><p>${esc(inv.from)} wants you for ${esc(inv.label)}, a two-player dungeon. Your party is formed the moment you accept.</p><button id="iv-yes">Accept</button><button id="iv-no">Decline</button>`;
         $('iv-yes').onclick=async()=>{try{party=await api('/api/coop/join',{code:inv.code});api('/api/presence/decline',{code:inv.code}).catch(()=>{});game=await api('/api/game');scene.scene.start('dungeon');}catch(e){scene.seenInv.delete(inv.code);flash(e.message);scene.game.events.emit('uiClose');}};
         $('iv-no').onclick=async()=>{try{await api('/api/presence/decline',{code:inv.code});}catch(e){}scene.game.events.emit('uiClose');};}
-      const n=ghosts.size,online=r.online||1;
+      const n=ghosts.size,online=r.online||1;rest=online>1||r.invites?.length?0:4;
       note.setText(online<=1?'':online+' adventurers online'+(n?' · '+n+' nearby: '+[...ghosts.values()].slice(0,3).map(g=>g.name).join(', ')+(n>3?'…':''):''));
     }catch(e){}
     busy=false;

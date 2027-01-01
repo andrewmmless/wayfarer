@@ -2,6 +2,12 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2027-01-01 · Less traffic
+- **By:** Claude Code (reduce limits; optimisation).
+- A player on the map reported their position every second even when nobody else was online. Alone, it is now every 5 s (2 requests in 20 s instead of
+  about 20); with someone else online it is every second as before. The leaderboard returns the top 100.
+- **Checked:** two browsers (each sees the other), full tests. Not released yet.
+
 ## 2027-01-01 · Sign-in limit can no longer lock everyone out
 - **By:** Claude Code (security pass).
 - The limit counted tries per connection address. Behind the host's proxy that may be one address for everybody, so 30 tries by anyone would block all

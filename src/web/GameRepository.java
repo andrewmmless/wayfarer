@@ -126,7 +126,7 @@ public class GameRepository {
             user,save.player().name(),save.player().type().name(),save.player().level(),save.kills(),save.cleared().size(),save.towerBest(),Boolean.TRUE.equals(ranked));
     }
     public List<Map<String,Object>> leaderboard() {
-        return jdbc.query("SELECT character_name,player_class,level,kills,bosses,tower,ranked FROM hearthglen.rpg_scores WHERE ranked = TRUE ORDER BY tower DESC,bosses DESC,level DESC,kills DESC,username ASC",
+        return jdbc.query("SELECT character_name,player_class,level,kills,bosses,tower,ranked FROM hearthglen.rpg_scores WHERE ranked = TRUE ORDER BY tower DESC,bosses DESC,level DESC,kills DESC,username ASC LIMIT 100",
             (rs,n)->Map.<String,Object>of("name",rs.getString(1),"type",rs.getString(2),"level",rs.getInt(3),"kills",rs.getInt(4),"bosses",rs.getInt(5),"tower",rs.getInt(6),"ranked",rs.getBoolean(7)));
     }
     public String export(String user) {
