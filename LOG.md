@@ -2,6 +2,13 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2027-01-01 · The parry strikes back
+- **By:** Claude Code (first recommendation of the combat report).
+- A parried blow is answered at once with a counter-sized cut and one Flow pip, on top of the break bar and counter it already gave (solo fights).
+- Trying a shorter rest before a parry made slow tapping parry everything; the test caught it and the rest stays at 1.2 s.
+- A bot that dodges when it cannot parry takes about 1% damage and wins about 12% faster than dodging alone, so the reward is still modest.
+- **Checked:** `RiposteTest`, full tests. Not played by hand.
+
 ## 2027-01-01 · Nine Peaks guardians hit harder
 - **By:** Claude Code (Andrew: play the combat and change what is wrong).
 - With the usual 3 potions, an attack-only bot beat every Nine Peaks boss at every level, against the rule in `AGENTS.md`. Boss damage there now ramps

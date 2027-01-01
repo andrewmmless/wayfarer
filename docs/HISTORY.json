@@ -10,17 +10,25 @@
   ],
   "generated": "2027-01-01",
   "stats": {
-    "commits": 754,
+    "commits": 755,
     "activeDays": 18,
     "firstCommit": "2026-08-24",
     "lastCommit": "2027-01-01",
-    "linesOfCode": 18611,
-    "testLines": 5651,
+    "linesOfCode": 18613,
+    "testLines": 5667,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
+    {
+      "title": "Parry, then cut straight back",
+      "commit": "HEAD",
+      "tags": [
+        "combat"
+      ],
+      "text": "A parry now strikes the foe back at once and adds to your Flow."
+    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -5671,6 +5679,11 @@
       "hash": "4cda169",
       "date": "2027-01-01",
       "subject": "Nine Peaks guardians cannot be beaten by attacking alone"
+    },
+    {
+      "hash": "c793883",
+      "date": "2027-01-01",
+      "subject": "History: link Nine Peaks guardians hit harder"
     }
   ]
 }

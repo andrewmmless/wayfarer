@@ -11,9 +11,8 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 - **Menu testing, not covered yet:** a real phone.
 
 ## In progress
-- **"Try to reduce render and cloudfare limits as possible to not get charged as well"** (Andrew, 2027-01-01; Claude, same branch).
-- **"Play through the game as well and work out combat system create a big detailed slow report on how it plays and what would make it feel like a
-  real good game and change"** (Andrew, 2027-01-01; Claude, same branch). Report: https://claude.ai/artifact/GGAMHxErbufYozr3DWsLMF
+- **Combat report** (Andrew, 2027-01-01): written, https://claude.ai/artifact/GGAMHxErbufYozr3DWsLMF. Parry riposte built (on `main`, release
+  2027-01-02 or later). Left from the report: held Strike as a setting, one boss with its own patterns, a potion limit, a real-phone check.
 - **"Keep building continuously and look for bugs loopholes issues etc optimizations, don't ask me for anything and don't stop working"** (Andrew,
   2027-01-01; Claude, `claude/vigilant-ride-h6ekcf`): server audit (bad input, cheating, security), then speed. Art stays with ChatGPT's branch.
 - **can you finish the rest of p12** (Codex, art/outlined-pixel-hero-test). Paused after terrain exports. Map integration and full map check open. Andrew: finish it in full and write me all the parts we need to finish (Codex, art/outlined-pixel-hero-test). F and A3, B icons, G3-4, I5-6 and H UI exported. Open A1-2, B effects, C, E, G1-2, H effects, I1-4. Integration and browser check pending. Finish remaining sections. Keep scenes calm and readable, light martial arts influence, fewer pagodas, lanterns, red and gold accents or ornaments.
@@ -163,6 +162,9 @@ The Rootbound Warden needs its own picture (a stone golem stands in). Academy st
 open: the city outside the hall (art), and a market between players (rules against abuse first).
 
 ## Waiting on Andrew
+- **Free-plan safety** (2027-01-01): in Render's dashboard set a spend limit of $0 for build (pipeline) minutes, so nothing can ever be billed.
+  December used about 250 of 500. `wayfarer-ohio` has never started; leave it off, or the two would pass the 750 free hours. Cloudflare: Wayfarer
+  uses nothing there.
 - **New menus and dialogue** (2026-12-27): use them on your own computer and phone and say what still feels wrong. Phones keep their own menu sheet.
 - **Try the new duels** (built 2026-12-27): is losing to a raised guard clear, and is it too hard or still too easy? Bots only so far.
 - **Check your hero after the 2026-12-27 update:** sign in, check level, coins and gear, win one fight. The backup from just before is in

@@ -1,5 +1,9 @@
 [
  {
+  "title": "Parry, then cut straight back",
+  "text": "A parry now strikes the foe back at once and adds to your Flow."
+ },
+ {
   "title": "Nine Peaks guardians hit harder",
   "text": "Guardians of the Nine Peaks now hit as their size suggests: from level 8 up, attack alone is no longer enough against them. Well-timed dodging keeps you just as safe as before.",
   "date": "2027-01-01"
@@ -52,11 +56,6 @@
  {
   "title": "The fish book",
   "text": "Each water now has its own fish in every season. Reel on the bite to land it: twelve to find over a year of seasons, with coins for each new one. No luck involved, and a season you miss comes round again.",
-  "date": "2026-12-28"
- },
- {
-  "title": "Small snags on phones and hero slots",
-  "text": "The direction pad no longer spills onto the Menu button when a fight has a lot to say, and the new-hero screen now shows the way back to your other heroes.",
   "date": "2026-12-28"
  }
 ]

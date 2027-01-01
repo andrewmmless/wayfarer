@@ -851,7 +851,9 @@ public final class GameSession {
             boolean guarded=!evaded&&blade<0&&!parried&&CombatEngine.damaging(planned)&&!enemy.hasStatus(StatusEffect.Kind.STUN)&&WildArts.guards(claimed);
             if(guarded)say("Your "+WildArts.beast(claimed)+" throws itself in the way.");
             boolean blocked=blade>=0||parried||guarded;
-            if(parried){say("Parry!");claimed.add("rt:open");if(BreakSystem.add(claimed,enemy,BreakSystem.PARRIED)){say("Broken! "+enemy.getName()+" drops. Strike now!");strike+=BreakSystem.DOWN;}}
+            if(parried){say("Parry!");claimed.add("rt:open");if(BreakSystem.add(claimed,enemy,BreakSystem.PARRIED)){say("Broken! "+enemy.getName()+" drops. Strike now!");strike+=BreakSystem.DOWN;}
+                // the best moment in a fight: the parry cuts straight back, as hard as a counter, and feeds your Flow
+                RealTime.addFlow(claimed,1);if(spiritStrike(Math.max(1,(int)Math.round(player.rollDamage(random,-1,1)*RealTime.SWING_SCALE*RealTime.rule(area).counter())),"Riposte! You cut back for "))return true;}
             if(blade>=0){boolean bell=player.getPlayerClass()==PlayerClass.CLERIC;say(bell?"The Golden Bell takes the blow.":player.getPlayerClass()==PlayerClass.MAGE?"The Spirit Ward takes the blow.":"A blade of the Sword Ring takes the blow.");if(spiritStrike(blade,bell?"The bell rings back for ":"The blade flies home for "))return true;}
             if(planned==Enemy.Move.FRENZY&&!claimed.remove("rt:follow")&&!enemy.hasStatus(StatusEffect.Kind.STUN)){ // first blow of the combo
                 int hp=player.getHealth();last=combat.enemyFirstSwing(evaded||blocked);hurt(hp);if(player.getHealth()<hp)spooked();CinderArts.foeBlow(claimed,player,player.getHealth()<hp);if(evaded)HeroStats.add(claimed,"dodges",1);sayBlow(last,blocked);
