@@ -12,9 +12,11 @@ Only what is still open. Finished items go to `LOG.md`. Rules: `AGENTS.md`.
 
 ## In progress
 - **Combat report** (Andrew, 2027-01-01): written, https://claude.ai/artifact/GGAMHxErbufYozr3DWsLMF. Parry riposte built (on `main`, release
-  2027-01-02 or later). Left from the report: one boss with its own patterns, a potion limit, a real-phone check.
+  2027-01-02 or later). Left from the report: judging the Watchhound's own fight before doing other bosses, a potion limit, a real-phone check.
 - **"Keep building continuously and look for bugs loopholes issues etc optimizations, don't ask me for anything and don't stop working"** (Andrew,
-  2027-01-01; Claude, `claude/vigilant-ride-h6ekcf`): server audit (bad input, cheating, security), then speed. Art stays with ChatGPT's branch.
+  2027-01-01; Claude, `claude/vigilant-ride-h6ekcf`). Done: server fuzzing (no errors), dodge-rhythm and Nine Peaks boss loopholes, sign-in lockout,
+  idle traffic, cheaper builds. **On `main`, release 2027-01-02:** parry riposte, hold to strike, Watchhound, sign-in limit, less traffic, dependency
+  cache fix. Art stays with ChatGPT's branch (`art/outlined-pixel-hero-test`, ahead of `main` with Part 12 work).
 - **can you finish the rest of p12** (Codex, art/outlined-pixel-hero-test). Paused after terrain exports. Map integration and full map check open. Andrew: finish it in full and write me all the parts we need to finish (Codex, art/outlined-pixel-hero-test). F and A3, B icons, G3-4, I5-6 and H UI exported. Open A1-2, B effects, C, E, G1-2, H effects, I1-4. Integration and browser check pending. Finish remaining sections. Keep scenes calm and readable, light martial arts influence, fewer pagodas, lanterns, red and gold accents or ornaments.
 - **"continuously build"** (Andrew, 2026-12-28; Claude, `claude/vigilant-ride-h6ekcf`): running, without asking. Season finds (66), the guild feast
   (65) and a first-fight strike prompt done. Rivers (14) skipped: Andrew said no more scenery polish, and water can block
