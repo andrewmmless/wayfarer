@@ -2,6 +2,11 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2027-01-01 · Guardians are graded
+- **By:** Claude Code (sixth recommendation of the combat report).
+- A guardian win shows time, blows taken and parries; the creature journal keeps the best time and an untouched mark. It pays nothing.
+- **Checked:** `BossGradeTest`, full tests, a real guardian fight on an emulated phone. Solo fights only. Not released yet.
+
 ## 2027-01-01 · One guardian with its own fight
 - **By:** Claude Code (third recommendation of the combat report, one boss to judge first).
 - Blighted Watchhound: bite, bite, gather, pounce; below half health a two-bite combo, gather, pounce. Other guardians are unchanged.

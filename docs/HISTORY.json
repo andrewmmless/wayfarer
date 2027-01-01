@@ -10,17 +10,26 @@
   ],
   "generated": "2027-01-01",
   "stats": {
-    "commits": 762,
+    "commits": 764,
     "activeDays": 18,
     "firstCommit": "2026-08-24",
     "lastCommit": "2027-01-01",
-    "linesOfCode": 18636,
-    "testLines": 5701,
+    "linesOfCode": 18656,
+    "testLines": 5727,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
+    {
+      "title": "A grade after each guardian",
+      "commit": "HEAD",
+      "tags": [
+        "combat",
+        "new"
+      ],
+      "text": "Beat a guardian and see how you did: time, blows taken and parries. Your best time is kept in the creature journal, with a mark if you ever got through untouched."
+    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -5740,6 +5749,16 @@
       "hash": "4f61110",
       "date": "2027-01-01",
       "subject": "The Blighted Watchhound gets its own fight"
+    },
+    {
+      "hash": "3574079",
+      "date": "2027-01-01",
+      "subject": "History: link The Blighted Watchhound has its own tricks"
+    },
+    {
+      "hash": "c34a64c",
+      "date": "2027-01-01",
+      "subject": "Queue: where the audit stands [skip render]"
     }
   ]
 }

@@ -59,7 +59,7 @@ const Handheld={
     d.querySelector('#deck-menu .info').addEventListener('click',()=>{this.details=!this.details;this.tick();});
     for(const b of d.querySelectorAll('[data-act]'))b.addEventListener('pointerdown',e=>{e.preventDefault();const u=this.ui();if(!u)return;
       if(b.dataset.act==='help')u.showHelp();else if(b.dataset.act==='map')openAtlas(u);else u.game.events.emit(b.dataset.act);});
-    {const b=d.querySelector('[data-act="touchStrike"]');b.addEventListener('pointerdown',e=>{window.__strikeHeld=true;b.setPointerCapture?.(e.pointerId);});
+    {const b=d.querySelector('[data-act="touchStrike"]');b.addEventListener('pointerdown',e=>{window.__strikeHeld=true;try{b.setPointerCapture(e.pointerId);}catch(x){}});
       for(const up of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(up,()=>{window.__strikeHeld=false;});}
     d.addEventListener('contextmenu',e=>e.preventDefault());
   },

@@ -664,7 +664,7 @@ const SCREENS={
     const FAM={armoured:'Armoured: a heavy fitting bites it.',swift:'Swift: a keen fitting bites it.',caster:'Caster: a needle fitting bites it.'},left=R.foes.length-count(R);
     let h=`<h2>${esc(R.name)}</h2><p>${left?left+' still unknown.':'You know everything that walks here.'} ${onPhone()?'Tap Details':'Highlight one'} to read about it.</p>`;
     R.foes.filter(met).forEach((f,i)=>{const w=Math.max(f.wins,old[f.name]?.kills||0);
-      h+=BTN('jf'+i,(f.boss?'☠ ':'')+f.name+(w?' · '+w:''),{plain:true,desc:[f.weak.length?'Weak to: '+f.weak.join(', ')+'.':'No known weakness.',f.resists.length?'Resists: '+f.resists.join(', ')+'.':'',FAM[f.family]||'',f.lesson,w?'Beaten '+w+(w===1?' time.':' times.'):'Not beaten yet.'].filter(Boolean).join(' ')});});
+      h+=BTN('jf'+i,(f.boss?'☠ ':'')+f.name+(w?' · '+w:''),{plain:true,desc:[f.weak.length?'Weak to: '+f.weak.join(', ')+'.':'No known weakness.',f.resists.length?'Resists: '+f.resists.join(', ')+'.':'',FAM[f.family]||'',f.lesson,f.best?'Best time: '+f.best+' s'+(f.clean?', and beaten untouched.':'.'):'',w?'Beaten '+w+(w===1?' time.':' times.'):'Not beaten yet.'].filter(Boolean).join(' ')});});
     binds.push(['s-back',()=>showScreen(scene,'bestiary')]);
     return {html:h+BTN('s-back','‹ Back'),binds};
   },

@@ -27,6 +27,15 @@ final class Journal {
     private static int wins(Set<String> flags,String name){String p=PREFIX+name+":";return flags.stream().filter(f->f.startsWith(p)).mapToInt(f->Integer.parseInt(f.substring(p.length()))).findFirst().orElse(-1);}
     private static void put(Set<String> flags,String name,int n){String p=PREFIX+name+":";flags.removeIf(f->f.startsWith(p));flags.add(p+n);}
     static void meet(Set<String> flags,String name){if(NAMES.contains(name)&&wins(flags,name)<0)put(flags,name,0);}
+    static boolean knows(String name){return NAMES.contains(name);}
+    private static long best(Set<String> flags,String name){String p="best:"+name+":";return flags.stream().filter(f->f.startsWith(p)).mapToLong(f->Long.parseLong(f.substring(p.length()))).findFirst().orElse(0);}
+    /** Keep the quickest win and whether any win was untouched. True when this beat an earlier time. */
+    static boolean record(Set<String> flags,String name,long seconds,boolean untouched){
+        if(untouched)flags.add("clean:"+name);
+        long was=best(flags,name);
+        if(was==0||seconds<was){String p="best:"+name+":";flags.removeIf(f->f.startsWith(p));flags.add(p+seconds);}
+        return was>0&&seconds<was;
+    }
     static void beat(Set<String> flags,String name){if(NAMES.contains(name))put(flags,name,Math.min(9999,Math.max(0,wins(flags,name))+1));}
 
     static List<Map<String,Object>> view(Set<String> flags,Set<String> cleared){
@@ -38,7 +47,7 @@ final class Journal {
                 int n=wins(flags,f.name());if(n<1&&f.route()>=0&&SubArea.get(f.route()).complete(flags,cleared))n=1;
                 Enemy e=new Enemy(f.name(),area.getMinLevel(),1,1,0,0,0,0,0);Weakness.apply(e);
                 Map<String,Object> m=new LinkedHashMap<>();m.put("name",f.name());m.put("boss",f.boss());m.put("met",n>=0);m.put("wins",Math.max(0,n));
-                m.put("weak",Weakness.weakTo(e));m.put("resists",Weakness.resists(e));m.put("family",Families.of(f.name()));m.put("lesson",f.boss()?BossPattern.lesson(f.name()):"");list.add(m);
+                m.put("weak",Weakness.weakTo(e));m.put("resists",Weakness.resists(e));m.put("family",Families.of(f.name()));m.put("lesson",f.boss()?BossPattern.lesson(f.name()):"");m.put("best",best(flags,f.name()));m.put("clean",flags.contains("clean:"+f.name()));list.add(m);
             }
             out.add(Map.of("id",area.name(),"name",area.getDisplayName(),"kingdom",area.getKingdom(),"home",area.getKingdom().equals(home),"foes",list));
         });

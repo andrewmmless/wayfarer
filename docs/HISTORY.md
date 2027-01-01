@@ -6,18 +6,19 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Stats
 
-- commits: 762
+- commits: 764
 - activeDays: 18
 - firstCommit: 2026-08-24
 - lastCommit: 2027-01-01
-- linesOfCode: 18636
-- testLines: 5701
+- linesOfCode: 18656
+- testLines: 5727
 - regions: 4
 - routes: 12
 - classes: 4
 
 ## Highlights
 
+- ****: A grade after each guardian. Beat a guardian and see how you did: time, blows taken and parries. Your best time is kept in the creature journal, with a mark if you ever got through untouched.
 - ****: Chapter I: The Eastern Road is complete. The Whispering Woods is now a finished chapter: three Hearthglen side stories (the lost patrol, wolves at the fold, the glowing feather) with markers on the villagers, companion scenes at each waystation and guardian, a chapter checklist in the journal, and a chapter reward and epilogue that remembers who you helped when you report to Captain Elin.
 - **2026-09-14**: Console game becomes a web RPG. Started as a Java console warrior game with shop and combat; became a Spring Boot service with accounts, saves and a combat engine.
 - **2026-09-15**: Classes, story, crafting, gathering, guilds. Four classes with abilities and builds, a 12-route campaign across four regions with bosses, crafting, gathering, rivals, NPC quests and private guild halls.
@@ -232,6 +233,8 @@ Stack: Java 17, Spring Boot, Phaser 3, Supabase (Postgres), Render
 
 ## Every commit
 
+- `c34a64c` 2027-01-01 Queue: where the audit stands [skip render]
+- `3574079` 2027-01-01 History: link The Blighted Watchhound has its own tricks
 - `4f61110` 2027-01-01 The Blighted Watchhound gets its own fight
 - `dcd8430` 2027-01-01 History: link Hold to strike, if you like
 - `e272f65` 2027-01-01 Hold to strike, as a setting

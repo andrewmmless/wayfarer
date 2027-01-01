@@ -150,6 +150,7 @@ class LiveFight{
       else if(/A second swing follows/.test(l))this.pop(this.hero.x,this.hero.y-70,'dodge again!','#ffd27a',17);
       else if(/^Staggered!/.test(l)){this.pop(this.foe.x,this.foe.y-95,'STAGGER','#ffe08a',22);FX.sfx('crit');s.cameras.main.shake(110,.007);
         const f=this.foe;if(f&&f.active&&!s.tweens.isTweening(f))s.tweens.add({targets:f,angle:{from:f.flipX?-9:9,to:0},duration:420,ease:'Back.easeOut'});}
+      else if(/^Grade: /.test(l))FX.banner('Guardian down',l.slice(7));
       else if(/^Parry!/.test(l))this.clash('PARRY','#fff2a0','parry',this.hero.x+(this.foe.x>this.hero.x?34:-34),this.hero.y-30);
       else if(/^Broken!/.test(l))this.clash('BROKEN','#e8e2d0','break',this.foe.x,this.foe.y-30);
       else if(/^Finisher!/.test(l))this.pop(this.foe.x,this.foe.y-100,'FINISHER','#ffd24a',30);

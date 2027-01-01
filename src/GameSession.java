@@ -143,7 +143,7 @@ public final class GameSession {
     public void beat(){HeroStats.beat(claimed,clock.getAsLong());}
     public Map<String,Object> stats(){return HeroStats.view(claimed);}
     public List<Map<String,Object>> journal(){return Journal.view(claimed,cleared);}
-    private void hurt(int healthBefore){HeroStats.add(claimed,"taken",healthBefore-player.getHealth());}
+    private void hurt(int healthBefore){HeroStats.add(claimed,"taken",healthBefore-player.getHealth());if(player.getHealth()<healthBefore&&mode==Mode.COMBAT)RealTime.set(claimed,"hurts",RealTime.get(claimed,"hurts")+1);}
     private void struck(int dealt){HeroStats.add(claimed,"damage",dealt);HeroStats.max(claimed,"biggest",dealt);}
     private void apply(String action,String value) {
         int xpBefore=totalXp(),coinsBefore=player.getCoins();boolean rivalWasActive=rivalActive();
@@ -515,12 +515,21 @@ public final class GameSession {
         }
     }
     /** Everything that follows a player action: trial and tutorial endings, duels, hazards, victory and defeat. */
+    /** A guardian of a road or cave is graded: how long, how often you were hit, how many parries. Only for pride; it pays nothing. */
+    private void grade(){
+        long began=RealTime.get(claimed,"began");
+        if(began==0||enemy==null||!enemy.isBoss()||!Journal.knows(enemy.getName()))return;
+        long seconds=Math.max(1,(clock.getAsLong()-began+500)/1000),hurts=RealTime.get(claimed,"hurts"),parried=RealTime.get(claimed,"parried");
+        boolean faster=Journal.record(claimed,enemy.getName(),seconds,hurts==0);
+        say("Grade: "+seconds+" s, "+(hurts==0?"untouched":hurts+(hurts==1?" blow":" blows")+" taken")+(parried>0?", "+parried+(parried==1?" parry":" parries"):"")+(faster?". Your best time!":"."));
+    }
     private void afterResult(CombatResult result,CombatAction action,RouteHazard hz,boolean work,boolean able,Enemy.Move planned){
         if(result.outcome()==CombatResult.Outcome.VICTORY&&!Pack.waiting(claimed).isEmpty()){oneDown();return;}
         if(result.outcome()!=CombatResult.Outcome.ACTIVE)Pack.clear(claimed);
         String oath=result.outcome()==CombatResult.Outcome.VICTORY&&!claimed.contains("asc:duel")?CinderArts.victory(claimed,player):null; // read before the fight's memory is cleared
         if(oath!=null)say(oath);
         if(action==CombatAction.POTION)Relics.potion(claimed,player);
+        if(result.outcome()==CombatResult.Outcome.VICTORY)grade();
         if(result.outcome()!=CombatResult.Outcome.ACTIVE){builtUp=RealTime.flow(claimed);if(result.outcome()==CombatResult.Outcome.VICTORY)RealTime.keepMomentum(claimed,clock.getAsLong());RealTime.clear(claimed);}
         if(claimed.contains("asc:duel")&&result.outcome()!=CombatResult.Outcome.ACTIVE){
             mode=Mode.TOWN;enemy=null;combat=null;player.clearStatuses();
@@ -640,6 +649,7 @@ public final class GameSession {
             RealTime.set(claimed,"whiff",d==0||dodgeUseful(d)?0:RealTime.get(claimed,"whiff")+1);RealTime.set(claimed,"dodge",now);}
         if(value.equals("out"))RealTime.set(claimed,"out",now);
         if(enemy.isBoss()&&RealTime.get(claimed,"shieldInit")==0){RealTime.set(claimed,"shieldInit",1);RealTime.set(claimed,"shield",Math.max(1,enemy.getMaxHealth()*RealTime.SHIELD_PERCENT/100));}
+        if(enemy.isBoss()&&RealTime.get(claimed,"began")==0)RealTime.set(claimed,"began",now); // for the grade after a guardian
         if(beats(now))return;
         if(RealTime.sealsDue(claimed,now)&&burstSeals())return;
         CombatResult r=null;int before=enemy.getHealth();boolean sweeps=value.equals("charge")||value.startsWith("ability:");
@@ -851,7 +861,7 @@ public final class GameSession {
             boolean guarded=!evaded&&blade<0&&!parried&&CombatEngine.damaging(planned)&&!enemy.hasStatus(StatusEffect.Kind.STUN)&&WildArts.guards(claimed);
             if(guarded)say("Your "+WildArts.beast(claimed)+" throws itself in the way.");
             boolean blocked=blade>=0||parried||guarded;
-            if(parried){say("Parry!");claimed.add("rt:open");if(BreakSystem.add(claimed,enemy,BreakSystem.PARRIED)){say("Broken! "+enemy.getName()+" drops. Strike now!");strike+=BreakSystem.DOWN;}
+            if(parried){say("Parry!");claimed.add("rt:open");RealTime.set(claimed,"parried",RealTime.get(claimed,"parried")+1);if(BreakSystem.add(claimed,enemy,BreakSystem.PARRIED)){say("Broken! "+enemy.getName()+" drops. Strike now!");strike+=BreakSystem.DOWN;}
                 // the best moment in a fight: the parry cuts straight back, as hard as a counter, and feeds your Flow
                 RealTime.addFlow(claimed,1);if(spiritStrike(Math.max(1,(int)Math.round(player.rollDamage(random,-1,1)*RealTime.SWING_SCALE*RealTime.rule(area).counter())),"Riposte! You cut back for "))return true;}
             if(blade>=0){boolean bell=player.getPlayerClass()==PlayerClass.CLERIC;say(bell?"The Golden Bell takes the blow.":player.getPlayerClass()==PlayerClass.MAGE?"The Spirit Ward takes the blow.":"A blade of the Sword Ring takes the blow.");if(spiritStrike(blade,bell?"The bell rings back for ":"The blade flies home for "))return true;}

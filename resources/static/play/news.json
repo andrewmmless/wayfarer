@@ -1,5 +1,9 @@
 [
  {
+  "title": "A grade after each guardian",
+  "text": "Beat a guardian and see how you did: time, blows taken and parries. Your best time is kept in the creature journal, with a mark if you ever got through untouched."
+ },
+ {
   "title": "The Blighted Watchhound has its own tricks",
   "text": "This guardian now bites twice before it gathers itself to pounce, and once hurt its bites come in pairs.",
   "date": "2027-01-01"
@@ -52,11 +56,6 @@
  {
   "title": "Stone and wood books",
   "text": "Mining and foraging now have their own finds in every season, like the fish book. Strike or cut on the cue to get them.",
-  "date": "2026-12-28"
- },
- {
-  "title": "Pick up where you stood",
-  "text": "Reload the page, or let your phone close it, and you come back to the same spot on the map.",
   "date": "2026-12-28"
  }
 ]
