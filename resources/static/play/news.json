@@ -1,5 +1,9 @@
 [
  {
+  "title": "The Blighted Watchhound has its own tricks",
+  "text": "This guardian now bites twice before it gathers itself to pounce, and once hurt its bites come in pairs."
+ },
+ {
   "title": "Hold to strike, if you like",
   "text": "Settings now has Hold to strike. Turn it on and your blows keep coming while you hold Strike; let go to set up a parry.",
   "date": "2027-01-01"
@@ -52,11 +56,6 @@
  {
   "title": "Pick up where you stood",
   "text": "Reload the page, or let your phone close it, and you come back to the same spot on the map.",
-  "date": "2026-12-28"
- },
- {
-  "title": "Get up whenever you like",
-  "text": "On a phone, the Menu button now ends a cultivation or prayer sitting early.",
   "date": "2026-12-28"
  }
 ]

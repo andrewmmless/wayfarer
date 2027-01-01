@@ -45,6 +45,9 @@ public class Enemy extends Character {
         if(name.equals("Stray Wolf"))return switch(round%3){case 0->Move.ATTACK;case 1->Move.CHARGE;default->Move.HEAVY;};
         if(name.startsWith("Cedric Ashford"))return switch(round%4){case 0->Move.ATTACK;case 1->Move.GUARD;case 2->Move.CHARGE;default->Move.HEAVY;};
         if(boss && BossPattern.regional(name))return BossPattern.move(signature?name:BossPattern.shared(name),round,health*2<=maxHealth);
+        // the first guardian with a fight of its own: a hound that bites twice before it gathers, and comes in pairs of bites once hurt
+        if(boss&&name.equals("Blighted Watchhound"))return health*2>maxHealth?switch(round%4){case 0->Move.HEAVY;case 1,2->Move.ATTACK;default->Move.CHARGE;}
+            :switch(round%3){case 0->Move.HEAVY;case 1->Move.FRENZY;default->Move.CHARGE;};
         if(boss) return round%3==0?Move.CHARGE:round%3==1?Move.HEAVY:Move.ATTACK;
         if(level<3) return Move.ATTACK;
         return switch(name) {

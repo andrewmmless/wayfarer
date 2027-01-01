@@ -10,17 +10,26 @@
   ],
   "generated": "2027-01-01",
   "stats": {
-    "commits": 760,
+    "commits": 761,
     "activeDays": 18,
     "firstCommit": "2026-08-24",
     "lastCommit": "2027-01-01",
-    "linesOfCode": 18633,
-    "testLines": 5685,
+    "linesOfCode": 18636,
+    "testLines": 5701,
     "regions": 4,
     "routes": 12,
     "classes": 4
   },
   "highlights": [
+    {
+      "title": "The Blighted Watchhound has its own tricks",
+      "commit": "HEAD",
+      "tags": [
+        "combat",
+        "new"
+      ],
+      "text": "This guardian now bites twice before it gathers itself to pounce, and once hurt its bites come in pairs."
+    },
     {
       "title": "Chapter I: The Eastern Road is complete",
       "commit": "",
@@ -5720,6 +5729,11 @@
       "hash": "e272f65",
       "date": "2027-01-01",
       "subject": "Hold to strike, as a setting"
+    },
+    {
+      "hash": "dcd8430",
+      "date": "2027-01-01",
+      "subject": "History: link Hold to strike, if you like"
     }
   ]
 }

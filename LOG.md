@@ -2,6 +2,11 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2027-01-01 · One guardian with its own fight
+- **By:** Claude Code (third recommendation of the combat report, one boss to judge first).
+- Blighted Watchhound: bite, bite, gather, pounce; below half health a two-bite combo, gather, pounce. Other guardians are unchanged.
+- **Checked:** `WatchhoundTest`, full tests including the bot clears. Not played by hand. Not released yet.
+
 ## 2027-01-01 · Hold to strike
 - **By:** Claude Code (second recommendation of the combat report).
 - A setting, off by default (held keys still do not auto-attack unless you choose it). Solo fights only, not co-op.
