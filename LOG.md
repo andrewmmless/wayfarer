@@ -2,6 +2,14 @@
 
 What was done and by which AI, newest first. Earlier work is in `docs/HISTORY.md` and `docs/OLD_LOG.md`.
 
+## 2027-01-02 · Release check
+- **By:** Claude Code. Full tests passed on the released tree.
+
+## 2027-01-02 · The 2027-01-01 batch sent live
+- **By:** Claude Code (scheduled by itself when the day's releases were used up).
+- Parry riposte, hold to strike, the Watchhound's own fight, guardian grades, the sign-in limit, less idle traffic and the Docker cache fix.
+- **Checked before:** full tests. The live server's log is checked after the build.
+
 ## 2027-01-01 · Guardians are graded
 - **By:** Claude Code (sixth recommendation of the combat report).
 - A guardian win shows time, blows taken and parries; the creature journal keeps the best time and an untouched mark. It pays nothing.
